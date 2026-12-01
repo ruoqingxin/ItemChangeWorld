@@ -89,15 +89,18 @@ export class WarehouseController {
             node.on(Laya.Event.CLICK,this,()=>this.onClick(name));
             if(name.startsWith("expLootPage")){
                 const page = name.replace("expLootPage", "");
-                this.captions.set(node,view.getElement(`expLootPage${page}Text`));
-                this.skins.set(node,view.getElement(`expLootPage${page}Skin`));
+                const caption = view.getElement<Laya.GTextField>(`expLootPage${page}Text`, false);
+                const skin = view.getElement<Laya.GImage>(`expLootPage${page}Skin`, false);
+                if (caption) this.captions.set(node, caption);
+                if (skin) this.skins.set(node, skin);
             }
         }
         for(const name of ["invWeapon","invArmor","invAccessory","invContainer"]){
             const node=this.nodes[name],ctrl=new InventoryItemCtrl();
             ctrl.setComponents(node,0);this.equipment.set(name,ctrl);this.bindItem(node);
-            this.equipmentHints.set(name,view.getElement(
-                name==="invWeapon"?"img_weapon_hint":name==="invArmor"?"img_armor_hint":name==="invAccessory"?"img_accessory_hint":"img_container_hint"));
+            const hint = view.getElement<Laya.GWidget>(
+                name==="invWeapon"?"img_weapon_hint":name==="invArmor"?"img_armor_hint":name==="invAccessory"?"img_accessory_hint":"img_container_hint", false);
+            if (hint) this.equipmentHints.set(name, hint);
         }
         this.bagScroller.direction=Laya.ScrollDirection.Vertical;
         this.bagScroller.barDisplay=Laya.ScrollBarDisplay.Hidden;
@@ -114,7 +117,7 @@ export class WarehouseController {
                 name === "btn_store_all" || name === "btn_safe_right" ? "img_btn_store_all_skin" :
                     name === "btn_sell" ? "img_sell_skin" : name === "btn_sort" ? "img_sort_skin" :
                         name === "btn_repair_all" ? "img_repair_skin" : "img_btn_lobby_back_skin";
-            this.bindControlSkin(node,view.getElement<Laya.GImage>(skinName),
+            this.bindControlSkin(node,view.getElement<Laya.GImage>(skinName, false),
                 name==="btn_take_all"||name==="btn_store_all"||name.startsWith("btn_safe_")?"square":"button");
         }
         this.bindControlSkin(this.bagScrollBar._gripButton,this.bagScrollBar._gripButton as Laya.GImage,"scroll");
@@ -159,7 +162,8 @@ export class WarehouseController {
         n.text=value;n.visible=true;
     }
     private caption(node: Laya.GWidget,value: string): void {
-        const text=this.captions.get(node)!;
+        const text=this.captions.get(node);
+        if (!text) return;
         text.text=value;text.visible=true;
     }
     private enabled(node: Laya.GWidget,value: boolean): void {
@@ -167,6 +171,7 @@ export class WarehouseController {
         this.refreshControlSkin(node);
     }
     private bindControlSkin(node: Laya.GWidget,image: Laya.GImage,family: string): void {
+        if (!node || !image) return;
         this.controlSkins.set(node,{image,family});
         node.on(Laya.Event.MOUSE_DOWN,this,()=>{
             if(!node.mouseEnabled)return;
@@ -302,7 +307,8 @@ export class WarehouseController {
     private renderEquipment(): void {
         for(const [space,name] of [["weapon","invWeapon"],["armor","invArmor"],["accessory","invAccessory"],["container","invContainer"]] as const){
             const item=this.state?.items.find(i=>i.location.space===space),ctrl=this.equipment.get(name)!;
-            this.equipmentHints.get(name)!.visible=!item;
+            const hint = this.equipmentHints.get(name);
+            if (hint) hint.visible=!item;
             if(!item){ctrl.clear();continue;}
             const t=Rules.template(this.config,item);
             ctrl.update({template:t,width:110,height:space==="weapon"||space==="armor"?166:110,rotated:false,selected:this.selected===item.uid},0);
@@ -349,14 +355,18 @@ export class WarehouseController {
         for(let i=1;i<=7;i++){
             const button=this.nodes["expLootPage"+i],locked=i>pages;button.visible=true;
             this.caption(button,String(i));
-            const caption=this.captions.get(button)!;
-            caption.visible=!locked;caption.bold=i===this.inventoryPage+1;
-            caption.color=i===this.inventoryPage+1?UIColors.gold:UIColors.muted;
+            const caption=this.captions.get(button);
+            if (caption) {
+                caption.visible=!locked;caption.bold=i===this.inventoryPage+1;
+                caption.color=i===this.inventoryPage+1?UIColors.gold:UIColors.muted;
+            }
             button.mouseEnabled=!locked&&!this.held;button.alpha=this.held?0.6:1;
-            const skin=this.skins.get(button)!;
-            skin.alpha=1;
-            skin.src=`ui/atlas/module/warehouse/graphite/page-${locked?"locked":i===this.inventoryPage+1?"selected":"normal"}.png`;
-            skin.color="#ffffff";
+            const skin=this.skins.get(button);
+            if (skin) {
+                skin.alpha=1;
+                skin.src=`ui/atlas/module/warehouse/graphite/page-${locked?"locked":i===this.inventoryPage+1?"selected":"normal"}.png`;
+                skin.color="#ffffff";
+            }
         }
     }
     private closeDetail(): void {

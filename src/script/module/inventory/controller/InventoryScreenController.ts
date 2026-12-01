@@ -65,10 +65,10 @@ export class InventoryScreenController extends BuildScreenController {
             scroller.touchEffect=Laya.ScrollTouchEffect.Off;
             scroller.bouncebackEffect=Laya.ScrollBounceBackEffect.Off;
             viewport.layout.foldInvisibles=true;viewport.scroller=scroller;this.bagScroller=scroller;
-            this.bagUp=this.view.getElement("btn_bag_scroll_up") as Laya.GWidget;
-            this.bagDown=this.view.getElement("btn_bag_scroll_down") as Laya.GWidget;
-            this.bagUp.on(Laya.Event.CLICK,this,()=>this.scrollBag(-112));
-            this.bagDown.on(Laya.Event.CLICK,this,()=>this.scrollBag(112));
+            this.bagUp=this.view.getElement("btn_bag_scroll_up", false) as Laya.GWidget;
+            this.bagDown=this.view.getElement("btn_bag_scroll_down", false) as Laya.GWidget;
+            this.bagUp?.on(Laya.Event.CLICK,this,()=>this.scrollBag(-112));
+            this.bagDown?.on(Laya.Event.CLICK,this,()=>this.scrollBag(112));
             viewport.on(Laya.UIEvent.Scroll,this,this.refreshBagScroll);
         }
         this.dragController = new InventoryDragController(this.root,{
@@ -123,6 +123,7 @@ export class InventoryScreenController extends BuildScreenController {
         if (!this.bagScroller) return;
         const enabled = !this.held;
         const overflow=this.bagScroller.contentHeight>this.bagScroller.viewHeight;
+        if (!this.bagUp || !this.bagDown) return;
         this.bagUp.visible=overflow;this.bagDown.visible=overflow;
         this.bagUp.mouseEnabled = enabled && this.bagScroller.posY > 0;
         this.bagDown.mouseEnabled = enabled && this.bagScroller.posY <

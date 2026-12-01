@@ -90,9 +90,9 @@ async function main(){
             const touch=viewport.width===960;
             const context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch}),page=await context.newPage(),errors=[];
             page.touchMode=touch;
-            page.on("pageerror",e=>errors.push(e.message));
-            page.on("response",r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
-            page.on("console",m=>{if(m.type()==="error")errors.push(m.text());});
+            page.on("pageerror",e=>{errors.push(e.message);console.error("页面异常",e.stack||e.message);});
+            page.on("response",r=>{if(r.status()>=400){errors.push(`${r.status()} ${r.url()}`);console.error("资源异常",r.status(),r.url());}});
+            page.on("console",m=>{if(m.type()==="error"){errors.push(m.text());console.error("页面错误",m.text());}});
             await page.goto(url);
             await confirmStartup(page);
             await page.waitForTimeout(200);
@@ -111,7 +111,10 @@ async function main(){
             await equipmentFixture(page,viewport.width);
             await click(page,"btn_close");
             await click(page,"btn_realm");
-            await page.waitForFunction(()=>window.__skillBattlePreview.view?.isOpened&&window.__skillBattlePreview.panel?.opened&&window.__skillBattlePreview.panel.pageRole==="start");
+            await page.waitForFunction(()=>window.__skillBattlePreview.view?.isOpened&&window.__skillBattlePreview.panel?.opened&&window.__skillBattlePreview.panel.pageRole==="start").catch(async error=>{
+                console.error("准备界面打开失败", await page.evaluate(()=>{const v=window.__skillBattlePreview;return {view:v.view?.path,opened:v.view?.isOpened,top:v.ui.topView?.path,panel:!!v.panel,panelOpened:v.panel?.opened,role:v.panel?.pageRole,notice:v.panel?.notice,error:v.trial?.error};}));
+                throw error;
+            });
             await page.screenshot({path:path.join(output,`preparation-${viewport.width}.png`)});
             await click(page,"invPrimary");
             assert.equal(await page.evaluate(()=>window.__skillBattlePreview.trial.inventory.phase),"active",

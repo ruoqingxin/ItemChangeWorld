@@ -16,11 +16,12 @@ export class InventoryItemCtrl extends ListItemCtrl<IInventoryItemData> {
     setComponents(rootNode: Laya.GWidget, _index: number): void {
         this._rootNode = rootNode;
         // 每个物品只缓存自身组件，内部节点不加入页面映射。
-        this.frame = rootNode.getChildByName("background") as Laya.GImage;
-        this.icon = rootNode.getChildByName("icon") as Laya.GImage;
-        this.selection = rootNode.getChildByName("selection") as Laya.GWidget;
-        (rootNode.getChildByName("text") as Laya.GWidget).visible = false;
-        this.caption = rootNode.getChildByName("caption") as Laya.GTextField;
+        this.frame = (rootNode.getChildByName("background") || rootNode.getChildByName(`${rootNode.name}Bg`)) as Laya.GImage;
+        this.icon = (rootNode.getChildByName("icon") || rootNode.getChildByName(`${rootNode.name}Icon`)) as Laya.GImage;
+        this.selection = (rootNode.getChildByName("selection") || rootNode.getChildByName(`${rootNode.name}Selection`)) as Laya.GWidget;
+        const text = (rootNode.getChildByName("text") || rootNode.getChildByName(`${rootNode.name}Text`)) as Laya.GWidget;
+        if (text) text.visible = false;
+        this.caption = (rootNode.getChildByName("caption") || rootNode.getChildByName(`${rootNode.name}Caption`)) as Laya.GTextField;
         if(this.caption){
             this.caption.visible=false;
         }

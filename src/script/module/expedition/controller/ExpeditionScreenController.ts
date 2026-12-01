@@ -31,6 +31,10 @@ export class ExpeditionScreenController extends InventoryScreenController {
         points: MapPoint[]; lengths: number[]; total: number; startedAt: number;
         duration: number; cameraFrom: number; cameraTo: number
     } | null = null;
+
+    protected part(name: string, suffix: string): Laya.GWidget {
+        return this.expeditionNodes[`${name}${suffix}`] || super.part(name, suffix);
+    }
     constructor(view: UIBaseView, readonly expedition: ExpeditionRunManager,
         navigate: (s: SkillBattlePage) => void, screen: "start" | "battle" | "settlement",
         page: SkillBattlePage = screen) {
@@ -66,7 +70,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                             n.mouseY >= 0 && n.mouseY < n.height ? "hover" : "normal"));
                     n.on(Laya.Event.MOUSE_OUT, this, () => this.mapButtonState(n, "normal"));
                 }
-                return false;
+                return /^expNode/.test(n.name);
             }
             if (n instanceof Laya.GImage && n.src?.startsWith(MAP_ART))
                 this.prepareMapImage(n);

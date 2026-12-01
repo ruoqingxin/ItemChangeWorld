@@ -23,6 +23,33 @@ const prefabs = walk(prefabRoot, ".lh");
 const scripts = walk(sourceRoot, ".ts");
 const scriptText = new Map(scripts.map((file) => [relative(file), fs.readFileSync(file, "utf8")]));
 
+function readPrefabInfo(file) {
+    let data;
+    try {
+        data = JSON.parse(fs.readFileSync(file, "utf8"));
+    } catch (error) {
+        errors.push(`${relative(file)} 不是可解析的 Laya 预制体 JSON：${error.message}`);
+        return { rootType: null, names: new Set(), listNames: new Set(), hasMapper: false };
+    }
+    const namesById = new Map();
+    const lists = new Set();
+    let rootType = null;
+    function visit(node, isRoot = false) {
+        if (!node || typeof node !== "object") return;
+        if (node._$id && typeof node.name === "string") namesById.set(node._$id, node.name);
+        if (node.name && /^list_/.test(node.name)) lists.add(node.name);
+        if (isRoot) rootType = node._$type;
+        for (const value of Object.values(node)) {
+            if (Array.isArray(value)) value.forEach((item) => visit(item));
+            else if (value && typeof value === "object") visit(value);
+        }
+    }
+    visit(data, true);
+    const mapper = Array.isArray(data._$comp) ? data._$comp.find((component) => component && component.elements) : null;
+    const mappedNames = new Set((mapper?.elements || []).map((ref) => namesById.get(ref?._$ref)).filter(Boolean));
+    return { rootType, names: mappedNames, listNames: lists, hasMapper: Boolean(mapper) };
+}
+
 for (const file of prefabs) {
     const rel = relative(file);
     const prefabSource = fs.readFileSync(file, "utf8");
@@ -33,6 +60,11 @@ for (const file of prefabs) {
     const moduleName = parts[parts.indexOf("module") + 1];
     const name = path.basename(file, ".lh");
     if (!moduleName || !name) continue;
+    const prefabInfo = readPrefabInfo(file);
+    if (!name.endsWith("Item")) {
+        if (prefabInfo.rootType !== "GWidget") errors.push(`${rel} 根节点类型必须是 GWidget，当前为 ${prefabInfo.rootType || "未知"}`);
+        if (!prefabInfo.hasMapper) errors.push(`${rel} 缺少 ElementMapper 组件`);
+    }
 
     // 列表项由 ListItemCtrl 控制，不要求单独的 View 类。
     if (name.endsWith("Item")) continue;
@@ -59,6 +91,25 @@ for (const file of prefabs) {
     if (!source.includes(`get path(): string { return "${expectedPath}"; }`)) {
         errors.push(`${expected} 的 path 未指向 ${expectedPath}`);
     }
+    for (const match of source.matchAll(/\bgetElement(?:<[^>]+>)?\(\s*["']([^"']+)["']/g)) {
+        if (!prefabInfo.names.has(match[1])) errors.push(`${expected} 使用了未在 ElementMapper 绑定的节点 ${match[1]}`);
+    }
+    for (const match of source.matchAll(/\bgetList(?:<[^>]+>)?\(\s*["']([^"']+)["']/g)) {
+        if (!prefabInfo.names.has(match[1])) errors.push(`${expected} 使用了未在 ElementMapper 绑定的列表 ${match[1]}`);
+        if (!prefabInfo.listNames.has(match[1])) errors.push(`${expected} 绑定的列表 ${match[1]} 在预制体中不存在`);
+    }
+    const listVariables = [...source.matchAll(/(?:const|let|private\s+\w+\s*:\s*[^=]+)\s+(\w+)\s*=\s*(?:this\.elems\.getList|this\.elems\.getList<[^>]+>)\s*\(/g)].map((match) => match[1]);
+    for (const variable of listVariables) {
+        const firstArray = source.search(new RegExp(`\\b${variable}\\.array\\s*=`));
+        if (firstArray < 0) continue;
+        const init = source.slice(0, firstArray);
+        if (!new RegExp(`\\b${variable}\\.itemCtrl\\s*=`).test(init)) errors.push(`${expected} 的列表 ${variable} 在首次赋值 array 前未设置 itemCtrl`);
+        if (!new RegExp(`\\b${variable}\\.isVirtual\\s*=`).test(init)) errors.push(`${expected} 的列表 ${variable} 在首次赋值 array 前未设置 isVirtual`);
+        if (!new RegExp(`\\b${variable}\\.rootNode\\.itemTemplate\\s*=`).test(init)) errors.push(`${expected} 的列表 ${variable} 在首次赋值 array 前未设置 itemTemplate`);
+        if (/\.setClickListener\s*\(/.test(source) && !new RegExp(`\\b${variable}\\.setClickListener\\s*\\(`).test(init) && source.includes(`${variable}.setClickListener`)) {
+            errors.push(`${expected} 的列表 ${variable} 在首次赋值 array 前未设置点击回调`);
+        }
+    }
 }
 
 for (const [file, source] of scriptText) {
@@ -76,6 +127,9 @@ for (const [file, source] of scriptText) {
     }
     if (file.includes("/view/") && /class\s+\w+Panel\b/.test(source)) {
         errors.push(`${file} 仍在 view 目录声明 Panel 业务控制器`);
+    }
+    if (file.includes("/view/") && /export\s+class\s+(BattleSpineActor|BattleUISkin)\b/.test(source)) {
+        errors.push(`${file} 的渲染/皮肤辅助类不应放在 view 目录`);
     }
 }
 

@@ -12,8 +12,8 @@ import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { BY_SKILL, traitDescription } from "../utils/CombatConfig";
 import { intent, skillCost } from "../utils/CombatEngine";
 import type { StatusType } from "../types/CombatTypes";
-import { BattleSpineActor } from "../view/BattleSpineActor";
-import { BattleUISkin } from "../view/BattleUISkin";
+import { BattleSpineActor } from "../render/BattleSpineActor";
+import { BattleUISkin } from "../ui/BattleUISkin";
 import { UIColors } from "../../common/ui/UIStyleTokens";
 
 type Screen = "start" | "battle" | "settlement";
@@ -50,12 +50,16 @@ export class BattleScreenController {
     protected readonly view: UIBaseView;
     /** 通过预制体中已绑定的语义名称访问控件子节点。 */
     protected part(name: string, suffix: string): Laya.GWidget {
-        return this.view.getElement(`${name}${suffix}`, false) ||
+        const direct = this.elements[`${name}${suffix}`] || this.view.getElement(`${name}${suffix}`, false);
+        if (direct) return direct;
+        const parent = this.elements[name] || this.view.getElement(name, false);
+        const child = parent?.getChildByName(`${name}${suffix}`) as Laya.GWidget;
+        return child ||
             this.view.getElement(`txt_${name}`, false) ||
             this.view.getElement(`img_${name}`, false);
     }
     protected namedChild(_node: Laya.Node, name: string): Laya.GWidget {
-        return this.view.getElement(name, false);
+        return this.elements[name] || this.view.getElement(name, false);
     }
     constructor(view: UIBaseView, readonly session: BattleScreenControllerSession,
         protected readonly navigate: (screen: SkillBattlePage) => void, readonly screen: Screen,
