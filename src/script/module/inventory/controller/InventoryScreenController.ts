@@ -7,11 +7,12 @@ import { InventoryRules as Rules } from "../utils/InventoryRules";
 import type { ExpeditionRunManager } from "../../expedition/manager/ExpeditionRunManager";
 import type { BuildToken } from "../../build/types/BuildTypes";
 import type { InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState, InventoryTemplate } from "../types/InventoryTypes";
-import { BuildPanel } from "../../build/view/BuildPanel";
+import { BuildScreenController } from "../../build/controller/BuildScreenController";
 import { InventoryDragController } from "../ctrl/InventoryDragController";
 import { visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { STAT_NAMES, traitDescription } from "../../skillBattle/utils/CombatConfig";
+import { UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
 
 interface InventorySelection {
     uid: string; rotated: boolean; draft: InventoryCommand | null; token: BuildToken | null;
@@ -24,10 +25,10 @@ interface HeldInventoryItem {
     candidate: InventoryCommand | null; error: string; valid: boolean;
     hover: { key: string; point: Laya.Point; blocked: boolean } | null;
 }
-export type InventoryPanelSession = ExpeditionRunManager;
+export type InventoryScreenControllerSession = ExpeditionRunManager;
 
 
-export class InventoryPanel extends BuildPanel {
+export class InventoryScreenController extends BuildScreenController {
     private static readonly AUTO_ROTATE_DELAY = 400;
     private static readonly HOVER_TOLERANCE = 6;
     private uid = "";
@@ -47,7 +48,7 @@ export class InventoryPanel extends BuildPanel {
     private bagScroller: Laya.Scroller;
     private bagUp: Laya.GWidget;
     private bagDown: Laya.GWidget;
-    constructor(view: UIBaseView, readonly inventorySession: InventoryPanelSession,
+    constructor(view: UIBaseView, readonly inventorySession: InventoryScreenControllerSession,
         navigate: (screen: SkillBattlePage) => void, screen: "start" | "battle" | "settlement",
         page: SkillBattlePage = screen) {
         super(view,inventorySession,navigate,screen,page);
@@ -64,9 +65,8 @@ export class InventoryPanel extends BuildPanel {
             scroller.touchEffect=Laya.ScrollTouchEffect.Off;
             scroller.bouncebackEffect=Laya.ScrollBounceBackEffect.Off;
             viewport.layout.foldInvisibles=true;viewport.scroller=scroller;this.bagScroller=scroller;
-            const panel=viewport.parent;
-            this.bagUp=panel.getChildByName("btn_bag_scroll_up") as Laya.GWidget;
-            this.bagDown=panel.getChildByName("btn_bag_scroll_down") as Laya.GWidget;
+            this.bagUp=this.view.getElement("btn_bag_scroll_up") as Laya.GWidget;
+            this.bagDown=this.view.getElement("btn_bag_scroll_down") as Laya.GWidget;
             this.bagUp.on(Laya.Event.CLICK,this,()=>this.scrollBag(-112));
             this.bagDown.on(Laya.Event.CLICK,this,()=>this.scrollBag(112));
             viewport.on(Laya.UIEvent.Scroll,this,this.refreshBagScroll);
@@ -333,7 +333,7 @@ export class InventoryPanel extends BuildPanel {
         }
         node.pos(point.x,point.y);
     }
-    protected label(key: string, text: string, size = 18, color = "#e8edf0"): void {
+    protected label(key: string, text: string, size = 18, color: string = UIColors.text): void {
         const l = this.nodes[key] as Laya.GTextField;
         l.text = text; l.fontSize = size; l.color = color; l.textIns.color = color;
         l.textIns.wordWrap = true; l.visible = true;
@@ -341,11 +341,11 @@ export class InventoryPanel extends BuildPanel {
     }
     protected control(key: string, text: string, enabled = true, selected = false): void {
         const n = this.nodes[key]; n.visible = true; n.mouseEnabled = enabled; n.alpha = enabled ? 1 : 0.4;
-        const l = this.child(n, 1) as Laya.GTextField;
+        const l = this.part(n.name, "Text") as Laya.GTextField;
         l.text = text; l.fontSize = key === "invRotate" ? 30 : n.height <= 32 ? 16 : 18;
-        l.y = 0; l.height = n.height; l.color = selected ? "#ffd879" : "#e8edf0"; l.textIns.color = l.color;
+        l.y = 0; l.height = n.height; l.color = selected ? UIColors.goldStrong : UIColors.text; l.textIns.color = l.color;
         l.textIns.wordWrap = true; l.align = key.startsWith("invList") ? "left" : "center"; l.valign = "middle";
-        (this.child(n, 0) as Laya.GImage).alpha = selected ? 0.55 : 0.95;
+        (this.part(n.name, "Bg") as Laya.GImage).alpha = selected ? 0.55 : 0.95;
         this.fit(l,12);
     }
     private fit(label: Laya.GTextField, min: number): void {
@@ -355,7 +355,7 @@ export class InventoryPanel extends BuildPanel {
         }
     }
     private icon(n: Laya.GWidget, src: string, width: number, height: number, x = 6, y = 6, rotated = false): void {
-        const image = this.child(n, 2) as Laya.GImage;
+        const image = this.part(n.name, "Icon") as Laya.GImage;
         image.src = src; image.visible = true;
         const texture = Laya.loader.getRes(src) as Laya.Texture;
         const tw = texture?.width || width, th = texture?.height || height;
@@ -386,7 +386,7 @@ export class InventoryPanel extends BuildPanel {
         image.src = ""; image.src = src;
     }
     private qualityFrame(n: Laya.GWidget, t: InventoryTemplate, selected = false, color = "#f4f5e9"): void {
-        const bg = this.child(n, 0) as Laya.GImage;
+        const bg = this.part(n.name, "Bg") as Laya.GImage;
         bg.size(n.width,n.height); this.qualityImage(bg,t);
         const outline = this.namedChild(n, n.name+"Selection") as Laya.GWidget;
         outline.size(n.width,n.height); outline.visible = selected; outline.graphics.clear();
@@ -402,17 +402,17 @@ export class InventoryPanel extends BuildPanel {
         for (const key of ["invLeftPanel","invBagPanel","invBagTopbar","invRightPanel","invLock"]) this.nodes[key].visible = true;
         for (const key of ["box_warehouse_empty", "box_warehouse_source_empty"])
             if (this.nodes[key]) this.nodes[key].visible = !state && !session.error;
-        this.label("invTitle","末法寻仙 · 储物演练",26,"#e3c98c");
+        this.label("invTitle","末法寻仙 · 储物演练",26,UIColors.gold);
         this.label("invClock",actual?.phase === "active" ? this.timeText() : actual?.phase === "preparation" ? "整备" : "演练库存",22);
         this.label("invEquipTitle","装备",18,"#c2dbdd");
-        this.label("invBattleTitle","斗法匣 · 5 格",18,"#e3c98c");
+        this.label("invBattleTitle","斗法匣 · 5 格",18,UIColors.gold);
         const safeConfig = save?.config;
         this.label("invSafeTitle",`归真匣 · ${safeConfig ?
             safeConfig.spaces.safeWidth * safeConfig.spaces.safeHeight : 2} 格`,18,"#a5d8b9");
         this.label("invProtection","归真匣保护非装备。\n其余携带物失败损失。",16,"#bbcbd0");
         this.label("invBagTitle","纳虚器",20,"#c2dbdd");
         this.label("invSourceTitle",actual?.phase === "active" ? `节点 ${actual.node + 1} · 来源仓库` :
-            actual?.phase === "ended" ? "结算账本" : "统一库存 · 演练物品",20,"#e3c98c");
+            actual?.phase === "ended" ? "结算账本" : "统一库存 · 演练物品",20,UIColors.gold);
         this.control("invPrimary",!state || state.phase === "ended" ? "建立新演练库存" :
             state.phase === "preparation" ? "入境" : state.flow?.phase === "battle" ? "返回战斗" :
             state.flow?.pending ? "领取借法" : state.node < state.flow!.battles.length ? "前往下一节点" : "进入战斗",!session.error && !this.draft);
@@ -424,9 +424,9 @@ export class InventoryPanel extends BuildPanel {
             this.control(key,"",editable);
             const n = this.nodes[key], cols = 2, rows = space === "weapon" ? 3 : 2;
             for (let i = 0; i < cols * rows; i++) this.nodes[`invEquipCell_${space}_${i}`].visible = true;
-            (this.child(n, 0) as Laya.GImage).visible = !!item;
+            (this.part(n.name, "Bg") as Laya.GImage).visible = !!item;
             this.namedChild(n, key+"Selection").visible = false;
-            const icon = this.child(this.nodes[key], 2) as Laya.GImage; icon.visible = !!item;
+            const icon = this.part(key, "Icon") as Laya.GImage; icon.visible = !!item;
             if (item) {
                 const t = Rules.template(save.config,item);
                 this.qualityFrame(n,t,item.uid === this.uid);
@@ -463,7 +463,7 @@ export class InventoryPanel extends BuildPanel {
                 n.size(w * size - 2,h * size - 2);
                 this.qualityFrame(n,t,item.uid === this.uid);
                 this.icon(n,t.icon,n.width - 12,n.height - 12,6,6,!!item.location.rotated);
-                const caption = this.child(n, 3) as Laya.GTextField;
+                const caption = this.part(key, "Caption") as Laya.GTextField;
                 caption.text = ""; caption.visible = false;
             }
         }
@@ -510,7 +510,7 @@ export class InventoryPanel extends BuildPanel {
             this.place(n,point.x + x * size,point.y + y * size); n.size(width * size - 2,height * size - 2);
             this.qualityFrame(n,t,item.uid === this.uid);
             this.icon(n,t.icon,n.width - 12,n.height - 12,6,6,rotated);
-            const caption = this.child(n, 3) as Laya.GTextField;
+            const caption = this.part(key, "Caption") as Laya.GTextField;
             caption.text = ""; caption.visible = false;
         });
         const filters = state.phase === "ended" ? [["invAll","库存"],["invMedicine","实际带回"],["invMaterials","实际损失"],["invEquipment","已消耗"]] :
@@ -533,7 +533,7 @@ export class InventoryPanel extends BuildPanel {
         this.label("invNotice",session.error || this.draftError || this.notice ||
             (this.draft ? "预览未提交" : ""),18,this.draftError ? "#ffb4a8" : "#c2d1d8");
         this.control("invRotate","\u21bb",editable && !!selected && Rules.template(save.config,selected).rotate);
-        (this.child(this.nodes.invRotate, 2) as Laya.GImage).visible = false;
+        (this.part("invRotate", "Icon") as Laya.GImage).visible = false;
         this.control("invCancel","取消",!!this.uid || !!this.draft);
         this.control("invConfirm","确认提交",!!this.draft && !this.draftError);
         this.control("invUse",state.phase==="preparation"?`修理 ${Rules.repairCost(state)}愿力`:"使用",
@@ -787,13 +787,13 @@ export class InventoryPanel extends BuildPanel {
     private updateAutoRotation(): void {
         const h = this.held!, key = this.hoverKey(h), hover = h.hover;
         if (hover && hover.key === key &&
-            Math.hypot(h.point.x - hover.point.x,h.point.y - hover.point.y) <= InventoryPanel.HOVER_TOLERANCE) {
+            Math.hypot(h.point.x - hover.point.x,h.point.y - hover.point.y) <= InventoryScreenController.HOVER_TOLERANCE) {
             if (hover.blocked || !h.valid) return;
         }
         this.clearAutoRotation();
         if (!this.canAutoRotate(h)) return;
         h.hover = { key, point: new Laya.Point(h.point.x,h.point.y), blocked: false };
-        Laya.timer.once(InventoryPanel.AUTO_ROTATE_DELAY,this,this.autoRotateDrag);
+        Laya.timer.once(InventoryScreenController.AUTO_ROTATE_DELAY,this,this.autoRotateDrag);
     }
     private autoRotateDrag(): void {
         const h = this.held;
@@ -865,16 +865,16 @@ export class InventoryPanel extends BuildPanel {
                     !this.insideBagViewport(new Laya.Point(grid.x + cx * grid.size,grid.y + cy * grid.size),grid.size - 2)) continue;
                 const cell = this.nodes[`invDragCell${index++}`] as Laya.GImage;
                 this.place(cell,grid.x + cx * grid.size,grid.y + cy * grid.size);
-                cell.size(grid.size - 2,grid.size - 2); cell.color = h.valid ? "#76ffad" : "#ff6262"; cell.visible = true;
+                cell.size(grid.size - UIGrid.gap,grid.size - UIGrid.gap); cell.color = h.valid ? UIColors.valid : UIColors.invalid; cell.visible = true;
                 this.qualityLoaded(cell);
             }
         }
         const n = this.nodes.invHeld;
         n.visible = true; this.place(n,h.point.x - h.grabX * w * size,h.point.y - h.grabY * height * size);
         n.size(w * size - 2,height * size - 2);
-        this.qualityFrame(n,t,!!h.target,h.valid ? "#76ffad" : "#ff6262");
+        this.qualityFrame(n,t,!!h.target,h.valid ? UIColors.valid : UIColors.invalid);
         this.icon(n,t.icon,n.width - 12,n.height - 12,6,6,h.rotated);
-        const caption = this.child(n, 3) as Laya.GTextField;
+        const caption = this.part("invHeld", "Caption") as Laya.GTextField;
         caption.text = ""; caption.visible = false;
         for (const key of ["invPrimary","invDrop","invUse","invConfirm","invExtract","invToggle","invAbandon",
             "invNodePrev","invNodeNext","invAll","invMedicine","invMaterials","invEquipment","invPrev","invNext","invReveal"]) {
@@ -904,7 +904,8 @@ export class InventoryPanel extends BuildPanel {
             icon.autoSize = false; icon.src = t.icon; icon.visible = true;
             const framePoint = this.position(frame);
             this.place(icon,framePoint.x + 3,framePoint.y + 3); icon.size(24,24);
-            const label = this.child(button, 0) as Laya.GTextField;
+            const label = this.view.getElement<Laya.GTextField>(`txt_pouch${index}`, false);
+            if (!label) throw new Error(`储物预制体缺少已绑定节点 txt_pouch${index}`);
             label.pos(36,4); label.size(button.width - 40,button.height - 8); this.fit(label,12);
         }
     }

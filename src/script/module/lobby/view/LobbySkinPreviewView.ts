@@ -1,7 +1,7 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { List } from "../../../games/uilib/List";
-import { TestSkinItemCtrl } from "../ctrl/TestSkinItemCtrl";
+import { LobbySkinItemCtrl } from "../ctrl/LobbySkinItemCtrl";
 
 interface ISkinOption {
     name: string;
@@ -25,7 +25,7 @@ interface IEnemyPreset {
 }
 
 const SPINE_SOURCE = "ui/resource/converted_spine/hero_01/hero_01.json";
-const SKIN_ITEM_PREFAB = "ui/prefab/module/testPanel/TestSkinItem.lh";
+const SKIN_ITEM_PREFAB = "ui/prefab/module/lobby/LobbySkinItem.lh";
 const AUTO_INTERVAL = 900;
 const WEAPON_VARIANTS: IWeaponVariantRecipe[] = [
     {
@@ -122,16 +122,16 @@ const UNAVAILABLE_SKIN_NAMES = new Set([
     "head/skin65",
 ]);
 
-export class TestSkinPanelView extends UIBaseView {
+export class LobbySkinPreviewView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
-    get path(): string { return "ui/prefab/module/testPanel/TestSkinPanelView.lh"; }
+    get path(): string { return "ui/prefab/module/lobby/LobbySkinPreviewView.lh"; }
 
     private bodyCount: Laya.GTextField;
     private headCount: Laya.GTextField;
     private weaponCount: Laya.GTextField;
-    private bodyList: List<TestSkinItemCtrl>;
-    private headList: List<TestSkinItemCtrl>;
-    private weaponList: List<TestSkinItemCtrl>;
+    private bodyList: List<LobbySkinItemCtrl>;
+    private headList: List<LobbySkinItemCtrl>;
+    private weaponList: List<LobbySkinItemCtrl>;
     private previewBox: Laya.GWidget;
     private previewStatus: Laya.GTextField;
     private comboText: Laya.GTextField;
@@ -169,9 +169,9 @@ export class TestSkinPanelView extends UIBaseView {
         this.playText = this.getElement("txt_play");
         this.animationText = this.getElement("txt_animation");
         this.statusText = this.getElement("txt_status");
-        this.bodyList = this.elems.getList<TestSkinItemCtrl>("list_body");
-        this.headList = this.elems.getList<TestSkinItemCtrl>("list_head");
-        this.weaponList = this.elems.getList<TestSkinItemCtrl>("list_weapon");
+        this.bodyList = this.elems.getList<LobbySkinItemCtrl>("list_body");
+        this.headList = this.elems.getList<LobbySkinItemCtrl>("list_head");
+        this.weaponList = this.elems.getList<LobbySkinItemCtrl>("list_weapon");
         this.configureList(this.bodyList, 40);
         this.configureList(this.headList, 40);
         this.configureList(this.weaponList, 40);
@@ -230,8 +230,8 @@ export class TestSkinPanelView extends UIBaseView {
         });
     }
 
-    private configureList(list: List<TestSkinItemCtrl>, step: number): void {
-        list.itemCtrl = TestSkinItemCtrl;
+    private configureList(list: List<LobbySkinItemCtrl>, step: number): void {
+        list.itemCtrl = LobbySkinItemCtrl;
         list.isVirtual = true;
         list.autoSelectOnChange = false;
         const scroller = new Laya.Scroller();
@@ -364,7 +364,7 @@ export class TestSkinPanelView extends UIBaseView {
         this.refreshView();
     }
 
-    private selectByList(list: List<TestSkinItemCtrl>, index: number): void {
+    private selectByList(list: List<LobbySkinItemCtrl>, index: number): void {
         this.activePresetLabel = "";
         if (list === this.bodyList) this.bodyIndex = index;
         else if (list === this.headList) this.headIndex = index;

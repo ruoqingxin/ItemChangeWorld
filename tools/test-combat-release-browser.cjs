@@ -83,7 +83,8 @@ async function equipmentFixture(page,width){
 }
 async function main(){
     await fs.mkdir(output,{recursive:true});
-    const browser=await chromium.launch({headless:true,executablePath:chromium.executablePath()});
+    const browser=await chromium.launch({headless:true,
+        executablePath:process.env.SKILL_BATTLE_BROWSER||chromium.executablePath()});
     try{
         for(const viewport of [{width:1280,height:720},{width:1920,height:1080},{width:960,height:540}]){
             const touch=viewport.width===960;

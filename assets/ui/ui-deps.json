@@ -1435,6 +1435,15 @@
     "ui/atlas/module/lobby/sound.png",
     "ui/texture/lobby/settings-panel.png"
   ],
+  "ui/prefab/module/lobby/LobbySkinItem.lh": [
+    "ui/atlas/module/warehouse/graphite/page-normal.png"
+  ],
+  "ui/prefab/module/lobby/LobbySkinPreviewView.lh": [
+    "ui/atlas/module/lobby/close.png",
+    "ui/atlas/module/warehouse/graphite/page-normal.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
+    "ui/prefab/module/lobby/LobbySkinItem.lh"
+  ],
   "ui/prefab/module/lobby/LobbyView.lh": [
     "ui/atlas/module/lobby/avatar-frame.png",
     "ui/atlas/module/lobby/building-shadow.png",
@@ -2055,14 +2064,5 @@
     "ui/texture/inventory/tooltip.png",
     "ui/texture/inventory/topbar.png",
     "ui/texture/inventory/warehouse-body.png"
-  ],
-  "ui/prefab/module/testPanel/TestSkinItem.lh": [
-    "ui/atlas/module/warehouse/graphite/page-normal.png"
-  ],
-  "ui/prefab/module/testPanel/TestSkinPanelView.lh": [
-    "ui/atlas/module/lobby/close.png",
-    "ui/atlas/module/warehouse/graphite/page-normal.png",
-    "ui/atlas/module/warehouse/graphite/panel.png",
-    "ui/prefab/module/testPanel/TestSkinItem.lh"
   ]
 }

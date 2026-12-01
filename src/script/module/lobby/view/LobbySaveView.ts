@@ -5,7 +5,7 @@ import { UIManager } from "../../../games/ui/UIManager";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { openLobbyScreen, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
-import { TestSkinPanelView } from "../../testPanel/view/TestSkinPanelView";
+import { LobbySkinPreviewView } from "./LobbySkinPreviewView";
 
 export class LobbySaveView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
@@ -31,8 +31,8 @@ export class LobbySaveView extends UIBaseView {
         UIViewportLayout.coverBackground(this.getElement("img_save_background"), this.view);
         this.addClickListener(this.confirmButton, this.onClickConfirm);
         this.addClickListener(this.resetButton, this.onClickReset);
-        this.addClickListener(this.getElement("btn_skin_test"), () => {
-            UIManager.ins().openForm(TestSkinPanelView);
+        this.addClickListener(this.getElement("btn_skin_preview"), () => {
+            UIManager.ins().openForm(LobbySkinPreviewView);
         });
     }
 

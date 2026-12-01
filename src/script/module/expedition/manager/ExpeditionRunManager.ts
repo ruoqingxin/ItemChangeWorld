@@ -34,6 +34,12 @@ export class ExpeditionRunManager {
         };
     }
     get archive() { return Core.clone(this.data.save); }
+    /** 当前正式入口的配置快照，供界面和服务复用，避免各页面重复读取配置表。 */
+    get config(): ExpeditionConfig {
+        const config = this.data.save?.config || this.currentConfig;
+        if (!config) throw new Error("探索配置尚未初始化");
+        return Core.clone(config);
+    }
     get inventory() { return this.archive?.state || null; }
     get snapshot(): BuildSave | null {
         const s = this.data.save;

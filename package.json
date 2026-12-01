@@ -2,10 +2,16 @@
   "scripts": {
     "test": "powershell -ExecutionPolicy Bypass -File tools/test-skill-battle.ps1",
     "check": "tsc --noEmit --pretty false",
+    "check:ui": "node tools/check-ui-structure.cjs",
     "preview": "node tools/preview-skill-battle.cjs",
-    "test:browser": "node tools/test-combat-release-browser.cjs"
+    "test:browser": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-combat-release-browser.cjs",
+    "test:browser:lobby": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-lobby-browser.cjs",
+    "test:browser:save": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-lobby-save-browser.cjs",
+    "test:browser:warehouse": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-warehouse-browser.cjs",
+    "test:browser:market": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-market-browser.cjs"
   },
   "devDependencies": {
+    "@img/sharp-win32-x64": "^0.35.5",
     "playwright": "^1.65.0",
     "sharp": "^0.35.5",
     "typescript": "^5.7.3"

@@ -3,16 +3,15 @@ import type { List } from "../../../games/uilib/List";
 import type { BuildToken } from "../../build/types/BuildTypes";
 import type { ExpeditionRunManager } from "../../expedition/manager/ExpeditionRunManager";
 import { InventoryRules as Rules } from "../utils/InventoryRules";
-import { InventoryConfigUtils } from "../utils/InventoryConfigUtils";
 import { InventoryTransferUtils } from "../utils/InventoryTransferUtils";
-import { ConfigUtil } from "../../../config/ConfigUtil";
 import { InventoryDragController } from "../ctrl/InventoryDragController";
 import { InventoryGridItemCtrl } from "../ctrl/InventoryGridItemCtrl";
 import { InventoryItemCtrl } from "../ctrl/InventoryItemCtrl";
 import type { InventoryAction, InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState } from "../types/InventoryTypes";
 import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { UIManager } from "../../../games/ui/UIManager";
-import { ItemDetailView } from "./ItemDetailView";
+import { ItemDetailView } from "../view/ItemDetailView";
+import { UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
 
 type GridName = "safe" | "battle" | "bag" | "source";
 type DropTarget = InventoryLocation & {page?: number};
@@ -31,7 +30,7 @@ export interface IWarehouseExternalSource {
     drop(item: InventoryItem, to: InventoryLocation, token: BuildToken): string;
 }
 
-export class WarehousePanel {
+export class WarehouseController {
     readonly pageRole = "inventory";
     readonly nodes: Record<string,Laya.GWidget> = {};
     readonly buttons: Record<string,Laya.GWidget> = {};
@@ -54,7 +53,6 @@ export class WarehousePanel {
     private readonly equipment = new Map<string,InventoryItemCtrl>();
     private readonly captions = new Map<Laya.GWidget,Laya.GTextField>();
     private readonly skins = new Map<Laya.GWidget,Laya.GImage>();
-    private readonly pageLocks = new Map<Laya.GWidget,Laya.GImage>();
     private readonly equipmentHints = new Map<string,Laya.GWidget>();
     private readonly controlSkins = new Map<Laya.GWidget,{image:Laya.GImage;family:string}>();
     private pressedControl: Laya.GWidget | null = null;
@@ -71,7 +69,6 @@ export class WarehousePanel {
         {name:"稀有归真匣",cols:3,rows:3},
     ];
     private safeIndex = 0;
-
     constructor(view: UIBaseView, readonly inventorySession: ExpeditionRunManager,
         private readonly lists: Record<GridName,List<InventoryGridItemCtrl>>,
         private readonly externalSource?: IWarehouseExternalSource) {
@@ -91,16 +88,16 @@ export class WarehousePanel {
             this.buttons[name]=node;
             node.on(Laya.Event.CLICK,this,()=>this.onClick(name));
             if(name.startsWith("expLootPage")){
-                this.captions.set(node,node.getChildAt(1) as Laya.GTextField);
-                this.skins.set(node,node.getChildAt(0) as Laya.GImage);
-                this.pageLocks.set(node,node.getChildAt(2) as Laya.GImage);
+                const page = name.replace("expLootPage", "");
+                this.captions.set(node,view.getElement(`expLootPage${page}Text`));
+                this.skins.set(node,view.getElement(`expLootPage${page}Skin`));
             }
         }
         for(const name of ["invWeapon","invArmor","invAccessory","invContainer"]){
             const node=this.nodes[name],ctrl=new InventoryItemCtrl();
             ctrl.setComponents(node,0);this.equipment.set(name,ctrl);this.bindItem(node);
-            this.equipmentHints.set(name,node.parent.getChildByName(
-                name==="invWeapon"?"img_weapon_hint":name==="invArmor"?"img_armor_hint":name==="invAccessory"?"img_accessory_hint":"img_container_hint") as Laya.GWidget);
+            this.equipmentHints.set(name,view.getElement(
+                name==="invWeapon"?"img_weapon_hint":name==="invArmor"?"img_armor_hint":name==="invAccessory"?"img_accessory_hint":"img_container_hint"));
         }
         this.bagScroller.direction=Laya.ScrollDirection.Vertical;
         this.bagScroller.barDisplay=Laya.ScrollBarDisplay.Hidden;
@@ -113,15 +110,19 @@ export class WarehousePanel {
         for(const name of ["btn_close","btn_sell","btn_sort","btn_repair_all","btn_safe_left","btn_safe_right","btn_take_all","btn_store_all"]){
             const node=this.nodes[name];
             if(!node)continue;
-            this.bindControlSkin(node,node.getChildAt(0) as Laya.GImage,
+            const skinName = name === "btn_take_all" || name === "btn_safe_left" ? "img_btn_take_all_skin" :
+                name === "btn_store_all" || name === "btn_safe_right" ? "img_btn_store_all_skin" :
+                    name === "btn_sell" ? "img_sell_skin" : name === "btn_sort" ? "img_sort_skin" :
+                        name === "btn_repair_all" ? "img_repair_skin" : "img_btn_lobby_back_skin";
+            this.bindControlSkin(node,view.getElement<Laya.GImage>(skinName),
                 name==="btn_take_all"||name==="btn_store_all"||name.startsWith("btn_safe_")?"square":"button");
         }
         this.bindControlSkin(this.bagScrollBar._gripButton,this.bagScrollBar._gripButton as Laya.GImage,"scroll");
-        this.bagScroller.step=56;
+        this.bagScroller.step=UIGrid.cell;
         bag.on(Laya.UIEvent.Scroll,this,this.onBagScroll);
         this.root.on(Laya.Event.RESIZE,this,this.onResize);
         view.view.on(Laya.Event.RESIZE,this,this.onResize);
-        this.config=InventoryConfigUtils.read(ConfigUtil.Tables);
+        this.config=inventorySession.config;
     }
     getNode(name: string): Laya.GWidget { return this.nodes[name]; }
     openHubScreen(): void {
@@ -242,8 +243,8 @@ export class WarehousePanel {
     private setupGrid(name: GridName,cols: number,count: number): void {
         const list=this.lists[name],node=list.rootNode;
         node.layout.type=Laya.LayoutType.FlowX;node.layout.columns=cols;
-        node.layout.columnGap=2;node.layout.rowGap=2;
-        node.size(cols*56-2,Math.max(0,Math.ceil(count/cols)*56-2));
+        node.layout.columnGap=UIGrid.gap;node.layout.rowGap=UIGrid.gap;
+        node.size(cols*UIGrid.cell-UIGrid.gap,Math.max(0,Math.ceil(count/cols)*UIGrid.cell-UIGrid.gap));
         const prefix=name==="source"?"invSourceCell":`invCell_${name}_`;
         for(const key of Object.keys(this.nodes))if(key.startsWith(prefix))delete this.nodes[key];
         const changed=list.arrayLen!==count;
@@ -252,7 +253,7 @@ export class WarehousePanel {
         }));
         node.layout.refresh(true);
         for(let i=0;i<node.numChildren;i++){
-            const cell=node.getChildAt(i) as Laya.GWidget;
+            const cell=list.getChildNode(i);
             if(!cell.name.startsWith(prefix))continue;
             this.nodes[cell.name]=cell;
         }
@@ -320,7 +321,7 @@ export class WarehousePanel {
         node.name=name;this.nodes[name]=node;this.buttons[name]=node;
         if(node.parent!==parent)parent.addChild(node);
         const t=Rules.template(this.config,item),[w,h]=Rules.dimensions(t,{space:"bag",rotated});
-        ctrl.update({template:t,width:w*56-2,height:h*56-2,rotated,selected:this.selected===item.uid},0);
+        ctrl.update({template:t,width:w*UIGrid.cell-UIGrid.gap,height:h*UIGrid.cell-UIGrid.gap,rotated,selected:this.selected===item.uid},0);
         node.pos(x,y);this.itemRotations.set(item.uid,rotated);
     }
     private renderCarried(): void {
@@ -330,7 +331,7 @@ export class WarehousePanel {
         for(const [i,item] of this.gridItems.entries()){
             const space=item.location.space as "safe"|"battle"|"bag",grid=this.lists[space].rootNode;
             const parent=space==="bag"?this.nodes.bagItemsArea:space==="safe"?this.nodes.box_safe_content:this.nodes.box_battle_content;
-            this.renderItem(item,"invItem"+i,parent,grid.x+item.location.x!*56,grid.y+item.location.y!*56,!!item.location.rotated);
+            this.renderItem(item,"invItem"+i,parent,grid.x+item.location.x!*UIGrid.cell,grid.y+item.location.y!*UIGrid.cell,!!item.location.rotated);
         }
     }
     private renderSource(): void {
@@ -344,15 +345,13 @@ export class WarehousePanel {
         const visible=slots.filter(s=>s.page===this.inventoryPage&&byUid.has(s.uid)&&(!active||state.interactionSource===state.node));
         this.visibleItems=visible.map(s=>byUid.get(s.uid)!);
         visible.forEach((slot,index)=>this.renderItem(byUid.get(slot.uid)!,"invList"+index,this.nodes.sourceItemsArea,
-            slot.x*56,slot.y*56,slot.rotated));
+            slot.x*UIGrid.cell,slot.y*UIGrid.cell,slot.rotated));
         for(let i=1;i<=7;i++){
             const button=this.nodes["expLootPage"+i],locked=i>pages;button.visible=true;
             this.caption(button,String(i));
             const caption=this.captions.get(button)!;
             caption.visible=!locked;caption.bold=i===this.inventoryPage+1;
-            caption.color=i===this.inventoryPage+1?"#dfc58d":"#b3bbb6";
-            const lock=this.pageLocks.get(button)!;
-            lock.visible=locked;lock.alpha=0.55;
+            caption.color=i===this.inventoryPage+1?UIColors.gold:UIColors.muted;
             button.mouseEnabled=!locked&&!this.held;button.alpha=this.held?0.6:1;
             const skin=this.skins.get(button)!;
             skin.alpha=1;
@@ -465,7 +464,7 @@ export class WarehousePanel {
         const grid=this.lists[name].rootNode;
         const [cols,rows]=name==="source"?[8,7]:name==="bag"?[7,Math.ceil(Rules.bagCapacity(this.config,this.displayState!)/7)]:
             name==="safe"?[this.safeSpecs[this.safeIndex].cols,this.safeSpecs[this.safeIndex].rows]:[5,1];
-        return {...this.position(grid),cols,rows,size:56};
+        return {...this.position(grid),cols,rows,size:UIGrid.cell};
     }
     hitDrag(point: Laya.Point,h: Pick<HeldItem,"uid"|"rotated"|"grabX"|"grabY"> & {item?:InventoryItem}=this.held!): DropTarget | null {
         const item=h.item||Rules.item(this.state!,h.uid),t=Rules.template(this.config,item);
@@ -477,11 +476,11 @@ export class WarehousePanel {
                 if(point.x<p.x||point.x>=p.x+v.width||point.y<p.y||point.y>=p.y+v.height)continue;
             }
             const g=this.gridGeometry(space);
-            if(point.x<g.x||point.x>=g.x+g.cols*56||point.y<g.y||point.y>=g.y+g.rows*56)continue;
+            if(point.x<g.x||point.x>=g.x+g.cols*UIGrid.cell||point.y<g.y||point.y>=g.y+g.rows*UIGrid.cell)continue;
             return {space:space==="source"?(this.state!.phase==="active"?"source":"warehouse"):space,
                 ...(space==="source"?{page:this.inventoryPage,...(this.state!.phase==="active"?{node:this.state!.node}:{})}:{}),
-                x:Math.round((point.x-g.x-h.grabX*w*56)/56),
-                y:Math.round((point.y-g.y-h.grabY*height*56)/56),rotated:h.rotated};
+                x:Math.round((point.x-g.x-h.grabX*w*UIGrid.cell)/UIGrid.cell),
+                y:Math.round((point.y-g.y-h.grabY*height*UIGrid.cell)/UIGrid.cell),rotated:h.rotated};
         }
         for(const [space,name] of [["weapon","invWeapon"],["armor","invArmor"],["accessory","invAccessory"],["container","invContainer"]] as const){
             const node=this.nodes[name],p=this.position(node);
@@ -561,16 +560,16 @@ export class WarehousePanel {
         const h=this.held;if(!h)return;
         h.node.alpha=0.16;
         const t=Rules.template(this.config,h.item),[w,height]=Rules.dimensions(t,{space:"bag",rotated:h.rotated});
-        this.floating.update({template:t,width:w*56-2,height:height*56-2,rotated:h.rotated,
-            selected:true,outline:h.valid?"#76ffad":"#ff6262"},0);
-        this.floating.rootNode.pos(h.point.x-h.grabX*w*56,h.point.y-h.grabY*height*56);
+        this.floating.update({template:t,width:w*UIGrid.cell-UIGrid.gap,height:height*UIGrid.cell-UIGrid.gap,rotated:h.rotated,
+            selected:true,outline:h.valid?UIColors.valid:UIColors.invalid},0);
+        this.floating.rootNode.pos(h.point.x-h.grabX*w*UIGrid.cell,h.point.y-h.grabY*height*UIGrid.cell);
         const feedback=this.nodes.box_drag_feedback.graphics;
         feedback.clear();
         const to=h.target;
         if(to?.x!==undefined&&to.y!==undefined&&["bag","safe","battle","warehouse","source"].includes(to.space)){
             const grid=this.gridGeometry(to.space),origin=this.position(this.nodes.box_drag_feedback);
-            feedback.drawRoundRect(grid.x-origin.x+to.x*56+1,grid.y-origin.y+to.y*56+1,
-                w*56-4,height*56-4,6,6,6,6,null,h.valid?"#76ffad":"#ff6262",3);
+            feedback.drawRoundRect(grid.x-origin.x+to.x*UIGrid.cell+1,grid.y-origin.y+to.y*UIGrid.cell+1,
+                w*UIGrid.cell-UIGrid.gap-2,height*UIGrid.cell-UIGrid.gap-2,6,6,6,6,null,h.valid?UIColors.valid:UIColors.invalid,3);
         }
         this.notice=h.error||h.hint||"";this.updateNotice();this.refreshScroll();
     }

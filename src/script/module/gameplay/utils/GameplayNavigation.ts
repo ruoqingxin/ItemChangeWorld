@@ -14,7 +14,7 @@ import type { SkillBattlePage } from "./GameplayLayout";
 import { LobbyView } from "../../lobby/view/LobbyView";
 import { LobbySettingsView } from "../../lobby/view/LobbySettingsView";
 import { LobbySaveView } from "../../lobby/view/LobbySaveView";
-import type { BattlePanel } from "../../skillBattle/view/BattlePanel";
+import type { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 import { MarketView } from "../../market/view/MarketView";
 
 export type SkillBattleScreen = SkillBattlePage;
@@ -42,7 +42,7 @@ export function closeInventoryScreen(): void {
     UIManager.ins().closeForm(SkillBattleInventoryView);
     if (previous?.isOpened) {
         currentSkillBattleView = previous;
-        const panel = (previous as UIBaseView & { panel?: BattlePanel }).panel;
+        const panel = (previous as UIBaseView & { panel?: BattleScreenController }).panel;
         if (panel) { panel.openHubScreen(); panel.resizeTo(previous.view); }
     } else openLobbyScreen();
 }
@@ -93,7 +93,7 @@ export function openSkillBattleScreen(screen: SkillBattleScreen): void {
                 ui.openForm(SkillBattleMapView) : ui.openForm(LobbyView);
         }
         inventoryReturnView = currentSkillBattleView;
-        (inventoryReturnView as UIBaseView & { panel?: BattlePanel }).panel?.suspend();
+        (inventoryReturnView as UIBaseView & { panel?: BattleScreenController }).panel?.suspend();
         currentSkillBattleView = ui.openForm(SkillBattleInventoryView);
         return;
     }

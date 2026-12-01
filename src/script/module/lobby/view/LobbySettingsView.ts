@@ -1,10 +1,9 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
-
-interface LobbyAudioSettings { music: boolean; sound: boolean; }
+import { LobbySettingsService } from "../service/LobbySettingsService";
+import type { LobbyAudioSettings } from "../service/LobbySettingsService";
 
 export class LobbySettingsView extends UIBaseView {
-    private static readonly audioKey = "nowchange.audio.v1";
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/lobby/LobbySettingsView.lh"; }
     private musicCheck: Laya.GImage;
@@ -12,17 +11,8 @@ export class LobbySettingsView extends UIBaseView {
     private message: Laya.GTextField;
     private audio: LobbyAudioSettings;
 
-    private static readAudio(): LobbyAudioSettings {
-        try {
-            const value = JSON.parse(window.localStorage.getItem(this.audioKey) || "{}");
-            return { music: value?.music !== false, sound: value?.sound !== false };
-        } catch { return { music: true, sound: true }; }
-    }
-
     static applySavedAudio(): void {
-        const value = this.readAudio();
-        Laya.SoundManager.musicMuted = !value.music;
-        Laya.SoundManager.soundMuted = !value.sound;
+        LobbySettingsService.applyAudio();
     }
 
     protected onConstruct(): void {
@@ -35,7 +25,7 @@ export class LobbySettingsView extends UIBaseView {
     }
 
     onOpen(): void {
-        this.audio = LobbySettingsView.readAudio();
+        this.audio = LobbySettingsService.readAudio();
         this.message.text = "";
         this.updateView();
     }
@@ -43,9 +33,9 @@ export class LobbySettingsView extends UIBaseView {
     private toggleAudio(kind: keyof LobbyAudioSettings): void {
         const next = { ...this.audio, [kind]: !this.audio[kind] };
         try {
-            window.localStorage.setItem(LobbySettingsView.audioKey, JSON.stringify(next));
+            LobbySettingsService.writeAudio(next);
             this.audio = next;
-            LobbySettingsView.applySavedAudio();
+            LobbySettingsService.applyAudio(next);
             this.message.text = "";
             this.updateView();
         } catch { this.message.text = "设置保存失败，请重试"; }

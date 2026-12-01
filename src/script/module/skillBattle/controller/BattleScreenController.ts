@@ -5,23 +5,24 @@ import type { BattleAction, BattleEvent, BattleResult } from "../types/BattleTyp
 
 import { UIManager } from "../../../games/ui/UIManager";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
-import { SkillBattleReportView } from "./SkillBattleReportView";
+import { SkillBattleReportView } from "../view/SkillBattleReportView";
 import { SkillBattleBuildInfoView } from "../../build/view/SkillBattleBuildInfoView";
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { BY_SKILL, traitDescription } from "../utils/CombatConfig";
 import { intent, skillCost } from "../utils/CombatEngine";
 import type { StatusType } from "../types/CombatTypes";
-import { BattleSpineActor } from "./BattleSpineActor";
-import { BattleUISkin } from "./BattleUISkin";
+import { BattleSpineActor } from "../view/BattleSpineActor";
+import { BattleUISkin } from "../view/BattleUISkin";
+import { UIColors } from "../../common/ui/UIStyleTokens";
 
 type Screen = "start" | "battle" | "settlement";
-export type BattlePanelSession = ExpeditionRunManager;
-const colors = { text: "#ecefe7", muted: "#bac3b6", gold: "#e3c98c", jade: "#a1d7ba",
-    red: "#efa797", blue: "#9ec9ec", fill: "#1c2924", line: "#7a8876" };
+export type BattleScreenControllerSession = ExpeditionRunManager;
+const colors = { text: UIColors.text, muted: UIColors.muted, gold: UIColors.gold, jade: UIColors.jade,
+    red: UIColors.danger, blue: UIColors.blue, fill: UIColors.panel, line: UIColors.border };
 
 
-export class BattlePanel {
+export class BattleScreenController {
     readonly buttons: { [key: string]: Laya.GWidget } = {};
     readonly labels: { [key: string]: Laya.GTextField } = {};
     protected selected: BattleAction | null = null;
@@ -46,21 +47,20 @@ export class BattlePanel {
     private pendingActionType: BattleAction["type"] | null = null;
     private battleChromeLayer: Laya.Sprite | null = null;
     private readonly qKeys = ["skill1","skill2","skill3","skill4","upgrade0","qFall","qEnd"];
-    private readonly childNodes = new Map<Laya.Node, Laya.GWidget[]>();
-    protected child(node: Laya.Node, index: number): Laya.GWidget { return this.childNodes.get(node)?.[index]; }
-    protected namedChild(node: Laya.Node, name: string): Laya.GWidget { return this.childNodes.get(node)?.find(n => n.name === name); }
-    constructor(view: UIBaseView, readonly session: BattlePanelSession,
+    protected readonly view: UIBaseView;
+    /** 通过预制体中已绑定的语义名称访问控件子节点。 */
+    protected part(name: string, suffix: string): Laya.GWidget {
+        return this.view.getElement(`${name}${suffix}`, false) ||
+            this.view.getElement(`txt_${name}`, false) ||
+            this.view.getElement(`img_${name}`, false);
+    }
+    protected namedChild(_node: Laya.Node, name: string): Laya.GWidget {
+        return this.view.getElement(name, false);
+    }
+    constructor(view: UIBaseView, readonly session: BattleScreenControllerSession,
         protected readonly navigate: (screen: SkillBattlePage) => void, readonly screen: Screen,
         readonly pageRole: SkillBattlePage = screen) {
-        const cache = (node: Laya.Node) => {
-            const children: Laya.GWidget[] = [];
-            for (let i = 0; i < node.numChildren; i++) {
-                const child = node.getChildAt(i) as Laya.GWidget;
-                children.push(child); cache(child);
-            }
-            this.childNodes.set(node, children);
-        };
-        cache(view.view);
+        this.view = view;
         this.viewport = view.view;
         this.root = view.getElement<Laya.GWidget>("adapter", false) || view.view;
         visitRegion(view, view.view, child => {
@@ -75,7 +75,8 @@ export class BattlePanel {
                 child.fontSize = 20;
                 child.textIns.bgColor = null as any;
                 child.textIns.borderColor = null as any;
-            } else if (this.child(child,0) instanceof Laya.GTextField) {
+            } else if (view.getElement(`txt_${child.name}`, false) instanceof Laya.GTextField ||
+                view.getElement(`${child.name}Text`, false) instanceof Laya.GTextField) {
                 this.buttons[child.name] = child;
                 this.labels[`txt_${child.name}`] = view.getElement<Laya.GTextField>(`txt_${child.name}`);
                 return false;
@@ -435,8 +436,9 @@ export class BattlePanel {
         g.drawLine(36, 500, 1244, 500, "rgba(150, 181, 158, 0.12)", 1);
         g.drawLine(36, 602, 1244, 602, "rgba(150, 181, 158, 0.12)", 1);
 
-        const intentArea = (this.elements.intentArea || this.root.getChildByName("intentArea")) as Laya.GWidget;
-        if (intentArea) intentArea.visible = true;
+        const intentArea = this.elements.intentArea as Laya.GWidget;
+        if (!intentArea) throw new Error("战斗预制体缺少已绑定节点 intentArea");
+        intentArea.visible = true;
     }
 
     protected backdrop(): void {
@@ -620,13 +622,16 @@ export class BattlePanel {
             return { title: build ? record.setup.enemy.name : `第 ${index + 1} 场 · ${record.setup.enemy.name}`, lines };
         });
         this.modalOpen = true;
-        this.popup = UIManager.ins().openForm(build ? SkillBattleBuildInfoView : SkillBattleReportView, {
+        const request = {
             title: build ? "当前构筑" : "战斗记录", records,
             closed: () => {
                 this.overlay = null; this.modalOpen = false; this.popup = null;
                 if (this.opened) this.refresh();
             },
-        });
+        };
+        this.popup = build
+            ? UIManager.ins().openForm(SkillBattleBuildInfoView, request)
+            : UIManager.ins().openForm(SkillBattleReportView, request);
     }
     private eventText(event: BattleEvent): string {
         const f=(n:number)=>this.format(n);
@@ -639,7 +644,7 @@ export class BattlePanel {
         const frame = this.battleSkin?.texture("barFrame");
         const fill = this.battleSkin?.texture("barHp");
         if (frame) bar.graphics.draw9Grid(frame, 0, 0, width, 12, [3, 3, 3, 3]);
-        else bar.graphics.drawRect(0, 0, width, 12, "#39443c");
+        else bar.graphics.drawRect(0, 0, width, 12, UIColors.panelDeep);
         if (ratio > 0) {
             if (fill) bar.graphics.draw9Grid(fill, 4, 3, Math.max(6, (width - 8) * ratio), 7, [3, 3, 3, 3]);
             else bar.graphics.drawRect(4, 3, Math.max(6, (width - 8) * ratio), 7, color);
@@ -658,7 +663,7 @@ export class BattlePanel {
         this.loadBattleSpine();
         for (const actor of [player, enemy]) {
             const g = actor.graphics, isPlayer = actor === player;
-            g.clear(); g.drawEllipse(-61, 64, 122, 22, "#18201a", null, 0);
+            g.clear(); g.drawEllipse(-61, 64, 122, 22, UIColors.panelDeep, null, 0);
             g.drawPoly(0, 0, [-22,-34, 19,-34, 49,61, 13,70, -43,62],
                 isPlayer ? "#a9b9aa" : enemyCode === "thunder" ? "#aa8f68" : "#7e929d", "#dce3d3", 2);
             g.drawPoly(0, 0, [-18,-27, 10,-24, 29,60, -10,64], isPlayer ? "#465f51" : "#414f60");

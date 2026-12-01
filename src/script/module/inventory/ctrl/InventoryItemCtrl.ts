@@ -1,5 +1,6 @@
 import { ListItemCtrl } from "../../../games/uilib/ListItemCtrl";
 import type { InventoryTemplate } from "../types/InventoryTypes";
+import { UIColors, UIAssets } from "../../common/ui/UIStyleTokens";
 
 export interface IInventoryItemData {
     template: InventoryTemplate; width: number; height: number; rotated: boolean;
@@ -15,12 +16,12 @@ export class InventoryItemCtrl extends ListItemCtrl<IInventoryItemData> {
     setComponents(rootNode: Laya.GWidget, _index: number): void {
         this._rootNode = rootNode;
         // 每个物品只缓存自身组件，内部节点不加入页面映射。
-        this.frame = rootNode.getChildAt(0) as Laya.GImage;
-        this.icon = rootNode.getChildAt(2) as Laya.GImage;
-        this.selection = rootNode.getChildAt(rootNode.numChildren-1) as Laya.GWidget;
-        (rootNode.getChildAt(1) as Laya.GWidget).visible = false;
-        if(rootNode.numChildren>4){
-            this.caption=rootNode.getChildAt(3) as Laya.GTextField;
+        this.frame = rootNode.getChildByName("background") as Laya.GImage;
+        this.icon = rootNode.getChildByName("icon") as Laya.GImage;
+        this.selection = rootNode.getChildByName("selection") as Laya.GWidget;
+        (rootNode.getChildByName("text") as Laya.GWidget).visible = false;
+        this.caption = rootNode.getChildByName("caption") as Laya.GTextField;
+        if(this.caption){
             this.caption.visible=false;
         }
         this.frame.on(Laya.Event.LOADED,this,this.refreshFrame);
@@ -29,7 +30,7 @@ export class InventoryItemCtrl extends ListItemCtrl<IInventoryItemData> {
         const {template:t,width,height,rotated,selected,outline} = data;
         this.rootNode.size(width,height); this.rootNode.visible = true; this.rootNode.alpha = 1;
         this.frame.size(width,height); this.frame.visible = true;
-        this.frame.src = `ui/atlas/module/inventory/quality-${t.quality || 1}.png`;
+        this.frame.src = `${UIAssets.qualityRoot}${t.quality || 1}.png`;
         this.refreshFrame();
         this.icon.src = t.icon; this.icon.visible = true;
         const texture = Laya.loader.getRes(t.icon) as Laya.Texture;
@@ -44,11 +45,11 @@ export class InventoryItemCtrl extends ListItemCtrl<IInventoryItemData> {
             this.caption.text=data.footer||"";
             this.caption.pos(3,height-23);this.caption.size(width-6,20);
             this.caption.fontSize=12;this.caption.align="center";this.caption.valign="middle";
-            this.caption.color="#dfc58d";
+            this.caption.color=UIColors.gold;
         }
         this.selection.size(width,height); this.selection.visible=!!selected;
         this.selection.graphics.clear();
-        if(selected)this.selection.graphics.drawRoundRect(1,1,width-2,height-2,6,6,6,6,null,outline||"#f4f5e9",2);
+        if(selected)this.selection.graphics.drawRoundRect(1,1,width-2,height-2,6,6,6,6,null,outline||UIColors.text,2);
     }
     clear(): void {
         this.rootNode.visible=true;this.rootNode.alpha=1;

@@ -1,16 +1,13 @@
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
-import { ConfigUtil } from "../../../config/ConfigUtil";
-
-
-import { ExpeditionRunConfigUtils } from "../utils/ExpeditionRunConfigUtils";
 import { ExpeditionRules as Rules } from "../utils/ExpeditionRules";
 import { ExpeditionRunManager } from "../manager/ExpeditionRunManager";
 import { isBattleNode } from "../types/ExpeditionRunTypes";
 import type { ExpeditionState } from "../types/ExpeditionRunTypes";
-import { InventoryPanel } from "../../inventory/view/InventoryPanel";
+import { InventoryScreenController } from "../../inventory/controller/InventoryScreenController";
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
+import { UIColors } from "../../common/ui/UIStyleTokens";
 
 type MapPoint = { x: number; y: number };
 const PLAYER_MARKER_SIZE = 90;
@@ -18,7 +15,7 @@ const PLAYER_MARKER_OFFSET = 132;
 const TRANSIT_STONE_COLOR = "#ffffff";
 const MAP_ART = "ui/atlas/module/expedition/handpainted/";
 
-export class ExpeditionPanel extends InventoryPanel {
+export class ExpeditionScreenController extends InventoryScreenController {
     private mapOpen = true;
     private selectedNode: number | null = null;
     private centerMap = true;
@@ -61,7 +58,7 @@ export class ExpeditionPanel extends InventoryPanel {
                 this.buttons[n.name] = n;
                 n.on(Laya.Event.CLICK, this, () => this.command(n.name));
                 if (!/^expNode/.test(n.name)) {
-                    this.prepareMapImage(this.child(n, 0) as Laya.GImage);
+                    this.prepareMapImage(this.part(n.name, "Skin") as Laya.GImage);
                     n.on(Laya.Event.MOUSE_OVER, this, () => this.mapButtonState(n, "hover"));
                     n.on(Laya.Event.MOUSE_DOWN, this, () => this.mapButtonState(n, "pressed"));
                     n.on(Laya.Event.MOUSE_UP, this, () => this.mapButtonState(n,
@@ -129,7 +126,7 @@ export class ExpeditionPanel extends InventoryPanel {
             }
             if (this.mapOpen && this.labels.expClock?.visible) {
                 this.labels.expClock.text = this.timeText();
-                this.labels.expClock.color = this.expedition.inventory?.map.warning ? "#f1b586" : "#fff2d2";
+                this.labels.expClock.color = this.expedition.inventory?.map.warning ? UIColors.warning : UIColors.textStrong;
             }
             this.renderSearchSpinner();
         }, false);
@@ -142,7 +139,7 @@ export class ExpeditionPanel extends InventoryPanel {
             s.map.warning === 300000 ? "剩余时间不足五分钟" : s.map.warning === 600000 ? "剩余时间不足十分钟" : "" : "";
         if (warning && !this.notice && !this.resetConfirm && !this.overlay) {
             if (this.nodes?.invNotice?.visible && !(this.nodes.invNotice as Laya.GTextField).text)
-                this.label("invNotice", warning, 18, "#efa797");
+                this.label("invNotice", warning, 18, UIColors.danger);
             else if (this.labels.overlayMessage?.visible && !this.labels.overlayMessage.text)
                 this.labels.overlayMessage.text = warning;
             else if (this.screen === "battle" && this.labels.event?.visible && !this.busy)
@@ -153,7 +150,7 @@ export class ExpeditionPanel extends InventoryPanel {
         this.run(() => {
             const s = this.expedition.inventory;
             if (!s || s.phase === "ended") {
-                const c = ExpeditionRunConfigUtils.read(ConfigUtil.Tables), seed = new Uint32Array(1);
+                const c = this.expedition.config, seed = new Uint32Array(1);
                 crypto.getRandomValues(seed);
                 this.expedition.prepare(c, seed[0] || 1);
                 this.mapOpen = false; this.centerMap = true; this.inventoryPage = 0;
@@ -271,8 +268,8 @@ export class ExpeditionPanel extends InventoryPanel {
         if (s?.flow?.pending && this.buttons.invToggle) this.buttons.invToggle.visible = false;
         if (this.nodes?.inventoryRoot?.visible) {
             this.label("invTitle", this.pageRole === "start" ? "末法寻仙 · 行前整备" :
-                s?.phase === "active" ? "末法寻仙 · 秘境行囊" : "末法寻仙 · 仓库", 26, "#e3c98c");
-            this.label("invSourceTitle", s?.phase === "active" ? "来源仓库" : "仓库", 20, "#e3c98c");
+                s?.phase === "active" ? "末法寻仙 · 秘境行囊" : "末法寻仙 · 仓库", 26, UIColors.gold);
+            this.label("invSourceTitle", s?.phase === "active" ? "来源仓库" : "仓库", 20, UIColors.gold);
             if (!s) this.label("invClock", "行前整备", 22);
             this.control("invPrimary", !s || s.phase === "ended" ? "开始整备" : s.phase === "preparation" ? "入境" :
                 s.flow?.pending ? "领取借法" : "地图", !this.expedition.error);
@@ -282,7 +279,7 @@ export class ExpeditionPanel extends InventoryPanel {
                 this.button("invToggle", "地图", 630, 16, 128, 46);
                 const c = this.expedition.archive!.config, n = Rules.node(c, s.node, s), box = Rules.source(s);
                 this.label("invSourceTitle", n.name + (box && box.revealed < box.entries.length ?
-                    ` · 搜索 ${Math.floor(box.progressMs / Rules.searchDuration(c, s) * 100)}%` : " · 交互仓库"), 20, "#e3c98c");
+                    ` · 搜索 ${Math.floor(box.progressMs / Rules.searchDuration(c, s) * 100)}%` : " · 交互仓库"), 20, UIColors.gold);
                 this.nodes.invReveal.visible = false;
                 if (box && box.revealed < box.entries.length)
                     this.control("invReveal", this.expedition.searching ? "暂停搜索" : box.opened ? "继续搜索" : "搜索", !s.flow?.pending && !this.held);
@@ -317,7 +314,7 @@ export class ExpeditionPanel extends InventoryPanel {
             if (b) { b.visible = true; }
 
             if (this.buttons.newRun?.visible) {
-                const l = this.child(this.buttons.newRun, 0) as Laya.GTextField;
+                const l = this.part("newRun", "Text") as Laya.GTextField;
                 if (l.text === "进入下一战" || l.text === "结束演练") l.text = "返回地图";
             }
         }
@@ -329,7 +326,7 @@ export class ExpeditionPanel extends InventoryPanel {
     protected renderSettlement(): void {
         super.renderSettlement();
         if (this.expedition.inventory?.phase === "ended" && this.nodes.inventoryRoot?.visible) {
-            this.label("invTitle", "末法寻仙 · 本局结算", 26, "#e3c98c");
+            this.label("invTitle", "末法寻仙 · 本局结算", 26, UIColors.gold);
             this.label("invClock", "本局结束", 22);
         }
     }
@@ -347,12 +344,12 @@ export class ExpeditionPanel extends InventoryPanel {
     }
     protected button(key: string, value: string, x: number, y: number, w: number, h = 54, enabled = true, selected = false): void {
         if (!key.startsWith("exp")) { super.button(key, value, x, y, w, h, enabled, selected); return; }
-        const n = this.buttons[key], label = this.child(n, 1) as Laya.GTextField;
+        const n = this.buttons[key], label = this.part(key, "Text") as Laya.GTextField;
         const mapNode = /^expNode\d+$/.test(key);
         n.visible = true;
         if (mapNode) n.pos(x, y); else placeInDesign(n, this.root, x, y);
         n.size(w, h); n.mouseEnabled = enabled; n.alpha = this.pageRole === "map" || enabled || selected ? 1 : 0.55;
-        const skin = this.child(n, 0) as Laya.GImage;
+        const skin = this.part(key, "Skin") as Laya.GImage;
         if (!mapNode) skin.size(w, h);
         label.text = value; label.pos(4, 2); label.size(w - 8, h - 4); label.fontSize = 18;
         label.color = selected ? "#ffd879" : "#e8edf0"; label.textIns.color = label.color;
@@ -364,8 +361,11 @@ export class ExpeditionPanel extends InventoryPanel {
     private mapAction(key: string, value: string, enabled = true): void {
         const button = this.buttons[key];
         button.visible = true; button.mouseEnabled = enabled;
-        (this.child(button, 1) as Laya.GTextField).text = value;
-        for (let i = 0; i < button.numChildren; i++)this.child(button, i).visible = true;
+        (this.part(key, "Text") as Laya.GTextField).text = value;
+        const skin = this.part(key, "Skin");
+        if (skin) skin.visible = true;
+        const text = this.part(key, "Text");
+        if (text) text.visible = true;
         this.mapButtonState(button, "normal");
     }
     private prepareMapImage(image: Laya.GImage): void {
@@ -385,7 +385,7 @@ export class ExpeditionPanel extends InventoryPanel {
         image.texture = texture; image.src = src;
     }
     private mapButtonState(button: Laya.GWidget, state: "normal" | "hover" | "pressed"): void {
-        const image = this.child(button, 0) as Laya.GImage;
+        const image = this.part(button.name, "Skin") as Laya.GImage;
 
         const movementLock = !!this.movement && (button.name === "expStorage" || button.name === "expBuild");
         const disabled = !button.mouseEnabled && !movementLock;
@@ -462,7 +462,7 @@ export class ExpeditionPanel extends InventoryPanel {
         if (!spinner) return;
         spinner.visible = !!this.nodes.inventoryRoot?.visible && !!this.nodes.expUnknown?.visible && this.expedition.searching;
         if (!spinner.visible) return;
-        this.child(spinner, 0).rotation = performance.now() * 0.24 % 360;
+        (this.expeditionNodes.expSearchSpinnerArt as Laya.GWidget).rotation = performance.now() * 0.24 % 360;
     }
     private updateMapBackground(): void {
         if (this.opened && this.expeditionNodes.expeditionRoot.visible) this.backdrop();
@@ -490,7 +490,7 @@ export class ExpeditionPanel extends InventoryPanel {
     private mapPositions(s: ExpeditionState): Map<number, MapPoint> {
         const height = this.expeditionNodes.expViewport.height;
         const rows = s.map.nodes.map(n => {
-            const size = (this.child(this.buttons[`expNode${n.id}`], 2) as Laya.GImage).height;
+            const size = (this.part(`expNode${n.id}`, "Icon") as Laya.GImage).height;
             let hash = 2166136261;
             for (const char of `${s.runId}:${n.key}`) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
             hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d);
@@ -561,13 +561,13 @@ export class ExpeditionPanel extends InventoryPanel {
             const explored = !!source && source.revealed === source.entries.length;
             const key = `expNode${id}`;
             this.button(key, "", px - 58, py - 52, 116, 116, reach.has(id), id === s.node || id === this.selectedNode);
-            const b = this.buttons[key], l = this.child(b, 1) as Laya.GTextField;
-            const base = this.child(b, 0) as Laya.GImage;
+            const b = this.buttons[key], l = this.part(key, "Text") as Laya.GTextField;
+            const base = this.part(key, "Skin") as Laya.GImage;
             base.src = MAP_ART + "map-transit-stone-muted.png";
             base.visible = n.kind === "transit";
             base.grayed = explored; base.alpha = 1; base.color = TRANSIT_STONE_COLOR;
             l.visible = false;
-            const image = this.child(b, 2) as Laya.GImage;
+            const image = this.part(key, "Icon") as Laya.GImage;
             const art = n.kind === "search" ? n.icon! :
                 ({
                     normal: "enemy-normal", elite: "enemy-elite", boss: "enemy-boss", borrow: "borrow", insight: "insight",
@@ -631,7 +631,7 @@ export class ExpeditionPanel extends InventoryPanel {
             const context = this.expeditionNodes.expContextBackground;
             context.visible = true;
             const contextIcon = this.expeditionNodes.expContextIcon as Laya.GImage;
-            contextIcon.src = (this.child(this.buttons[`expNode${n.id}`], 2) as Laya.GImage).src
+            contextIcon.src = (this.part(`expNode${n.id}`, "Icon") as Laya.GImage).src
                 .replace("/expeditionNodes/", "/expeditionNodes/clean/");
             contextIcon.visible = true;
             this.styleNodeIcon(contextIcon, isBattleNode(n) && s.map.cleared.includes(n.id),
@@ -701,8 +701,8 @@ export class ExpeditionPanel extends InventoryPanel {
         const lines = this.expeditionNodes.expLines; lines.visible = true; lines.graphics.clear();
         const rectangles: number[][] = [];
         for (const [id, p] of points) {
-            const node = this.buttons[`expNode${id}`], image = this.child(node, 2) as Laya.GImage;
-            const transit = this.child(node, 0).visible;
+            const image = this.part(`expNode${id}`, "Icon") as Laya.GImage;
+            const transit = (this.part(`expNode${id}`, "Skin") as Laya.GImage).visible;
             const halfWidth = transit ? 44 : Math.max(54, image.width / 2 - 4), above = transit ? 8 : Math.max(54, 30 - image.y);
             rectangles.push([p.x - halfWidth - 2, p.y - above - 2, p.x + halfWidth + 2, p.y + (transit ? 44 : 56)]);
         }

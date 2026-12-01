@@ -1,7 +1,7 @@
-import { GameplayPanelFactory } from "../utils/GameplayPanelFactory";
+import { GameplayScreenControllerFactory } from "../utils/GameplayScreenControllerFactory";
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
-import { BattlePanel } from "../../skillBattle/view/BattlePanel";
+import { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 
 import { openSkillBattleScreen } from "../utils/GameplayNavigation";
 
@@ -9,10 +9,10 @@ import { openSkillBattleScreen } from "../utils/GameplayNavigation";
 export class SkillBattleSettlementView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/gameplay/SkillBattleSettlementView.lh"; }
-    private panel: BattlePanel;
+    private panel: BattleScreenController;
 
     protected onConstruct(): void {
-        this.panel = GameplayPanelFactory.createPanel(this, "settlement", screen => openSkillBattleScreen(screen));
+        this.panel = GameplayScreenControllerFactory.createPanel(this, "settlement", screen => openSkillBattleScreen(screen));
     }
 
     onOpen(): void {

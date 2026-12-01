@@ -1,8 +1,8 @@
 {
   "_$ver": 1,
-  "_$id": "test_skin_panel_root",
+  "_$id": "lobby_skin_panel_root",
   "_$type": "GWidget",
-  "name": "TestSkinPanelView",
+  "name": "LobbySkinPreviewView",
   "width": 1280,
   "height": 720,
   "_$comp": [
@@ -10,41 +10,41 @@
       "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
       "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
       "adapter": {
-        "_$ref": "test_skin_adapter"
+        "_$ref": "lobby_skin_adapter"
       },
       "elements": [
-        { "_$ref": "test_skin_adapter" },
-        { "_$ref": "test_skin_body_count" },
-        { "_$ref": "test_skin_body_list" },
-        { "_$ref": "test_skin_preview_box" },
-        { "_$ref": "test_skin_preview_status" },
-        { "_$ref": "test_skin_combo_text" },
-        { "_$ref": "test_skin_progress_text" },
-        { "_$ref": "test_skin_prev_btn" },
-        { "_$ref": "test_skin_next_btn" },
-        { "_$ref": "test_skin_random_btn" },
-        { "_$ref": "test_skin_auto_btn" },
-        { "_$ref": "test_skin_auto_text" },
-        { "_$ref": "test_skin_play_btn" },
-        { "_$ref": "test_skin_play_text" },
-        { "_$ref": "test_skin_animation_btn" },
-        { "_$ref": "test_skin_animation_text" },
-        { "_$ref": "test_skin_head_count" },
-        { "_$ref": "test_skin_head_list" },
-        { "_$ref": "test_skin_weapon_count" },
-        { "_$ref": "test_skin_weapon_list" },
-        { "_$ref": "test_skin_close_btn" },
-        { "_$ref": "test_skin_status_text" },
-        { "_$ref": "test_skin_preset_shadow" },
-        { "_$ref": "test_skin_preset_flame" },
-        { "_$ref": "test_skin_preset_frost" },
-        { "_$ref": "test_skin_preset_gold" },
-        { "_$ref": "test_skin_preset_verdant" },
-        { "_$ref": "test_skin_preset_violet" },
-        { "_$ref": "test_skin_preset_phantom" },
-        { "_$ref": "test_skin_preset_berserker" },
-        { "_$ref": "test_skin_preset_bamboo" },
-        { "_$ref": "test_skin_preset_occultist" }
+        { "_$ref": "lobby_skin_adapter" },
+        { "_$ref": "lobby_skin_body_count" },
+        { "_$ref": "lobby_skin_body_list" },
+        { "_$ref": "lobby_skin_preview_box" },
+        { "_$ref": "lobby_skin_preview_status" },
+        { "_$ref": "lobby_skin_combo_text" },
+        { "_$ref": "lobby_skin_progress_text" },
+        { "_$ref": "lobby_skin_prev_btn" },
+        { "_$ref": "lobby_skin_next_btn" },
+        { "_$ref": "lobby_skin_random_btn" },
+        { "_$ref": "lobby_skin_auto_btn" },
+        { "_$ref": "lobby_skin_auto_text" },
+        { "_$ref": "lobby_skin_play_btn" },
+        { "_$ref": "lobby_skin_play_text" },
+        { "_$ref": "lobby_skin_animation_btn" },
+        { "_$ref": "lobby_skin_animation_text" },
+        { "_$ref": "lobby_skin_head_count" },
+        { "_$ref": "lobby_skin_head_list" },
+        { "_$ref": "lobby_skin_weapon_count" },
+        { "_$ref": "lobby_skin_weapon_list" },
+        { "_$ref": "lobby_skin_close_btn" },
+        { "_$ref": "lobby_skin_status_text" },
+        { "_$ref": "lobby_skin_preset_shadow" },
+        { "_$ref": "lobby_skin_preset_flame" },
+        { "_$ref": "lobby_skin_preset_frost" },
+        { "_$ref": "lobby_skin_preset_gold" },
+        { "_$ref": "lobby_skin_preset_verdant" },
+        { "_$ref": "lobby_skin_preset_violet" },
+        { "_$ref": "lobby_skin_preset_phantom" },
+        { "_$ref": "lobby_skin_preset_berserker" },
+        { "_$ref": "lobby_skin_preset_bamboo" },
+        { "_$ref": "lobby_skin_preset_occultist" }
       ],
       "prefabs": null,
       "mapperType": 1
@@ -52,7 +52,7 @@
   ],
   "_$child": [
     {
-      "_$id": "test_skin_adapter",
+      "_$id": "lobby_skin_adapter",
       "_$type": "GWidget",
       "name": "adapter",
       "width": 1280,
@@ -62,14 +62,14 @@
         {
           "_$type": "Relation",
           "target": {
-            "_$ref": "test_skin_panel_root"
+            "_$ref": "lobby_skin_panel_root"
           },
           "data": [1, 0, 2, 0]
         }
       ],
       "_$child": [
         {
-          "_$id": "test_skin_screen_bg",
+          "_$id": "lobby_skin_screen_bg",
           "_$type": "GImage",
           "name": "img_screen",
           "width": 1280,
@@ -80,7 +80,7 @@
           "color": "#aeb8b4"
         },
         {
-          "_$id": "test_skin_header",
+          "_$id": "lobby_skin_header",
           "_$type": "GImage",
           "name": "img_header",
           "x": 20,
@@ -92,7 +92,7 @@
           "src": "ui/atlas/module/warehouse/graphite/panel.png"
         },
         {
-          "_$id": "test_skin_title",
+          "_$id": "lobby_skin_title",
           "_$type": "GTextField",
           "name": "txt_title",
           "x": 42,
@@ -107,7 +107,7 @@
           "mouseEnabled": false
         },
         {
-          "_$id": "test_skin_subtitle",
+          "_$id": "lobby_skin_subtitle",
           "_$type": "GTextField",
           "name": "txt_subtitle",
           "x": 43,
@@ -122,7 +122,7 @@
           "mouseEnabled": false
         },
         {
-          "_$id": "test_skin_preset_shadow",
+          "_$id": "lobby_skin_preset_shadow",
           "_$type": "GWidget",
           "name": "btn_preset_shadow",
           "x": 520,
@@ -132,7 +132,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_shadow_bg",
+              "_$id": "lobby_skin_preset_shadow_bg",
               "_$type": "GImage",
               "name": "img_preset_shadow_bg",
               "width": 62,
@@ -142,7 +142,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_shadow_text",
+              "_$id": "lobby_skin_preset_shadow_text",
               "_$type": "GTextField",
               "name": "txt_preset_shadow",
               "width": 62,
@@ -158,7 +158,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_flame",
+          "_$id": "lobby_skin_preset_flame",
           "_$type": "GWidget",
           "name": "btn_preset_flame",
           "x": 586,
@@ -168,7 +168,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_flame_bg",
+              "_$id": "lobby_skin_preset_flame_bg",
               "_$type": "GImage",
               "name": "img_preset_flame_bg",
               "width": 62,
@@ -178,7 +178,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_flame_text",
+              "_$id": "lobby_skin_preset_flame_text",
               "_$type": "GTextField",
               "name": "txt_preset_flame",
               "width": 62,
@@ -194,7 +194,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_frost",
+          "_$id": "lobby_skin_preset_frost",
           "_$type": "GWidget",
           "name": "btn_preset_frost",
           "x": 652,
@@ -204,7 +204,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_frost_bg",
+              "_$id": "lobby_skin_preset_frost_bg",
               "_$type": "GImage",
               "name": "img_preset_frost_bg",
               "width": 62,
@@ -214,7 +214,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_frost_text",
+              "_$id": "lobby_skin_preset_frost_text",
               "_$type": "GTextField",
               "name": "txt_preset_frost",
               "width": 62,
@@ -230,7 +230,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_gold",
+          "_$id": "lobby_skin_preset_gold",
           "_$type": "GWidget",
           "name": "btn_preset_gold",
           "x": 718,
@@ -240,7 +240,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_gold_bg",
+              "_$id": "lobby_skin_preset_gold_bg",
               "_$type": "GImage",
               "name": "img_preset_gold_bg",
               "width": 62,
@@ -250,7 +250,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_gold_text",
+              "_$id": "lobby_skin_preset_gold_text",
               "_$type": "GTextField",
               "name": "txt_preset_gold",
               "width": 62,
@@ -266,7 +266,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_verdant",
+          "_$id": "lobby_skin_preset_verdant",
           "_$type": "GWidget",
           "name": "btn_preset_verdant",
           "x": 784,
@@ -276,7 +276,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_verdant_bg",
+              "_$id": "lobby_skin_preset_verdant_bg",
               "_$type": "GImage",
               "name": "img_preset_verdant_bg",
               "width": 62,
@@ -286,7 +286,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_verdant_text",
+              "_$id": "lobby_skin_preset_verdant_text",
               "_$type": "GTextField",
               "name": "txt_preset_verdant",
               "width": 62,
@@ -302,7 +302,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_violet",
+          "_$id": "lobby_skin_preset_violet",
           "_$type": "GWidget",
           "name": "btn_preset_violet",
           "x": 850,
@@ -312,7 +312,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_violet_bg",
+              "_$id": "lobby_skin_preset_violet_bg",
               "_$type": "GImage",
               "name": "img_preset_violet_bg",
               "width": 62,
@@ -322,7 +322,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_violet_text",
+              "_$id": "lobby_skin_preset_violet_text",
               "_$type": "GTextField",
               "name": "txt_preset_violet",
               "width": 62,
@@ -338,7 +338,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_phantom",
+          "_$id": "lobby_skin_preset_phantom",
           "_$type": "GWidget",
           "name": "btn_preset_phantom",
           "x": 916,
@@ -348,7 +348,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_phantom_bg",
+              "_$id": "lobby_skin_preset_phantom_bg",
               "_$type": "GImage",
               "name": "img_preset_phantom_bg",
               "width": 62,
@@ -358,7 +358,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_phantom_text",
+              "_$id": "lobby_skin_preset_phantom_text",
               "_$type": "GTextField",
               "name": "txt_preset_phantom",
               "width": 62,
@@ -374,7 +374,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_berserker",
+          "_$id": "lobby_skin_preset_berserker",
           "_$type": "GWidget",
           "name": "btn_preset_berserker",
           "x": 982,
@@ -384,7 +384,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_berserker_bg",
+              "_$id": "lobby_skin_preset_berserker_bg",
               "_$type": "GImage",
               "name": "img_preset_berserker_bg",
               "width": 62,
@@ -394,7 +394,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_berserker_text",
+              "_$id": "lobby_skin_preset_berserker_text",
               "_$type": "GTextField",
               "name": "txt_preset_berserker",
               "width": 62,
@@ -410,7 +410,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_bamboo",
+          "_$id": "lobby_skin_preset_bamboo",
           "_$type": "GWidget",
           "name": "btn_preset_bamboo",
           "x": 1048,
@@ -420,7 +420,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_bamboo_bg",
+              "_$id": "lobby_skin_preset_bamboo_bg",
               "_$type": "GImage",
               "name": "img_preset_bamboo_bg",
               "width": 62,
@@ -430,7 +430,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_bamboo_text",
+              "_$id": "lobby_skin_preset_bamboo_text",
               "_$type": "GTextField",
               "name": "txt_preset_bamboo",
               "width": 62,
@@ -446,7 +446,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preset_occultist",
+          "_$id": "lobby_skin_preset_occultist",
           "_$type": "GWidget",
           "name": "btn_preset_occultist",
           "x": 1114,
@@ -456,7 +456,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preset_occultist_bg",
+              "_$id": "lobby_skin_preset_occultist_bg",
               "_$type": "GImage",
               "name": "img_preset_occultist_bg",
               "width": 62,
@@ -466,7 +466,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preset_occultist_text",
+              "_$id": "lobby_skin_preset_occultist_text",
               "_$type": "GTextField",
               "name": "txt_preset_occultist",
               "width": 62,
@@ -482,7 +482,7 @@
           ]
         },
         {
-          "_$id": "test_skin_body_panel",
+          "_$id": "lobby_skin_body_panel",
           "_$type": "GWidget",
           "name": "box_body",
           "x": 20,
@@ -492,7 +492,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_body_bg",
+              "_$id": "lobby_skin_body_bg",
               "_$type": "GImage",
               "name": "img_body_bg",
               "width": 236,
@@ -502,7 +502,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_body_title",
+              "_$id": "lobby_skin_body_title",
               "_$type": "GTextField",
               "name": "txt_body_title",
               "x": 16,
@@ -517,7 +517,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_body_count",
+              "_$id": "lobby_skin_body_count",
               "_$type": "GTextField",
               "name": "txt_body_count",
               "x": 138,
@@ -533,7 +533,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_body_list",
+              "_$id": "lobby_skin_body_list",
               "_$type": "GList",
               "name": "list_body",
               "x": 10,
@@ -548,15 +548,15 @@
                 "columnGap": 0
               },
               "_templateNode": {
-                "_$ref": "test_skin_body_template",
+                "_$ref": "lobby_skin_body_template",
                 "_$tmpl": "itemTemplate"
               },
               "_initItemNum": null,
               "_$child": [
                 {
-                  "_$id": "test_skin_body_template",
+                  "_$id": "lobby_skin_body_template",
                   "_$prefab": "b2ff5ca1-74e8-4029-ae17-fe79315f2752",
-                  "name": "TestSkinItem",
+                  "name": "LobbySkinItem",
                   "active": true,
                   "x": 0,
                   "y": 0,
@@ -567,7 +567,7 @@
           ]
         },
         {
-          "_$id": "test_skin_preview_panel",
+          "_$id": "lobby_skin_preview_panel",
           "_$type": "GWidget",
           "name": "box_preview",
           "x": 272,
@@ -577,7 +577,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_preview_bg",
+              "_$id": "lobby_skin_preview_bg",
               "_$type": "GImage",
               "name": "img_preview_bg",
               "width": 620,
@@ -587,7 +587,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_preview_title",
+              "_$id": "lobby_skin_preview_title",
               "_$type": "GTextField",
               "name": "txt_preview_title",
               "x": 18,
@@ -602,7 +602,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_preview_box",
+              "_$id": "lobby_skin_preview_box",
               "_$type": "GWidget",
               "name": "box_spine_preview",
               "x": 12,
@@ -612,7 +612,7 @@
               "mouseThrough": true,
               "_$child": [
                 {
-                  "_$id": "test_skin_preview_well",
+                  "_$id": "lobby_skin_preview_well",
                   "_$type": "GImage",
                   "name": "img_preview_well",
                   "width": 596,
@@ -623,7 +623,7 @@
                   "color": "#77827e"
                 },
                 {
-                  "_$id": "test_skin_preview_status",
+                  "_$id": "lobby_skin_preview_status",
                   "_$type": "GTextField",
                   "name": "txt_preview_status",
                   "x": 32,
@@ -641,7 +641,7 @@
               ]
             },
             {
-              "_$id": "test_skin_combo_text",
+              "_$id": "lobby_skin_combo_text",
               "_$type": "GTextField",
               "name": "txt_combo",
               "x": 16,
@@ -656,7 +656,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_progress_text",
+              "_$id": "lobby_skin_progress_text",
               "_$type": "GTextField",
               "name": "txt_progress",
               "x": 462,
@@ -672,7 +672,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_prev_btn",
+              "_$id": "lobby_skin_prev_btn",
               "_$type": "GWidget",
               "name": "btn_prev",
               "x": 14,
@@ -682,7 +682,7 @@
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "test_skin_prev_bg",
+                  "_$id": "lobby_skin_prev_bg",
                   "_$type": "GImage",
                   "name": "img_prev_bg",
                   "width": 78,
@@ -692,7 +692,7 @@
                   "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
                 },
                 {
-                  "_$id": "test_skin_prev_text",
+                  "_$id": "lobby_skin_prev_text",
                   "_$type": "GTextField",
                   "name": "txt_prev",
                   "width": 78,
@@ -708,7 +708,7 @@
               ]
             },
             {
-              "_$id": "test_skin_next_btn",
+              "_$id": "lobby_skin_next_btn",
               "_$type": "GWidget",
               "name": "btn_next",
               "x": 98,
@@ -718,7 +718,7 @@
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "test_skin_next_bg",
+                  "_$id": "lobby_skin_next_bg",
                   "_$type": "GImage",
                   "name": "img_next_bg",
                   "width": 78,
@@ -728,7 +728,7 @@
                   "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
                 },
                 {
-                  "_$id": "test_skin_next_text",
+                  "_$id": "lobby_skin_next_text",
                   "_$type": "GTextField",
                   "name": "txt_next",
                   "width": 78,
@@ -744,7 +744,7 @@
               ]
             },
             {
-              "_$id": "test_skin_random_btn",
+              "_$id": "lobby_skin_random_btn",
               "_$type": "GWidget",
               "name": "btn_random",
               "x": 182,
@@ -754,7 +754,7 @@
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "test_skin_random_bg",
+                  "_$id": "lobby_skin_random_bg",
                   "_$type": "GImage",
                   "name": "img_random_bg",
                   "width": 72,
@@ -764,7 +764,7 @@
                   "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
                 },
                 {
-                  "_$id": "test_skin_random_text",
+                  "_$id": "lobby_skin_random_text",
                   "_$type": "GTextField",
                   "name": "txt_random",
                   "width": 72,
@@ -780,7 +780,7 @@
               ]
             },
             {
-              "_$id": "test_skin_auto_btn",
+              "_$id": "lobby_skin_auto_btn",
               "_$type": "GWidget",
               "name": "btn_auto",
               "x": 260,
@@ -790,7 +790,7 @@
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "test_skin_auto_bg",
+                  "_$id": "lobby_skin_auto_bg",
                   "_$type": "GImage",
                   "name": "img_auto_bg",
                   "width": 92,
@@ -800,7 +800,7 @@
                   "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
                 },
                 {
-                  "_$id": "test_skin_auto_text",
+                  "_$id": "lobby_skin_auto_text",
                   "_$type": "GTextField",
                   "name": "txt_auto",
                   "width": 92,
@@ -816,7 +816,7 @@
               ]
             },
             {
-              "_$id": "test_skin_play_btn",
+              "_$id": "lobby_skin_play_btn",
               "_$type": "GWidget",
               "name": "btn_play",
               "x": 358,
@@ -826,7 +826,7 @@
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "test_skin_play_bg",
+                  "_$id": "lobby_skin_play_bg",
                   "_$type": "GImage",
                   "name": "img_play_bg",
                   "width": 72,
@@ -836,7 +836,7 @@
                   "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
                 },
                 {
-                  "_$id": "test_skin_play_text",
+                  "_$id": "lobby_skin_play_text",
                   "_$type": "GTextField",
                   "name": "txt_play",
                   "width": 72,
@@ -852,7 +852,7 @@
               ]
             },
             {
-              "_$id": "test_skin_animation_btn",
+              "_$id": "lobby_skin_animation_btn",
               "_$type": "GWidget",
               "name": "btn_animation",
               "x": 436,
@@ -862,7 +862,7 @@
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "test_skin_animation_bg",
+                  "_$id": "lobby_skin_animation_bg",
                   "_$type": "GImage",
                   "name": "img_animation_bg",
                   "width": 168,
@@ -872,7 +872,7 @@
                   "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
                 },
                 {
-                  "_$id": "test_skin_animation_text",
+                  "_$id": "lobby_skin_animation_text",
                   "_$type": "GTextField",
                   "name": "txt_animation",
                   "width": 168,
@@ -890,7 +890,7 @@
           ]
         },
         {
-          "_$id": "test_skin_head_panel",
+          "_$id": "lobby_skin_head_panel",
           "_$type": "GWidget",
           "name": "box_head",
           "x": 908,
@@ -900,7 +900,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_head_bg",
+              "_$id": "lobby_skin_head_bg",
               "_$type": "GImage",
               "name": "img_head_bg",
               "width": 352,
@@ -910,7 +910,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_head_title",
+              "_$id": "lobby_skin_head_title",
               "_$type": "GTextField",
               "name": "txt_head_title",
               "x": 16,
@@ -925,7 +925,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_head_count",
+              "_$id": "lobby_skin_head_count",
               "_$type": "GTextField",
               "name": "txt_head_count",
               "x": 236,
@@ -941,7 +941,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_head_list",
+              "_$id": "lobby_skin_head_list",
               "_$type": "GList",
               "name": "list_head",
               "x": 10,
@@ -956,15 +956,15 @@
                 "columnGap": 0
               },
               "_templateNode": {
-                "_$ref": "test_skin_head_template",
+                "_$ref": "lobby_skin_head_template",
                 "_$tmpl": "itemTemplate"
               },
               "_initItemNum": null,
               "_$child": [
                 {
-                  "_$id": "test_skin_head_template",
+                  "_$id": "lobby_skin_head_template",
                   "_$prefab": "b2ff5ca1-74e8-4029-ae17-fe79315f2752",
-                  "name": "TestSkinItem",
+                  "name": "LobbySkinItem",
                   "active": true,
                   "x": 0,
                   "y": 0,
@@ -975,7 +975,7 @@
           ]
         },
         {
-          "_$id": "test_skin_weapon_panel",
+          "_$id": "lobby_skin_weapon_panel",
           "_$type": "GWidget",
           "name": "box_weapon",
           "x": 908,
@@ -985,7 +985,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_weapon_bg",
+              "_$id": "lobby_skin_weapon_bg",
               "_$type": "GImage",
               "name": "img_weapon_bg",
               "width": 352,
@@ -995,7 +995,7 @@
               "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
             },
             {
-              "_$id": "test_skin_weapon_title",
+              "_$id": "lobby_skin_weapon_title",
               "_$type": "GTextField",
               "name": "txt_weapon_title",
               "x": 16,
@@ -1010,7 +1010,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_weapon_count",
+              "_$id": "lobby_skin_weapon_count",
               "_$type": "GTextField",
               "name": "txt_weapon_count",
               "x": 236,
@@ -1026,7 +1026,7 @@
               "mouseEnabled": false
             },
             {
-              "_$id": "test_skin_weapon_list",
+              "_$id": "lobby_skin_weapon_list",
               "_$type": "GList",
               "name": "list_weapon",
               "x": 10,
@@ -1041,15 +1041,15 @@
                 "columnGap": 0
               },
               "_templateNode": {
-                "_$ref": "test_skin_weapon_template",
+                "_$ref": "lobby_skin_weapon_template",
                 "_$tmpl": "itemTemplate"
               },
               "_initItemNum": null,
               "_$child": [
                 {
-                  "_$id": "test_skin_weapon_template",
+                  "_$id": "lobby_skin_weapon_template",
                   "_$prefab": "b2ff5ca1-74e8-4029-ae17-fe79315f2752",
-                  "name": "TestSkinItem",
+                  "name": "LobbySkinItem",
                   "active": true,
                   "x": 0,
                   "y": 0,
@@ -1060,7 +1060,7 @@
           ]
         },
         {
-          "_$id": "test_skin_close_btn",
+          "_$id": "lobby_skin_close_btn",
           "_$type": "GWidget",
           "name": "btn_close",
           "x": 1192,
@@ -1070,7 +1070,7 @@
           "mouseEnabled": true,
           "_$child": [
             {
-              "_$id": "test_skin_close_icon",
+              "_$id": "lobby_skin_close_icon",
               "_$type": "GImage",
               "name": "img_close",
               "x": 9,
@@ -1084,7 +1084,7 @@
           ]
         },
         {
-          "_$id": "test_skin_status_text",
+          "_$id": "lobby_skin_status_text",
           "_$type": "GTextField",
           "name": "txt_status",
           "x": 20,

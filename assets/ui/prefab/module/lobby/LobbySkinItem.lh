@@ -1,15 +1,15 @@
 {
   "_$ver": 1,
-  "_$id": "test_skin_item_root",
+  "_$id": "lobby_skin_item_root",
   "_$type": "GWidget",
-  "name": "TestSkinItem",
+  "name": "LobbySkinItem",
   "width": 220,
   "height": 38,
   "visible": false,
   "mouseEnabled": true,
   "_$child": [
     {
-      "_$id": "test_skin_item_bg",
+      "_$id": "lobby_skin_item_bg",
       "_$type": "GImage",
       "name": "img_item_bg",
       "width": 220,
@@ -19,7 +19,7 @@
       "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
     },
     {
-      "_$id": "test_skin_item_name",
+      "_$id": "lobby_skin_item_name",
       "_$type": "GTextField",
       "name": "txt_item_name",
       "x": 10,
@@ -35,7 +35,7 @@
       "mouseEnabled": false
     },
     {
-      "_$id": "test_skin_item_meta",
+      "_$id": "lobby_skin_item_meta",
       "_$type": "GTextField",
       "name": "txt_item_meta",
       "x": 166,

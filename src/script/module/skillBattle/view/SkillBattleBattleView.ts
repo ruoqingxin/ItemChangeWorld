@@ -1,17 +1,17 @@
-import { GameplayPanelFactory } from "../../gameplay/utils/GameplayPanelFactory";
+import { GameplayScreenControllerFactory } from "../../gameplay/utils/GameplayScreenControllerFactory";
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
-import { BattlePanel } from "./BattlePanel";
+import { BattleScreenController } from "../controller/BattleScreenController";
 import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 
 
 export class SkillBattleBattleView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/skillBattle/SkillBattleBattleView.lh"; }
-    protected panel: BattlePanel;
+    protected panel: BattleScreenController;
 
     protected onConstruct(): void {
-        this.panel = GameplayPanelFactory.createPanel(this, "battle", screen => openSkillBattleScreen(screen));
+        this.panel = GameplayScreenControllerFactory.createPanel(this, "battle", screen => openSkillBattleScreen(screen));
         this.view.on(Laya.Event.RESIZE, this, this.resize);
     }
 

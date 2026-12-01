@@ -4,18 +4,18 @@ import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { closeMarketScreen } from "../../gameplay/utils/GameplayNavigation";
 import { InventoryGridItemCtrl } from "../../inventory/ctrl/InventoryGridItemCtrl";
 import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
-import { WarehousePanel } from "../../inventory/view/WarehousePanel";
+import { WarehouseController } from "../../inventory/controller/WarehouseController";
 import { InventoryItemCtrl } from "../../inventory/ctrl/InventoryItemCtrl";
 import { InventoryRules } from "../../inventory/utils/InventoryRules";
-import { ConfigUtil } from "../../../config/ConfigUtil";
 import { UIManager } from "../../../games/ui/UIManager";
 import { ItemDetailView } from "../../inventory/view/ItemDetailView";
-import { MarketConfigUtils } from "../utils/MarketConfigUtils";
+import { MarketCatalogService } from "../service/MarketCatalogService";
 import { MarketRules } from "../utils/MarketRules";
 import type { MarketGoods } from "../types/MarketTypes";
 import type { BuildToken } from "../../build/types/BuildTypes";
 import type { InventoryItem, InventoryLocation } from "../../inventory/types/InventoryTypes";
 import type { ExpeditionCommand } from "../../expedition/types/ExpeditionRunTypes";
+import { UIAssets, UIColors } from "../../common/ui/UIStyleTokens";
 
 const CATEGORIES = [
     { code: "weapon", name: "武器" },
@@ -28,7 +28,7 @@ const CATEGORIES = [
 export class MarketView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/market/MarketView.lh"; }
-    private panel: WarehousePanel;
+    private panel: WarehouseController;
     private category = 0;
     private title: Laya.GTextField;
     private empty: Laya.GTextField;
@@ -74,7 +74,7 @@ export class MarketView extends UIBaseView {
             list.autoSelectOnChange = false;
             list.rootNode.itemTemplate = Laya.loader.getRes("ui/prefab/common/inventory/InventoryGridCell.lh");
         }
-        this.panel = new WarehousePanel(this, GameplayManager.getMapTrial(), lists, {
+        this.panel = new WarehouseController(this, GameplayManager.getMapTrial(), lists, {
             refresh:()=>this.refreshMarket(),
             itemForNode:key=>this.sourceItemForNode(key),
             closeDetail:()=>this.closeDetail(),
@@ -88,7 +88,7 @@ export class MarketView extends UIBaseView {
         this.category = 0;
         this.page = 0;
         this.draggedOffer = null;
-        this.goods = MarketConfigUtils.read(ConfigUtil.Tables);
+        this.goods = MarketCatalogService.read();
         this.panel.openHubScreen();
         this.panel.resizeTo(this.view);
     }
@@ -106,8 +106,8 @@ export class MarketView extends UIBaseView {
         this.title.text = "坊市";
         this.tabs.forEach((tab, index) => {
             const selected = index === this.category;
-            tab.skin.src = `ui/atlas/module/warehouse/graphite/page-${selected ? "selected" : "normal"}.png`;
-            tab.text.color = selected ? "#dfc58d" : "#b3bbb6";
+            tab.skin.src = `${UIAssets.warehouseRoot}page-${selected ? "selected" : "normal"}.png`;
+            tab.text.color = selected ? UIColors.gold : UIColors.muted;
             tab.text.bold = selected;
         });
         const save=GameplayManager.getMapTrial().archive;
@@ -197,7 +197,7 @@ export class MarketView extends UIBaseView {
         const session=GameplayManager.getMapTrial(),command=this.tradeCommand(item,to);
         if(command.type==="buyMarketGoods"){
             const shown=command.offer;
-            const catalog=MarketConfigUtils.read(ConfigUtil.Tables);
+            const catalog=MarketCatalogService.read();
             const current=catalog.find(row=>row.id===shown.id);
             this.goods=catalog;
             if(!current||current.itemId!==shown.itemId||current.price!==shown.price||

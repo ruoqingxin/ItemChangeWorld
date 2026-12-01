@@ -1,16 +1,16 @@
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import type { ExpeditionRunManager } from "../../expedition/manager/ExpeditionRunManager";
-import { BattlePanel } from "../../skillBattle/view/BattlePanel";
+import { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { BY_SKILL, SKILLS } from "../../skillBattle/utils/CombatConfig";
 
-export type BuildPanelSession = ExpeditionRunManager;
-export class BuildPanel extends BattlePanel {
+export type BuildScreenControllerSession = ExpeditionRunManager;
+export class BuildScreenController extends BattleScreenController {
     private chosen=0;
     private page=0;
     private slot=0;
     private readonly slotKeys=["skill1","skill2","skill3","skill4","upgrade0"];
-    constructor(view:UIBaseView,readonly flowSession:BuildPanelSession,navigate:(screen:SkillBattlePage)=>void,
+    constructor(view:UIBaseView,readonly flowSession:BuildScreenControllerSession,navigate:(screen:SkillBattlePage)=>void,
         screen:"start"|"battle"|"settlement",page:SkillBattlePage=screen){super(view,flowSession,navigate,screen,page);}
     startRun():void{this.navigate(this.flowSession.flow?.phase==="battle"?"battle":this.flowSession.inventory?.phase==="active"?"map":"start");}
     protected command(key:string):void {
