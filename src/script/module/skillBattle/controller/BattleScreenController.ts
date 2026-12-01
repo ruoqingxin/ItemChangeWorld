@@ -54,7 +54,17 @@ export class BattleScreenController {
         if (direct) return direct;
         const parent = this.elements[name] || this.view.getElement(name, false);
         const child = parent?.getChildByName(`${name}${suffix}`) as Laya.GWidget;
-        return child ||
+        if (child) return child;
+        const find = (node: Laya.Node): Laya.GWidget | null => {
+            for (let i = 0; i < node.numChildren; i++) {
+                const candidate = node.getChildAt(i) as Laya.GWidget;
+                if (candidate.name === `${name}${suffix}`) return candidate;
+                const nested = candidate.numChildren ? find(candidate) : null;
+                if (nested) return nested;
+            }
+            return null;
+        };
+        return find(this.view.view) ||
             this.view.getElement(`txt_${name}`, false) ||
             this.view.getElement(`img_${name}`, false);
     }
@@ -440,7 +450,7 @@ export class BattleScreenController {
         g.drawLine(36, 500, 1244, 500, "rgba(150, 181, 158, 0.12)", 1);
         g.drawLine(36, 602, 1244, 602, "rgba(150, 181, 158, 0.12)", 1);
 
-        const intentArea = this.elements.intentArea as Laya.GWidget;
+        const intentArea = this.part("intent", "Area") as Laya.GWidget;
         if (!intentArea) throw new Error("战斗预制体缺少已绑定节点 intentArea");
         intentArea.visible = true;
     }

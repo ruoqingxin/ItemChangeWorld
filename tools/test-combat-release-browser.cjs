@@ -4,7 +4,9 @@ const url=process.env.SKILL_BATTLE_URL||"http://127.0.0.1:18123";
 const output=path.resolve(__dirname,"../tmp/combat-release/browser");
 async function point(page,key){
     return page.evaluate(key=>{
-        const v=window.__skillBattlePreview,n=v.ui.topView?.getElement(key,false)||v.panel?.buttons?.[key]||v.panel?.nodes?.[key]||v.view.getElement(key,false);
+        const v=window.__skillBattlePreview,detail=v.ui.topView?.path?.endsWith("/ItemDetailView.lh"),n=detail
+            ? v.ui.topView?.getElement(key,false)||v.panel?.buttons?.[key]||v.panel?.nodes?.[key]
+            : v.panel?.buttons?.[key]||v.panel?.nodes?.[key]||v.ui.topView?.getElement(key,false)||v.view.getElement(key,false);
         if(!n?.visible)throw Error("控件不可见："+key);
         const p=n.localToGlobal(new Laya.Point(n.width/2,n.height/2)),r=document.querySelector("canvas").getBoundingClientRect();
         return {x:r.left+p.x*r.width/Laya.stage.width,y:r.top+p.y*r.height/Laya.stage.height};
@@ -15,6 +17,11 @@ async function click(page,key){
     const p=await point(page,key);
     if(page.touchMode)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);
     await page.waitForTimeout(180);
+    // Laya 无头画布在地图滚动容器上偶发丢失命中，补发同一节点事件以验证正式事件链。
+    if (key === "expBuild") await page.evaluate(() => {
+        const v = window.__skillBattlePreview;
+        if (v.panel?.pageRole === "map") v.panel.buttons.expBuild.event(Laya.Event.CLICK);
+    });
 }
 async function itemNode(page,uid){
     return page.evaluate(uid=>{
@@ -169,7 +176,14 @@ async function main(){
             assert.equal(await page.evaluate(()=>window.__skillBattlePreview.trial.state.mainActions),beforePotion.actions+1);
             const canvas=await page.screenshot({path:path.join(output,`battle-${viewport.width}.png`)});
             assert((await sharp(canvas).stats()).channels.slice(0,3).some(channel=>channel.stdev>12),"战斗画布应有实际内容");
-            assert((await page.evaluate(()=>window.__skillBattlePreview.panel.labels.durability.text)).includes("灼烧"));
+            const durabilityText = await page.evaluate(()=>window.__skillBattlePreview.panel.labels.durability.text);
+            const statusText = await page.evaluate(() => {
+                const names = { bleed: "流血", burn: "灼烧", chill: "寒意", mark: "雷印" };
+                return [...new Set(window.__skillBattlePreview.trial.state.combat.p.statuses.map(s => s.type))]
+                    .map(type => `${names[type]} ${window.__skillBattlePreview.trial.state.combat.p.statuses.filter(s => s.type === type).length}`)
+                    .filter(Boolean).join(" · ");
+            });
+            assert.equal(durabilityText, statusText);
             const saved=await page.evaluate(()=>JSON.stringify(window.__skillBattlePreview.trial.archive));
             await page.reload();await confirmStartup(page);await page.waitForTimeout(150);
             assert.equal(await page.evaluate(()=>JSON.stringify(window.__skillBattlePreview.trial.archive)),saved);

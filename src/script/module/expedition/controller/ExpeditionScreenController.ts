@@ -49,9 +49,23 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const root = view.getElement<Laya.GWidget>("expeditionRoot", false);
         if (!root) return;
         this.expeditionNodes.expeditionRoot = root;
+        const collectNodes = (parent: Laya.GWidget): void => {
+            for (let i = 0; i < parent.numChildren; i++) {
+                const child = parent.getChildAt(i) as Laya.GWidget;
+                this.expeditionNodes[child.name] = child;
+                if (child.numChildren > 0) collectNodes(child);
+            }
+        };
+        collectNodes(root);
+        this.expeditionNodes.expViewport = root.getChildByName("expViewport") as Laya.GWidget;
+        this.expeditionNodes.expMapContent = this.expeditionNodes.expViewport?.getChildByName("expMapContent") as Laya.GWidget;
         for (const name of ["mapHeaderArea", "mapClockArea", "mapKillsArea", "mapStaminaArea", "mapWeightArea",
             "mapPlayerArea", "mapActionsArea", "mapExitArea", "nodeActionArea"])
             this.mapAreas[name] = view.getElement<Laya.GWidget>(name);
+        if (this.mapAreas.mapActionsArea) {
+            this.mapAreas.mapActionsArea.mouseThrough = false;
+            this.mapAreas.mapActionsArea.zOrder = 100;
+        }
         visitRegion(view, root, n => {
             this.expeditionNodes[n.name] = n;
             if (n instanceof Laya.GTextField) {
@@ -349,12 +363,14 @@ export class ExpeditionScreenController extends InventoryScreenController {
     protected button(key: string, value: string, x: number, y: number, w: number, h = 54, enabled = true, selected = false): void {
         if (!key.startsWith("exp")) { super.button(key, value, x, y, w, h, enabled, selected); return; }
         const n = this.buttons[key], label = this.part(key, "Text") as Laya.GTextField;
+        if (!n) return;
         const mapNode = /^expNode\d+$/.test(key);
         n.visible = true;
         if (mapNode) n.pos(x, y); else placeInDesign(n, this.root, x, y);
         n.size(w, h); n.mouseEnabled = enabled; n.alpha = this.pageRole === "map" || enabled || selected ? 1 : 0.55;
         const skin = this.part(key, "Skin") as Laya.GImage;
-        if (!mapNode) skin.size(w, h);
+        if (!mapNode && skin) skin.size(w, h);
+        if (!label) return;
         label.text = value; label.pos(4, 2); label.size(w - 8, h - 4); label.fontSize = 18;
         label.color = selected ? "#ffd879" : "#e8edf0"; label.textIns.color = label.color;
         label.align = "center"; label.valign = "middle"; label.textIns.wordWrap = true;
@@ -364,7 +380,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     private mapAction(key: string, value: string, enabled = true): void {
         const button = this.buttons[key];
-        button.visible = true; button.mouseEnabled = enabled;
+        button.visible = true; button.mouseEnabled = enabled; button.mouseThrough = false; button.hitTestPrior = true; button.zOrder = 20;
         (this.part(key, "Text") as Laya.GTextField).text = value;
         const skin = this.part(key, "Skin");
         if (skin) skin.visible = true;
@@ -492,9 +508,10 @@ export class ExpeditionScreenController extends InventoryScreenController {
         return 112 + (this.expeditionNodes.expViewport.height - 720) / 2;
     }
     private mapPositions(s: ExpeditionState): Map<number, MapPoint> {
-        const height = this.expeditionNodes.expViewport.height;
+        const height = this.expeditionNodes.expViewport?.height || 720;
         const rows = s.map.nodes.map(n => {
-            const size = (this.part(`expNode${n.id}`, "Icon") as Laya.GImage).height;
+            const icon = this.part(`expNode${n.id}`, "Icon") as Laya.GImage;
+            const size = icon?.height || 104;
             let hash = 2166136261;
             for (const char of `${s.runId}:${n.key}`) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
             hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d);
@@ -567,29 +584,35 @@ export class ExpeditionScreenController extends InventoryScreenController {
             this.button(key, "", px - 58, py - 52, 116, 116, reach.has(id), id === s.node || id === this.selectedNode);
             const b = this.buttons[key], l = this.part(key, "Text") as Laya.GTextField;
             const base = this.part(key, "Skin") as Laya.GImage;
-            base.src = MAP_ART + "map-transit-stone-muted.png";
-            base.visible = n.kind === "transit";
-            base.grayed = explored; base.alpha = 1; base.color = TRANSIT_STONE_COLOR;
-            l.visible = false;
+            if (base) {
+                base.src = MAP_ART + "map-transit-stone-muted.png";
+                base.visible = n.kind === "transit";
+                base.grayed = explored; base.alpha = 1; base.color = TRANSIT_STONE_COLOR;
+            }
+            if (l) l.visible = false;
             const image = this.part(key, "Icon") as Laya.GImage;
             const art = n.kind === "search" ? n.icon! :
                 ({
                     normal: "enemy-normal", elite: "enemy-elite", boss: "enemy-boss", borrow: "borrow", insight: "insight",
                     extract: "extract", recovery: "recovery", start: "start", transit: "transit"
                 })[n.kind];
-            image.src = `ui/image/expeditionNodes/node-${art}.png`;
-            image.visible = n.kind !== "transit";
-            this.styleNodeIcon(image, cleared, explored);
-            b.graphics.clear();
-            if (image.visible) {
+            if (image) {
+                image.src = `ui/image/expeditionNodes/node-${art}.png`;
+                image.visible = n.kind !== "transit";
+                this.styleNodeIcon(image, cleared, explored);
+            }
+            b?.graphics.clear();
+            if (image?.visible) {
                 for (let layer = 0; layer < 4; layer++) {
                     const width = Math.min(96, image.width * 0.64) - layer * 8, height = 12 - layer * 2;
                     b.graphics.drawEllipse(58 - width / 2, 99 - height / 2, width, height, "rgba(16,22,19,0.045)", null, 0);
                 }
             }
             const done = this.expeditionNodes[`img_expDone${n.id}`];
-            done.visible = explored || s.map.used.includes(id);
-            done.pos(image.x + image.width - 22, image.y + 4);
+            if (done) {
+                done.visible = explored || s.map.used.includes(id);
+                if (image) done.pos(image.x + image.width - 22, image.y + 4);
+            }
         }
         const width = Rules.browseWidth(s, viewport.width);
         this.expeditionNodes.expMapContent.size(width, viewport.height);
@@ -702,12 +725,15 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     private renderMapConnections(points: Map<number, MapPoint>, edges: number[][], reach: Set<number>): void {
         this.mapRoutes.clear();
-        const lines = this.expeditionNodes.expLines; lines.visible = true; lines.graphics.clear();
+        const lines = this.expeditionNodes.expLines;
+        if (!lines) return;
+        lines.visible = true; lines.graphics.clear();
         const rectangles: number[][] = [];
         for (const [id, p] of points) {
             const image = this.part(`expNode${id}`, "Icon") as Laya.GImage;
-            const transit = (this.part(`expNode${id}`, "Skin") as Laya.GImage).visible;
-            const halfWidth = transit ? 44 : Math.max(54, image.width / 2 - 4), above = transit ? 8 : Math.max(54, 30 - image.y);
+            const skin = this.part(`expNode${id}`, "Skin") as Laya.GImage;
+            const transit = !!skin?.visible;
+            const halfWidth = transit ? 44 : Math.max(54, (image?.width || 104) / 2 - 4), above = transit ? 8 : Math.max(54, 30 - (image?.y || 0));
             rectangles.push([p.x - halfWidth - 2, p.y - above - 2, p.x + halfWidth + 2, p.y + (transit ? 44 : 56)]);
         }
         const interval = (p: { x: number; y: number }, q: { x: number; y: number }, box: number[]) => {
