@@ -41,6 +41,12 @@
           "_$ref": "map_exit_area"
         },
         {
+          "_$ref": "map_batch_prev"
+        },
+        {
+          "_$ref": "map_batch_next"
+        },
+        {
           "_$ref": "exp_SkillBattleStartView_3"
         },
         {
@@ -1251,6 +1257,21 @@
         },
         {
           "_$ref": "3f6c17b03f90433bb0b8615d360d6f30"
+        },
+        {
+          "_$ref": "map_batch_prev_skin"
+        },
+        {
+          "_$ref": "map_batch_prev_text"
+        },
+        {
+          "_$ref": "map_batch_next_skin"
+        },
+        {
+          "_$ref": "map_batch_next_text"
+        },
+        {
+          "_$ref": "map_batch_label"
         }
       ],
       "prefabs": null,
@@ -1455,8 +1476,8 @@
                       "_$id": "exp_SkillBattleStartView_12",
                       "_$type": "GWidget",
                       "name": "expNode1",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1477,25 +1498,28 @@
                           "_$id": "exp_SkillBattleStartView_11",
                           "_$type": "GTextField",
                           "name": "expNode1Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_13",
                           "_$type": "GImage",
                           "name": "expNode1Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "f81cd5929d5e47d48cdbb79037402eb3",
@@ -1514,8 +1538,8 @@
                       "_$id": "exp_SkillBattleStartView_16",
                       "_$type": "GWidget",
                       "name": "expNode2",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1536,25 +1560,28 @@
                           "_$id": "exp_SkillBattleStartView_15",
                           "_$type": "GTextField",
                           "name": "expNode2Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_17",
                           "_$type": "GImage",
                           "name": "expNode2Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "e4fb801b358947869b2cb809d0a22176",
@@ -1573,8 +1600,8 @@
                       "_$id": "exp_SkillBattleStartView_20",
                       "_$type": "GWidget",
                       "name": "expNode3",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1595,25 +1622,28 @@
                           "_$id": "exp_SkillBattleStartView_19",
                           "_$type": "GTextField",
                           "name": "expNode3Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_21",
                           "_$type": "GImage",
                           "name": "expNode3Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "f830b1cffd1e466d93d176007a8bfac6",
@@ -1632,8 +1662,8 @@
                       "_$id": "exp_SkillBattleStartView_24",
                       "_$type": "GWidget",
                       "name": "expNode4",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1654,25 +1684,28 @@
                           "_$id": "exp_SkillBattleStartView_23",
                           "_$type": "GTextField",
                           "name": "expNode4Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_25",
                           "_$type": "GImage",
                           "name": "expNode4Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "863fdc798c0e417780004bf20ba9acd5",
@@ -1691,8 +1724,8 @@
                       "_$id": "exp_SkillBattleStartView_28",
                       "_$type": "GWidget",
                       "name": "expNode5",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1713,25 +1746,28 @@
                           "_$id": "exp_SkillBattleStartView_27",
                           "_$type": "GTextField",
                           "name": "expNode5Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_29",
                           "_$type": "GImage",
                           "name": "expNode5Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "8542a63e3abe4a0599e40b34854eafe2",
@@ -1750,8 +1786,8 @@
                       "_$id": "exp_SkillBattleStartView_32",
                       "_$type": "GWidget",
                       "name": "expNode6",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1772,25 +1808,28 @@
                           "_$id": "exp_SkillBattleStartView_31",
                           "_$type": "GTextField",
                           "name": "expNode6Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_33",
                           "_$type": "GImage",
                           "name": "expNode6Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "1f9557c7968e4fac941ef03801fa2afe",
@@ -1809,8 +1848,8 @@
                       "_$id": "exp_SkillBattleStartView_36",
                       "_$type": "GWidget",
                       "name": "expNode7",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1831,25 +1870,28 @@
                           "_$id": "exp_SkillBattleStartView_35",
                           "_$type": "GTextField",
                           "name": "expNode7Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_37",
                           "_$type": "GImage",
                           "name": "expNode7Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "0dedd909a71549d799b332c85230ad7f",
@@ -1868,8 +1910,8 @@
                       "_$id": "exp_SkillBattleStartView_40",
                       "_$type": "GWidget",
                       "name": "expNode8",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1890,25 +1932,28 @@
                           "_$id": "exp_SkillBattleStartView_39",
                           "_$type": "GTextField",
                           "name": "expNode8Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_41",
                           "_$type": "GImage",
                           "name": "expNode8Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "b950d261dac141a6be89b5cf2cc9e51c",
@@ -1927,8 +1972,8 @@
                       "_$id": "exp_SkillBattleStartView_44",
                       "_$type": "GWidget",
                       "name": "expNode9",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -1949,25 +1994,28 @@
                           "_$id": "exp_SkillBattleStartView_43",
                           "_$type": "GTextField",
                           "name": "expNode9Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_45",
                           "_$type": "GImage",
                           "name": "expNode9Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "6dd8878cd665498792b768e8c5188029",
@@ -1986,8 +2034,8 @@
                       "_$id": "exp_SkillBattleStartView_48",
                       "_$type": "GWidget",
                       "name": "expNode10",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2008,25 +2056,28 @@
                           "_$id": "exp_SkillBattleStartView_47",
                           "_$type": "GTextField",
                           "name": "expNode10Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_49",
                           "_$type": "GImage",
                           "name": "expNode10Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "68189e93dd2a470da7d4a269720abd8c",
@@ -2045,8 +2096,8 @@
                       "_$id": "exp_SkillBattleStartView_52",
                       "_$type": "GWidget",
                       "name": "expNode11",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2067,25 +2118,28 @@
                           "_$id": "exp_SkillBattleStartView_51",
                           "_$type": "GTextField",
                           "name": "expNode11Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_53",
                           "_$type": "GImage",
                           "name": "expNode11Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "ea55c6e8505240adb6fc09583fbf1350",
@@ -2104,8 +2158,8 @@
                       "_$id": "exp_SkillBattleStartView_56",
                       "_$type": "GWidget",
                       "name": "expNode12",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2126,25 +2180,28 @@
                           "_$id": "exp_SkillBattleStartView_55",
                           "_$type": "GTextField",
                           "name": "expNode12Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_57",
                           "_$type": "GImage",
                           "name": "expNode12Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "8f7baef956d34ce884e7e79b198b7df8",
@@ -2163,8 +2220,8 @@
                       "_$id": "exp_SkillBattleStartView_60",
                       "_$type": "GWidget",
                       "name": "expNode13",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2185,25 +2242,28 @@
                           "_$id": "exp_SkillBattleStartView_59",
                           "_$type": "GTextField",
                           "name": "expNode13Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_61",
                           "_$type": "GImage",
                           "name": "expNode13Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "688b53c85fc6465e9c2d03bfe5891faa",
@@ -2222,8 +2282,8 @@
                       "_$id": "exp_SkillBattleStartView_64",
                       "_$type": "GWidget",
                       "name": "expNode14",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2244,25 +2304,28 @@
                           "_$id": "exp_SkillBattleStartView_63",
                           "_$type": "GTextField",
                           "name": "expNode14Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_65",
                           "_$type": "GImage",
                           "name": "expNode14Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "48413b455b0047ddb3ac93b75e96539f",
@@ -2281,8 +2344,8 @@
                       "_$id": "exp_SkillBattleStartView_68",
                       "_$type": "GWidget",
                       "name": "expNode15",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2303,25 +2366,28 @@
                           "_$id": "exp_SkillBattleStartView_67",
                           "_$type": "GTextField",
                           "name": "expNode15Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_69",
                           "_$type": "GImage",
                           "name": "expNode15Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "7df9f8ba44e14ed79a9a52e89d26171f",
@@ -2340,8 +2406,8 @@
                       "_$id": "exp_SkillBattleStartView_72",
                       "_$type": "GWidget",
                       "name": "expNode16",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2362,25 +2428,28 @@
                           "_$id": "exp_SkillBattleStartView_71",
                           "_$type": "GTextField",
                           "name": "expNode16Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_73",
                           "_$type": "GImage",
                           "name": "expNode16Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "57efe2a8b326492fa425745ba21117dc",
@@ -2399,8 +2468,8 @@
                       "_$id": "exp_SkillBattleStartView_76",
                       "_$type": "GWidget",
                       "name": "expNode17",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2421,25 +2490,28 @@
                           "_$id": "exp_SkillBattleStartView_75",
                           "_$type": "GTextField",
                           "name": "expNode17Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_77",
                           "_$type": "GImage",
                           "name": "expNode17Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "4698dbaa07bd449cac7c18223ca7ab97",
@@ -2458,8 +2530,8 @@
                       "_$id": "exp_SkillBattleStartView_80",
                       "_$type": "GWidget",
                       "name": "expNode18",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2480,25 +2552,28 @@
                           "_$id": "exp_SkillBattleStartView_79",
                           "_$type": "GTextField",
                           "name": "expNode18Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_81",
                           "_$type": "GImage",
                           "name": "expNode18Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "56e25b55e3a443cfbf636ec516eb9043",
@@ -2517,8 +2592,8 @@
                       "_$id": "exp_SkillBattleStartView_84",
                       "_$type": "GWidget",
                       "name": "expNode19",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2539,25 +2614,28 @@
                           "_$id": "exp_SkillBattleStartView_83",
                           "_$type": "GTextField",
                           "name": "expNode19Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_85",
                           "_$type": "GImage",
                           "name": "expNode19Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "e459f8eb6a4447b1a5707e94427a3a16",
@@ -2576,8 +2654,8 @@
                       "_$id": "exp_SkillBattleStartView_88",
                       "_$type": "GWidget",
                       "name": "expNode20",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2598,25 +2676,28 @@
                           "_$id": "exp_SkillBattleStartView_87",
                           "_$type": "GTextField",
                           "name": "expNode20Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_89",
                           "_$type": "GImage",
                           "name": "expNode20Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "0a31b7a8dc9f4a79a057994bef83a758",
@@ -2635,8 +2716,8 @@
                       "_$id": "exp_SkillBattleStartView_92",
                       "_$type": "GWidget",
                       "name": "expNode21",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2657,25 +2738,28 @@
                           "_$id": "exp_SkillBattleStartView_91",
                           "_$type": "GTextField",
                           "name": "expNode21Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_93",
                           "_$type": "GImage",
                           "name": "expNode21Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "722ae14cb3244f7db487f74493de44c5",
@@ -2694,8 +2778,8 @@
                       "_$id": "exp_SkillBattleStartView_96",
                       "_$type": "GWidget",
                       "name": "expNode22",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2716,25 +2800,28 @@
                           "_$id": "exp_SkillBattleStartView_95",
                           "_$type": "GTextField",
                           "name": "expNode22Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_97",
                           "_$type": "GImage",
                           "name": "expNode22Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "a39be077a64e448593c33f8ec6f43945",
@@ -2753,8 +2840,8 @@
                       "_$id": "exp_SkillBattleStartView_100",
                       "_$type": "GWidget",
                       "name": "expNode23",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2775,25 +2862,28 @@
                           "_$id": "exp_SkillBattleStartView_99",
                           "_$type": "GTextField",
                           "name": "expNode23Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_101",
                           "_$type": "GImage",
                           "name": "expNode23Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "2276cf5dd692488483efd5d559b6d8bd",
@@ -2812,8 +2902,8 @@
                       "_$id": "exp_SkillBattleStartView_104",
                       "_$type": "GWidget",
                       "name": "expNode24",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2834,25 +2924,28 @@
                           "_$id": "exp_SkillBattleStartView_103",
                           "_$type": "GTextField",
                           "name": "expNode24Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_105",
                           "_$type": "GImage",
                           "name": "expNode24Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "42ee60613cd445c1b6464c86f74e931f",
@@ -2871,8 +2964,8 @@
                       "_$id": "exp_SkillBattleStartView_108",
                       "_$type": "GWidget",
                       "name": "expNode25",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2893,25 +2986,28 @@
                           "_$id": "exp_SkillBattleStartView_107",
                           "_$type": "GTextField",
                           "name": "expNode25Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_109",
                           "_$type": "GImage",
                           "name": "expNode25Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "db309e3cec4c44fcb621af6fb53b23d6",
@@ -2930,8 +3026,8 @@
                       "_$id": "exp_SkillBattleStartView_112",
                       "_$type": "GWidget",
                       "name": "expNode26",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -2952,25 +3048,28 @@
                           "_$id": "exp_SkillBattleStartView_111",
                           "_$type": "GTextField",
                           "name": "expNode26Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_113",
                           "_$type": "GImage",
                           "name": "expNode26Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "fd45fe4e32ea4b129c7271c0f961a639",
@@ -2989,8 +3088,8 @@
                       "_$id": "exp_SkillBattleStartView_116",
                       "_$type": "GWidget",
                       "name": "expNode27",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -3011,25 +3110,28 @@
                           "_$id": "exp_SkillBattleStartView_115",
                           "_$type": "GTextField",
                           "name": "expNode27Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_117",
                           "_$type": "GImage",
                           "name": "expNode27Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "16618d192fd14719bce87157cfb2449a",
@@ -3048,8 +3150,8 @@
                       "_$id": "exp_SkillBattleStartView_120",
                       "_$type": "GWidget",
                       "name": "expNode28",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -3070,25 +3172,28 @@
                           "_$id": "exp_SkillBattleStartView_119",
                           "_$type": "GTextField",
                           "name": "expNode28Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_121",
                           "_$type": "GImage",
                           "name": "expNode28Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "b12d8159de52422ca12eeffc7f5b1492",
@@ -3107,8 +3212,8 @@
                       "_$id": "exp_SkillBattleStartView_124",
                       "_$type": "GWidget",
                       "name": "expNode29",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -3129,25 +3234,28 @@
                           "_$id": "exp_SkillBattleStartView_123",
                           "_$type": "GTextField",
                           "name": "expNode29Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_125",
                           "_$type": "GImage",
                           "name": "expNode29Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "7aabe9708c3c4cb68fa953091c4279d9",
@@ -3166,8 +3274,8 @@
                       "_$id": "exp_SkillBattleStartView_128",
                       "_$type": "GWidget",
                       "name": "expNode30",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -3188,25 +3296,28 @@
                           "_$id": "exp_SkillBattleStartView_127",
                           "_$type": "GTextField",
                           "name": "expNode30Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_129",
                           "_$type": "GImage",
                           "name": "expNode30Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "f786dd65b89540ad9df79faa41b122b5",
@@ -3225,8 +3336,8 @@
                       "_$id": "exp_SkillBattleStartView_132",
                       "_$type": "GWidget",
                       "name": "expNode31",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -3247,25 +3358,28 @@
                           "_$id": "exp_SkillBattleStartView_131",
                           "_$type": "GTextField",
                           "name": "expNode31Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_133",
                           "_$type": "GImage",
                           "name": "expNode31Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "edf77b39bd7244fcba8f49a40a8f6d60",
@@ -3284,8 +3398,8 @@
                       "_$id": "exp_SkillBattleStartView_136",
                       "_$type": "GWidget",
                       "name": "expNode32",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
@@ -3306,25 +3420,28 @@
                           "_$id": "exp_SkillBattleStartView_135",
                           "_$type": "GTextField",
                           "name": "expNode32Text",
-                          "width": 116,
-                          "height": 28,
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_137",
                           "_$type": "GImage",
                           "name": "expNode32Icon",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "39120428ab044c509725a08198288399",
@@ -3343,15 +3460,15 @@
                       "_$id": "b26643b41d054ec482e96e70fa0718b6",
                       "_$type": "GWidget",
                       "name": "expNode33",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "1208903f83c24400977ed360ebae8655",
                           "_$type": "GImage",
-                          "name": "img_expNode33_1",
+                          "name": "expNode33Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3364,26 +3481,29 @@
                         {
                           "_$id": "fb4a95a340184390a0bb10b303533843",
                           "_$type": "GTextField",
-                          "name": "txt_expNode33_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode33Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "ba8ff69999dd4845bda09ae0636da10c",
                           "_$type": "GImage",
-                          "name": "img_expNode33_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode33Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "31ddc84af09741afbd51288d8796b5ba",
@@ -3402,15 +3522,15 @@
                       "_$id": "c9b8c06311434dd3a57d0b8bfbc674e6",
                       "_$type": "GWidget",
                       "name": "expNode34",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "eb11b4a33f4e46789343325a8e28f1a4",
                           "_$type": "GImage",
-                          "name": "img_expNode34_1",
+                          "name": "expNode34Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3423,26 +3543,29 @@
                         {
                           "_$id": "6398fb392d0347f78c1865efd0cb7b11",
                           "_$type": "GTextField",
-                          "name": "txt_expNode34_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode34Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "db062c2f896b4f40a26c5f28f1a2ae2c",
                           "_$type": "GImage",
-                          "name": "img_expNode34_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode34Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "acfb7c30e1644d0496375c49e5101153",
@@ -3461,15 +3584,15 @@
                       "_$id": "cc3868184e8846648fdd95a2a4554ed1",
                       "_$type": "GWidget",
                       "name": "expNode35",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "952f05401f1c4287a6b2188220eeffc0",
                           "_$type": "GImage",
-                          "name": "img_expNode35_1",
+                          "name": "expNode35Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3482,26 +3605,29 @@
                         {
                           "_$id": "51dcbeb4ba444b17beb05e86f0c39274",
                           "_$type": "GTextField",
-                          "name": "txt_expNode35_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode35Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "c18384b98e3e44dfbdd8eca057dc3dbd",
                           "_$type": "GImage",
-                          "name": "img_expNode35_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode35Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "b0267de7a139467f94bb8ca08b5a6ab8",
@@ -3520,15 +3646,15 @@
                       "_$id": "e4706bc79b5741be9bdc2031d2765013",
                       "_$type": "GWidget",
                       "name": "expNode36",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "8f8bf2eecda34f5a98116ee3c93852b6",
                           "_$type": "GImage",
-                          "name": "img_expNode36_1",
+                          "name": "expNode36Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3541,26 +3667,29 @@
                         {
                           "_$id": "d2bb07521a1b4d3a8f2bf912b6795e8a",
                           "_$type": "GTextField",
-                          "name": "txt_expNode36_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode36Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "1e048bb92ee84f88ae21e51eb57df88c",
                           "_$type": "GImage",
-                          "name": "img_expNode36_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode36Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "9370355cebea4f2a92f6fa7a260cad8d",
@@ -3579,15 +3708,15 @@
                       "_$id": "a6f059895a1344d493de56131750d94d",
                       "_$type": "GWidget",
                       "name": "expNode37",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "cc35922110424d65b53dd734ac70f3a4",
                           "_$type": "GImage",
-                          "name": "img_expNode37_1",
+                          "name": "expNode37Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3600,26 +3729,29 @@
                         {
                           "_$id": "060bc6344a154d4db43f332676973dbe",
                           "_$type": "GTextField",
-                          "name": "txt_expNode37_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode37Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "874f5c05d4ff471c9226f83c97ed2035",
                           "_$type": "GImage",
-                          "name": "img_expNode37_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode37Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "ff3a0a6c5c7849d8be83ab66a31a7809",
@@ -3638,15 +3770,15 @@
                       "_$id": "f8b8f605b454415ca30e16d70082631a",
                       "_$type": "GWidget",
                       "name": "expNode38",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "b18c5bbadd414ffea7f3b2f243b4f637",
                           "_$type": "GImage",
-                          "name": "img_expNode38_1",
+                          "name": "expNode38Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3659,26 +3791,29 @@
                         {
                           "_$id": "746951318a9c485db563367ed17f97a8",
                           "_$type": "GTextField",
-                          "name": "txt_expNode38_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode38Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "182fea4e2dd24028bda879f8373fb69e",
                           "_$type": "GImage",
-                          "name": "img_expNode38_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode38Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "12b3ef8bf15b42aea23c5c92da9ed73e",
@@ -3697,15 +3832,15 @@
                       "_$id": "8a7825882c7f4a8ab01384ad46ecb775",
                       "_$type": "GWidget",
                       "name": "expNode39",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "a4cb4124766e4df397d203212a952272",
                           "_$type": "GImage",
-                          "name": "img_expNode39_1",
+                          "name": "expNode39Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3718,26 +3853,29 @@
                         {
                           "_$id": "0fbc46416f09472c9129f8cb7ad7e153",
                           "_$type": "GTextField",
-                          "name": "txt_expNode39_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode39Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "54137aa7b03a4274848ef79416c54b15",
                           "_$type": "GImage",
-                          "name": "img_expNode39_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode39Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "483bd563ba7e46e793f529f5141fd98c",
@@ -3756,15 +3894,15 @@
                       "_$id": "2a6f7270225646b38e3ebf7f1a279a94",
                       "_$type": "GWidget",
                       "name": "expNode40",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "7732b4a080fc40bb85d8df647033db66",
                           "_$type": "GImage",
-                          "name": "img_expNode40_1",
+                          "name": "expNode40Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3777,26 +3915,29 @@
                         {
                           "_$id": "8f369436d45a471b96040bce90b0240b",
                           "_$type": "GTextField",
-                          "name": "txt_expNode40_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode40Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "570b1997d6934d1ca1835debedc2d894",
                           "_$type": "GImage",
-                          "name": "img_expNode40_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode40Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "0ce3854448494f91b85e1c23484f2d2d",
@@ -3815,15 +3956,15 @@
                       "_$id": "274d9051842e4e1aa68f8b89fd7521a2",
                       "_$type": "GWidget",
                       "name": "expNode41",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "dd668edceed44aa68bcb0cdbf11e8e6d",
                           "_$type": "GImage",
-                          "name": "img_expNode41_1",
+                          "name": "expNode41Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3836,26 +3977,29 @@
                         {
                           "_$id": "19d516435f404fecb208bf1c00a8a201",
                           "_$type": "GTextField",
-                          "name": "txt_expNode41_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode41Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "4c510a544694409f9f224921047b6226",
                           "_$type": "GImage",
-                          "name": "img_expNode41_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode41Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "a2327082a0ff49e2b8db973db3173cd2",
@@ -3874,15 +4018,15 @@
                       "_$id": "94ebff159c0748edbf1306848f5843e5",
                       "_$type": "GWidget",
                       "name": "expNode42",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "35fe8c81aeb14b579691c12f792a53ba",
                           "_$type": "GImage",
-                          "name": "img_expNode42_1",
+                          "name": "expNode42Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3895,26 +4039,29 @@
                         {
                           "_$id": "9c07eb23674d48ddb2cf02a3a4e606f8",
                           "_$type": "GTextField",
-                          "name": "txt_expNode42_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode42Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "377f822848de469bba9b4c3554aece81",
                           "_$type": "GImage",
-                          "name": "img_expNode42_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode42Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "2f17005855934beeac050eb8db8a5149",
@@ -3933,15 +4080,15 @@
                       "_$id": "f034edc8af35400da3df8fdd29bbf1ee",
                       "_$type": "GWidget",
                       "name": "expNode43",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "acafa021cd644f308954770274103804",
                           "_$type": "GImage",
-                          "name": "img_expNode43_1",
+                          "name": "expNode43Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -3954,26 +4101,29 @@
                         {
                           "_$id": "79ca670f597e4b608d99452f1e4ecea4",
                           "_$type": "GTextField",
-                          "name": "txt_expNode43_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode43Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "61d9f6fa38404e3089ae46079a224afb",
                           "_$type": "GImage",
-                          "name": "img_expNode43_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode43Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "2bc9d8126152414c87d062328f94d5da",
@@ -3992,15 +4142,15 @@
                       "_$id": "16189664943e4bc6a5d30652c7912e5f",
                       "_$type": "GWidget",
                       "name": "expNode44",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "c2d7cce0a3f7412483ac521771bb2685",
                           "_$type": "GImage",
-                          "name": "img_expNode44_1",
+                          "name": "expNode44Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4013,26 +4163,29 @@
                         {
                           "_$id": "2020ae4252a64aa7848359afd6d33e9c",
                           "_$type": "GTextField",
-                          "name": "txt_expNode44_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode44Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "a439d9d69fbc4be4837d5940761ced78",
                           "_$type": "GImage",
-                          "name": "img_expNode44_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode44Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "c592cfc27f7e4c1d8b26be2950f8eb8e",
@@ -4051,15 +4204,15 @@
                       "_$id": "46e45fb3ed8746019525adf75ab17ded",
                       "_$type": "GWidget",
                       "name": "expNode45",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "2567c56b41c74b27949494810325f43f",
                           "_$type": "GImage",
-                          "name": "img_expNode45_1",
+                          "name": "expNode45Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4072,26 +4225,29 @@
                         {
                           "_$id": "2e6ec9efc1124b6683902d7ede9cd5e5",
                           "_$type": "GTextField",
-                          "name": "txt_expNode45_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode45Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "f8ff6abb52f64b488c4b2993cf774faf",
                           "_$type": "GImage",
-                          "name": "img_expNode45_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode45Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "c847a0b91f39489e919a110e148594a5",
@@ -4110,15 +4266,15 @@
                       "_$id": "5d287a78eb9b4da0a392f1f85ce0144f",
                       "_$type": "GWidget",
                       "name": "expNode46",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "7f63b8ae3caf4d018debcb742942da7d",
                           "_$type": "GImage",
-                          "name": "img_expNode46_1",
+                          "name": "expNode46Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4131,26 +4287,29 @@
                         {
                           "_$id": "11dae98dae5c4d17a480402b619f9101",
                           "_$type": "GTextField",
-                          "name": "txt_expNode46_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode46Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "104236efe7574fab9c0686f35fdb1690",
                           "_$type": "GImage",
-                          "name": "img_expNode46_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode46Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "db74a018e2f34697b13b6887e33265ec",
@@ -4169,15 +4328,15 @@
                       "_$id": "ce959dee7f3a4adb87288d8e32093e7e",
                       "_$type": "GWidget",
                       "name": "expNode47",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "2c0fffa991c544aea5a12fcf144b585a",
                           "_$type": "GImage",
-                          "name": "img_expNode47_1",
+                          "name": "expNode47Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4190,26 +4349,29 @@
                         {
                           "_$id": "b38bd55d70f94496a1bbcbcdf6e09efe",
                           "_$type": "GTextField",
-                          "name": "txt_expNode47_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode47Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "8230de5bb62f48f18e8fe7ab0a3b4838",
                           "_$type": "GImage",
-                          "name": "img_expNode47_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode47Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "dcb14a129f454490b1313bd282ac5358",
@@ -4228,15 +4390,15 @@
                       "_$id": "24092269f72e4bda8c53617b97c2fde7",
                       "_$type": "GWidget",
                       "name": "expNode48",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "adb1ae9cbecc4e749b23a0d3c36d2d2e",
                           "_$type": "GImage",
-                          "name": "img_expNode48_1",
+                          "name": "expNode48Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4249,26 +4411,29 @@
                         {
                           "_$id": "14de929e626a404ab8ae61a86e5c587f",
                           "_$type": "GTextField",
-                          "name": "txt_expNode48_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode48Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "df8cbac203ec4299a939454b6aeb0a33",
                           "_$type": "GImage",
-                          "name": "img_expNode48_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode48Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "21cc894632eb4dadb24bf4d446f423c4",
@@ -4287,15 +4452,15 @@
                       "_$id": "b28a69268e934a9eb73f8d9011ae0aec",
                       "_$type": "GWidget",
                       "name": "expNode49",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "e61812b8c7fd4c05a7b2c704ce65510e",
                           "_$type": "GImage",
-                          "name": "img_expNode49_1",
+                          "name": "expNode49Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4308,26 +4473,29 @@
                         {
                           "_$id": "436ecff5916743fc924fd2584bec3ac8",
                           "_$type": "GTextField",
-                          "name": "txt_expNode49_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode49Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "066000c7b4324220a549bf8ad4fd4e04",
                           "_$type": "GImage",
-                          "name": "img_expNode49_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode49Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "0b1896d5697645edb40440a91d36abc0",
@@ -4346,15 +4514,15 @@
                       "_$id": "8ccc362a1bfc4e89aa981944d2855e23",
                       "_$type": "GWidget",
                       "name": "expNode50",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "81013e18cef345acacde04271af216d0",
                           "_$type": "GImage",
-                          "name": "img_expNode50_1",
+                          "name": "expNode50Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4367,26 +4535,29 @@
                         {
                           "_$id": "360f66b96c944e4fa97a1cbb03ef4af9",
                           "_$type": "GTextField",
-                          "name": "txt_expNode50_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode50Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "1eec22571da64a6db3fe01ff3e6bfa36",
                           "_$type": "GImage",
-                          "name": "img_expNode50_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode50Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "56ae89517d7045c2931898b08f2dda4d",
@@ -4405,15 +4576,15 @@
                       "_$id": "ba2a479672e04d58941b167d6dc3c0a6",
                       "_$type": "GWidget",
                       "name": "expNode51",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "43674d4bb5b840ddbdef463865b36e46",
                           "_$type": "GImage",
-                          "name": "img_expNode51_1",
+                          "name": "expNode51Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4426,26 +4597,29 @@
                         {
                           "_$id": "fb50166daaac47e39e5fb0a75006cb2d",
                           "_$type": "GTextField",
-                          "name": "txt_expNode51_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode51Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "3ad325be611d4defa2b0b753a4640647",
                           "_$type": "GImage",
-                          "name": "img_expNode51_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode51Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "f7b39ed9c730488893ebcc2b18cf60e3",
@@ -4464,15 +4638,15 @@
                       "_$id": "9a8f07110e41441f94f2fbba104133da",
                       "_$type": "GWidget",
                       "name": "expNode52",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "c057a19967ad4e80ac8dec15ad8c0c86",
                           "_$type": "GImage",
-                          "name": "img_expNode52_1",
+                          "name": "expNode52Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4485,26 +4659,29 @@
                         {
                           "_$id": "fa44a25ed2584dcc9e273510de0eb187",
                           "_$type": "GTextField",
-                          "name": "txt_expNode52_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode52Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "86dbca41d7404d99a6b989724b2ed6e2",
                           "_$type": "GImage",
-                          "name": "img_expNode52_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode52Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "2a9b9fb49d1f43c0a1bd60237dde1193",
@@ -4523,15 +4700,15 @@
                       "_$id": "822029ad5a6a4fa9b8376df707ef8b98",
                       "_$type": "GWidget",
                       "name": "expNode53",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "3b76429e9782497ca5bc8ea411ab26c5",
                           "_$type": "GImage",
-                          "name": "img_expNode53_1",
+                          "name": "expNode53Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4544,26 +4721,29 @@
                         {
                           "_$id": "f317d1f2f0a44ace93f2818ee4906b83",
                           "_$type": "GTextField",
-                          "name": "txt_expNode53_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode53Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "84a5603c99c24d67b561b5ea86c05b8c",
                           "_$type": "GImage",
-                          "name": "img_expNode53_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode53Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "875b7861f7184e6384fb60311ec6fab7",
@@ -4582,15 +4762,15 @@
                       "_$id": "0bcbf10d96cd4511ae805782a0f2ad7f",
                       "_$type": "GWidget",
                       "name": "expNode54",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "831ecdd2069a48c2bcf9d0b830598244",
                           "_$type": "GImage",
-                          "name": "img_expNode54_1",
+                          "name": "expNode54Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4603,26 +4783,29 @@
                         {
                           "_$id": "3d6e08b22c7a4b1b86480615440603fb",
                           "_$type": "GTextField",
-                          "name": "txt_expNode54_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode54Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "3fb41ed70d8646e79177a78d9df0ef4a",
                           "_$type": "GImage",
-                          "name": "img_expNode54_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode54Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "1900e480d5614c13b360c385592d53ac",
@@ -4641,15 +4824,15 @@
                       "_$id": "6f54e2ce2e5a44908f381eb202497392",
                       "_$type": "GWidget",
                       "name": "expNode55",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "a503b0b922ae466393199d3338463800",
                           "_$type": "GImage",
-                          "name": "img_expNode55_1",
+                          "name": "expNode55Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4662,26 +4845,29 @@
                         {
                           "_$id": "984d3016a0cb43b09123923f57691ca4",
                           "_$type": "GTextField",
-                          "name": "txt_expNode55_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode55Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "bdd732c4cc8d41c2b92bff09aed075d3",
                           "_$type": "GImage",
-                          "name": "img_expNode55_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode55Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "e9c1796da1b947869662de253df665f6",
@@ -4700,15 +4886,15 @@
                       "_$id": "2adc9b66cf9343daa929fed665cb3dd0",
                       "_$type": "GWidget",
                       "name": "expNode56",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "8abde5a30e7e40179f8a75b3e9e91f9e",
                           "_$type": "GImage",
-                          "name": "img_expNode56_1",
+                          "name": "expNode56Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4721,26 +4907,29 @@
                         {
                           "_$id": "d8bd9c0284854dd2beb0ac96c341a07b",
                           "_$type": "GTextField",
-                          "name": "txt_expNode56_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode56Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "933e9a852ee446f98a97f4e988f287c4",
                           "_$type": "GImage",
-                          "name": "img_expNode56_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode56Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "522fa69475394d9492502068a4063f5d",
@@ -4759,15 +4948,15 @@
                       "_$id": "4070db61c3b94d4e84bdd451434be0df",
                       "_$type": "GWidget",
                       "name": "expNode57",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "e863b61f58ac425e91f7b293cdbd4294",
                           "_$type": "GImage",
-                          "name": "img_expNode57_1",
+                          "name": "expNode57Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4780,26 +4969,29 @@
                         {
                           "_$id": "013f5de569a5427d9fee9cd619d4afc3",
                           "_$type": "GTextField",
-                          "name": "txt_expNode57_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode57Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "cf1f3e708e804f298f613fe987bcdb4f",
                           "_$type": "GImage",
-                          "name": "img_expNode57_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode57Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "f98dd65a17cc461b86cf87190720da52",
@@ -4818,15 +5010,15 @@
                       "_$id": "8c69898921db4fdba31c0f97d04f2af9",
                       "_$type": "GWidget",
                       "name": "expNode58",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "38c733dade01469899b98e27e0cc4bde",
                           "_$type": "GImage",
-                          "name": "img_expNode58_1",
+                          "name": "expNode58Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4839,26 +5031,29 @@
                         {
                           "_$id": "481729553b2b433a8a965f96cded7c5e",
                           "_$type": "GTextField",
-                          "name": "txt_expNode58_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode58Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "2af17b4a85c2477c9a9f9a9b3dda0ab1",
                           "_$type": "GImage",
-                          "name": "img_expNode58_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode58Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "b132a90d4a9a486bba45d5987690e273",
@@ -4877,15 +5072,15 @@
                       "_$id": "b8d54b9b250745cb85fd3859b783c674",
                       "_$type": "GWidget",
                       "name": "expNode59",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "728b2a28e68b4fe19477efb838bded56",
                           "_$type": "GImage",
-                          "name": "img_expNode59_1",
+                          "name": "expNode59Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4898,26 +5093,29 @@
                         {
                           "_$id": "b7b7415ebec14f60aa0b4972c1e970aa",
                           "_$type": "GTextField",
-                          "name": "txt_expNode59_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode59Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "99efeabfb46f41af92c70e1eb677230a",
                           "_$type": "GImage",
-                          "name": "img_expNode59_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode59Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "c16f56aca77d4c8ba66fff49c942f166",
@@ -4936,15 +5134,15 @@
                       "_$id": "971f56d4e6c542b3890378a3ef84f86e",
                       "_$type": "GWidget",
                       "name": "expNode60",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "87c87048779d4e3dacfb8f2a64640aa5",
                           "_$type": "GImage",
-                          "name": "img_expNode60_1",
+                          "name": "expNode60Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -4957,26 +5155,29 @@
                         {
                           "_$id": "78827cbc90d241c4a2c4fa1045adf8e8",
                           "_$type": "GTextField",
-                          "name": "txt_expNode60_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode60Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "1e5b21bf411d4c0faa0b913a6b52de9c",
                           "_$type": "GImage",
-                          "name": "img_expNode60_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode60Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "9bc8377389504f73bd77fb78b830367c",
@@ -4995,15 +5196,15 @@
                       "_$id": "3aeb62ff6965450c8991dd866442898a",
                       "_$type": "GWidget",
                       "name": "expNode61",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "fd4de86683424a1084ad99524e6fd212",
                           "_$type": "GImage",
-                          "name": "img_expNode61_1",
+                          "name": "expNode61Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -5016,26 +5217,29 @@
                         {
                           "_$id": "33e0a7d2ed4d4b97ab6891e570190bf2",
                           "_$type": "GTextField",
-                          "name": "txt_expNode61_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode61Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "38160ed18f1145979f8f93a8fe464d10",
                           "_$type": "GImage",
-                          "name": "img_expNode61_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode61Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "aa2a41b4276245818313a5184aa0cede",
@@ -5054,15 +5258,15 @@
                       "_$id": "11d9a0c4cce84fdfa201a522b17b8788",
                       "_$type": "GWidget",
                       "name": "expNode62",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "719a376724f24e369108cc530d4f3957",
                           "_$type": "GImage",
-                          "name": "img_expNode62_1",
+                          "name": "expNode62Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -5075,26 +5279,29 @@
                         {
                           "_$id": "b9d0943d36aa415a9649ef9169808da7",
                           "_$type": "GTextField",
-                          "name": "txt_expNode62_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode62Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "41220ac7f37f4f5d9b6490dfc2b536d2",
                           "_$type": "GImage",
-                          "name": "img_expNode62_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode62Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "0439dfbf69834b94aadc769ba5967b67",
@@ -5113,15 +5320,15 @@
                       "_$id": "01563344de984c308a523cce2178ceaa",
                       "_$type": "GWidget",
                       "name": "expNode63",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "b3b501e5f0ed4103a8202fa25d3979c9",
                           "_$type": "GImage",
-                          "name": "img_expNode63_1",
+                          "name": "expNode63Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -5134,26 +5341,29 @@
                         {
                           "_$id": "f19c5a505499483daa953adf23fcff0c",
                           "_$type": "GTextField",
-                          "name": "txt_expNode63_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode63Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "554216b21b5e42e7b2cb15b987c9f1f8",
                           "_$type": "GImage",
-                          "name": "img_expNode63_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode63Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "cd4a903c13044ac886579da0b54dac7f",
@@ -5172,15 +5382,15 @@
                       "_$id": "25d844cf8e3b4dd38611dcb79b463613",
                       "_$type": "GWidget",
                       "name": "expNode64",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "af0c794ecace42759466d7955cc3fa1c",
                           "_$type": "GImage",
-                          "name": "img_expNode64_1",
+                          "name": "expNode64Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -5193,26 +5403,29 @@
                         {
                           "_$id": "fdefabf725f148ee92a48e844ac95681",
                           "_$type": "GTextField",
-                          "name": "txt_expNode64_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode64Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "55f63134fc1b4f3e83286516ff61a6ba",
                           "_$type": "GImage",
-                          "name": "img_expNode64_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode64Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "70331fb07ffd4b838ea278a0ea58a72e",
@@ -5231,15 +5444,15 @@
                       "_$id": "66345887998c47009a690982d93d2d1d",
                       "_$type": "GWidget",
                       "name": "expNode65",
-                      "width": 116,
-                      "height": 116,
+                      "width": 208,
+                      "height": 96,
                       "visible": false,
                       "_mouseState": 2,
                       "_$child": [
                         {
                           "_$id": "36931e16b6d2433486d80e39e2d3f9fd",
                           "_$type": "GImage",
-                          "name": "img_expNode65_1",
+                          "name": "expNode65Skin",
                           "x": 6,
                           "y": 18,
                           "width": 104,
@@ -5252,26 +5465,29 @@
                         {
                           "_$id": "5a9f6bd6d1ea437096d9ec18edf8435c",
                           "_$type": "GTextField",
-                          "name": "txt_expNode65_2",
-                          "width": 116,
-                          "height": 28,
+                          "name": "expNode65Text",
+                          "width": 108,
+                          "height": 76,
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
                           "fontSize": 18,
                           "color": "#e8edf0",
-                          "overflow": "shrink"
+                          "overflow": "shrink",
+                          "x": 90,
+                          "y": 10
                         },
                         {
                           "_$id": "6ace1e4bb1e2459ab9b0a28b3231f782",
                           "_$type": "GImage",
-                          "name": "img_expNode65_3",
-                          "x": 6,
-                          "width": 104,
-                          "height": 104,
+                          "name": "expNode65Icon",
+                          "x": 10,
+                          "width": 72,
+                          "height": 72,
                           "_mouseState": 1,
                           "src": "ui/image/expeditionNodes/node-enemy-normal.png",
-                          "autoSize": false
+                          "autoSize": false,
+                          "y": 12
                         },
                         {
                           "_$id": "42fde8671338412d9b6eed3287dbf884",
@@ -5294,10 +5510,10 @@
               "_$id": "region_79",
               "_$type": "GWidget",
               "name": "nodeActionArea",
-              "x": 1000,
-              "y": 219,
-              "width": 248,
-              "height": 282,
+              "x": 540,
+              "y": 604,
+              "width": 520,
+              "height": 96,
               "mouseThrough": true,
               "relations": [
                 {
@@ -5306,9 +5522,9 @@
                     "_$ref": "exp_SkillBattleStartView_1"
                   },
                   "data": [
-                    9,
+                    6,
                     0,
-                    13,
+                    16,
                     0
                   ]
                 }
@@ -5318,8 +5534,8 @@
                   "_$id": "exp_SkillBattleStartView_139",
                   "_$type": "GImage",
                   "name": "expContextBackground",
-                  "width": 248,
-                  "height": 282,
+                  "width": 520,
+                  "height": 96,
                   "_mouseState": 1,
                   "mouseThrough": true,
                   "relations": [
@@ -5343,10 +5559,10 @@
                   "_$id": "exp_SkillBattleStartView_140",
                   "_$type": "GImage",
                   "name": "expContextIcon",
-                  "x": 72,
+                  "x": 12,
                   "y": 12,
-                  "width": 104,
-                  "height": 104,
+                  "width": 72,
+                  "height": 72,
                   "_mouseState": 1,
                   "src": "ui/image/expeditionNodes/clean/node-start.png",
                   "autoSize": false
@@ -5355,14 +5571,14 @@
                   "_$id": "exp_SkillBattleStartView_141",
                   "_$type": "GTextField",
                   "name": "expContextTitle",
-                  "x": 12,
-                  "y": 124,
-                  "width": 224,
-                  "height": 56,
+                  "x": 96,
+                  "y": 12,
+                  "width": 220,
+                  "height": 28,
                   "_mouseState": 1,
                   "text": "",
                   "font": "SimSun",
-                  "fontSize": 30,
+                  "fontSize": 24,
                   "color": "#f3d68a",
                   "bold": true,
                   "align": "center",
@@ -5375,10 +5591,10 @@
                   "_$id": "map_layout_context_status",
                   "_$type": "GTextField",
                   "name": "expContextStatus",
-                  "x": 16,
-                  "y": 172,
-                  "width": 216,
-                  "height": 24,
+                  "x": 96,
+                  "y": 44,
+                  "width": 220,
+                  "height": 40,
                   "_mouseState": 1,
                   "text": "",
                   "fontSize": 18,
@@ -5391,10 +5607,10 @@
                   "_$id": "exp_SkillBattleStartView_144",
                   "_$type": "GWidget",
                   "name": "expUse",
-                  "x": 20,
-                  "y": 198,
-                  "width": 208,
-                  "height": 64,
+                  "x": 332,
+                  "y": 24,
+                  "width": 172,
+                  "height": 48,
                   "_mouseState": 2,
                   "relations": [
                     {
@@ -5415,8 +5631,8 @@
                       "_$id": "exp_SkillBattleStartView_142",
                       "_$type": "GImage",
                       "name": "expUseSkin",
-                      "width": 208,
-                      "height": 64,
+                      "width": 172,
+                      "height": 48,
                       "_mouseState": 1,
                       "relations": [
                         {
@@ -5441,8 +5657,8 @@
                       "name": "expUseText",
                       "x": 4,
                       "y": 2,
-                      "width": 200,
-                      "height": 60,
+                      "width": 164,
+                      "height": 44,
                       "_mouseState": 1,
                       "relations": [
                         {
@@ -5460,7 +5676,7 @@
                       ],
                       "text": "",
                       "font": "SimSun",
-                      "fontSize": 28,
+                      "fontSize": 24,
                       "color": "#fff2d2",
                       "bold": true,
                       "align": "center",
@@ -6851,9 +7067,9 @@
               "_$type": "GWidget",
               "name": "mapActionsArea",
               "x": 20,
-              "y": 536,
+              "y": 596,
               "width": 1240,
-              "height": 164,
+              "height": 104,
               "mouseThrough": true,
               "gears": [
                 {
@@ -6864,8 +7080,8 @@
                   },
                   "propPath": "height",
                   "values": {
-                    "0": 164,
-                    "1": 196,
+                    "0": 104,
+                    "1": 116,
                     "_$type": "Record"
                   }
                 }
@@ -6889,10 +7105,10 @@
                   "_$id": "map_polish_notice",
                   "_$type": "GImage",
                   "name": "mapNoticeSkin",
-                  "x": 676,
-                  "y": 124,
-                  "width": 160,
-                  "height": 40,
+                  "x": 520,
+                  "y": -22,
+                  "width": 520,
+                  "height": 28,
                   "visible": false,
                   "alpha": 0.96,
                   "_mouseState": 1,
@@ -6921,10 +7137,10 @@
                   "_$id": "exp_SkillBattleStartView_6",
                   "_$type": "GTextField",
                   "name": "expNotice",
-                  "x": 676,
-                  "y": 124,
-                  "width": 160,
-                  "height": 40,
+                  "x": 520,
+                  "y": -22,
+                  "width": 520,
+                  "height": 28,
                   "_mouseState": 1,
                   "gears": [
                     {
@@ -6973,7 +7189,7 @@
                   "_$id": "exp_SkillBattleStartView_147",
                   "_$type": "GWidget",
                   "name": "expStorage",
-                  "y": 64,
+                  "y": 4,
                   "width": 108,
                   "height": 100,
                   "_mouseState": 2,
@@ -7169,7 +7385,7 @@
                   "_$type": "GWidget",
                   "name": "expBuild",
                   "x": 124,
-                  "y": 64,
+                  "y": 4,
                   "width": 108,
                   "height": 100,
                   "_mouseState": 2,
@@ -7532,7 +7748,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "x": 1072,
+                  "y": 52
                 },
                 {
                   "_$id": "ddad7a520e204983a78066be725aee59",
@@ -7565,43 +7783,121 @@
               ]
             },
             {
+              "_$id": "map_batch_prev",
+              "_$type": "GWidget",
+              "name": "btn_map_prev",
+              "x": 300,
+              "y": 600,
+              "width": 180,
+              "height": 42,
+              "_mouseState": 2,
+              "_$child": [
+                {
+                  "_$id": "map_batch_prev_skin",
+                  "_$type": "GImage",
+                  "name": "img_map_prev",
+                  "width": 180,
+                  "height": 42,
+                  "_mouseState": 1,
+                  "src": "ui/atlas/module/expedition/handpainted/map-button-normal.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "map_batch_prev_text",
+                  "_$type": "GTextField",
+                  "name": "txt_map_prev",
+                  "width": 180,
+                  "height": 42,
+                  "_mouseState": 1,
+                  "text": "上一批",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 20,
+                  "color": "#fff2d2",
+                  "bold": true,
+                  "align": "center",
+                  "valign": "middle",
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ],
+              "visible": false,
+              "mouseEnabled": true,
+              "relations": [
+                {
+                  "_$type": "Relation",
+                  "target": {
+                    "_$ref": "exp_SkillBattleStartView_1"
+                  },
+                  "data": [
+                    16,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "_$id": "map_batch_next",
+              "_$type": "GWidget",
+              "name": "btn_map_next",
+              "x": 1080,
+              "y": 600,
+              "width": 180,
+              "height": 42,
+              "_mouseState": 2,
+              "_$child": [
+                {
+                  "_$id": "map_batch_next_skin",
+                  "_$type": "GImage",
+                  "name": "img_map_next",
+                  "width": 180,
+                  "height": 42,
+                  "_mouseState": 1,
+                  "src": "ui/atlas/module/expedition/handpainted/map-button-normal.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "map_batch_next_text",
+                  "_$type": "GTextField",
+                  "name": "txt_map_next",
+                  "width": 180,
+                  "height": 42,
+                  "_mouseState": 1,
+                  "text": "下一批",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 20,
+                  "color": "#fff2d2",
+                  "bold": true,
+                  "align": "center",
+                  "valign": "middle",
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ],
+              "visible": false,
+              "mouseEnabled": true,
+              "relations": [
+                {
+                  "_$type": "Relation",
+                  "target": {
+                    "_$ref": "exp_SkillBattleStartView_1"
+                  },
+                  "data": [
+                    16,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
               "_$id": "map_foundation_mapPlayerArea",
               "_$type": "GWidget",
               "name": "mapPlayerArea",
               "x": 16,
-              "y": 88,
-              "width": 300,
-              "height": 116,
+              "y": 80,
+              "width": 520,
+              "height": 64,
               "_mouseState": 2,
               "mouseThrough": true,
-              "gears": [
-                {
-                  "_$type": "GearNumber",
-                  "controller": {
-                    "_$ref": "exp_SkillBattleStartView_1",
-                    "_$ctrl": "mapLayout"
-                  },
-                  "propPath": "width",
-                  "values": {
-                    "0": 300,
-                    "1": 344,
-                    "_$type": "Record"
-                  }
-                },
-                {
-                  "_$type": "GearNumber",
-                  "controller": {
-                    "_$ref": "exp_SkillBattleStartView_1",
-                    "_$ctrl": "mapLayout"
-                  },
-                  "propPath": "height",
-                  "values": {
-                    "0": 116,
-                    "1": 136,
-                    "_$type": "Record"
-                  }
-                }
-              ],
               "relations": [
                 {
                   "_$type": "Relation",
@@ -7619,8 +7915,8 @@
                   "_$id": "map_foundation_mapPlayerPanel",
                   "_$type": "GImage",
                   "name": "mapPlayerPanel",
-                  "width": 300,
-                  "height": 124,
+                  "width": 520,
+                  "height": 64,
                   "_mouseState": 1,
                   "relations": [
                     {
@@ -7643,39 +7939,11 @@
                   "_$id": "map_foundation_mapAvatarPlaceholder",
                   "_$type": "GImage",
                   "name": "mapAvatarPlaceholder",
-                  "x": 18,
-                  "y": 32,
-                  "width": 52,
-                  "height": 52,
+                  "x": 12,
+                  "y": 12,
+                  "width": 40,
+                  "height": 40,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "width",
-                      "values": {
-                        "0": 52,
-                        "1": 64,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "height",
-                      "values": {
-                        "0": 52,
-                        "1": 64,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -7695,65 +7963,11 @@
                   "_$id": "map_foundation_expPlayerName",
                   "_$type": "GTextField",
                   "name": "expPlayerName",
-                  "x": 84,
-                  "y": 10,
-                  "width": 200,
-                  "height": 24,
+                  "x": 64,
+                  "y": 18,
+                  "width": 64,
+                  "height": 28,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "y",
-                      "values": {
-                        "0": 10,
-                        "1": 8,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "width",
-                      "values": {
-                        "0": 200,
-                        "1": 232,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "height",
-                      "values": {
-                        "0": 24,
-                        "1": 40,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "fontSize",
-                      "values": {
-                        "0": 22,
-                        "1": 28,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -7787,39 +8001,11 @@
                   "_$id": "map_foundation_mapHpSlot",
                   "_$type": "GImage",
                   "name": "mapHpSlot",
-                  "x": 84,
-                  "y": 42,
-                  "width": 200,
-                  "height": 28,
+                  "x": 140,
+                  "y": 6,
+                  "width": 360,
+                  "height": 24,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "height",
-                      "values": {
-                        "0": 28,
-                        "1": 36,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "y",
-                      "values": {
-                        "0": 42,
-                        "1": 48,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -7841,10 +8027,10 @@
                   "_$id": "map_art_mapHpTrack",
                   "_$type": "GImage",
                   "name": "mapHpTrack",
-                  "x": 88,
-                  "y": 46,
-                  "width": 192,
-                  "height": 20,
+                  "x": 144,
+                  "y": 10,
+                  "width": 352,
+                  "height": 16,
                   "_mouseState": 1,
                   "relations": [
                     {
@@ -7871,10 +8057,10 @@
                   "_$id": "map_foundation_mapHpFill",
                   "_$type": "GImage",
                   "name": "mapHpFill",
-                  "x": 88,
-                  "y": 46,
-                  "width": 192,
-                  "height": 20,
+                  "x": 144,
+                  "y": 10,
+                  "width": 352,
+                  "height": 16,
                   "_mouseState": 1,
                   "relations": [
                     {
@@ -7901,39 +8087,11 @@
                   "_$id": "map_foundation_expHpValue",
                   "_$type": "GTextField",
                   "name": "expHpValue",
-                  "x": 84,
-                  "y": 42,
-                  "width": 200,
-                  "height": 28,
+                  "x": 140,
+                  "y": 6,
+                  "width": 360,
+                  "height": 24,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "fontSize",
-                      "values": {
-                        "0": 19,
-                        "1": 26,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "textIns.y",
-                      "values": {
-                        "0": 3,
-                        "1": 4,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -7973,26 +8131,11 @@
                   "_$id": "map_foundation_mapMpSlot",
                   "_$type": "GImage",
                   "name": "mapMpSlot",
-                  "x": 84,
-                  "y": 78,
-                  "width": 200,
-                  "height": 28,
+                  "x": 140,
+                  "y": 34,
+                  "width": 360,
+                  "height": 24,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "height",
-                      "values": {
-                        "0": 28,
-                        "1": 36,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -8024,10 +8167,10 @@
                   "_$id": "map_art_mapMpTrack",
                   "_$type": "GImage",
                   "name": "mapMpTrack",
-                  "x": 88,
-                  "y": 82,
-                  "width": 192,
-                  "height": 20,
+                  "x": 144,
+                  "y": 38,
+                  "width": 352,
+                  "height": 16,
                   "_mouseState": 1,
                   "relations": [
                     {
@@ -8054,10 +8197,10 @@
                   "_$id": "map_foundation_mapMpFill",
                   "_$type": "GImage",
                   "name": "mapMpFill",
-                  "x": 88,
-                  "y": 82,
-                  "width": 192,
-                  "height": 20,
+                  "x": 144,
+                  "y": 38,
+                  "width": 352,
+                  "height": 16,
                   "_mouseState": 1,
                   "relations": [
                     {
@@ -8084,39 +8227,11 @@
                   "_$id": "map_foundation_expMpValue",
                   "_$type": "GTextField",
                   "name": "expMpValue",
-                  "x": 84,
-                  "y": 78,
-                  "width": 200,
-                  "height": 28,
+                  "x": 140,
+                  "y": 34,
+                  "width": 360,
+                  "height": 24,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "fontSize",
-                      "values": {
-                        "0": 19,
-                        "1": 26,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "textIns.y",
-                      "values": {
-                        "0": 3,
-                        "1": 4,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -8156,39 +8271,11 @@
                   "_$id": "map_bundle_mapHpIcon",
                   "_$type": "GImage",
                   "name": "mapHpIcon",
-                  "x": 88,
-                  "y": 46,
-                  "width": 20,
-                  "height": 20,
+                  "x": 144,
+                  "y": 10,
+                  "width": 16,
+                  "height": 16,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "width",
-                      "values": {
-                        "0": 20,
-                        "1": 26,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "height",
-                      "values": {
-                        "0": 20,
-                        "1": 26,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -8210,39 +8297,11 @@
                   "_$id": "map_bundle_mapMpIcon",
                   "_$type": "GImage",
                   "name": "mapMpIcon",
-                  "x": 88,
-                  "y": 82,
-                  "width": 20,
-                  "height": 20,
+                  "x": 144,
+                  "y": 38,
+                  "width": 16,
+                  "height": 16,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "width",
-                      "values": {
-                        "0": 20,
-                        "1": 26,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "height",
-                      "values": {
-                        "0": 20,
-                        "1": 26,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -8264,39 +8323,11 @@
                   "_$id": "map_foundation_mapAvatarFrame",
                   "_$type": "GImage",
                   "name": "mapAvatarFrame",
-                  "x": 12,
-                  "y": 26,
-                  "width": 64,
-                  "height": 64,
+                  "x": 6,
+                  "y": 6,
+                  "width": 52,
+                  "height": 52,
                   "_mouseState": 1,
-                  "gears": [
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "width",
-                      "values": {
-                        "0": 64,
-                        "1": 76,
-                        "_$type": "Record"
-                      }
-                    },
-                    {
-                      "_$type": "GearNumber",
-                      "controller": {
-                        "_$ref": "exp_SkillBattleStartView_1",
-                        "_$ctrl": "mapLayout"
-                      },
-                      "propPath": "height",
-                      "values": {
-                        "0": 64,
-                        "1": 76,
-                        "_$type": "Record"
-                      }
-                    }
-                  ],
                   "relations": [
                     {
                       "_$type": "Relation",
@@ -8324,6 +8355,34 @@
               "_mouseState": 1,
               "src": "ui/atlas/module/expedition/handpainted/map-route-dash.png",
               "autoSize": false
+            },
+            {
+              "_$id": "map_batch_label",
+              "_$type": "GTextField",
+              "name": "txt_map_batch",
+              "x": 850,
+              "y": 88,
+              "width": 380,
+              "height": 24,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#f2dfab",
+              "align": "center",
+              "valign": "middle",
+              "mouseEnabled": false,
+              "relations": [
+                {
+                  "_$type": "Relation",
+                  "target": {
+                    "_$ref": "exp_SkillBattleStartView_1"
+                  },
+                  "data": [
+                    9,
+                    0
+                  ]
+                }
+              ]
             }
           ]
         }

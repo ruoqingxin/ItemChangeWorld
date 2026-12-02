@@ -2,7 +2,7 @@ import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import { ExpeditionRules as Rules } from "../utils/ExpeditionRules";
 import { ExpeditionRunManager } from "../manager/ExpeditionRunManager";
 import { isBattleNode } from "../types/ExpeditionRunTypes";
-import type { ExpeditionState } from "../types/ExpeditionRunTypes";
+import type { ExpeditionConfig, ExpeditionState } from "../types/ExpeditionRunTypes";
 import { InventoryScreenController } from "../../inventory/controller/InventoryScreenController";
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
@@ -10,15 +10,19 @@ import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { UIColors } from "../../common/ui/UIStyleTokens";
 
 type MapPoint = { x: number; y: number };
-const PLAYER_MARKER_SIZE = 90;
-const PLAYER_MARKER_OFFSET = 132;
-const TRANSIT_STONE_COLOR = "#ffffff";
+type MapBatch = { index: number; startX: number; endX: number; nodeIds: number[] };
+const PLAYER_MARKER_SIZE = 36;
+const PLAYER_MARKER_OFFSET = 72;
 const MAP_ART = "ui/atlas/module/expedition/handpainted/";
+const MAP_BATCH_SPAN = 5;
+const MAP_CARD_WIDTH = 208;
+const MAP_CARD_HEIGHT = 96;
+const MAP_CARD_IMAGE_SIZE = 72;
+const MAP_CARD_PITCH = 242;
 
 export class ExpeditionScreenController extends InventoryScreenController {
     private mapOpen = true;
     private selectedNode: number | null = null;
-    private centerMap = true;
     private scroller: Laya.Scroller;
     private expeditionNodes: { [key: string]: Laya.GWidget } = {};
     private readonly mapAreas: { [key: string]: Laya.GWidget } = {};
@@ -26,13 +30,19 @@ export class ExpeditionScreenController extends InventoryScreenController {
     private renderedRevision = -1;
     private openingGround = false;
     private pendingPath: number[] | null = null;
+    private mapBatchIndex = 0;
+    private mapBatchTransition = false;
     private mapRoutes = new Map<string, MapPoint[]>();
     private movement: {
         points: MapPoint[]; lengths: number[]; total: number; startedAt: number;
-        duration: number; cameraFrom: number; cameraTo: number
+        duration: number
     } | null = null;
 
     protected part(name: string, suffix: string): Laya.GWidget {
+        if (/^btn_map_(prev|next)$/.test(name)) {
+            const direction = name.slice(8);
+            return this.expeditionNodes[`${suffix === "Skin" ? "img" : "txt"}_map_${direction}`];
+        }
         return this.expeditionNodes[`${name}${suffix}`] || super.part(name, suffix);
     }
     constructor(view: UIBaseView, readonly expedition: ExpeditionRunManager,
@@ -52,6 +62,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const collectNodes = (parent: Laya.GWidget): void => {
             for (let i = 0; i < parent.numChildren; i++) {
                 const child = parent.getChildAt(i) as Laya.GWidget;
+                // 不收集文字和面板内部的引擎渲染节点，避免刷新时误隐藏底层文字。
+                if (!(child instanceof Laya.GWidget) || !child.name) continue;
                 this.expeditionNodes[child.name] = child;
                 if (child.numChildren > 0) collectNodes(child);
             }
@@ -63,7 +75,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             "mapPlayerArea", "mapActionsArea", "mapExitArea", "nodeActionArea"])
             this.mapAreas[name] = view.getElement<Laya.GWidget>(name);
         if (this.mapAreas.mapActionsArea) {
-            this.mapAreas.mapActionsArea.mouseThrough = false;
+            this.mapAreas.mapActionsArea.mouseThrough = true;
             this.mapAreas.mapActionsArea.zOrder = 100;
         }
         visitRegion(view, root, n => {
@@ -72,7 +84,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 if (!n.font) n.font = "Microsoft YaHei";
                 this.labels[n.name] = n; return false;
             }
-            else if (/^exp(?:Node\d+|Storage|Build|Use|Abandon)$/.test(n.name)) {
+            else if (/^(?:exp(?:Node\d+|Storage|Build|Use|Abandon)|btn_map_(?:prev|next))$/.test(n.name)) {
                 this.buttons[n.name] = n;
                 n.on(Laya.Event.CLICK, this, () => this.command(n.name));
                 if (!/^expNode/.test(n.name)) {
@@ -98,8 +110,10 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.scroller = new Laya.Scroller();
         this.scroller.direction = Laya.ScrollDirection.Horizontal;
         this.scroller.barDisplay = Laya.ScrollBarDisplay.Hidden;
-        this.scroller.touchEffect = Laya.ScrollTouchEffect.On;
+        // 地图改为固定视口翻页，容器不响应用户拖动和滚轮浏览。
+        this.scroller.touchEffect = Laya.ScrollTouchEffect.Off;
         this.scroller.bouncebackEffect = Laya.ScrollBounceBackEffect.Off;
+        this.scroller.mouseWheelDisabled = true;
         viewport.scroller = this.scroller;
         viewport.on(Laya.UIEvent.Scroll, this, this.updateMapBackground);
         this.elements.mapGroundTexture.on(Laya.Event.LOADED, this, this.updateMapBackground);
@@ -120,7 +134,11 @@ export class ExpeditionScreenController extends InventoryScreenController {
         Laya.stage.off(Laya.Event.CLICK, this, this.dismissContext);
         if (!this.openingGround) this.run(() => this.expedition.pauseSearch(), false);
         this.openingGround = false;
-        if (this.movement) this.scroller.posX = this.movement.cameraTo;
+        if (this.expeditionNodes.expMapContent) {
+            Laya.Tween.clearAll(this.expeditionNodes.expMapContent);
+            this.expeditionNodes.expMapContent.alpha = 1;
+        }
+        this.mapBatchTransition = false;
         this.movement = null; this.pendingPath = null;
         super.suspend();
     }
@@ -151,6 +169,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     refresh(): void {
         if (this.modalOpen || this.resetConfirm || this.overlay) { super.refresh(); return; }
+        if (this.mapBatchTransition) return;
         for (const n of Object.values(this.expeditionNodes || {})) n.visible = false;
         super.refresh();
         const s = this.expedition.inventory, warning = s?.phase === "active" ?
@@ -171,8 +190,9 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 const c = this.expedition.config, seed = new Uint32Array(1);
                 crypto.getRandomValues(seed);
                 this.expedition.prepare(c, seed[0] || 1);
-                this.mapOpen = false; this.centerMap = true; this.inventoryPage = 0;
+                this.mapOpen = false; this.inventoryPage = 0;
                 this.selectedNode = null;
+                this.mapBatchIndex = 0;
                 if (this.screen === "settlement") this.navigate("start");
             } else if (s.phase === "preparation") {
                 this.expedition.inventoryCommand({ type: "enter" }); this.mapOpen = false;
@@ -182,7 +202,11 @@ export class ExpeditionScreenController extends InventoryScreenController {
         });
     }
     protected command(key: string): void {
-        if (this.modalOpen) return;
+        if (this.modalOpen || this.mapBatchTransition) return;
+        if (this.pageRole === "map" && (key === "btn_map_prev" || key === "btn_map_next")) {
+            if (!this.movement) this.switchMapBatch(key === "btn_map_next" ? 1 : -1);
+            return;
+        }
         if (this.movement && /^(?:exp(?:Node|Use|Storage|Build|EnemyBlocking)|invToggle|invPrimary)/.test(key)) return;
         if (this.held && /^expLootPage/.test(key)) return;
         if (/^inv(?:List\d+|Item\d+|Use|Drop|Extract|Abandon)$/.test(key))
@@ -244,15 +268,17 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 }
                 const target = /^expNode(\d+)$/.exec(key);
                 if (target) {
-                    if (this.scroller.isDragged) return;
                     const id = +target[1];
+                    const batches = this.mapBatches(s);
+                    if (!batches[this.mapBatchIndex]?.nodeIds.includes(id) ||
+                        this.mapBatchIndex < this.mapBatchForNode(s, s.node)) return;
                     const path = Rules.travelPaths(this.expedition.archive!.config, s).get(id);
                     if (!path) return;
                     if (id !== s.node) this.expedition.mapCommand({ type: "travel", node: id });
                     if (this.expedition.inventory!.phase === "ended") { this.navigate("settlement"); return; }
                     this.notice = "";
                     this.selectedNode = id;
-                    this.pendingPath = path; this.centerMap = false; this.inventoryPage = 0;
+                    this.pendingPath = path; this.inventoryPage = 0;
                 }
             }); return;
         }
@@ -269,6 +295,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.navigate("inventory");
     }
     protected beginDrag(key: string, point: Laya.Point): boolean {
+        if (this.pageRole === "map") return false;
         try { this.expedition.pauseSearch(); }
         catch (error) { this.notice = (error as Error).message; return false; }
         return super.beginDrag(key, point);
@@ -386,6 +413,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
         if (skin) skin.visible = true;
         const text = this.part(key, "Text");
         if (text) text.visible = true;
+        const icon = this.expeditionNodes[`${key}ActionIcon`];
+        if (icon) icon.visible = true;
         this.mapButtonState(button, "normal");
     }
     private prepareMapImage(image: Laya.GImage): void {
@@ -423,6 +452,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     private renderMapHud(): void {
         const c = this.expedition.archive!.config, s = this.expedition.inventory!;
+        const stats = Inventory.stats(c, s);
+        for (const [name, area] of Object.entries(this.mapAreas)) area.visible = name !== "nodeActionArea";
         this.expeditionNodes.expeditionRoot.setPage("mapLayout", this.compactMap ? "compact" : "desktop");
         for (const name of ["mapHeaderPanel", "mapClockGlyph",
             "mapPlayerPanel", "mapAvatarFrame", "mapAvatarPlaceholder", "mapHpIcon", "mapMpIcon",
@@ -447,8 +478,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
             this.mapLabel(`expKillCount${i}`, `${["普通", "精英", "首领"][i]} ${s.map.cleared.filter(id => Rules.node(c, id, s).kind === kind).length}`);
         }
         for (const [key, value, max] of [
-            ["Hp", s.hp, c.build.setup.player.maxHp],
-            ["Mp", s.mp, c.build.setup.player.maxMp],
+            ["Hp", s.hp, stats.hp],
+            ["Mp", s.mp, stats.mp],
         ] as const) {
             this.mapMeter(key, value, max);
             this.mapLabel(`exp${key}Value`, `${key === "Hp" ? "生命" : "灵力"}  ${this.format(value)} / ${this.format(max)}`);
@@ -460,6 +491,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         blocking.size(this.compactMap ? 264 : 234, 44);
         blocking.pos(build.x + build.width + 20, build.y + build.height - blocking.height);
         const label = this.labels.txt_expEnemyBlocking;
+        label.visible = true;
         label.pos(38, 0); label.size(blocking.width - 38, blocking.height);
         label.fontSize = this.compactMap ? 22 : 20;
         label.color = blocking.selected ? "#fff2d2" : "#ffe1b1";
@@ -502,36 +534,39 @@ export class ExpeditionScreenController extends InventoryScreenController {
         marker.graphics.clear();
         const avatar = this.namedChild(marker, "expPlayerAvatar") as Laya.GImage;
         const frame = this.namedChild(marker, "expPlayerFrame") as Laya.GImage;
+        marker.size(PLAYER_MARKER_SIZE, PLAYER_MARKER_SIZE);
+        avatar.pos(3, 3); avatar.size(30, 30); frame.size(PLAYER_MARKER_SIZE, PLAYER_MARKER_SIZE);
         avatar.visible = true; frame.visible = true;
     }
     private get mapBandTop(): number {
         return 112 + (this.expeditionNodes.expViewport.height - 720) / 2;
     }
-    private mapPositions(s: ExpeditionState): Map<number, MapPoint> {
+    private mapPositions(s: ExpeditionState, startX = 0): Map<number, MapPoint> {
         const height = this.expeditionNodes.expViewport?.height || 720;
-        const rows = s.map.nodes.map(n => {
-            const icon = this.part(`expNode${n.id}`, "Icon") as Laya.GImage;
-            const size = icon?.height || 104;
+        const allRows = s.map.nodes.map(n => {
             let hash = 2166136261;
             for (const char of `${s.runId}:${n.key}`) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
             hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d);
             hash = Math.imul(hash ^ (hash >>> 15), 0x846ca68b);
             hash = (hash ^ (hash >>> 16)) >>> 0;
-            const above = 58 + (size - 104) * 0.75;
-            const topSpace = Math.max(PLAYER_MARKER_OFFSET, above);
-            const below = Math.max(64, 46 + (size - 104) * 0.25);
+            const above = MAP_CARD_HEIGHT / 2;
+            const below = MAP_CARD_HEIGHT / 2;
             const hud = this.mapAreas.mapPlayerArea;
-            const x = 112 + n.x * 242, underHud = x < hud.width + 70;
+            const width = this.expeditionNodes.expViewport.width;
+            const pitch = Math.min(MAP_CARD_PITCH, (width - MAP_CARD_WIDTH - 32) / (MAP_BATCH_SPAN - 1));
+            const x = 16 + MAP_CARD_WIDTH / 2 + (n.x - startX) * pitch;
+            const underHud = x - MAP_CARD_WIDTH / 2 < hud.x + hud.width;
             return {
-                id: n.id, x: 112 + n.x * 242, lane: n.y, above, below,
-                desired: height / 2 - 4 + n.y * 158 +
-                    (hash % 33) - 16,
-                min: Math.max(this.mapBandTop - 22 + topSpace, underHud ? hud.y + hud.height + topSpace + 8 : 0),
-                max: height - 104, y: 0
+                id: n.id, x, lane: n.y, above, below,
+                desired: height / 2 - 6 + n.y * 132 + (hash % 17) - 8,
+                min: Math.max(this.mapBandTop + above, underHud ? hud.y + hud.height + above + 8 : 0),
+                max: this.mapAreas.mapActionsArea.y - below - 22, y: 0
             };
-        }).sort((a, b) => a.lane - b.lane || a.id - b.id);
+        });
+        const visibleIds = new Set(s.map.nodes.filter(n => n.x >= startX && n.x <= startX + MAP_BATCH_SPAN - 1).map(n => n.id));
+        const rows = allRows.filter(row => visibleIds.has(row.id)).sort((a, b) => a.lane - b.lane || a.id - b.id);
 
-        const before = rows.map((row, i) => rows.slice(0, i).filter(other => Math.abs(row.x - other.x) < 116));
+        const before = rows.map((row, i) => rows.slice(0, i).filter(other => Math.abs(row.x - other.x) < MAP_CARD_WIDTH + 12));
         for (let i = 0; i < rows.length; i++)
             for (const other of before[i]) rows[i].min = Math.max(rows[i].min, other.min + other.below + rows[i].above + 12);
         for (let i = rows.length - 1; i >= 0; i--)
@@ -541,7 +576,82 @@ export class ExpeditionScreenController extends InventoryScreenController {
             const min = Math.max(row.min, ...before[i].map(other => other.y + other.below + row.above + 12));
             row.y = Math.max(min, Math.min(row.max, row.desired));
         }
-        return new Map(rows.map(row => [row.id, { x: row.x, y: row.y }]));
+        return new Map(allRows.map(row => [row.id, { x: row.x, y: visibleIds.has(row.id) ? row.y : row.desired }]));
+    }
+    /** 根据地图横向坐标把真实节点切成固定视口内的批次。 */
+    private mapBatches(s: ExpeditionState): MapBatch[] {
+        const nodes = s.map.nodes.slice().sort((a, b) => a.x - b.x || a.id - b.id);
+        if (!nodes.length) return [];
+        const batches: MapBatch[] = [];
+        let cursor = 0;
+        while (cursor < nodes.length) {
+            const startX = nodes[cursor].x;
+            const endX = startX + MAP_BATCH_SPAN - 1;
+            const nodeIds = nodes.filter(n => n.x >= startX && n.x <= endX).map(n => n.id);
+            batches.push({ index: batches.length, startX, endX, nodeIds });
+            while (cursor < nodes.length && nodes[cursor].x <= endX) cursor++;
+        }
+        return batches;
+    }
+    private mapBatchForNode(s: ExpeditionState, nodeId: number): number {
+        const batches = this.mapBatches(s), node = s.map.nodes.find(n => n.id === nodeId);
+        if (!node || !batches.length) return 0;
+        const found = batches.find(batch => batch.nodeIds.includes(node.id));
+        return found?.index ?? 0;
+    }
+    private nodeHandled(c: ExpeditionConfig, s: ExpeditionState, nodeId: number): boolean {
+        const n = Rules.node(c, nodeId, s);
+        if (n.kind === "start" || n.kind === "transit" || n.kind === "extract") return true;
+        if (isBattleNode(n)) return s.map.cleared.includes(nodeId);
+        if (n.kind === "search") {
+            const source = s.map.sources.find(box => box.node === nodeId);
+            return !!source && source.revealed >= source.entries.length;
+        }
+        if (n.kind === "recovery") {
+            const recovery = Rules.recovery(c, s);
+            return s.map.used.includes(nodeId) || !recovery.hp && !recovery.mp;
+        }
+        return s.map.used.includes(nodeId);
+    }
+    /** 按当前路线的真实跨批连线解锁翻页，不以页面最右列作为路线终点。 */
+    private canViewNextBatch(c: ExpeditionConfig, s: ExpeditionState, batch: MapBatch, batches: MapBatch[]): boolean {
+        if (this.movement || batch.index >= batches.length - 1) return false;
+        const playerBatch = this.mapBatchForNode(s, s.node);
+        if (batch.index < playerBatch) return true;
+        const current = Rules.node(c, s.node, s), ownBatch = batches[playerBatch];
+        const neighbours = s.map.edges.flatMap(([a, b]) => a === s.node ? [b] : b === s.node ? [a] : [])
+            .map(id => Rules.node(c, id, s));
+        return this.nodeHandled(c, s, s.node) && !s.flow?.pending &&
+            !neighbours.some(n => n.x > current.x && ownBatch.nodeIds.includes(n.id)) &&
+            neighbours.some(n => n.x > current.x && this.mapBatchForNode(s, n.id) > batch.index);
+    }
+    private switchMapBatch(direction: -1 | 1): void {
+        const s = this.expedition.inventory, c = this.expedition.archive?.config;
+        if (!s || !c || this.mapBatchTransition) return;
+        const batches = this.mapBatches(s);
+        if (!batches.length) return;
+        const next = Math.max(0, Math.min(batches.length - 1, this.mapBatchIndex + direction));
+        if (next === this.mapBatchIndex) return;
+        if (this.movement || direction > 0 && !this.canViewNextBatch(c, s, batches[this.mapBatchIndex], batches)) return;
+        this.startMapBatchTransition(next);
+    }
+    private startMapBatchTransition(next: number): void {
+        const content = this.expeditionNodes.expMapContent;
+        if (!content) return;
+        this.mapBatchTransition = true;
+        Laya.Tween.clearAll(content);
+        Laya.Tween.to(content, { alpha: 0 }, 220, Laya.Ease.quadIn, Laya.Handler.create(this, () => {
+            this.mapBatchIndex = next;
+            this.selectedNode = null;
+            this.mapBatchTransition = false;
+            this.refresh();
+            this.mapBatchTransition = true;
+            content.alpha = 0;
+            Laya.Tween.to(content, { alpha: 1 }, 260, Laya.Ease.quadOut, Laya.Handler.create(this, () => {
+                this.mapBatchTransition = false;
+                this.refresh();
+            }));
+        }));
     }
     protected backdrop(): void {
         if (this.pageRole !== "map") { super.backdrop(); return; }
@@ -565,75 +675,55 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     private renderMap(): void {
         const c = this.expedition.archive!.config, s = this.expedition.inventory!, current = Rules.node(c, s.node, s);
+        const batches = this.mapBatches(s);
         if (this.presentedMapRunId !== s.runId) {
-            this.presentedMapRunId = s.runId; this.selectedNode = null; this.centerMap = true;
+            this.presentedMapRunId = s.runId;
+            this.mapBatchIndex = this.mapBatchForNode(s, s.node);
+            this.selectedNode = null;
         }
+        if (batches.length) this.mapBatchIndex = Math.max(0, Math.min(batches.length - 1, this.mapBatchIndex));
+        const batch = batches[this.mapBatchIndex] || { index: 0, startX: 0, endX: MAP_BATCH_SPAN, nodeIds: [] };
         this.expeditionNodes.expeditionRoot.visible = true;
         this.renderMapHud();
-        const reach = Rules.reachable(c, s), points = new Map<number, MapPoint>();
+        const reach = Rules.reachable(c, s), positions = this.mapPositions(s, batch.startX), points = new Map<number, MapPoint>();
         const viewport = this.expeditionNodes.expViewport as Laya.GPanel;
         this.expeditionNodes.expViewport.visible = true;
         this.expeditionNodes.expMapContent.visible = true;
-        const positions = this.mapPositions(s);
-        for (const id of Rules.displayNodes(s, viewport.width)) {
-            const n = Rules.node(c, id, s), { x: px, y: py } = positions.get(id)!;
-            points.set(id, { x: px, y: py });
-            const cleared = isBattleNode(n) && s.map.cleared.includes(id), source = s.map.sources.find(box => box.node === id);
-            const explored = !!source && source.revealed === source.entries.length;
-            const key = `expNode${id}`;
-            this.button(key, "", px - 58, py - 52, 116, 116, reach.has(id), id === s.node || id === this.selectedNode);
-            const b = this.buttons[key], l = this.part(key, "Text") as Laya.GTextField;
-            const base = this.part(key, "Skin") as Laya.GImage;
-            if (base) {
-                base.src = MAP_ART + "map-transit-stone-muted.png";
-                base.visible = n.kind === "transit";
-                base.grayed = explored; base.alpha = 1; base.color = TRANSIT_STONE_COLOR;
-            }
-            if (l) l.visible = false;
-            const image = this.part(key, "Icon") as Laya.GImage;
-            const art = n.kind === "search" ? n.icon! :
-                ({
-                    normal: "enemy-normal", elite: "enemy-elite", boss: "enemy-boss", borrow: "borrow", insight: "insight",
-                    extract: "extract", recovery: "recovery", start: "start", transit: "transit"
-                })[n.kind];
-            if (image) {
-                image.src = `ui/image/expeditionNodes/node-${art}.png`;
-                image.visible = n.kind !== "transit";
-                this.styleNodeIcon(image, cleared, explored);
-            }
-            b?.graphics.clear();
-            if (image?.visible) {
-                for (let layer = 0; layer < 4; layer++) {
-                    const width = Math.min(96, image.width * 0.64) - layer * 8, height = 12 - layer * 2;
-                    b.graphics.drawEllipse(58 - width / 2, 99 - height / 2, width, height, "rgba(16,22,19,0.045)", null, 0);
-                }
-            }
-            const done = this.expeditionNodes[`img_expDone${n.id}`];
-            if (done) {
-                done.visible = explored || s.map.used.includes(id);
-                if (image) done.pos(image.x + image.width - 22, image.y + 4);
-            }
+        this.expeditionNodes.expLines.size(viewport.width, viewport.height);
+        for (const id of batch.nodeIds) {
+            const n = Rules.node(c, id, s), point = positions.get(id);
+            if (!point) continue;
+            points.set(id, point);
+            this.renderMapCard(n, s, reach, point);
         }
-        const width = Rules.browseWidth(s, viewport.width);
-        this.expeditionNodes.expMapContent.size(width, viewport.height);
-        viewport.layout.refresh(true);
-        if (this.centerMap) {
-            this.scroller.posX = Math.max(0, points.get(s.node)!.x - viewport.width * 0.42);
-            this.centerMap = false;
-        }
-
+        this.expeditionNodes.expMapContent.size(viewport.width, viewport.height);
+        this.scroller.posX = 0;
         this.backdrop();
-        this.renderMapConnections(points, s.map.edges, reach);
-        const marker = this.expeditionNodes.expPlayer, p = points.get(s.node)!;
+        this.renderMapConnections(points, s.map.edges, reach, batch, positions);
+        const marker = this.expeditionNodes.expPlayer;
         this.renderPlayerMarker();
+        const currentPoint = points.get(s.node);
+        if (currentPoint) {
+            marker.alpha = 1;
+            marker.pos(currentPoint.x - PLAYER_MARKER_SIZE / 2, currentPoint.y - PLAYER_MARKER_OFFSET);
+        } else {
+            const currentNode = s.map.nodes.find(n => n.id === s.node);
+            const boundaryX = currentNode && currentNode.x < batch.startX ? 18 : viewport.width - PLAYER_MARKER_SIZE - 18;
+            marker.alpha = 0.72;
+            marker.pos(boundaryX, Math.max(this.mapBandTop, Math.min(viewport.height - PLAYER_MARKER_SIZE, viewport.height / 2 - PLAYER_MARKER_SIZE / 2)));
+        }
         if (this.pendingPath) {
             const path = this.pendingPath; this.pendingPath = null;
-            this.beginMovement(path, points);
+            const routePoints = new Map(points);
+            for (const id of path) if (!routePoints.has(id)) {
+                const previous = positions.get(id), target = points.get(path[path.length - 1]);
+                if (previous && target) routePoints.set(id, { x: previous.x < 0 ? 0 : viewport.width, y: target.y });
+            }
+            if (path.every(id => routePoints.has(id))) this.beginMovement(path, routePoints);
         }
         if (this.movement) this.positionMovement(performance.now());
-        else marker.pos(p.x - PLAYER_MARKER_SIZE / 2, p.y - PLAYER_MARKER_OFFSET);
-        this.scroller.touchEffect = this.movement ? Laya.ScrollTouchEffect.Off : Laya.ScrollTouchEffect.On;
-        this.scroller.mouseWheelDisabled = !!this.movement;
+        this.scroller.touchEffect = Laya.ScrollTouchEffect.Off;
+        this.scroller.mouseWheelDisabled = true;
         const recovered = Rules.recovery(c, s);
         this.mapLabel("expNotice", this.notice || (this.movement ? "移动中" :
             s.map.warning === 300000 ? "剩余时间不足五分钟" : s.map.warning === 600000 ? "剩余时间不足十分钟" : ""));
@@ -641,7 +731,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.mapAction("expStorage", "行囊", !this.movement);
         this.mapAction("expBuild", "构筑", !this.movement);
         this.buttons.expEnemyBlocking.mouseEnabled = !this.movement;
-        if (!this.movement && this.selectedNode !== null && current.kind !== "transit") {
+        this.renderMapBatchControls(c, s, batch, batches);
+        if (!this.movement && this.selectedNode === s.node && current.kind !== "transit" && points.has(s.node)) {
             const n = current, used = s.map.used.includes(n.id);
             const source = s.map.sources.find(box => box.node === n.id);
             const enemy = isBattleNode(n) && !s.map.cleared.includes(n.id);
@@ -656,6 +747,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             const title = enemy ? ({ normal: "普通敌人", elite: "精英敌人", boss: "首领" })[n.kind] :
                 source && isBattleNode(n) ? "战后掉落" : n.kind === "recovery" ? "恢复点" : n.kind === "extract" ? "撤离点" : n.name;
             const context = this.expeditionNodes.expContextBackground;
+            this.mapAreas.nodeActionArea.visible = true;
             context.visible = true;
             const contextIcon = this.expeditionNodes.expContextIcon as Laya.GImage;
             contextIcon.src = (this.part(`expNode${n.id}`, "Icon") as Laya.GImage).src
@@ -677,6 +769,61 @@ export class ExpeditionScreenController extends InventoryScreenController {
         }
         this.mapAction("expAbandon", "放弃本局");
     }
+    private renderMapCard(n: ExpeditionState["map"]["nodes"][number], s: ExpeditionState,
+        reach: Set<number>, point: MapPoint): void {
+        const key = `expNode${n.id}`, root = this.expeditionNodes[key], image = this.part(key, "Icon") as Laya.GImage;
+        const label = this.part(key, "Text") as Laya.GTextField, skin = this.part(key, "Skin") as Laya.GImage;
+        const cleared = isBattleNode(n) && s.map.cleared.includes(n.id);
+        const source = s.map.sources.find(box => box.node === n.id);
+        const explored = !!source && source.revealed === source.entries.length;
+        const selected = n.id === s.node || n.id === this.selectedNode;
+        const disabled = !reach.has(n.id) && n.id !== s.node;
+        const border = selected ? "#ffe19a" : n.kind === "boss" ? "#d99aee" : n.kind === "elite" ? "#b98ae3" : "#d2ac67";
+        const fill = selected ? "#3d3022" : disabled ? "#1b2220" : "#17211e";
+        const viewingPast = this.mapBatchIndex < this.mapBatchForNode(s, s.node);
+        this.button(key, n.name, point.x - MAP_CARD_WIDTH / 2, point.y - MAP_CARD_HEIGHT / 2,
+            MAP_CARD_WIDTH, MAP_CARD_HEIGHT, !disabled && !viewingPast && !this.movement, selected);
+        root.graphics.clear();
+        root.graphics.drawRect(0, 0, MAP_CARD_WIDTH, MAP_CARD_HEIGHT, fill, border, selected ? 4 : 2);
+        root.graphics.drawRect(6, 6, MAP_CARD_IMAGE_SIZE + 8, MAP_CARD_HEIGHT - 12, "rgba(8,12,12,0.78)");
+        if (skin) skin.visible = false;
+        if (image) {
+            const art = n.kind === "search" ? n.icon! : ({
+                normal: "enemy-normal", elite: "enemy-elite", boss: "enemy-boss", borrow: "borrow", insight: "insight",
+                extract: "extract", recovery: "recovery", start: "start", transit: "transit"
+            } as Record<string, string>)[n.kind];
+            image.src = `ui/image/expeditionNodes/node-${art}.png`;
+            image.visible = true; image.pos(10, 12); image.size(MAP_CARD_IMAGE_SIZE, MAP_CARD_IMAGE_SIZE);
+            this.styleNodeIcon(image, cleared, explored);
+            image.alpha = disabled ? 0.55 : 1;
+        }
+        if (label) {
+            label.visible = true; label.pos(90, 10);
+            label.size(MAP_CARD_WIDTH - 100, MAP_CARD_HEIGHT - 20);
+            label.fontSize = 18; label.color = selected ? "#ffe6a6" : disabled ? "#9aa59e" : "#f2e9d5";
+            label.align = "center"; label.valign = "middle"; label.wordWrap = true; label.overflow = "shrink";
+            label.text = `${n.name}\n\n${this.mapCardStatus(n, s)}`;
+        }
+        const done = this.expeditionNodes[`img_expDone${n.id}`];
+        if (done) { done.visible = cleared || explored || s.map.used.includes(n.id); done.pos(62, 4); }
+    }
+    private mapCardStatus(n: ExpeditionState["map"]["nodes"][number], s: ExpeditionState): string {
+        const source = s.map.sources.find(box => box.node === n.id);
+        if (n.id === s.node) return "当前位置";
+        if (isBattleNode(n)) return s.map.cleared.includes(n.id) ? "已击败" : "战斗节点";
+        if (source && source.revealed < source.entries.length) return "可搜索";
+        if (s.map.used.includes(n.id) || source && source.revealed === source.entries.length) return "已处理";
+        if (n.kind === "extract") return "撤离点";
+        if (n.kind === "start") return "已通过";
+        return n.kind === "transit" ? "通路" : n.kind === "search" ? "尚未搜索" : "待处理";
+    }
+    private renderMapBatchControls(c: ExpeditionConfig, s: ExpeditionState, batch: MapBatch, batches: MapBatch[]): void {
+        this.mapAction("btn_map_prev", "上一批 · 查看", !this.movement);
+        this.mapAction("btn_map_next", "下一批", !this.movement);
+        this.buttons.btn_map_prev.visible = batch.index > 0;
+        this.buttons.btn_map_next.visible = this.canViewNextBatch(c, s, batch, batches);
+        this.mapLabel("txt_map_batch", `第 ${batch.index + 1} / ${batches.length} 批 · ${batch.nodeIds.length} 个节点`);
+    }
     private beginMovement(path: number[], points: Map<number, MapPoint>): void {
         const route: MapPoint[] = [points.get(path[0])!];
         for (let i = 1; i < path.length; i++) {
@@ -685,15 +832,12 @@ export class ExpeditionScreenController extends InventoryScreenController {
             route.push(...edge.slice(1));
         }
         const lengths = route.map((p, i) => i ? Math.hypot(p.x - route[i - 1].x, p.y - route[i - 1].y) : 0);
-        const total = lengths.reduce((sum, n) => sum + n, 0), last = route[route.length - 1];
-        const cameraFrom = this.scroller.scrollingPosX;
-        const cameraTo = Math.max(0, Math.min(this.scroller.contentWidth - this.scroller.viewWidth,
-            last.x - this.scroller.viewWidth * 0.42));
-        if (total < 1 && Math.abs(cameraTo - cameraFrom) < 1) return;
+        const total = lengths.reduce((sum, n) => sum + n, 0);
+        if (total < 1) return;
         this.scroller.cancelDragging();
         this.movement = {
             points: route, lengths, total, startedAt: performance.now(),
-            duration: Math.min(1000, Math.max(360, total / 1.4)), cameraFrom, cameraTo
+            duration: Math.min(1000, Math.max(360, total / 1.4))
         };
         Laya.timer.frameLoop(1, this, this.movementTick);
     }
@@ -711,7 +855,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
             distance -= length; p = m.points[i];
         }
         this.expeditionNodes.expPlayer.pos(p.x - PLAYER_MARKER_SIZE / 2, p.y - PLAYER_MARKER_OFFSET);
-        this.scroller.posX = m.cameraFrom + (m.cameraTo - m.cameraFrom) * ease;
         return t === 1;
     }
     private movementTick(): void {
@@ -723,20 +866,17 @@ export class ExpeditionScreenController extends InventoryScreenController {
             this.movement = null; Laya.timer.clear(this, this.movementTick); this.refresh();
         }
     }
-    private renderMapConnections(points: Map<number, MapPoint>, edges: number[][], reach: Set<number>): void {
+    private renderMapConnections(points: Map<number, MapPoint>, edges: number[][], reach: Set<number>,
+        batch: MapBatch, allPositions: Map<number, MapPoint>): void {
         this.mapRoutes.clear();
         const lines = this.expeditionNodes.expLines;
         if (!lines) return;
         lines.visible = true; lines.graphics.clear();
-        const rectangles: number[][] = [];
-        for (const [id, p] of points) {
-            const image = this.part(`expNode${id}`, "Icon") as Laya.GImage;
-            const skin = this.part(`expNode${id}`, "Skin") as Laya.GImage;
-            const transit = !!skin?.visible;
-            const halfWidth = transit ? 44 : Math.max(54, (image?.width || 104) / 2 - 4), above = transit ? 8 : Math.max(54, 30 - (image?.y || 0));
-            rectangles.push([p.x - halfWidth - 2, p.y - above - 2, p.x + halfWidth + 2, p.y + (transit ? 44 : 56)]);
-        }
-        const interval = (p: { x: number; y: number }, q: { x: number; y: number }, box: number[]) => {
+        const rectangles = [...points.values()].map(p => [
+            p.x - MAP_CARD_WIDTH / 2 - 2, p.y - MAP_CARD_HEIGHT / 2 - 2,
+            p.x + MAP_CARD_WIDTH / 2 + 2, p.y + MAP_CARD_HEIGHT / 2 + 2
+        ]);
+        const interval = (p: MapPoint, q: MapPoint, box: number[]) => {
             let low = 0, high = 1;
             for (const [start, delta, min, max] of [[p.x, q.x - p.x, box[0], box[2]], [p.y, q.y - p.y, box[1], box[3]]]) {
                 if (delta === 0) { if (start <= min || start >= max) return null; }
@@ -747,14 +887,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             }
             return low < high ? [low, high] : null;
         };
-        for (const [a, b] of edges) {
-            const p = points.get(a), q = points.get(b);
-            if (!p || !q) continue;
-            this.mapRoutes.set(`${a}:${b}`, [p, q]);
-            this.mapRoutes.set(`${b}:${a}`, [q, p]);
-            const current = this.expedition.inventory!.node;
-            const active = !this.movement && !this.pendingPath && ((a === current && reach.has(b)) || (b === current && reach.has(a)));
-
+        const trimAndDraw = (p: MapPoint, q: MapPoint, active: boolean) => {
             const hidden = rectangles.map(box => interval(p, q, box)).filter((v): v is number[] => !!v)
                 .sort((a, b) => a[0] - b[0]);
             const at = (t: number) => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t });
@@ -764,6 +897,28 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 cursor = Math.max(cursor, high);
             }
             if (cursor < 1) this.dashedRoute(lines.graphics, [at(cursor), q], active);
+        };
+        const current = this.expedition.inventory!.node;
+        for (const [a, b] of edges) {
+            const visibleA = points.get(a), visibleB = points.get(b);
+            if (!visibleA && !visibleB) continue;
+            const nodeA = allPositions.get(a), nodeB = allPositions.get(b);
+            if (!nodeA || !nodeB) continue;
+            const active = !this.movement && !this.pendingPath && ((a === current && reach.has(b)) || (b === current && reach.has(a)));
+            if (visibleA && visibleB) {
+                this.mapRoutes.set(`${a}:${b}`, [visibleA, visibleB]);
+                this.mapRoutes.set(`${b}:${a}`, [visibleB, visibleA]);
+                trimAndDraw(visibleA, visibleB, active);
+                continue;
+            }
+            const visibleId = visibleA ? a : b, visible = visibleA || visibleB!;
+            const hiddenId = visibleA ? b : a;
+            const hiddenNode = this.expedition.inventory!.map.nodes.find(n => n.id === hiddenId)!;
+            const boundaryX = hiddenNode.x < batch.startX ? 0 : lines.width;
+            trimAndDraw(visible, { x: boundaryX, y: visible.y }, active);
+            const anchorY = Math.max(18, Math.min(lines.height - 18, visible.y));
+            lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 5, "#d2ac67");
+            if (visibleId === current) lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 10, "#ffe19a", null, 2);
         }
     }
     private dashedRoute(graphics: Laya.Graphics, route: MapPoint[], active: boolean): void {
