@@ -1,0 +1,16 @@
+{
+  "uuid": "6c9746e0-8a6c-43cb-9924-62ab6b3fd1dc",
+  "importer": {
+    "textureType": 2,
+    "sRGB": true,
+    "premultiplyAlpha": true,
+    "generateMipmap": false,
+    "sizeGrid": [
+      13,
+      13,
+      13,
+      13,
+      0
+    ]
+  }
+}

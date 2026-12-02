@@ -72,18 +72,6 @@
           "mouseThrough": false,
           "_$child": [
             {
-              "_$id": "item_detail_fill",
-              "_$type": "GImage",
-              "name": "img_detail_fill",
-              "x": 5,
-              "y": 5,
-              "width": 350,
-              "height": 410,
-              "src": "ui/atlas/module/warehouse/graphite/detail-fill.png",
-              "autoSize": false,
-              "mouseEnabled": false
-            },
-            {
               "_$id": "item_detail_frame",
               "_$type": "GImage",
               "name": "img_detail_frame",
@@ -103,7 +91,7 @@
               "height": 30,
               "font": "KaiTi",
               "fontSize": 22,
-              "color": "#e7e1d4",
+              "color": "#e4dccd",
               "valign": "middle",
               "overflow": "shrink",
               "mouseEnabled": false
@@ -118,7 +106,7 @@
               "height": 284,
               "font": "Microsoft YaHei",
               "fontSize": 15,
-              "color": "#bbc3bd",
+              "color": "#e4dccd",
               "wordWrap": true,
               "overflow": "shrink",
               "leading": 5,
@@ -179,7 +167,7 @@
                   "width": 276,
                   "height": 32,
                   "fontSize": 18,
-                  "color": "#e8e6df",
+                  "color": "#e4dccd",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false,

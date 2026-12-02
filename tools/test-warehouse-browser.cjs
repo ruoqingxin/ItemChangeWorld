@@ -62,9 +62,9 @@ async function presentation(page){
         };
         const errors=[];
         if(find(p.root,"sourceFiltersArea"))errors.push("顶部筛选仍存在");
-        for(const name of ["invLeftPanel","img_battle_well","invBagPanel"]){
+        for(const [name,skin] of [["invLeftPanel","panel-main"],["img_battle_well","panel-strip"],["invBagPanel","panel"]]){
             const n=find(p.root,name);
-            if(!n?.src.endsWith("warehouse/graphite/panel.png"))errors.push(name+"未用银灰底图");
+            if(!n?.src.endsWith(`warehouse/graphite/${skin}.png`))errors.push(name+"未用定版暖炭灰底图");
         }
         if(find(p.root,"img_backpack_well"))errors.push("背包装备仍使用独立底板");
         for(const name of ["btn_take_all","btn_store_all"])
@@ -283,7 +283,8 @@ async function details(page,source,name){
 }
 (async()=>{
     await fs.mkdir(out,{recursive:true});
-    const browser=await chromium.launch({headless:true,channel:"chromium"});
+    const browser=await chromium.launch({headless:true,executablePath:process.env.SKILL_BATTLE_BROWSER,
+        channel:process.env.SKILL_BATTLE_BROWSER?undefined:"chromium"});
     try{
         for(const [name,width,height,touch]of [["desktop",1280,720,false],["mobile",844,390,true],["tablet",1024,768,true],["wide",1560,720,false]]){
             const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});

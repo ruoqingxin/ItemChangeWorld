@@ -15,7 +15,7 @@ import type { MarketGoods } from "../types/MarketTypes";
 import type { BuildToken } from "../../build/types/BuildTypes";
 import type { InventoryItem, InventoryLocation } from "../../inventory/types/InventoryTypes";
 import type { ExpeditionCommand } from "../../expedition/types/ExpeditionRunTypes";
-import { UIAssets, UIColors } from "../../common/ui/UIStyleTokens";
+import { UIAssets, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
 
 const CATEGORIES = [
     { code: "weapon", name: "武器" },
@@ -107,7 +107,7 @@ export class MarketView extends UIBaseView {
         this.tabs.forEach((tab, index) => {
             const selected = index === this.category;
             tab.skin.src = `${UIAssets.warehouseRoot}page-${selected ? "selected" : "normal"}.png`;
-            tab.text.color = selected ? UIColors.gold : UIColors.muted;
+            tab.text.color = selected ? UIInventoryStyle.selectedText : UIInventoryStyle.mutedText;
             tab.text.bold = selected;
         });
         const save=GameplayManager.getMapTrial().archive;

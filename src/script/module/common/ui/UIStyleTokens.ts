@@ -16,6 +16,16 @@ export const UIColors = {
     border: "#7a8876",
 } as const;
 
+/** 固定操作 UI 定版色；本轮用于背包、仓库、坊市共用区及物品详情。 */
+export const UIInventoryStyle = {
+    text: "#e4dccd",
+    selectedText: "#e4dccd",
+    mutedText: "#e4dccd",
+    panel: "#383431",
+    panelInset: "#332f2c",
+    border: "#95806b",
+} as const;
+
 export const UIGrid = {
     cell: 56,
     gap: 2,

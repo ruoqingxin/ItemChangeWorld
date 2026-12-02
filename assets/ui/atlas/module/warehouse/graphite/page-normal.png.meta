@@ -7,9 +7,9 @@
     "generateMipmap": false,
     "sizeGrid": [
       10,
-      12,
       10,
-      12,
+      10,
+      10,
       0
     ]
   }

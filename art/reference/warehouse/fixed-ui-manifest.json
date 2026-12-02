@@ -1,0 +1,486 @@
+{
+  "style": "暖炭灰底、哑铜细边、低对比微纹理、柔和米白字",
+  "source": "art/reference/warehouse/fixed-ui-approved-source.png",
+  "assets": [
+    {
+      "name": "panel-main",
+      "sourceBounds": [
+        160,
+        30,
+        837,
+        347
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "sizeGrid": [
+        13,
+        13,
+        13,
+        13,
+        0
+      ]
+    },
+    {
+      "name": "panel",
+      "sourceBounds": [
+        914,
+        32,
+        1577,
+        347
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "sizeGrid": [
+        7,
+        7,
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "detail-frame",
+      "sourceBounds": [
+        1659,
+        26,
+        1962,
+        351
+      ],
+      "size": [
+        360,
+        420
+      ],
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "panel-strip",
+      "sourceBounds": [
+        2043,
+        136,
+        2627,
+        248
+      ],
+      "size": [
+        256,
+        64
+      ],
+      "sizeGrid": [
+        7,
+        7,
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "cell",
+      "sourceBounds": [
+        302,
+        379,
+        534,
+        609
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "hint-weapon",
+      "sourceBounds": [
+        297,
+        626,
+        545,
+        865
+      ],
+      "size": [
+        96,
+        136
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "hint-armor",
+      "sourceBounds": [
+        791,
+        628,
+        1044,
+        866
+      ],
+      "size": [
+        116,
+        116
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "hint-accessory",
+      "sourceBounds": [
+        1263,
+        628,
+        1454,
+        867
+      ],
+      "size": [
+        104,
+        104
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "hint-container",
+      "sourceBounds": [
+        1720,
+        632,
+        1958,
+        866
+      ],
+      "size": [
+        108,
+        108
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "avatar-frame",
+      "sourceBounds": [
+        2196,
+        621,
+        2483,
+        873
+      ],
+      "size": [
+        144,
+        144
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "button-normal",
+      "sourceBounds": [
+        328,
+        896,
+        962,
+        986
+      ],
+      "size": [
+        160,
+        48
+      ],
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "button-pressed",
+      "sourceBounds": [
+        1061,
+        896,
+        1694,
+        986
+      ],
+      "size": [
+        160,
+        48
+      ],
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "button-disabled",
+      "sourceBounds": [
+        1794,
+        896,
+        2428,
+        986
+      ],
+      "size": [
+        160,
+        48
+      ],
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "square-normal",
+      "sourceBounds": [
+        568,
+        1100,
+        718,
+        1221
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "square-pressed",
+      "sourceBounds": [
+        1301,
+        1100,
+        1452,
+        1221
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "square-disabled",
+      "sourceBounds": [
+        2035,
+        1100,
+        2186,
+        1221
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "page-normal",
+      "sourceBounds": [
+        226,
+        1253,
+        570,
+        1370
+      ],
+      "size": [
+        60,
+        40
+      ],
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "page-selected",
+      "sourceBounds": [
+        721,
+        1253,
+        1066,
+        1370
+      ],
+      "size": [
+        60,
+        40
+      ],
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "page-locked",
+      "sourceBounds": [
+        1229,
+        1253,
+        1573,
+        1370
+      ],
+      "size": [
+        60,
+        40
+      ],
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "scroll-track",
+      "sourceBounds": [
+        1793,
+        1224,
+        1847,
+        1390
+      ],
+      "size": [
+        8,
+        166
+      ],
+      "sizeGrid": [
+        2,
+        2,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "scroll-normal",
+      "sourceBounds": [
+        2092,
+        1234,
+        2157,
+        1380
+      ],
+      "size": [
+        10,
+        64
+      ],
+      "sizeGrid": [
+        3,
+        3,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "name": "scroll-pressed",
+      "sourceBounds": [
+        2431,
+        1234,
+        2493,
+        1380
+      ],
+      "size": [
+        10,
+        64
+      ],
+      "sizeGrid": [
+        3,
+        3,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "name": "arrow-left",
+      "sourceBounds": [
+        180,
+        1404,
+        264,
+        1516
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "arrow-right",
+      "sourceBounds": [
+        443,
+        1404,
+        526,
+        1516
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "close",
+      "sourceBounds": [
+        1180,
+        1405,
+        1296,
+        1517
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "sell",
+      "sourceBounds": [
+        1664,
+        1400,
+        1821,
+        1520
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "sizeGrid": null
+    },
+    {
+      "name": "lock",
+      "sourceBounds": [
+        2206,
+        1398,
+        2313,
+        1521
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "sizeGrid": null
+    }
+  ]
+}

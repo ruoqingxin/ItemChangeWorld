@@ -3,6 +3,7 @@ import { UILayer } from "../../../games/ui/UILayer";
 import type { InventoryTemplate } from "../types/InventoryTypes";
 import type { EquipmentInstance } from "../../skillBattle/types/CombatTypes";
 import { STAT_NAMES, traitDescription } from "../../skillBattle/utils/CombatConfig";
+import { WarehouseSkinUtils } from "../utils/WarehouseSkinUtils";
 
 export interface IItemDetailRequest {
     template: InventoryTemplate;
@@ -28,6 +29,7 @@ export class ItemDetailView extends UIBaseView {
     private request: IItemDetailRequest | null = null;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.panel=this.getElement("box_item_detail");
         this.title=this.getElement("txt_item_name");
         this.detail=this.getElement("txt_item_detail");

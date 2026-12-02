@@ -156,6 +156,105 @@
         },
         {
           "_$ref": "combat_repair_text"
+        },
+        {
+          "_$ref": "warehouse_slots_img_weapon_hint"
+        },
+        {
+          "_$ref": "warehouse_slots_img_armor_hint"
+        },
+        {
+          "_$ref": "warehouse_slots_img_accessory_hint"
+        },
+        {
+          "_$ref": "warehouse_slots_img_container_hint"
+        },
+        {
+          "_$ref": "combat_repair_skin"
+        },
+        {
+          "_$ref": "lgdds99h"
+        },
+        {
+          "_$ref": "1offt5ou"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_156"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_157"
+        },
+        {
+          "_$ref": "warehouse_slots_img_page_lock_1"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_159"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_160"
+        },
+        {
+          "_$ref": "warehouse_slots_img_page_lock_2"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_162"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_163"
+        },
+        {
+          "_$ref": "warehouse_slots_img_page_lock_3"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_165"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_166"
+        },
+        {
+          "_$ref": "warehouse_slots_img_page_lock_4"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_168"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_169"
+        },
+        {
+          "_$ref": "warehouse_slots_img_page_lock_5"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_171"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_172"
+        },
+        {
+          "_$ref": "warehouse_slots_img_page_lock_6"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_174"
+        },
+        {
+          "_$ref": "exp_SkillBattleStartView_175"
+        },
+        {
+          "_$ref": "warehouse_slots_img_page_lock_7"
+        },
+        {
+          "_$ref": "0nd4nw90"
+        },
+        {
+          "_$ref": "warehouse_popup_img_btn_bag_up_skin"
+        },
+        {
+          "_$ref": "warehouse_popup_img_btn_bag_down_skin"
+        },
+        {
+          "_$ref": "warehouse_sell_bg"
+        },
+        {
+          "_$ref": "warehouse_popup_img_btn_lobby_back_skin"
         }
       ],
       "prefabs": null,
@@ -254,7 +353,7 @@
                       "width": 404,
                       "height": 234,
                       "_mouseState": 1,
-                      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                      "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
                       "autoSize": false
                     },
                     {
@@ -278,7 +377,7 @@
                           "text": "装备",
                           "font": "KaiTi",
                           "fontSize": 24,
-                          "color": "#e7e1d4",
+                          "color": "#e4dccd",
                           "valign": "middle",
                           "overflow": "shrink",
                           "letterSpacing": 0
@@ -374,7 +473,7 @@
                           "scaleY": 1.4,
                           "alpha": 0.25,
                           "_mouseState": 1,
-                          "src": "ui/atlas/module/warehouse/jade/hint-weapon.png",
+                          "src": "ui/atlas/module/warehouse/graphite/hint-weapon.png",
                           "autoSize": false
                         },
                         {
@@ -411,7 +510,7 @@
                               "text": "",
                               "font": "KaiTi",
                               "fontSize": 18,
-                              "color": "#e8e6df",
+                              "color": "#e4dccd",
                               "overflow": "shrink",
                               "letterSpacing": 0
                             },
@@ -530,7 +629,7 @@
                           "scaleY": 1.4,
                           "alpha": 0.25,
                           "_mouseState": 1,
-                          "src": "ui/atlas/module/warehouse/jade/hint-armor.png",
+                          "src": "ui/atlas/module/warehouse/graphite/hint-armor.png",
                           "autoSize": false
                         },
                         {
@@ -601,7 +700,7 @@
                           "scaleY": 1.3,
                           "alpha": 0.25,
                           "_mouseState": 1,
-                          "src": "ui/atlas/module/warehouse/jade/hint-accessory.png",
+                          "src": "ui/atlas/module/warehouse/graphite/hint-accessory.png",
                           "autoSize": false
                         },
                         {
@@ -638,7 +737,7 @@
                               "text": "",
                               "font": "KaiTi",
                               "fontSize": 18,
-                              "color": "#e8e6df",
+                              "color": "#e4dccd",
                               "overflow": "shrink",
                               "letterSpacing": 0
                             },
@@ -700,7 +799,7 @@
                               "text": "",
                               "font": "KaiTi",
                               "fontSize": 18,
-                              "color": "#e8e6df",
+                              "color": "#e4dccd",
                               "overflow": "shrink",
                               "letterSpacing": 0
                             },
@@ -760,7 +859,7 @@
                               "_mouseState": 1,
                               "text": "修理",
                               "fontSize": 15,
-                              "color": "#e8e6df",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -786,7 +885,7 @@
                           "width": 404,
                           "height": 76,
                           "_mouseState": 1,
-                          "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                          "src": "ui/atlas/module/warehouse/graphite/panel-strip.png",
                           "autoSize": false
                         },
                         {
@@ -801,7 +900,7 @@
                           "text": "斗法匣",
                           "font": "KaiTi",
                           "fontSize": 24,
-                          "color": "#e7e1d4",
+                          "color": "#e4dccd",
                           "valign": "middle",
                           "overflow": "shrink",
                           "letterSpacing": 0
@@ -881,7 +980,7 @@
                           "text": "普通归真匣",
                           "font": "KaiTi",
                           "fontSize": 24,
-                          "color": "#e7e1d4",
+                          "color": "#e4dccd",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink",
@@ -958,7 +1057,7 @@
                             {
                               "_$id": "lgdds99h",
                               "_$type": "GImage",
-                              "name": "img_btn_take_all_skin",
+                              "name": "img_safe_left_skin",
                               "width": 48,
                               "height": 48,
                               "_mouseState": 1,
@@ -968,7 +1067,7 @@
                             {
                               "_$id": "p5v33v29",
                               "_$type": "GImage",
-                              "name": "img_btn_take_all_arrow",
+                              "name": "img_safe_left_arrow",
                               "x": 24,
                               "y": 24,
                               "width": 28,
@@ -997,7 +1096,7 @@
                             {
                               "_$id": "1offt5ou",
                               "_$type": "GImage",
-                              "name": "img_btn_store_all_skin",
+                              "name": "img_safe_right_skin",
                               "width": 48,
                               "height": 48,
                               "_mouseState": 1,
@@ -1007,7 +1106,7 @@
                             {
                               "_$id": "cmpjsil4",
                               "_$type": "GImage",
-                              "name": "img_btn_store_all_arrow",
+                              "name": "img_safe_right_arrow",
                               "x": 24,
                               "y": 24,
                               "width": 28,
@@ -1139,7 +1238,7 @@
                       "text": "纳虚器",
                       "font": "KaiTi",
                       "fontSize": 24,
-                      "color": "#e7e1d4",
+                      "color": "#e4dccd",
                       "valign": "middle",
                       "letterSpacing": 0
                     },
@@ -1157,7 +1256,7 @@
                       "scaleY": 2,
                       "alpha": 0.25,
                       "_mouseState": 1,
-                      "src": "ui/atlas/module/warehouse/jade/hint-container.png",
+                      "src": "ui/atlas/module/warehouse/graphite/hint-container.png",
                       "autoSize": false
                     }
                   ]
@@ -1179,7 +1278,7 @@
                       "width": 464,
                       "height": 576,
                       "_mouseState": 1,
-                      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                      "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
                       "autoSize": false
                     },
                     {
@@ -1194,7 +1293,7 @@
                       "text": "仓库",
                       "font": "KaiTi",
                       "fontSize": 24,
-                      "color": "#e7e1d4",
+                      "color": "#e4dccd",
                       "valign": "middle",
                       "letterSpacing": 0
                     },
@@ -1282,7 +1381,7 @@
                               "text": "1",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e8edf0",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink",
@@ -1337,7 +1436,7 @@
                               "text": "2",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e8edf0",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink",
@@ -1391,7 +1490,7 @@
                               "text": "3",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e8edf0",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink",
@@ -1445,7 +1544,7 @@
                               "text": "4",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e8edf0",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink",
@@ -1499,7 +1598,7 @@
                               "text": "5",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e8edf0",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink",
@@ -1553,7 +1652,7 @@
                               "text": "6",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e8edf0",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink",
@@ -1607,7 +1706,7 @@
                               "text": "7",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e8edf0",
+                              "color": "#e4dccd",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink",
@@ -1665,7 +1764,7 @@
                           "text": "整理",
                           "font": "KaiTi",
                           "fontSize": 24,
-                          "color": "#e8e6df",
+                          "color": "#e4dccd",
                           "fitContent": 1,
                           "align": "center",
                           "valign": "middle",
@@ -1767,7 +1866,7 @@
                       "scaleY": 1.2,
                       "alpha": 0.25,
                       "_mouseState": 1,
-                      "src": "ui/atlas/module/warehouse/jade/hint-container.png",
+                      "src": "ui/atlas/module/warehouse/graphite/hint-container.png",
                       "autoSize": false
                     },
                     {
@@ -1804,7 +1903,7 @@
                           "text": "",
                           "font": "KaiTi",
                           "fontSize": 18,
-                          "color": "#e8e6df",
+                          "color": "#e4dccd",
                           "overflow": "shrink",
                           "letterSpacing": 0
                         },
@@ -1853,7 +1952,7 @@
                       "width": 140,
                       "height": 35,
                       "_mouseState": 1,
-                      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                      "src": "ui/atlas/module/warehouse/graphite/panel-strip.png",
                       "autoSize": false
                     },
                     {
@@ -1868,7 +1967,7 @@
                       "text": "负重：59/100",
                       "font": "KaiTi",
                       "fontSize": 24,
-                      "color": "#e7e1d4",
+                      "color": "#e4dccd",
                       "align": "center",
                       "valign": "middle",
                       "overflow": "shrink",
@@ -1917,7 +2016,7 @@
                   "width": 72,
                   "height": 72,
                   "_mouseState": 1,
-                  "src": "ui/atlas/module/warehouse/jade/avatar-frame.png",
+                  "src": "ui/atlas/module/warehouse/graphite/avatar-frame.png",
                   "autoSize": false
                 }
               ]
@@ -2008,7 +2107,7 @@
               "text": "",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7d4a9",
+              "color": "#e4dccd",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -2070,7 +2169,7 @@
                   "text": "出售",
                   "font": "KaiTi",
                   "fontSize": 24,
-                  "color": "#e8e6df",
+                  "color": "#e4dccd",
                   "fitContent": 1,
                   "align": "center",
                   "valign": "middle",
@@ -2113,7 +2212,7 @@
                   "text": "关闭",
                   "font": "KaiTi",
                   "fontSize": 24,
-                  "color": "#e8e6df",
+                  "color": "#e4dccd",
                   "fitContent": 1,
                   "align": "center",
                   "valign": "middle",

@@ -1,0 +1,1384 @@
+{
+  "images": [
+    {
+      "name": "invLeftPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "width": 404,
+      "height": 234
+    },
+    {
+      "name": "img_weapon_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_weapon_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_weapon_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_weapon_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_weapon_cell_4",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_weapon_cell_5",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_weapon_hint",
+      "src": "ui/atlas/module/warehouse/jade/hint-weapon.png",
+      "width": 48,
+      "height": 68
+    },
+    {
+      "name": "invWeaponBg",
+      "src": "ui/atlas/module/inventory/quality-2.png",
+      "width": 110,
+      "height": 166
+    },
+    {
+      "name": "invWeaponIcon",
+      "src": "ui/atlas/module/equipment/icon_110.png",
+      "width": 98,
+      "height": 154
+    },
+    {
+      "name": "img_armor_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_armor_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_armor_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_armor_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_armor_cell_4",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_armor_cell_5",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_armor_hint",
+      "src": "ui/atlas/module/warehouse/jade/hint-armor.png",
+      "width": 58,
+      "height": 58
+    },
+    {
+      "name": "img_accessory_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_accessory_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_accessory_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_accessory_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_accessory_hint",
+      "src": "ui/atlas/module/warehouse/jade/hint-accessory.png",
+      "width": 52,
+      "height": 52
+    },
+    {
+      "name": "invArmorBg",
+      "src": "ui/atlas/module/inventory/item-frame.png",
+      "width": 110,
+      "height": 166
+    },
+    {
+      "name": "invArmorIcon",
+      "src": "ui/atlas/module/inventory/gold-sword.png",
+      "width": 98,
+      "height": 154
+    },
+    {
+      "name": "invAccessoryBg",
+      "src": "ui/atlas/module/inventory/item-frame.png",
+      "width": 110,
+      "height": 110
+    },
+    {
+      "name": "invAccessoryIcon",
+      "src": "ui/atlas/module/inventory/gold-sword.png",
+      "width": 98,
+      "height": 110
+    },
+    {
+      "name": "img_repair_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+      "width": 242,
+      "height": 32
+    },
+    {
+      "name": "img_battle_well",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "width": 404,
+      "height": 76
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-2.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-301.png",
+      "width": 36.386138613861384,
+      "height": 42
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-2.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-301.png",
+      "width": 36.386138613861384,
+      "height": 42
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-2.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-302.png",
+      "width": 37.42574257425743,
+      "height": 42
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-2.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-302.png",
+      "width": 37.42574257425743,
+      "height": 42
+    },
+    {
+      "name": "img_safe_well",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "width": 200,
+      "height": 234
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_safe_lock",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "name": "img_btn_take_all_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-normal.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "name": "img_btn_take_all_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-left.png",
+      "width": 28,
+      "height": 28
+    },
+    {
+      "name": "img_btn_store_all_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-normal.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "name": "img_btn_store_all_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-right.png",
+      "width": 28,
+      "height": 28
+    },
+    {
+      "name": "invBagPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "width": 455,
+      "height": 242
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-2.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-307.png",
+      "width": 42,
+      "height": 29.579766536964982
+    },
+    {
+      "name": "img_scroll_track",
+      "src": "ui/atlas/module/warehouse/graphite/scroll-track.png",
+      "width": 8,
+      "height": 166
+    },
+    {
+      "name": "img_scroll_grip",
+      "src": "ui/atlas/module/warehouse/graphite/scroll-normal.png",
+      "width": 10,
+      "height": 166
+    },
+    {
+      "name": "img_bag_empty",
+      "src": "ui/atlas/module/warehouse/jade/hint-container.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "invRightPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "width": 464,
+      "height": 576
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-1.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-309.png",
+      "width": 42,
+      "height": 27.218884120171676
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-2.png",
+      "width": 54,
+      "height": 110
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-310.png",
+      "width": 42,
+      "height": 42.67741935483871
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-3.png",
+      "width": 110,
+      "height": 110
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/item-311.png",
+      "width": 98,
+      "height": 85.58371040723982
+    },
+    {
+      "name": "expLootPage1Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+      "width": 60,
+      "height": 40
+    },
+    {
+      "name": "img_page_lock_1",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 18,
+      "height": 20
+    },
+    {
+      "name": "expLootPage2Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "width": 60,
+      "height": 40
+    },
+    {
+      "name": "img_page_lock_2",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 18,
+      "height": 20
+    },
+    {
+      "name": "expLootPage3Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "width": 60,
+      "height": 40
+    },
+    {
+      "name": "img_page_lock_3",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 18,
+      "height": 20
+    },
+    {
+      "name": "expLootPage4Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "width": 60,
+      "height": 40
+    },
+    {
+      "name": "img_page_lock_4",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 18,
+      "height": 20
+    },
+    {
+      "name": "expLootPage5Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "width": 60,
+      "height": 40
+    },
+    {
+      "name": "img_page_lock_5",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 18,
+      "height": 20
+    },
+    {
+      "name": "expLootPage6Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "width": 60,
+      "height": 40
+    },
+    {
+      "name": "img_page_lock_6",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 18,
+      "height": 20
+    },
+    {
+      "name": "expLootPage7Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "width": 60,
+      "height": 40
+    },
+    {
+      "name": "img_page_lock_7",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png",
+      "width": 18,
+      "height": 20
+    },
+    {
+      "name": "img_sort_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+      "width": 120,
+      "height": 34
+    },
+    {
+      "name": "invRightPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "width": 140,
+      "height": 140
+    },
+    {
+      "name": "img_container_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_container_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_container_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_container_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "img_container_hint",
+      "src": "ui/atlas/module/warehouse/jade/hint-container.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "invContainerBg",
+      "src": "ui/atlas/module/inventory/quality-1.png",
+      "width": 110,
+      "height": 110
+    },
+    {
+      "name": "invContainerIcon",
+      "src": "ui/atlas/module/inventory/item-1201.png",
+      "width": 84.87081339712918,
+      "height": 98
+    },
+    {
+      "name": "invBagLimitPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "width": 140,
+      "height": 35
+    },
+    {
+      "name": "img_inventory_portrait",
+      "src": "ui/atlas/module/lobby/player-portrait.png",
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "img_inventory_avatar_frame",
+      "src": "ui/atlas/module/warehouse/jade/avatar-frame.png",
+      "width": 72,
+      "height": 72
+    },
+    {
+      "name": "img_btn_take_all_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-normal.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "name": "img_btn_take_all_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-left.png",
+      "width": 28,
+      "height": 28
+    },
+    {
+      "name": "img_btn_store_all_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-normal.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "name": "img_btn_store_all_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-right.png",
+      "width": 28,
+      "height": 28
+    },
+    {
+      "name": "background",
+      "src": "ui/atlas/module/inventory/quality-1.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "name": "icon",
+      "src": "ui/atlas/module/inventory/herb-sprig.png",
+      "width": 42,
+      "height": 42
+    },
+    {
+      "name": "img_sell_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+      "width": 144,
+      "height": 34
+    },
+    {
+      "name": "img_sell_icon",
+      "src": "ui/atlas/module/warehouse/graphite/sell.png",
+      "width": 20,
+      "height": 20
+    },
+    {
+      "name": "img_btn_lobby_back_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+      "width": 144,
+      "height": 34
+    },
+    {
+      "name": "img_close_back",
+      "src": "ui/atlas/module/warehouse/graphite/close.png",
+      "width": 20,
+      "height": 20
+    }
+  ],
+  "templates": [
+    {
+      "id": 109,
+      "name": "青钢剑",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_109.png",
+      "quality": 1,
+      "weight": 4,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "steelSword",
+      "weaponDurability": 28,
+      "repairAmount": 0,
+      "recyclePrice": 16
+    },
+    {
+      "id": 110,
+      "name": "精锻青钢剑",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_110.png",
+      "quality": 2,
+      "weight": 4,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "steelSword",
+      "weaponDurability": 32,
+      "repairAmount": 0,
+      "recyclePrice": 32
+    },
+    {
+      "id": 111,
+      "name": "百炼青钢剑",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_111.png",
+      "quality": 3,
+      "weight": 4,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "steelSword",
+      "weaponDurability": 36,
+      "repairAmount": 0,
+      "recyclePrice": 48
+    },
+    {
+      "id": 112,
+      "name": "青罡剑",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_112.png",
+      "quality": 4,
+      "weight": 4,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "steelSword",
+      "weaponDurability": 40,
+      "repairAmount": 0,
+      "recyclePrice": 64
+    },
+    {
+      "id": 113,
+      "name": "碧霄剑",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_113.png",
+      "quality": 5,
+      "weight": 4,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "steelSword",
+      "weaponDurability": 44,
+      "repairAmount": 0,
+      "recyclePrice": 80
+    },
+    {
+      "id": 114,
+      "name": "斩尘剑",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_114.png",
+      "quality": 6,
+      "weight": 4,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "steelSword",
+      "weaponDurability": 48,
+      "repairAmount": 0,
+      "recyclePrice": 96
+    },
+    {
+      "id": 115,
+      "name": "厚背刀",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_115.png",
+      "quality": 1,
+      "weight": 5,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "saber",
+      "weaponDurability": 32,
+      "repairAmount": 0,
+      "recyclePrice": 16
+    },
+    {
+      "id": 116,
+      "name": "精锻厚背刀",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_116.png",
+      "quality": 2,
+      "weight": 5,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "saber",
+      "weaponDurability": 36,
+      "repairAmount": 0,
+      "recyclePrice": 32
+    },
+    {
+      "id": 117,
+      "name": "叠锻厚背刀",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_117.png",
+      "quality": 3,
+      "weight": 5,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "saber",
+      "weaponDurability": 40,
+      "repairAmount": 0,
+      "recyclePrice": 48
+    },
+    {
+      "id": 118,
+      "name": "沉锋刀",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_118.png",
+      "quality": 4,
+      "weight": 5,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "saber",
+      "weaponDurability": 44,
+      "repairAmount": 0,
+      "recyclePrice": 64
+    },
+    {
+      "id": 119,
+      "name": "裂岳刀",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_119.png",
+      "quality": 5,
+      "weight": 5,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "saber",
+      "weaponDurability": 48,
+      "repairAmount": 0,
+      "recyclePrice": 80
+    },
+    {
+      "id": 120,
+      "name": "天阙刀",
+      "kind": "weapon",
+      "width": 2,
+      "height": 3,
+      "rotate": true,
+      "battle": false,
+      "safe": false,
+      "stack": 1,
+      "bagWidth": 0,
+      "bagHeight": 0,
+      "icon": "ui/atlas/module/equipment/icon_120.png",
+      "quality": 6,
+      "weight": 5,
+      "weightLimit": 0,
+      "staminaRestore": 0,
+      "equipmentBase": "saber",
+      "weaponDurability": 52,
+      "repairAmount": 0,
+      "recyclePrice": 96
+    }
+  ],
+  "items": [
+    {
+      "uid": "expedition_1796209129971_2595116769:f1:0",
+      "templateId": 110,
+      "location": {
+        "space": "weapon"
+      },
+      "durability": 32,
+      "equipment": {
+        "code": "steelSword",
+        "name": "精锻青钢剑",
+        "slot": 1,
+        "quality": 2,
+        "main": "a",
+        "mainBand": 4,
+        "mainValue": 8,
+        "sub": "s",
+        "subBand": 2,
+        "subValue": 2,
+        "trait": {
+          "code": "edgeStack",
+          "name": "叠锋",
+          "p": 5,
+          "n": 4
+        },
+        "durability": 32,
+        "maxDurability": 32,
+        "kills": 0
+      }
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f2:0",
+      "templateId": 1201,
+      "location": {
+        "space": "container"
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f3:0",
+      "templateId": 301,
+      "location": {
+        "space": "battle",
+        "x": 0,
+        "y": 0,
+        "rotated": false
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f3:1",
+      "templateId": 301,
+      "location": {
+        "space": "battle",
+        "x": 1,
+        "y": 0,
+        "rotated": false
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f4:0",
+      "templateId": 302,
+      "location": {
+        "space": "battle",
+        "x": 2,
+        "y": 0,
+        "rotated": false
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f4:1",
+      "templateId": 302,
+      "location": {
+        "space": "battle",
+        "x": 3,
+        "y": 0,
+        "rotated": false
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f5:0",
+      "templateId": 307,
+      "location": {
+        "space": "bag",
+        "x": 0,
+        "y": 0,
+        "rotated": false
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f6:0",
+      "templateId": 309,
+      "location": {
+        "space": "warehouse"
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f7:0",
+      "templateId": 310,
+      "location": {
+        "space": "warehouse"
+      },
+      "durability": null
+    },
+    {
+      "uid": "expedition_1796209129971_2595116769:f8:0",
+      "templateId": 311,
+      "location": {
+        "space": "warehouse"
+      },
+      "durability": null
+    }
+  ]
+}

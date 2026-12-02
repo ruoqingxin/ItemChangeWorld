@@ -4,6 +4,13 @@
     "textureType": 2,
     "sRGB": true,
     "premultiplyAlpha": true,
-    "generateMipmap": false
+    "generateMipmap": false,
+    "sizeGrid": [
+      4,
+      4,
+      4,
+      4,
+      0
+    ]
   }
 }

@@ -6,10 +6,10 @@
     "premultiplyAlpha": true,
     "generateMipmap": false,
     "sizeGrid": [
-      20,
-      20,
-      20,
-      20,
+      7,
+      7,
+      7,
+      7,
       0
     ]
   }

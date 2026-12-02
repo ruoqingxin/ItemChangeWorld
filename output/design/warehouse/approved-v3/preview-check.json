@@ -1,0 +1,34 @@
+{
+  "metrics": {
+    "warehouseCells": 56,
+    "bagCells": 21,
+    "warehouseColumns": 8,
+    "bagColumns": 7,
+    "viewport": [
+      1280,
+      720
+    ],
+    "visibleItems": 10
+  },
+  "texture": {
+    "region": {
+      "left": 1080,
+      "top": 575,
+      "width": 100,
+      "height": 15
+    },
+    "beforeStd": [
+      1.4971708550691045,
+      1.4275006343009091,
+      1.4751504787124545
+    ],
+    "afterStd": [
+      0.4182170400052525,
+      0.4497996984598749,
+      0.4419069397333393
+    ]
+  },
+  "errors": [],
+  "source": "用户确认的细修素材图",
+  "scope": "独立预览；只调整面板材质与普通空格边线；未修改正式预制体、代码或玩家存档"
+}

@@ -11,7 +11,7 @@ import type { InventoryAction, InventoryCommand, InventoryConfig, InventoryItem,
 import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { UIManager } from "../../../games/ui/UIManager";
 import { ItemDetailView } from "../view/ItemDetailView";
-import { UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
+import { UIColors, UIGrid, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
 
 type GridName = "safe" | "battle" | "bag" | "source";
 type DropTarget = InventoryLocation & {page?: number};
@@ -53,6 +53,7 @@ export class WarehouseController {
     private readonly equipment = new Map<string,InventoryItemCtrl>();
     private readonly captions = new Map<Laya.GWidget,Laya.GTextField>();
     private readonly skins = new Map<Laya.GWidget,Laya.GImage>();
+    private readonly pageLocks = new Map<Laya.GWidget,Laya.GImage>();
     private readonly equipmentHints = new Map<string,Laya.GWidget>();
     private readonly controlSkins = new Map<Laya.GWidget,{image:Laya.GImage;family:string}>();
     private pressedControl: Laya.GWidget | null = null;
@@ -91,8 +92,10 @@ export class WarehouseController {
                 const page = name.replace("expLootPage", "");
                 const caption = view.getElement<Laya.GTextField>(`expLootPage${page}Text`, false);
                 const skin = view.getElement<Laya.GImage>(`expLootPage${page}Skin`, false);
+                const lock = view.getElement<Laya.GImage>(`img_page_lock_${page}`, false);
                 if (caption) this.captions.set(node, caption);
                 if (skin) this.skins.set(node, skin);
+                if (lock) this.pageLocks.set(node, lock);
             }
         }
         for(const name of ["invWeapon","invArmor","invAccessory","invContainer"]){
@@ -113,8 +116,10 @@ export class WarehouseController {
         for(const name of ["btn_close","btn_sell","btn_sort","btn_repair_all","btn_safe_left","btn_safe_right","btn_take_all","btn_store_all"]){
             const node=this.nodes[name];
             if(!node)continue;
-            const skinName = name === "btn_take_all" || name === "btn_safe_left" ? "img_btn_take_all_skin" :
-                name === "btn_store_all" || name === "btn_safe_right" ? "img_btn_store_all_skin" :
+            const skinName = name === "btn_safe_left" ? "img_safe_left_skin" :
+                name === "btn_safe_right" ? "img_safe_right_skin" :
+                name === "btn_take_all" ? "img_btn_take_all_skin" :
+                name === "btn_store_all" ? "img_btn_store_all_skin" :
                     name === "btn_sell" ? "img_sell_skin" : name === "btn_sort" ? "img_sort_skin" :
                         name === "btn_repair_all" ? "img_repair_skin" : "img_btn_lobby_back_skin";
             this.bindControlSkin(node,view.getElement<Laya.GImage>(skinName, false),
@@ -358,9 +363,11 @@ export class WarehouseController {
             const caption=this.captions.get(button);
             if (caption) {
                 caption.visible=!locked;caption.bold=i===this.inventoryPage+1;
-                caption.color=i===this.inventoryPage+1?UIColors.gold:UIColors.muted;
+                caption.color=i===this.inventoryPage+1?UIInventoryStyle.selectedText:UIInventoryStyle.mutedText;
             }
             button.mouseEnabled=!locked&&!this.held;button.alpha=this.held?0.6:1;
+            const lock=this.pageLocks.get(button);
+            if(lock)lock.visible=locked;
             const skin=this.skins.get(button);
             if (skin) {
                 skin.alpha=1;

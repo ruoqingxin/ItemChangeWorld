@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "warehouseCells": 56,
+    "bagCells": 21,
+    "warehouseColumns": 8,
+    "bagColumns": 7,
+    "viewport": [
+      1280,
+      720
+    ],
+    "visibleItems": 10
+  },
+  "errors": [],
+  "source": "用户确认的细修素材图",
+  "scope": "独立预览；未修改正式预制体、代码或玩家存档"
+}

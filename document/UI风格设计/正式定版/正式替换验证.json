@@ -1,0 +1,1505 @@
+{
+  "metrics": {
+    "warehouseCells": 56,
+    "bagCells": 21,
+    "warehouseColumns": 8,
+    "bagColumns": 7,
+    "viewport": [
+      1280,
+      720
+    ],
+    "visibleItems": 10
+  },
+  "resources": [
+    {
+      "name": "invLeftPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
+      "sizeGrid": [
+        13,
+        13,
+        13,
+        13,
+        0
+      ]
+    },
+    {
+      "name": "img_weapon_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_weapon_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_weapon_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_weapon_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_weapon_cell_4",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_weapon_cell_5",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_weapon_hint",
+      "src": "ui/atlas/module/warehouse/graphite/hint-weapon.png"
+    },
+    {
+      "name": "img_armor_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_armor_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_armor_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_armor_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_armor_cell_4",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_armor_cell_5",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_armor_hint",
+      "src": "ui/atlas/module/warehouse/graphite/hint-armor.png"
+    },
+    {
+      "name": "img_accessory_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_accessory_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_accessory_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_accessory_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_accessory_hint",
+      "src": "ui/atlas/module/warehouse/graphite/hint-accessory.png"
+    },
+    {
+      "name": "img_repair_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-disabled.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "img_battle_well",
+      "src": "ui/atlas/module/warehouse/graphite/panel-strip.png",
+      "sizeGrid": [
+        7,
+        7,
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_safe_well",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "sizeGrid": [
+        7,
+        7,
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_safe_lock",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "img_safe_left_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-disabled.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "img_safe_left_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-left.png"
+    },
+    {
+      "name": "img_safe_right_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-normal.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "img_safe_right_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-right.png"
+    },
+    {
+      "name": "invBagPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "sizeGrid": [
+        7,
+        7,
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_scroll_track",
+      "src": "ui/atlas/module/warehouse/graphite/scroll-track.png",
+      "sizeGrid": [
+        2,
+        2,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "img_scroll_grip",
+      "src": "ui/atlas/module/warehouse/graphite/scroll-normal.png",
+      "sizeGrid": [
+        3,
+        3,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "name": "img_bag_empty",
+      "src": "ui/atlas/module/warehouse/graphite/hint-container.png"
+    },
+    {
+      "name": "invRightPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
+      "sizeGrid": [
+        13,
+        13,
+        13,
+        13,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_cell",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "expLootPage1Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "img_page_lock_1",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "expLootPage2Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "img_page_lock_2",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "expLootPage3Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "img_page_lock_3",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "expLootPage4Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "img_page_lock_4",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "expLootPage5Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "img_page_lock_5",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "expLootPage6Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "img_page_lock_6",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "expLootPage7Skin",
+      "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+      "sizeGrid": [
+        10,
+        10,
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "img_page_lock_7",
+      "src": "ui/atlas/module/warehouse/graphite/lock.png"
+    },
+    {
+      "name": "img_sort_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "invRightPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+      "sizeGrid": [
+        7,
+        7,
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "img_container_cell_0",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_container_cell_1",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_container_cell_2",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_container_cell_3",
+      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+      "sizeGrid": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "img_container_hint",
+      "src": "ui/atlas/module/warehouse/graphite/hint-container.png"
+    },
+    {
+      "name": "invBagLimitPanel",
+      "src": "ui/atlas/module/warehouse/graphite/panel-strip.png",
+      "sizeGrid": [
+        7,
+        7,
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "img_inventory_avatar_frame",
+      "src": "ui/atlas/module/warehouse/graphite/avatar-frame.png"
+    },
+    {
+      "name": "img_btn_take_all_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-normal.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "img_btn_take_all_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-left.png"
+    },
+    {
+      "name": "img_btn_store_all_skin",
+      "src": "ui/atlas/module/warehouse/graphite/square-normal.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "img_btn_store_all_arrow",
+      "src": "ui/atlas/module/warehouse/graphite/arrow-right.png"
+    },
+    {
+      "name": "img_sell_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "img_sell_icon",
+      "src": "ui/atlas/module/warehouse/graphite/sell.png"
+    },
+    {
+      "name": "img_btn_lobby_back_skin",
+      "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+      "sizeGrid": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "img_close_back",
+      "src": "ui/atlas/module/warehouse/graphite/close.png"
+    }
+  ],
+  "errors": [],
+  "scope": "直接加载正式资源和预制体；没有拦截贴图或临时替换；演示物品仅存在独立浏览器内存"
+}
