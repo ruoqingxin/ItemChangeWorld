@@ -306,6 +306,12 @@ export class BattleCardRenderer {
         this.show("img_battleFrame", true);
         this.show("txt_groupTag", true);
         this.show("heroCardArea", true);
+        // 控制器的 refresh 会按 ElementMapper 扫描隐藏所有节点，共用预制体的实例容器
+        // 虽以 Area 结尾仍被收进该扫描；这里随每次 render 显式恢复，否则只剩单实例的主钮可见。
+        for (let i = 0; i < 4; i++) this.show(`orderAvatarArea${i}`, true);
+        for (let i = 0; i < 5; i++) this.show(`potionSlotArea${i}`, true);
+        this.show("mainButtonArea", true);
+        for (let i = 0; i < 6; i++) this.show(`miniButtonArea${i}`, true);
 
         this.bindMeta(model);
         this.bindOrderRail(model);

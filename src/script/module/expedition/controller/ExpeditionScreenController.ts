@@ -47,9 +47,9 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     constructor(view: UIBaseView, readonly expedition: ExpeditionRunManager,
         navigate: (s: SkillBattlePage) => void, screen: "start" | "battle" | "settlement",
-        page: SkillBattlePage = screen) {
+        page: SkillBattlePage = screen, rendererFactory?: import("../../gameplay/utils/CombatRendererFactory").CombatRendererFactory) {
         super(view, expedition, s => navigate(s === "settlement" && expedition.inventory?.phase === "active" ?
-            expedition.flow?.pending?"build":"map" : s), screen, page);
+            expedition.flow?.pending?"build":"map" : s), screen, page, rendererFactory);
         for (let i = 1; i <= 7; i++) {
             const n = this.nodes[`expLootPage${i}`];
             if (!n) continue;
@@ -380,7 +380,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     protected renderBattle(): void {
         super.renderBattle();
-        this.buttons.loot.visible = false;
+        // 新战斗界面没有旧战利品按钮，属于定版去除项。
+        if (this.buttons.loot) this.buttons.loot.visible = false;
     }
     protected renderReset(): void {
         this.requestConfirmation("重建当前探索档？", "仅重建阶段 4 当前档，不删除其他应用数据。",

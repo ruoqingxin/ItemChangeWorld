@@ -50,8 +50,8 @@ export class InventoryScreenController extends BuildScreenController {
     private bagDown: Laya.GWidget;
     constructor(view: UIBaseView, readonly inventorySession: InventoryScreenControllerSession,
         navigate: (screen: SkillBattlePage) => void, screen: "start" | "battle" | "settlement",
-        page: SkillBattlePage = screen) {
-        super(view,inventorySession,navigate,screen,page);
+        page: SkillBattlePage = screen, rendererFactory?: import("../../gameplay/utils/CombatRendererFactory").CombatRendererFactory) {
+        super(view,inventorySession,navigate,screen,page,rendererFactory);
         const root = view.getElement<Laya.GWidget>("inventoryRoot",false);
         if (screen === "battle") return;
         if (!root) return;
@@ -894,6 +894,8 @@ export class InventoryScreenController extends BuildScreenController {
             const t = Rules.template(archive.config,item);
             const index = item.location.y! * archive.config.spaces.battleWidth + item.location.x!;
             const button = this.buttons[`pouch${index}`], frame = this.elements[`pouchQuality${index}`] as Laya.GImage;
+            // 新战斗界面只有定版药匣，旧储物格节点不存在，跳过其定位与图标刷新。
+            if (!button || !frame) continue;
             const [width] = Rules.dimensions(t,item.location);
             for (let offset=1;offset<width;offset++) {
                 this.button(`pouch${index+offset}`,`${t.name}\n占用格`,440+(index+offset)*112,540,102,62,false);

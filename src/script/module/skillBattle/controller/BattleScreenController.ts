@@ -15,6 +15,7 @@ import type { CombatState, StatusType } from "../types/CombatTypes";
 import { BattleCardRenderer } from "../render/BattleCardRenderer";
 import type { IBattleCardEnemy, IBattleCardModel, IBattleCardOption,
     IBattleCardPotion, IBattleCardSkill } from "../render/BattleCardRenderer";
+import type { CombatRenderer, CombatRendererFactory } from "../../gameplay/utils/CombatRendererFactory";
 
 type Screen = "start" | "battle" | "settlement";
 export type BattleScreenControllerSession = ExpeditionRunManager;
@@ -41,7 +42,7 @@ export class BattleScreenController {
     /** 结算中的招式 code，用于区分物理/法术命中色。 */
     private pendingSkillCode = "";
     /** 静态立绘卡片渲染器，战斗屏专用；其他屏隐藏。 */
-    private cards: BattleCardRenderer | null = null;
+    private cards: CombatRenderer | null = null;
     /** 当前瞄准的敌人下标，对应 CombatState.enemies 与 BattleAction.target。 */
     private targetIndex = 0;
     /** 结算中的命中目标，供卡片受击动画定位。 */
@@ -81,9 +82,14 @@ export class BattleScreenController {
     protected namedChild(_node: Laya.Node, name: string): Laya.GWidget {
         return this.elements[name] || this.view.getElement(name, false);
     }
+    /** 渲染器工厂：旧界面沿用旧实现，新战斗界面传入新渲染器工厂。 */
+    private readonly rendererFactory: CombatRendererFactory;
+
     constructor(view: UIBaseView, readonly session: BattleScreenControllerSession,
         protected readonly navigate: (screen: SkillBattlePage) => void, readonly screen: Screen,
-        readonly pageRole: SkillBattlePage = screen) {
+        readonly pageRole: SkillBattlePage = screen, rendererFactory?: CombatRendererFactory) {
+        this.rendererFactory = rendererFactory || ((v, root, buttons, callbacks) =>
+            new BattleCardRenderer(v, root, buttons, callbacks));
         this.view = view;
         this.viewport = view.view;
         this.root = view.getElement<Laya.GWidget>("adapter", false) || view.view;
@@ -121,10 +127,10 @@ export class BattleScreenController {
         };
         this.viewport.on(Laya.Event.RESIZE, this, resizeBackdrop);
         this.root.on(Laya.Event.MOVED, this, resizeBackdrop);
-        this.elements.result?.parent.on(Laya.Event.MOVED, this, resizeBackdrop);
+        this.elements.result?.parent?.on(Laya.Event.MOVED, this, resizeBackdrop);
         this.root.on(Laya.Event.RESIZE, this, () => Laya.timer.callLater(this, this.resizeLayout));
-        // 卡片渲染器复用预制体已绑定按钮作为热区，点击仍走 command 分发。
-        this.cards = new BattleCardRenderer(this.view, this.root, this.buttons, {
+        // 卡片渲染器由界面注入：旧界面复用按钮热区，新界面直接绑定版节点。
+        this.cards = this.rendererFactory(this.view, this.root, this.buttons, {
             onSkill: key => this.run(() => this.command(key)),
             onCast: () => this.run(() => this.command("confirm")),
             onTarget: index => this.run(() => this.castAt(index)),
@@ -435,6 +441,8 @@ export class BattleScreenController {
 
     protected backdrop(): void {
         const result = this.elements.result;
+        // 新战斗界面只用于 battle 屏，不含结算遮罩节点。
+        if (!result) return;
         result.visible = true; result.graphics.clear();
         const origin = result.globalToLocal(this.viewport.localToGlobal(new Laya.Point()));
         result.graphics.drawRect(origin.x, origin.y, this.viewport.width, this.viewport.height, "rgba(12,20,16,0.88)");
@@ -455,10 +463,15 @@ export class BattleScreenController {
         const record = this.session.record, s = record.state, c = s.combat;
         const enabled = !this.busy && s.phase === "player_input";
         const preview = this.previewResult;
-        // 预制体文本节点作为数据镜像保留，视觉统一由卡片渲染器呈现。
-        this.labels.round.text = `第 ${c.round} 回合 · 一次行动`;
-        this.labels.durability.text = this.statusSummary(c.p.statuses);
-        this.labels.event.text = this.notice || (this.busy ? "招式结算中" : "");
+        // 预制体文本节点作为语义镜像保留，视觉统一由卡片渲染器呈现；
+        // 新战斗界面若不含这些兼容节点，跳过即可，不能因此阻塞出招。
+        const mirror = (key: string, value: string) => {
+            const node = this.labels[key];
+            if (node) node.text = value;
+        };
+        mirror("round", `第 ${c.round} 回合 · 一次行动`);
+        mirror("durability", this.statusSummary(c.p.statuses));
+        mirror("event", this.notice || (this.busy ? "招式结算中" : ""));
 
         const intentNames: Record<string, string> = { strike: "普攻", flurry: "连击", heavy: "重击",
             bolt: "灵弹", ignite: "点火", frost: "寒霜", charge: "蓄力", slam: "重砸", storm: "雷暴",

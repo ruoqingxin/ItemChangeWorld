@@ -1,0 +1,25 @@
+{
+  "_$id": "avatar_item",
+  "_$type": "GWidget",
+  "name": "OrderAvatarItem",
+  "x": 0,
+  "y": 0,
+  "width": 1280,
+  "height": 720,
+  "mouseThrough": true,
+  "_$child": [
+    {
+      "_$id": "avatar_face",
+      "_$type": "GImage",
+      "name": "avatar_face",
+      "x": 0,
+      "y": 0,
+      "width": 62,
+      "height": 62,
+      "src": "ui/texture/skillBattle/cards/avatar-player.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    }
+  ],
+  "_$ver": 1
+}

@@ -1,6 +1,6 @@
 import { UIManager } from "../../../games/ui/UIManager";
 import { SkillBattleStartView } from "../view/SkillBattleStartView";
-import { SkillBattleBattleView } from "../../skillBattle/view/SkillBattleBattleView";
+import { SkillBattleCombatView } from "../../skillBattle/view/SkillBattleCombatView";
 import { SkillBattleSettlementView } from "../view/SkillBattleSettlementView";
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import { SkillBattleMapView } from "../../expedition/view/SkillBattleMapView";
@@ -24,7 +24,7 @@ let inventoryReturnView: UIBaseView | null = null;
 export function closeSkillBattleScreens(): void {
     inventoryReturnView = null;
     const ui = UIManager.ins();
-    for (const view of [SkillBattleStartView, SkillBattleBattleView, SkillBattleMapView,
+    for (const view of [SkillBattleStartView, SkillBattleCombatView, SkillBattleMapView,
         SkillBattleSettlementView, SkillBattleInventoryView, SkillBattleBuildView,
         SkillBattleConfirmView, SkillBattleReportView, SkillBattleBuildInfoView,
         LobbyView, LobbySettingsView, LobbySaveView, MarketView]) ui.closeForm<UIBaseView>(view);
@@ -99,7 +99,7 @@ export function openSkillBattleScreen(screen: SkillBattleScreen): void {
     }
     closeSkillBattleScreens();
     if (screen === "start") currentSkillBattleView = ui.openForm(SkillBattleStartView);
-    else if (screen === "battle") currentSkillBattleView = ui.openForm(SkillBattleBattleView);
+    else if (screen === "battle") currentSkillBattleView = ui.openForm(SkillBattleCombatView);
     else if (screen === "map") currentSkillBattleView = ui.openForm(SkillBattleMapView);
     else if (screen === "build") currentSkillBattleView = ui.openForm(SkillBattleBuildView);
     else currentSkillBattleView = ui.openForm(SkillBattleSettlementView);

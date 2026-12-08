@@ -1,0 +1,37 @@
+{
+  "_$id": "potion_item",
+  "_$type": "GWidget",
+  "name": "PotionSlotItem",
+  "x": 0,
+  "y": 0,
+  "width": 1280,
+  "height": 720,
+  "mouseThrough": true,
+  "_$child": [
+    {
+      "_$id": "potion_slot",
+      "_$type": "GImage",
+      "name": "potion_slot",
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 38,
+      "src": "ui/texture/skillBattle/cards/ui/slot-potion.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    },
+    {
+      "_$id": "potion_icon",
+      "_$type": "GImage",
+      "name": "potion_icon",
+      "x": 6,
+      "y": 4,
+      "width": 26,
+      "height": 30,
+      "src": "ui/atlas/module/inventory/item-301.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    }
+  ],
+  "_$ver": 1
+}
