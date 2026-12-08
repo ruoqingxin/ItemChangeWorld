@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>战斗界面效果图 B · 案上符牌</title>
+<style>
+
+:root{
+  --panel:rgba(44,39,36,.66); --panel-2:rgba(27,24,22,.9); --panel-3:rgba(58,52,47,.92);
+  --line:rgba(165,141,116,.8); --line-soft:rgba(165,141,116,.34); --line-strong:#d9b586;
+  --text:#ece4d5; --muted:#a99d8c; --copper:#c99d6c; --ember:#e59b5d;
+  --hp:#a3d0ae; --mp:#96b8d2; --danger:#e3907a; --seal:#b6553f;
+  --kai:"KaiTi","STKaiti","楷体",serif; --ui:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#1b1816;font-family:var(--ui);color:var(--text);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden}
+.grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none}
+.kai{font-family:var(--kai)}
+.ic{display:block}
+
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#51483f 0%,#312b27 36%,#171412 100%)}
+.ink{position:absolute;left:50%;top:40%;width:820px;height:820px;margin:-410px 0 0 -410px;border-radius:50%;border:2px solid rgba(165,141,116,.13);box-shadow:0 0 0 30px rgba(165,141,116,.035),inset 0 0 120px rgba(0,0,0,.3)}
+.ink::before{content:"";position:absolute;inset:44px;border-radius:50%;border:1px dashed rgba(165,141,116,.12)}
+.frame{position:absolute;inset:14px;border:1px solid rgba(165,141,116,.42);border-radius:3px}
+.frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(165,141,116,.2);border-radius:2px}
+.corner{position:absolute;width:30px;height:30px;border:2px solid var(--line-strong)}
+.corner::after{content:"";position:absolute;width:6px;height:6px;background:var(--line-strong)}
+.c1{left:22px;top:22px;border-right:0;border-bottom:0}.c1::after{right:-4px;bottom:-4px}
+.c2{right:22px;top:22px;border-left:0;border-bottom:0}.c2::after{left:-4px;bottom:-4px}
+.c3{left:22px;bottom:22px;border-right:0;border-top:0}.c3::after{right:-4px;top:-4px}
+.c4{right:22px;bottom:22px;border-left:0;border-top:0}.c4::after{left:-4px;top:-4px}
+.grain{opacity:.3;mix-blend-mode:soft-light}
+
+.order{position:absolute;left:84px;top:34px;display:flex;align-items:center;gap:10px}
+.order .lb{font-size:12px;color:var(--muted);letter-spacing:2px;margin-right:4px}
+.on .ava{position:relative;width:42px;height:42px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(165,141,116,.55);background:#2a2623}
+.on .ava img{position:absolute;width:108%;left:-4%;top:-7%}
+.on .ava .fade{position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(27,24,22,.85) 100%)}
+.on.active .ava{width:50px;height:50px;margin:-4px 0;border:2px solid var(--line-strong);box-shadow:0 0 0 4px rgba(217,181,134,.16),0 0 18px rgba(229,155,93,.4)}
+.meta{position:absolute;right:44px;top:36px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px;letter-spacing:1px}
+.meta .r{font-family:var(--kai);font-size:19px;color:var(--copper);letter-spacing:3px}
+.meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line)}
+.meta .t{font-variant-numeric:tabular-nums;color:var(--text);opacity:.85}
+
+/* 牌面 */
+.card{position:absolute;border-radius:6px;background:linear-gradient(180deg,#2c2724,#1d1a18);border:1px solid var(--line-strong);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04)}
+.card::before{content:"";position:absolute;inset:5px;border:1px solid var(--line-soft);border-radius:3px;pointer-events:none}
+.card .hd{position:absolute;left:6px;right:6px;top:6px;height:34px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3a3430,#2a2623);border-bottom:1px solid var(--line-soft)}
+.card .hd .kai{font-size:20px;letter-spacing:6px;color:var(--text);padding-left:6px;text-shadow:0 1px 2px #000}
+.card .art{position:absolute;left:8px;right:8px;top:44px;bottom:56px;display:flex;align-items:flex-end;justify-content:center}
+.card .art img{max-height:100%;max-width:100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
+.card .ft{position:absolute;left:12px;right:12px;bottom:12px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.card .num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .spd{font-size:11px;color:var(--copper)}
+.bar{position:relative;height:7px;border-radius:4px;background:rgba(10,9,8,.8);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#b6dfbf,#86bd95)}
+.bar.mp{height:5px;margin-top:4px}
+.bar.mp i{background:linear-gradient(180deg,#b0cde4,#7fa3c2)}
+
+.hero{left:84px;top:150px;width:236px;height:330px}
+.hero .art{bottom:66px}
+.armor{position:absolute;left:-15px;bottom:66px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#5b514a,#2a2623);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:14px;font-weight:600;z-index:3}
+.armor svg{position:absolute;left:-7px;top:-6px;color:var(--copper);background:#2a2623;border-radius:50%}
+.mark{position:absolute;left:50%;top:-28px;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--line-strong)}
+
+.ecard{width:168px;height:232px}
+.ecard .hd{height:30px;padding-right:20px}
+.ecard .hd .kai{font-size:16px;letter-spacing:4px;padding-left:4px}
+.ecard .art{top:38px;bottom:48px}
+.ecard .art img{max-height:106%}
+/* 牌意说明 */
+.tip{position:absolute;left:368px;top:196px;width:290px;border-radius:6px;background:linear-gradient(180deg,rgba(48,43,39,.96),rgba(27,24,22,.97));border:1px solid var(--line);box-shadow:0 16px 36px rgba(0,0,0,.55);padding:18px 18px 14px}
+.tip::before{content:"";position:absolute;inset:5px;border:1px solid var(--line-soft);border-radius:3px;pointer-events:none}
+.tip .h{display:flex;align-items:center;gap:12px}
+.tip .seal2{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:27px;background:radial-gradient(circle at 50% 35%,#4a423c,#2a2623);box-shadow:0 0 14px rgba(229,155,93,.25)}
+.tip .t{font-size:24px;letter-spacing:4px}
+.tip .c{font-size:12px;color:var(--copper);margin-top:3px}
+.tip .d{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.tip .f{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-soft);display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.tip .f b{color:var(--text);font-weight:600}
+.ecard .ft{left:10px;right:10px;bottom:9px}
+.ecard.dim{filter:brightness(.55) saturate(.7)}
+.ecard.target{border-color:#efd1a6;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 2px rgba(217,181,134,.3),0 0 34px rgba(229,155,93,.3);z-index:2}
+.seal{position:absolute;right:-16px;top:-16px;width:44px;height:44px;background:linear-gradient(160deg,#c2604a,#9e4532);border:1px solid rgba(255,230,210,.55);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,230,210,.18);display:flex;align-items:center;justify-content:center;transform:rotate(7deg);z-index:4}
+.seal .kai{font-size:26px;color:#fbede1;line-height:1;margin-top:-2px}
+.seal .n{position:absolute;left:50%;bottom:-13px;transform:rotate(-7deg) translateX(-50%);height:18px;line-height:16px;padding:0 6px;border-radius:9px;background:#1d1a18;border:1px solid var(--line);color:var(--text);font-size:11px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{position:absolute;left:-14px;bottom:60px;height:22px;line-height:22px;padding:0 8px 0 7px;border-radius:4px;background:#1d1a18;border:1px solid var(--seal);color:#f0b3a2;font-size:11.5px;white-space:nowrap;z-index:4}
+.chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--seal);margin-right:5px;vertical-align:1px}
+.brk{position:absolute;inset:-10px;pointer-events:none}
+.brk i{position:absolute;width:16px;height:16px;border:2px solid var(--line-strong)}
+.brk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.brk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+.brk i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 6px}
+.brk i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.pred{position:absolute;left:50%;top:-52px;transform:translateX(-50%);height:30px;line-height:28px;padding:0 14px;border-radius:15px;background:linear-gradient(180deg,#c8624b,#a74734);border:1px solid #eab99f;color:#fff5ea;font-size:16px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:5}
+.line{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none;z-index:3}
+
+/* 手牌 */
+.hc{position:absolute;width:92px;height:128px;border-radius:7px;background:linear-gradient(180deg,#3a3430,#221f1d);border:1px solid var(--line);box-shadow:0 10px 22px rgba(0,0,0,.55);transform-origin:50% 120%}
+.hc::before{content:"";position:absolute;inset:4px;border:1px solid var(--line-soft);border-radius:4px}
+.hc .ring{position:absolute;left:50%;top:16px;width:54px;height:54px;margin-left:-27px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#463f3a,#221f1d)}
+.hc .glyph{font-size:30px;color:var(--text);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.hc .hn{position:absolute;left:0;right:0;top:78px;text-align:center;font-size:17px;letter-spacing:3px;color:var(--text)}
+.hc .ht{position:absolute;left:0;right:0;top:102px;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:.5px}
+.hc .cost{position:absolute;left:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--copper);color:#1b1816;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #2a2623}
+.hc .tag{position:absolute;right:-8px;top:-6px;height:18px;line-height:16px;padding:0 5px;border-radius:3px;background:#1d1a18;border:1px solid var(--line);color:var(--muted);font-size:10px;white-space:nowrap}
+.hc .tag.r{color:var(--copper)}
+.hc.sel{border-color:#efd1a6;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 4px rgba(217,181,134,.16),0 0 30px rgba(229,155,93,.4);z-index:4}
+.hc.sel .ring{border-color:var(--line-strong);box-shadow:0 0 18px rgba(229,155,93,.35)}
+.hc.sel .glyph{font-size:34px;color:#fff6e8}
+.hc.sel .hn{color:#fff6e8}
+.hint{position:absolute;left:770px;top:712px;transform:translateX(-50%);font-size:11px;color:var(--muted);letter-spacing:1px}
+
+/* 丹药格 */
+.bag{position:absolute;left:84px;top:584px}
+.bag .lb{font-size:12px;color:var(--muted);letter-spacing:1px;margin:0 0 8px 2px}
+.bag .lb em{font-style:normal;color:var(--copper);font-size:11px;margin-left:8px}
+.bag .row{display:flex;gap:8px}
+.tile{position:relative;width:50px;height:50px;border-radius:5px;background:linear-gradient(180deg,#332e2a,#1f1c1a);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.tile img{width:34px;height:36px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.mana{position:absolute;left:84px;top:500px;width:236px}
+.mana .lb{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.mana .lb b{color:#cfe2f1;font-weight:600;font-variant-numeric:tabular-nums}
+.mana .bar{height:8px;border:1px solid rgba(0,0,0,.5);background:rgba(10,9,8,.8)}
+.mana .bar i{background:linear-gradient(180deg,#b0cde4,#7fa3c2)}
+</style></head>
+<body><div class="stage">
+  <div class="bg"></div><div class="ink"></div>
+  <div class="frame"></div>
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+
+  <div class="order"><span class="lb">行动顺序</span><div class="on active"><div class="ava"><img src="../../../../art/reference/battle/battle-player.png" alt=""><span class="fade"></span></div></div><div class="on "><div class="ava"><img src="../../../../art/reference/battle/battle-enemy-mage.png" alt=""><span class="fade"></span></div></div><div class="on "><div class="ava"><img src="../../../../art/reference/battle/battle-enemy-spear.png" alt=""><span class="fade"></span></div></div><div class="on "><div class="ava"><img src="../../../../art/reference/battle/battle-enemy-guard.png" alt=""><span class="fade"></span></div></div></div>
+  <div class="meta"><span class="r">回合三</span><span class="dot"></span><span class="t">19:58</span></div>
+
+  <div class="card hero">
+    <div class="mark"></div>
+    <div class="hd"><span class="kai">散修</span></div>
+    <div class="art"><img src="../../../../art/reference/battle/battle-player.png" alt=""></div>
+    <div class="ft">
+      <div class="row"><span class="num">240/240</span><span class="spd">攻 18 · 心 18</span></div>
+      <div class="bar hp"><i style="width:100%"></i></div>
+      <div class="bar mp"><i style="width:80.55555555555556%"></i></div>
+    </div>
+    <div class="armor"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L19 6 V12 C19 16.5 16 19.5 12 21 C8 19.5 5 16.5 5 12 V6 Z"/></svg>6</div>
+  </div>
+
+  <div class="tip">
+    <div class="h"><div class="seal2 kai">破</div><div><div class="t kai">断甲刺</div><div class="c">灵力 2 · 单攻 · 物理</div></div></div>
+    <div class="d">100% 攻击的物理伤害；命中后目标护甲降低 25%，持续至下回合末。同名效果不叠加。</div>
+    <div class="f"><span>预计伤害 <b>31</b></span><span>冷却 <b>无</b></span></div>
+  </div>
+
+  <div class="mana"><div class="lb"><span>灵力</span><b>29/36</b></div><div class="bar mp"><i style="width:80.55555555555556%"></i></div></div>
+
+  <svg class="line" viewBox="0 0 1280 720">
+    <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#efd1a6"/></marker></defs>
+    <path d="M770 512 C 770 470, 830 440, 934 410" stroke="#efd1a6" stroke-width="2" stroke-dasharray="7 6" fill="none" marker-end="url(#ah)" style="filter:drop-shadow(0 0 4px rgba(229,155,93,.6))"/>
+  </svg>
+
+  
+    <div class="card ecard dim" style="left:690px;top:196px;transform:rotate(-2.4deg)">
+      <div class="eh"><span class="kai">余火术士</span></div>
+      <div class="art"><img src="../../../../art/reference/battle/battle-enemy-mage.png" alt=""></div>
+      <div class="efoot">
+        <div class="row"><span class="num">112/112</span><span class="spd">速 10</span></div>
+        <div class="bar hp"><i style="width:100%"></i></div>
+      </div>
+      <div class="seal"><span class="kai">烬</span><span class="n">16</span></div>
+      
+      
+    </div>
+    <div class="card ecard target" style="left:876px;top:180px;transform:rotate(0deg)">
+      <div class="eh"><span class="kai">山门游兵</span></div>
+      <div class="art"><img src="../../../../art/reference/battle/battle-enemy-spear.png" alt=""></div>
+      <div class="efoot">
+        <div class="row"><span class="num">82/110</span><span class="spd">速 9</span></div>
+        <div class="bar hp"><i style="width:74.5%"></i></div>
+      </div>
+      <div class="seal"><span class="kai">击</span><span class="n">13</span></div>
+      <div class="chip">流血 ×2</div>
+      <div class="brk"><i></i><i></i><i></i><i></i></div><div class="pred">−31</div>
+    </div>
+    <div class="card ecard dim" style="left:1062px;top:198px;transform:rotate(2.4deg)">
+      <div class="eh"><span class="kai">铁甲守卒</span></div>
+      <div class="art"><img src="../../../../art/reference/battle/battle-enemy-guard.png" alt=""></div>
+      <div class="efoot">
+        <div class="row"><span class="num">145/145</span><span class="spd">速 7</span></div>
+        <div class="bar hp"><i style="width:100%"></i></div>
+      </div>
+      <div class="seal"><span class="kai">御</span><span class="n">14</span></div>
+      
+      
+    </div>
+  
+    <div class="hc " style="left:442px;top:566px;transform:rotate(-9deg)">
+      
+      
+      
+      <div class="ring"><span class="glyph kai">攻</span></div>
+      <div class="hn kai">普攻</div>
+      <div class="ht">单攻</div>
+    </div>
+    <div class="hc " style="left:536px;top:560px;transform:rotate(-6deg)">
+      
+      
+      
+      <div class="ring"><span class="glyph kai">守</span></div>
+      <div class="hn kai">防御</div>
+      <div class="ht">防御</div>
+    </div>
+    <div class="hc " style="left:630px;top:554px;transform:rotate(-3deg)">
+      
+      
+      
+      <div class="ring"><span class="glyph kai">裂</span></div>
+      <div class="hn kai">裂帛</div>
+      <div class="ht">单攻 · 流血</div>
+    </div>
+    <div class="hc sel" style="left:724px;top:518px;transform:rotate(0deg)">
+      <span class="cost">2</span>
+      
+      
+      <div class="ring"><span class="glyph kai">破</span></div>
+      <div class="hn kai">断甲刺</div>
+      <div class="ht">单攻 · 破甲</div>
+    </div>
+    <div class="hc " style="left:818px;top:554px;transform:rotate(3deg)">
+      <span class="cost">2</span>
+      
+      
+      <div class="ring"><span class="glyph kai">饮</span></div>
+      <div class="hn kai">饮血刃</div>
+      <div class="ht">单攻 · 吸血</div>
+    </div>
+    <div class="hc " style="left:912px;top:560px;transform:rotate(6deg)">
+      <span class="cost">2</span>
+      <span class="tag">冷 1</span>
+      
+      <div class="ring"><span class="glyph kai">截</span></div>
+      <div class="hn kai">截脉</div>
+      <div class="ht">单攻 · 压制</div>
+    </div>
+    <div class="hc " style="left:1006px;top:566px;transform:rotate(9deg)">
+      <span class="cost">2</span>
+      
+      <span class="tag r">余 2</span>
+      <div class="ring"><span class="glyph kai">偿</span></div>
+      <div class="hn kai">血偿</div>
+      <div class="ht">单攻 · 回复</div>
+    </div>
+
+  <div class="bag">
+    <div class="lb">丹药<em>每回合限用 1 次</em></div>
+    <div class="row"><div class="tile"><img src="../../../../assets/ui/atlas/module/inventory/item-301.png" alt=""></div><div class="tile"><img src="../../../../assets/ui/atlas/module/inventory/item-301.png" alt=""></div><div class="tile"><img src="../../../../assets/ui/atlas/module/inventory/item-301.png" alt=""></div><div class="tile"><img src="../../../../assets/ui/atlas/module/inventory/item-302.png" alt=""></div><div class="tile"><img src="../../../../assets/ui/atlas/module/inventory/item-302.png" alt=""></div></div>
+  </div>
+
+  <svg class="grain" xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.47  0 0 0 0 0.42  0 0 0 0.9 0"/></filter><rect width="1280" height="720" filter="url(#g)" opacity="0.5"/></svg>
+</div></body></html>

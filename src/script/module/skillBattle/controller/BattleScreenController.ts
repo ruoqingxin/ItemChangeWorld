@@ -10,23 +10,23 @@ import { SkillBattleBuildInfoView } from "../../build/view/SkillBattleBuildInfoV
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { BY_SKILL, traitDescription } from "../utils/CombatConfig";
-import { intent, skillCost } from "../utils/CombatEngine";
-import type { StatusType } from "../types/CombatTypes";
-import { BattleSpineActor } from "../render/BattleSpineActor";
-import { BattleUISkin } from "../ui/BattleUISkin";
-import { UIColors } from "../../common/ui/UIStyleTokens";
+import { attributes, bloodCost, intent, skillCost } from "../utils/CombatEngine";
+import type { CombatState, StatusType } from "../types/CombatTypes";
+import { BattleCardRenderer } from "../render/BattleCardRenderer";
+import type { IBattleCardEnemy, IBattleCardModel, IBattleCardOption,
+    IBattleCardPotion, IBattleCardSkill } from "../render/BattleCardRenderer";
 
 type Screen = "start" | "battle" | "settlement";
 export type BattleScreenControllerSession = ExpeditionRunManager;
-const colors = { text: UIColors.text, muted: UIColors.muted, gold: UIColors.gold, jade: UIColors.jade,
-    red: UIColors.danger, blue: UIColors.blue, fill: UIColors.panel, line: UIColors.border };
+/** 战斗与结算统一沿用「末法残景 · 温铜克制」的暖炭灰铜色。 */
+const colors = { text: "#ece4d5", muted: "#a99d8c", gold: "#c99d6c", jade: "#a3d0ae",
+    red: "#e3907a", blue: "#96b8d2", fill: "rgba(44,39,36,0.92)", line: "#95806b" };
 
 
 export class BattleScreenController {
     readonly buttons: { [key: string]: Laya.GWidget } = {};
     readonly labels: { [key: string]: Laya.GTextField } = {};
     protected selected: BattleAction | null = null;
-    protected selection: BattleResult | null = null;
     protected notice = "";
     protected opened = false;
     protected busy = false;
@@ -38,16 +38,26 @@ export class BattleScreenController {
     protected elements: { [key: string]: Laya.GWidget } = {};
     protected modalOpen = false;
     private popup: UIBaseView;
-    private spinePlayer: BattleSpineActor | null = null;
-    private spineEnemy: BattleSpineActor | null = null;
-    private spineLoading = false;
-    private spineLoadFailed = false;
-    private battleSkin: BattleUISkin | null = null;
-    private battleSkinLoading = false;
-    private pendingActionType: BattleAction["type"] | null = null;
-    private battleChromeLayer: Laya.Sprite | null = null;
+    /** 结算中的招式 code，用于区分物理/法术命中色。 */
+    private pendingSkillCode = "";
+    /** 静态立绘卡片渲染器，战斗屏专用；其他屏隐藏。 */
+    private cards: BattleCardRenderer | null = null;
+    /** 当前瞄准的敌人下标，对应 CombatState.enemies 与 BattleAction.target。 */
+    private targetIndex = 0;
+    /** 结算中的命中目标，供卡片受击动画定位。 */
+    private pendingTargetIndex = 0;
     private readonly qKeys = ["skill1","skill2","skill3","skill4","upgrade0","qFall","qEnd"];
     protected readonly view: UIBaseView;
+
+    /**
+     * 当前招式的实时预览。目标或状态变化后不缓存旧结果，避免确认令牌过期。
+     * 药品与招式共用同一入口，选择后即可看到预计伤害与资源变化。
+     */
+    private get previewResult(): BattleResult | null {
+        if (!this.selected || this.busy || !this.session.state) return null;
+        try { return this.session.preview(this.selected); }
+        catch { return null; }
+    }
     /** 通过预制体中已绑定的语义名称访问控件子节点。 */
     protected part(name: string, suffix: string): Laya.GWidget {
         const direct = this.elements[`${name}${suffix}`] || this.view.getElement(`${name}${suffix}`, false);
@@ -85,8 +95,7 @@ export class BattleScreenController {
             if (child.name === "inventoryRoot" || child.name === "expeditionRoot") return false;
             if (child instanceof Laya.GTextField) {
                 this.labels[child.name] = child;
-                child.color = colors.text;
-                child.fontSize = 20;
+                // 定版文本的字号、颜色与字体由预制体指定，代码不再统一覆盖。
                 child.textIns.bgColor = null as any;
                 child.textIns.borderColor = null as any;
             } else if (view.getElement(`txt_${child.name}`, false) instanceof Laya.GTextField ||
@@ -114,6 +123,18 @@ export class BattleScreenController {
         this.root.on(Laya.Event.MOVED, this, resizeBackdrop);
         this.elements.result?.parent.on(Laya.Event.MOVED, this, resizeBackdrop);
         this.root.on(Laya.Event.RESIZE, this, () => Laya.timer.callLater(this, this.resizeLayout));
+        // 卡片渲染器复用预制体已绑定按钮作为热区，点击仍走 command 分发。
+        this.cards = new BattleCardRenderer(this.view, this.root, this.buttons, {
+            onSkill: key => this.run(() => this.command(key)),
+            onCast: () => this.run(() => this.command("confirm")),
+            onTarget: index => this.run(() => this.castAt(index)),
+            onPotion: slot => this.run(() => this.command(`pouch${slot}`)),
+            onReport: () => this.run(() => this.command("battleReport")),
+            onBuild: () => this.run(() => this.command("build")),
+        });
+        BattleCardRenderer.preload().then(() => {
+            if (this.opened && this.screen === "battle") this.refresh();
+        });
         Object.assign(this.root as any, { skillBattleController: this, session, buttons: this.buttons });
     }
     openHubScreen(): void { this.open(); }
@@ -125,9 +146,7 @@ export class BattleScreenController {
     }
     suspend(): void {
         this.opened = false; this.busy = false; this.queue = [];
-        this.spinePlayer?.pause();
-        this.spineEnemy?.pause();
-        if (this.battleChromeLayer) this.battleChromeLayer.visible = false;
+        if (this.cards) this.cards.visible = false;
         this.popup?.close();
         this.popup = null; this.modalOpen = false;
         Laya.timer.clearAll(this);
@@ -136,10 +155,10 @@ export class BattleScreenController {
     }
     startRun(): void { this.navigate("map"); }
     private open(): void {
-        this.opened = true; this.busy = false; this.selected = null; this.selection = null;
+        this.opened = true; this.busy = false;
         this.overlay = null; this.resetConfirm = false; this.notice = "";
-        this.spinePlayer?.resume();
-        this.spineEnemy?.resume();
+        this.targetIndex = 0;
+        this.resetSelection();
         this.refresh();
         Laya.timer.loop(250, this, this.tick);
     }
@@ -150,6 +169,7 @@ export class BattleScreenController {
                 if (!this.busy) this.navigate("settlement");
             } else {
                 const time = this.timeText();
+                if (this.screen === "battle") this.cards?.setTime(time);
                 if (this.labels.upgrades?.visible) this.labels.upgrades.text = time;
                 if (this.labels.currency?.visible) this.labels.currency.text = time;
             }
@@ -182,7 +202,7 @@ export class BattleScreenController {
             if (key === "build" && this.screen !== "start") { this.openReport(true); return; }
             if (this.screen === "start") return;
             if (this.screen !== "battle") return;
-            if (key === "cancel") { this.selected = null; this.selection = null; this.notice = ""; return; }
+            if (key === "cancel") { this.resetSelection(); return; }
             if (key === "confirm") { this.confirm(); return; }
             {
                 if(key==="qIntent1" && this.selected?.type==="skill" && this.selected.code==="pierce") {
@@ -212,37 +232,124 @@ export class BattleScreenController {
                 }
             }
             if (/^pouch[0-4]$/.test(key)) {
-                const item = this.session.state!.pouch[Number(key.slice(5))];
-                if (item) this.select({ type: "potion", itemUid: item.itemUid });
+                const item = this.session.state?.pouch[Number(key.slice(5))];
+                if (!item) return;
+                this.select({ type: "potion", itemUid: item.itemUid });
+                // 丹药不消耗行动，点格即服，定版交互中没有确认按钮。
+                if (this.previewResult?.ok) this.confirm();
+                return;
             }
         });
     }
+    /** 目标阵亡或下标越界时自动改瞄第一个存活敌人，避免主钮对着尸体静默失效。 */
+    private syncTarget(): void {
+        const enemies = this.session.state?.combat.enemies;
+        if (!enemies?.length) return;
+        const current = enemies[this.targetIndex];
+        if (current && current.hp > 0) return;
+        const next = enemies.findIndex(e => e.hp > 0);
+        this.targetIndex = next >= 0 ? next : 0;
+        // 已选招式里的 target 也要跟着换，否则预览仍指向阵亡目标。
+        if (this.selected?.type === "skill") {
+            this.selected = { ...this.selected, target: this.targetIndex };
+        }
+    }
     private select(action: BattleAction): void {
-        this.selected = action;
-        this.selection = this.session.preview(action);
-        this.notice = this.selection.ok === false ? this.selection.reason : "";
+        // 招式始终带上当前瞄准的敌人，保证预览与出招使用同一个目标。
+        this.selected = action.type === "skill" ? { ...action, target: this.targetIndex } : action;
+        const result = this.previewResult;
+        this.notice = result && result.ok === false ? result.reason : "";
+    }
+    /** 点任意存活敌人卡：改瞄该敌人并以当前主钮招式立即出招，无确认按钮。 */
+    private castAt(index: number): void {
+        const enemy = this.session.state?.combat.enemies[index];
+        if (!enemy || enemy.hp <= 0) return;
+        this.targetIndex = index;
+        const action = this.selected;
+        if (action) this.select(action.type === "skill" ? { ...action, target: index } : action);
+        this.confirm();
+    }
+    /** 招式不可用时给出可读原因，判断顺序与 CombatEngine.legal 一致。 */
+    private skillBlockReason(c: CombatState, code: string): string {
+        const p = c.p, skill = BY_SKILL[code];
+        if (!skill) return "招式不存在";
+        const cost = skillCost(c, code);
+        if (p.mp < cost) return `灵力不足 · 需 ${cost}`;
+        const cd = Math.max(0, (p.cds[code] ?? 0) - p.turns);
+        if (cd > 0) return `冷却中 · ${cd} 回合`;
+        if (skill.uses && (p.uses[code] ?? 0) >= skill.uses) return "本场次数已尽";
+        if (["bloodrage", "bloodcast", "convert"].includes(code) && p.hp <= bloodCost(c)) return "气血不足以血偿";
+        if (code === "execute") return "目标未达处决条件";
+        return "当前不可用";
+    }
+    /** 小钮标签只有 52px，不可用原因压缩成两三个字。 */
+    private shortBlockReason(reason: string, cd: number): string {
+        if (reason.startsWith("灵力")) return "灵力";
+        if (reason.startsWith("冷却")) return `冷 ${cd}`;
+        if (reason.includes("次数")) return "用尽";
+        if (reason.includes("血偿")) return "血偿";
+        if (reason.includes("处决")) return "处决";
+        return "不可用";
+    }
+    /** 默认主钮：优先挑第一个当前合法的主动招式，其次普攻。 */
+    private defaultAction(): BattleAction | null {
+        const state = this.session.state, setup = this.session.record?.setup;
+        if (!state || !setup) return null;
+        const skills = state.combat.build.skills;
+        const codeFor = (i: number) => i === 0 ? "basic" : i === 1 ? "guard" : skills[i - 2];
+        for (const i of [2, 3, 4, 5, 6, 0, 1]) {
+            const code = codeFor(i);
+            if (!code || !BY_SKILL[code]) continue;
+            const action: BattleAction = i < 2 ? { type: code as "basic" | "guard" }
+                : { type: "skill", code, target: this.targetIndex };
+            try {
+                if (BattleRules.resolve(setup, state, action).ok) return action;
+            } catch { /* 当前不可用的招式跳过 */ }
+        }
+        return { type: "basic" };
+    }
+    /** 主钮始终保留一个招式，取消与结算后不留空。 */
+    private resetSelection(): void {
+        this.selected = this.defaultAction();
+        this.notice = "";
     }
     private confirm(): void {
-        if (!this.selected || !this.selection?.ok) return;
-        const result = this.session.confirm(this.selected, this.selection.preview.token);
-        if (result.ok === false) {
-            this.notice = result.reason; this.selection = null; this.selected = null; return;
+        this.syncTarget();
+        const action = this.selected, preview = this.previewResult;
+        // 不可用仍允许点主钮，但要立刻给出原因，绝不静默无反馈。
+        if (!action || !preview?.ok) {
+            const reason = preview && preview.ok === false ? preview.reason : "";
+            this.notice = action ? (reason || "当前招式不可用") : "请先选择招式";
+            this.refresh();
+            Laya.timer.once(1800, this, this.clearNotice);
+            return;
         }
-        this.pendingActionType = this.selected.type;
-        this.selected = null; this.selection = null; this.notice = "";
+        const result = this.session.confirm(action, preview.preview.token);
+        if (result.ok === false) {
+            this.notice = result.reason; this.resetSelection(); return;
+        }
+        this.pendingSkillCode = action.type === "skill" ? action.code : "";
+        this.pendingTargetIndex = this.targetIndex;
+        this.resetSelection();
         this.queue = result.events.slice(); this.busy = true;
         this.refresh(); this.playNext();
+    }
+    /** 失败提示只停留一瞬，避免「灵力不足」常驻挡住说明浮层。 */
+    private clearNotice(): void {
+        if (!this.notice) return;
+        this.notice = "";
+        if (this.opened) this.refresh();
     }
     private playNext(): void {
         if (!this.opened) return;
         const event = this.queue.shift();
         if (!event) {
             if (this.session.outcome !== "active") {
-                this.busy = false; this.pendingActionType = null; this.refresh();
+                this.busy = false; this.refresh();
                 this.navigate("settlement");
             } else {
                 this.playTurnTransition(() => {
-                    this.busy = false; this.pendingActionType = null; this.refresh();
+                    this.busy = false; this.refresh();
                 });
             }
             return;
@@ -254,50 +361,29 @@ export class BattleScreenController {
         Laya.timer.once(160, this, this.playNext);
     }
 
+    /** 出招时序沿用 380ms（打敌人）/ 420ms（打我方），动作改由卡片位移表达。 */
     private playDamageEvent(event: Extract<BattleEvent, { type: "damage" }>): void {
         const isEnemyTarget = event.target === "enemy";
-        if (isEnemyTarget) {
-            this.spinePlayer?.playAttack(this.isSkillAction());
-            Laya.timer.once(380, this, () => this.showDamageResult(event, true));
-        } else {
-            this.spineEnemy?.playAttack();
-            Laya.timer.once(420, this, () => this.showDamageResult(event, false));
-        }
+        if (isEnemyTarget) this.cards?.playCast(this.pendingTargetIndex);
+        Laya.timer.once(isEnemyTarget ? 380 : 420, this,
+            () => this.showDamageResult(event, isEnemyTarget));
     }
 
     private showDamageResult(event: Extract<BattleEvent, { type: "damage" }>, enemyTarget: boolean): void {
-        if (enemyTarget) this.spineEnemy?.playHit();
-        else this.spinePlayer?.playHit();
-        const f = (n: number) => this.format(n);
-        const numbers = this.labels.numbers;
-        numbers.visible = true;
-        numbers.text = `-${f(event.hpLoss)}${event.absorbed ? `  盾 -${f(event.absorbed)}` : ""}`;
-        numbers.color = enemyTarget ? colors.gold : colors.red;
-        numbers.fontSize = 24;
-        placeInDesign(numbers, this.root, enemyTarget ? 850 : 140, 300);
-        numbers.alpha = 1;
-        Laya.Tween.clearAll(numbers);
-        Laya.Tween.to(numbers, { y: numbers.y - 40, alpha: 0 }, 280);
-        this.text("event", this.eventText(event), 400, 348, 600, 48, 18, colors.gold);
+        // 命中：后仰 + 骨白/余烬橙薄闪 + 伤害飘字 + 血条残影，不换立绘。
+        const magic = enemyTarget && BY_SKILL[this.pendingSkillCode]?.kind === 2;
+        // 先刷新血条（触发旧血量残影），再播卡片位移，避免重绘把位移复位。
+        this.refresh();
+        this.cards?.playImpact(enemyTarget ? "enemy" : "player", this.pendingTargetIndex,
+            event.hpLoss, event.absorbed, !!magic);
         Laya.timer.once(900, this, this.playNext);
     }
 
+    /** 回合切换只做一次极轻暗角呼吸，定版不显示大字回合提示。 */
     private playTurnTransition(onComplete: () => void): void {
-        const label = this.labels.event;
-        const nextRound = this.session.state?.round ?? this.session.record?.state.round ?? 0;
-        label.visible = true;
-        placeInDesign(label, this.root, 390, 236);
-        label.size(500, 60);
-        label.text = `—— 第 ${nextRound} 回合 ——`;
-        label.fontSize = 28;
-        label.color = colors.gold;
-        label.textIns.color = colors.gold;
-        label.align = "center";
-        label.alpha = 0;
-        Laya.Tween.clearAll(label);
-        Laya.Tween.to(label, { alpha: 1 }, 180);
+        this.cards?.playRoundBreath();
         Laya.timer.once(660, this, () => {
-            Laya.Tween.to(label, { alpha: 0 }, 180);
+            this.refresh();
             Laya.timer.once(200, this, onComplete);
         });
     }
@@ -305,6 +391,7 @@ export class BattleScreenController {
         if (this.resetConfirm) { this.renderReset(); return; }
         if (this.overlay) { this.renderOverlay(); return; }
         for (const key of Object.keys(this.elements)) this.elements[key].visible = key === "screenBackground";
+        if (this.cards) this.cards.visible = this.screen === "battle";
         if (this.screen === "start") this.renderStart();
         else if (this.screen === "battle") this.renderBattle();
         else this.renderSettlement();
@@ -337,39 +424,6 @@ export class BattleScreenController {
         return label;
     }
 
-    private combatButton(key: string, value: string, x: number, y: number, w: number, h: number,
-        enabled = true, selected = false, fontSize = 17): void {
-        this.button(key, value, x, y, w, h, enabled, selected);
-        const button = this.buttons[key];
-        button.graphics.clear();
-        const texture = this.battleSkin?.texture(
-            selected ? "buttonSelected" : enabled ? "buttonNormal" : "buttonDisabled",
-        );
-        if (texture) {
-            button.graphics.draw9Grid(texture, 0, 0, w, h, [8, 8, 8, 8]);
-        } else if (selected) {
-            button.graphics.drawRoundRect(0, 0, w, h, 6, 6, 6, 6,
-                "rgba(37, 72, 55, 0.96)", colors.jade, 2);
-            button.graphics.drawRect(1, 1, w - 2, 2, colors.jade);
-        } else {
-            button.graphics.drawRoundRect(0, 0, w, h, 6, 6, 6, 6,
-                enabled ? "rgba(8, 20, 14, 0.58)" : "rgba(8, 16, 12, 0.38)",
-                "rgba(139, 164, 147, 0.2)", 1);
-            button.graphics.drawLine(4, h - 1, w - 4, h - 1,
-                enabled ? "rgba(139, 181, 155, 0.24)" : "rgba(139, 164, 147, 0.1)", 1);
-        }
-        button.alpha = enabled ? 1 : 0.48;
-        const label = this.buttonLabel(key);
-        label.pos(6, 3);
-        label.size(w - 12, h - 6);
-        label.fontSize = fontSize;
-        label.align = "center";
-        label.valign = "middle";
-        label.color = selected ? "#ecfff4" : enabled ? colors.text : colors.muted;
-        label.textIns.color = label.color;
-        label.textIns.wordWrap = true;
-    }
-
     private statusSummary(statuses: Array<{ type: StatusType }>): string {
         const names: Record<StatusType, string> = { bleed: "流血", burn: "灼烧", chill: "寒意", mark: "雷印" };
         const active = (Object.keys(names) as StatusType[])
@@ -377,82 +431,6 @@ export class BattleScreenController {
             .filter(item => item.count > 0)
             .map(item => `${item.name} ${item.count}`);
         return active.join(" · ");
-    }
-
-    private battleContext(): string {
-        const inventory = this.session.inventory;
-        const battleIndex = Math.max(1, this.session.records.length);
-        if (!inventory) return `秘境试炼 · 第 ${battleIndex} 战`;
-        const current = inventory.map?.nodes?.find(node => node.id === inventory.node);
-        return current ? `${current.name} · 第 ${battleIndex} 战` : `第 ${battleIndex} 战`;
-    }
-
-    private ensureBattleSkin(): void {
-        if (this.battleSkin || this.battleSkinLoading) return;
-        this.battleSkinLoading = true;
-        BattleUISkin.load().then(skin => {
-            this.battleSkin = skin;
-            this.battleSkinLoading = false;
-            if (this.opened) this.refresh();
-        }).catch((error: unknown) => {
-            this.battleSkinLoading = false;
-            console.warn("战斗 UI 皮肤加载失败：", error);
-        });
-    }
-
-    private drawBattleChrome(): void {
-        if (!this.battleChromeLayer) {
-            this.battleChromeLayer = new Laya.Sprite();
-            this.battleChromeLayer.mouseEnabled = false;
-            this.root.addChildAt(this.battleChromeLayer, Math.min(1, this.root.numChildren));
-        }
-        const layer = this.battleChromeLayer;
-        layer.visible = true;
-        layer.pos(0, 0);
-        if (layer.parent) layer.parent.setChildIndex(layer, Math.min(1, layer.parent.numChildren - 1));
-        const g = layer.graphics;
-        g.clear();
-        this.ensureBattleSkin();
-
-        g.drawRect(0, 0, 1280, 34, "rgba(4, 11, 8, 0.68)");
-        g.drawRect(0, 34, 1280, 34, "rgba(4, 11, 8, 0.28)");
-        g.drawLine(0, 68, 1280, 68, "rgba(195, 188, 151, 0.2)", 1);
-        const jade = this.battleSkin?.texture("panelJade");
-        const ember = this.battleSkin?.texture("panelEmber");
-        const intentTexture = this.battleSkin?.texture("intentPanel");
-        const dock = this.battleSkin?.texture("dockPanel");
-        const combat = this.session.record?.state.combat;
-        const playerStatus = combat ? this.statusSummary(combat.p.statuses) : "";
-        const enemyUnit = combat?.enemies[0];
-        const enemyStatus = enemyUnit ? this.statusSummary(enemyUnit.statuses) : "";
-        const playerPanelHeight = playerStatus ? 124 : 98;
-        const enemyPanelHeight = enemyStatus ? 124 : enemyUnit?.shield ? 98 : 70;
-        if (jade) g.draw9Grid(jade, 280, 78, 280, playerPanelHeight, [12, 12, 12, 12]);
-        else g.drawRoundRect(280, 78, 280, playerPanelHeight, 8, 8, 8, 8,
-            "rgba(6, 17, 12, 0.42)", "rgba(145, 172, 151, 0.22)", 1);
-        if (ember) g.draw9Grid(ember, 710, 78, 260, enemyPanelHeight, [12, 12, 12, 12]);
-        else g.drawRoundRect(710, 78, 260, enemyPanelHeight, 8, 8, 8, 8,
-            "rgba(12, 18, 14, 0.4)", "rgba(196, 143, 128, 0.26)", 1);
-        if (intentTexture) g.draw9Grid(intentTexture, 980, 150, 280, 68, [12, 12, 12, 12]);
-        else g.drawRoundRect(980, 150, 280, 68, 8, 8, 8, 8,
-            "rgba(16, 20, 15, 0.54)", "rgba(203, 141, 123, 0.32)", 1);
-        if (dock) g.draw9Grid(dock, 0, 500, 1280, 220, [12, 12, 12, 12]);
-        else {
-            g.drawRect(0, 500, 1280, 66, "rgba(4, 10, 8, 0.58)");
-            g.drawRect(0, 566, 1280, 48, "rgba(4, 10, 8, 0.74)");
-            g.drawRect(0, 614, 1280, 106, "rgba(4, 10, 8, 0.9)");
-        }
-        g.drawLine(18, 500, 1262, 500, "rgba(150, 181, 158, 0.42)", 1);
-        g.drawLine(280, 78, 344, 78, "rgba(161, 215, 186, 0.66)", 1);
-        g.drawLine(280, 78, 280, 128, "rgba(161, 215, 186, 0.44)", 1);
-        g.drawLine(710, 78, 774, 78, "rgba(239, 167, 151, 0.58)", 1);
-        g.drawLine(970, 78, 970, 128, "rgba(239, 167, 151, 0.38)", 1);
-        g.drawLine(36, 500, 1244, 500, "rgba(150, 181, 158, 0.12)", 1);
-        g.drawLine(36, 602, 1244, 602, "rgba(150, 181, 158, 0.12)", 1);
-
-        const intentArea = this.part("intent", "Area") as Laya.GWidget;
-        if (!intentArea) throw new Error("战斗预制体缺少已绑定节点 intentArea");
-        intentArea.visible = true;
     }
 
     protected backdrop(): void {
@@ -471,126 +449,134 @@ export class BattleScreenController {
         if (!this.session.record) { this.navigate("start"); return; }
         this.renderCombat();
     }
+    /** 战斗屏：把战斗状态组装成渲染数据，交给卡片渲染器绘制。 */
     private renderCombat(): void {
-        const record=this.session.record,s=record.state,c=s.combat,e=c.enemies[0];
-        const enabled=!this.busy&&s.phase==="player_input";
-        this.drawBattleChrome();
-        this.text("brand",this.battleContext(),28,14,330,40,18,colors.gold);
-        this.text("round",`第 ${c.round} 回合 · 一次行动`,470,12,340,42,21);
-        this.labels.round.align = "center";
-        this.text("upgrades",this.timeText(),924,20,136,30,15,colors.muted);
-        this.labels.upgrades.align = "right";
+        this.syncTarget();
+        const record = this.session.record, s = record.state, c = s.combat;
+        const enabled = !this.busy && s.phase === "player_input";
+        const preview = this.previewResult;
+        // 预制体文本节点作为数据镜像保留，视觉统一由卡片渲染器呈现。
+        this.labels.round.text = `第 ${c.round} 回合 · 一次行动`;
+        this.labels.durability.text = this.statusSummary(c.p.statuses);
+        this.labels.event.text = this.notice || (this.busy ? "招式结算中" : "");
 
-        const playerStatus = this.statusSummary(c.p.statuses);
-        this.text("playerName","散修",296,92,150,28,21);
-        this.text("playerHp",`${s.player.hp} / ${s.player.maxHp}`,430,95,112,24,16,colors.jade);
-        this.labels.playerHp.align = "right";
-        this.bar("playerHpBar",s.player.hp/s.player.maxHp,296,126,240,colors.jade);
-        this.text("playerBlock",`灵力 ${s.player.mp}/${s.player.maxMp}${c.p.shield ? `    护盾 ${c.p.shield}` : ""}`,
-            296,144,240,22,14,colors.blue);
-        this.text("durability",playerStatus,296,168,240,24,13,colors.muted);
-        this.labels.durability.visible = !!playerStatus;
-        this.labels.qi.visible = false;
+        const intentNames: Record<string, string> = { strike: "普攻", flurry: "连击", heavy: "重击",
+            bolt: "灵弹", ignite: "点火", frost: "寒霜", charge: "蓄力", slam: "重砸", storm: "雷暴",
+            guard: "防御", ward: "结界", mend: "疗伤", purify: "净化", drain: "噬血" };
+        // 遍历 combat.enemies 渲染多敌人卡片，不再写死 enemies[0]。
+        const enemies: IBattleCardEnemy[] = c.enemies.map((e, index) => {
+            const code = intent(e, c.round + (e.speed > c.p.speed ? 1 : 0));
+            return {
+                index, name: e.name, hp: e.hp, maxHp: e.maxHp, shield: e.shield,
+                intentLabel: intentNames[code] || code,
+                intentValue: e.a,
+                intentExtra: e.charged ? "已蓄力" : "",
+                statuses: this.statusList(e.statuses),
+                dead: e.hp <= 0,
+                dimmed: index !== this.targetIndex && c.enemies.length > 1,
+                // 所有存活敌人卡都可点：点哪张就以当前主钮招式打哪张。
+                targetable: e.hp > 0 && enabled,
+                highlight: index === this.targetIndex && c.enemies.length > 1,
+                predictedDamage: index === this.targetIndex && preview?.ok
+                    ? preview.preview.enemyHpLoss : 0,
+                predictedNote: "",
+            };
+        });
 
-        this.text("enemyName",e.name,726,92,140,28,21);
-        this.text("enemyHp",`${s.enemy.hp} / ${s.enemy.maxHp}`,878,95,76,24,16,colors.red);
-        this.labels.enemyHp.align = "right";
-        this.bar("enemyHpBar",s.enemy.hp/s.enemy.maxHp,726,126,228,colors.red);
-        this.text("enemyBlock",e.shield ? `护盾 ${e.shield}` : "",
-            726,144,228,22,14,colors.gold);
-        this.labels.enemyBlock.visible = e.shield > 0;
-        const enemyStatus = this.statusSummary(e.statuses);
-        this.text("interrupt",enemyStatus,726,168,228,24,14,colors.blue);
-        this.labels.interrupt.visible = !!enemyStatus;
-
-        const code=intent(e,c.round+(e.speed>c.p.speed?1:0));
-        const names={strike:"普攻",flurry:"连击",heavy:"重击",bolt:"灵弹",ignite:"点火",frost:"寒霜",charge:"蓄力",
-            slam:"重砸",storm:"雷暴",guard:"防御",ward:"结界",mend:"疗伤",purify:"净化",drain:"噬血"};
-        this.text("intent",`敌方意图 · ${names[code]||code}${e.charged?" · 已蓄力":""}\n${e.speed>c.p.speed?"敌方先手":"我方先手"}${e.phase?" · 半血强化":""}`,
-            988,154,264,56,16,colors.red);
-        this.labels.intent.align = "center";
-        this.drawActors(String(record.setup.enemyId));
-        const eventNotice = this.notice || (this.busy ? "招式结算中" : "");
-        this.text("event",eventNotice,520,552,340,28,16,colors.gold);
-        this.labels.event.visible = !!eventNotice;
-        this.labels.event.align = "center";
-
-        const result=this.selection?.ok?this.selection:null,p=result?.preview,next=result?.state;
-        const previewTitle = !p ? "选择招式" : p.potion ? p.name : `${p.name} · ${p.mpCost} 灵力`;
-        this.text("previewTitle",previewTitle,28,510,210,28,17,colors.jade);
-        const effects: string[] = [];
-        if (p?.potion) {
-            if (p.recovery > 0) effects.push(`恢复${p.resource === "hp" ? "气血" : p.resource === "mp" ? "灵力" : "气血"} ${p.recovery}`);
-            if (p.secondaryRecovery > 0) effects.push(`灵力 +${p.secondaryRecovery}`);
-            if (p.shield > 0) effects.push(`护盾 +${p.shield}`);
-            effects.push("不消耗行动");
-        } else if (p) {
-            if (p.enemyHpLoss > 0) effects.push(`敌方气血 -${p.enemyHpLoss}`);
-            if (p.playerHpLoss > 0) effects.push(`自身承伤 ${p.playerHpLoss}`);
-            if (p.shield > 0) effects.push(`护盾 +${p.shield}`);
-            if (p.recovery > 0) effects.push(`恢复气血 ${p.recovery}`);
-            effects.push(`灵力 ${s.player.mp} → ${next.player.mp}`);
-            if (p.durabilityCost) effects.push(`耐久 -${p.durabilityCost}`);
-        }
-        const detail = !p ? this.notice : effects.join(" · ");
-        this.text("preview",detail||"点选招式查看伤害、消耗与冷却",250,510,740,28,15);
-        this.labels.preview.valign = "middle";
-        this.labels.previewTitle.visible = !!p;
-        this.labels.preview.visible = !!p;
-        const actionEntries: { key: string; label: string; enabled: boolean; selected: boolean; fontSize: number }[] = [];
+        const skills: IBattleCardSkill[] = [];
         for (let i = 0; i < this.qKeys.length; i++) {
             const key = this.qKeys[i];
-            const code=i===0?"basic":i===1?"guard":c.build.skills[i-2],skill=BY_SKILL[code];
-            const action:BattleAction=i<2?{type:code as "basic"|"guard"}:{type:"skill",code,target:0};
-            const cd=Math.max(0,(c.p.cds[code]??0)-c.p.turns);
-            if (!skill) {
-                this.buttons[key].visible = false;
-                continue;
-            }
-            actionEntries.push({
-                key,
-                label: `${skill.name}${i>=2?` · ${skillCost(c,code)}灵${cd?` · 冷却${cd}`:""}`:""}`,
-                enabled: enabled && !!skill,
-                selected: this.selected?.type==="skill"?this.selected.code===code:this.selected?.type===code,
-                fontSize: i<2?18:17,
+            const code = i === 0 ? "basic" : i === 1 ? "guard" : c.build.skills[i - 2];
+            const skill = BY_SKILL[code];
+            if (!skill) continue;
+            const action: BattleAction = i < 2 ? { type: code as "basic" | "guard" }
+                : { type: "skill", code, target: this.targetIndex };
+            let legal = true;
+            try { legal = BattleRules.resolve(record.setup, s, action).ok; } catch { legal = false; }
+            const cd = Math.max(0, (c.p.cds[code] ?? 0) - c.p.turns);
+            const remain = skill.uses ? Math.max(0, skill.uses - (c.p.uses[code] ?? 0)) : 0;
+            const cost = skillCost(c, code);
+            const disabledReason = enabled && !legal ? this.skillBlockReason(c, code) : "";
+            skills.push({
+                key, name: skill.name, cost,
+                // 灰掉的小钮直接写明原因，不再只显示「余 N」让人猜。
+                tag: disabledReason ? this.shortBlockReason(disabledReason, cd)
+                    : cd > 0 ? `冷 ${cd}` : skill.uses ? `余 ${remain}` : "",
+                enabled: enabled && legal,
+                disabledReason,
+                description: skill.description,
+                kindText: `灵力 ${cost} · ${skill.kind === 2 ? "法术" : "物理"} · 单攻`,
+                expectedDamage: 0,
+                cdText: cd > 0 ? `${cd} 回合` : "无",
             });
-            this.buttons[key].tooltips=skill?.description||"";
-            if(enabled&&skill&&!BattleRules.resolve(record.setup,s,action).ok)this.buttons[key].alpha=0.38;
         }
-        actionEntries.forEach((entry,index) => {
-            this.combatButton(entry.key, entry.label, 28 + index * 172, 620, 164, 72,
-                entry.enabled, entry.selected, entry.fontSize);
-        });
-        if(this.selected?.type==="skill"&&this.selected.code==="pierce")
-            this.combatButton("qIntent1",this.selected.consumeMark===false?"保留雷印":"消耗雷印穿甲",508,158,176,34,enabled,false,14);
-        if(this.selected?.type==="skill"&&["cleanse","frostheal"].includes(this.selected.code)){
-            const types=[...new Set(c.p.statuses.map(s=>s.type))],names={bleed:"流血",burn:"灼烧",chill:"寒意",mark:"雷印"};
-            types.forEach((type:StatusType,i)=>
-                this.combatButton(`qIntent${i+1}`,`净化${names[type]}`,450+i%2*210,184+Math.floor(i/2)*38,202,34,enabled,
-                    this.selected.type==="skill"&&this.selected.cleanseTypes?.includes(type),14));
+
+        const selectedCode = this.selected?.type === "skill" ? this.selected.code : this.selected?.type;
+        const buildIndex = c.build.skills.indexOf(selectedCode || "");
+        const selectedIndex = selectedCode === "basic" ? 0 : selectedCode === "guard" ? 1
+            : buildIndex >= 0 ? buildIndex + 2 : 0;
+        const selectedKey = this.qKeys[selectedIndex] || this.qKeys[0];
+        const selectedSkill = skills.find(item => item.key === selectedKey);
+        const mainTag = selectedSkill
+            ? (selectedSkill.kindText.includes("法术") ? "单攻 · 法术" : "单攻 · 物理") : "";
+        const mainEnabled = !!selectedSkill?.enabled;
+        // 锁暗期由遮罩统一提示，不把技能原因混进来。
+        const mainReason = enabled && selectedSkill && !selectedSkill.enabled
+            ? (selectedSkill.disabledReason || "当前不可用") : "";
+
+        const potions: IBattleCardPotion[] = [];
+        for (let i = 0; i < 5; i++) {
+            const item = s.pouch[i];
+            potions.push({
+                slot: i,
+                icon: item ? `ui/atlas/module/inventory/item-${item.itemId}.png` : "",
+                enabled: enabled && !!item && !s.potionUsed,
+            });
         }
-        let pouchIndex = 0;
-        for(let i=0;i<5;i++) {
-            const item=s.pouch[i],potion=item&&record.setup.potions.find(p=>p.itemId===item.itemId);
-            if (!item) {
-                this.buttons[`pouch${i}`].visible = false;
-                continue;
-            }
-            this.combatButton(`pouch${i}`,potion?`${potion.name}\n${potion.resource==="mixed"?`血${potion.amount} 蓝${potion.secondaryAmount}`:
-                `${potion.resource==="shield"?"盾":potion.resource==="hp"?"血":"蓝"} +${potion.amount}`}`:"空",
-                28+pouchIndex*100,548,92,50,enabled&&!!item&&!s.potionUsed,
-                this.selected?.type==="potion"&&this.selected.itemUid===item?.itemUid,14);
-            pouchIndex += 1;
+        const potionHint = s.potionUsed ? "本回合已用药" : "每回合限用一次";
+
+        // 招式附加选项（保留雷印、净化状态）沿用预制体 qIntent 键位。
+        const options: IBattleCardOption[] = [];
+        const selected = this.selected;
+        if (selected?.type === "skill" && selected.code === "pierce") {
+            options.push({ key: "qIntent1", label: selected.consumeMark === false ? "保留雷印" : "消耗雷印穿甲",
+                selected: selected.consumeMark === false });
+        } else if (selected?.type === "skill" && ["cleanse", "frostheal"].includes(selected.code)) {
+            const names: Record<StatusType, string> = { bleed: "流血", burn: "灼烧", chill: "寒意", mark: "雷印" };
+            [...new Set(c.p.statuses.map(x => x.type))].slice(0, 4).forEach((type, i) => {
+                options.push({ key: `qIntent${i + 1}`, label: `净化${names[type]}`,
+                    selected: selected.type === "skill" && !!selected.cleanseTypes?.includes(type) });
+            });
         }
-        this.combatButton("confirm",p?.potion?"确认用药":"确认行动",1030,548,200,50,enabled&&!!p,true,17);
-        this.combatButton("cancel","取消",900,548,104,50,enabled&&!!this.selected,false,15);
-        this.buttons.cancel.visible = !!this.selected;
-        this.combatButton("battleReport","记录",1082,18,76,30,true,false,13);
-        this.combatButton("build","构筑",1162,18,76,30,true,false,13);
+
+        const model: IBattleCardModel = {
+            round: c.round, time: this.timeText(),
+            player: { name: "散修", hp: s.player.hp, maxHp: s.player.maxHp,
+                mp: s.player.mp, maxMp: s.player.maxMp,
+                armor: Math.round(attributes(c).armor), statuses: this.statusList(c.p.statuses) },
+            enemies, skills, selectedKey, mainTag, mainEnabled, mainReason,
+            expectedDamage: preview?.ok ? preview.preview.enemyHpLoss : 0,
+            // 定版说明浮层只留「预计伤害 / 冷却」，资源变化不再挤第三行。
+            expectedNote: "",
+            potions, potionHint, options,
+            notice: this.notice,
+            locked: !enabled,
+            lockText: this.busy ? "招式结算中 · 不可操作" : "敌方行动中 · 不可操作",
+            enemyTurn: !enabled,
+        };
+        this.cards?.render(model);
+    }
+
+    /** 状态小牌文字：按状态类型聚合层数。 */
+    private statusList(statuses: Array<{ type: StatusType }>): string[] {
+        const names: Record<StatusType, string> = { bleed: "流血", burn: "灼烧", chill: "寒意", mark: "雷印" };
+        return (Object.keys(names) as StatusType[])
+            .map(type => ({ name: names[type], count: statuses.filter(x => x.type === type).length }))
+            .filter(item => item.count > 0)
+            .map(item => `${item.name} ×${item.count}`);
     }
     protected renderSettlement(): void {
         const f=(n:number)=>this.format(n);
-        if (this.battleChromeLayer) this.battleChromeLayer.visible = false;
         this.backdrop();
         const record = this.session.record, s = record?.state;
         this.text("overlayBrand", "末法寻仙", 32, 20, 420, 44, 26, colors.gold);
@@ -647,83 +633,5 @@ export class BattleScreenController {
             ? UIManager.ins().openForm(SkillBattleBuildInfoView, request)
             : UIManager.ins().openForm(SkillBattleReportView, request);
     }
-    private eventText(event: BattleEvent): string {
-        const f=(n:number)=>this.format(n);
-        if (event.type === "damage") return `${{ body: "本体", enemy: "敌方" }[event.part]}  ${f(event.amount)}    抵盾 ${f(event.absorbed)}    扣血 ${f(event.hpLoss)}`;
-        return "";
-    }
-    private bar(key: string, ratio: number, x: number, y: number, width: number, color: string): void {
-        const bar = this.elements[key]; bar.visible = true; placeInDesign(bar, this.root, x, y); bar.size(width, 12);
-        bar.graphics.clear();
-        const frame = this.battleSkin?.texture("barFrame");
-        const fill = this.battleSkin?.texture("barHp");
-        if (frame) bar.graphics.draw9Grid(frame, 0, 0, width, 12, [3, 3, 3, 3]);
-        else bar.graphics.drawRect(0, 0, width, 12, UIColors.panelDeep);
-        if (ratio > 0) {
-            if (fill) bar.graphics.draw9Grid(fill, 4, 3, Math.max(6, (width - 8) * ratio), 7, [3, 3, 3, 3]);
-            else bar.graphics.drawRect(4, 3, Math.max(6, (width - 8) * ratio), 7, color);
-        }
-    }
-    private drawActors(enemyCode: string): void {
-        const player = this.elements.player, enemy = this.elements.enemy;
-        player.visible = enemy.visible = true;
-        placeInDesign(player, this.root, 420, 530); placeInDesign(enemy, this.root, 840, 530);
-        player.scale(1, 1); enemy.scale(1, 1);
-        if (this.spinePlayer && this.spineEnemy) {
-            player.graphics.clear();
-            enemy.graphics.clear();
-            return;
-        }
-        this.loadBattleSpine();
-        for (const actor of [player, enemy]) {
-            const g = actor.graphics, isPlayer = actor === player;
-            g.clear(); g.drawEllipse(-61, 64, 122, 22, UIColors.panelDeep, null, 0);
-            g.drawPoly(0, 0, [-22,-34, 19,-34, 49,61, 13,70, -43,62],
-                isPlayer ? "#a9b9aa" : enemyCode === "thunder" ? "#aa8f68" : "#7e929d", "#dce3d3", 2);
-            g.drawPoly(0, 0, [-18,-27, 10,-24, 29,60, -10,64], isPlayer ? "#465f51" : "#414f60");
-            g.drawCircle(0, -49, 20, "#c4c9b4");
-            g.drawPoly(0, 0, [-23,-49, -17,-72, 13,-74, 24,-51, 9,-56, -4,-43], "#17211c");
-            g.drawLine(24, 5, 88, -65, "#d9e3d4", 6); g.drawLine(40, -3, 21, -21, colors.gold, 5);
-            if (!isPlayer && enemyCode !== "patrol")
-                g.drawPoly(0, 0, [-46,-18, -10,-18, -10,30, -28,48, -46,30], "#9baaaa", colors.gold, 2);
-        }
-    }
 
-    private isSkillAction(): boolean {
-        return this.pendingActionType === "skill";
-    }
-
-    private loadBattleSpine(): void {
-        if (this.spineLoading || this.spineLoadFailed) return;
-        this.spineLoading = true;
-        BattleSpineActor.loadTemplet().then((templet) => {
-            this.spineLoading = false;
-            if (!this.opened || this.screen !== "battle") return;
-            const player = this.elements.player, enemy = this.elements.enemy;
-            player.graphics.clear(); enemy.graphics.clear();
-            this.spinePlayer = new BattleSpineActor(player, templet, {
-                body: "body/skin39",
-                head: "head/skin19",
-                weapon: "weapon_j/skin1",
-            }, {
-                width: 235, height: 305, facing: 1,
-                idleAnimation: "idle_j", attackAnimation: "attack1_j1",
-                skillAnimation: "skill_j", hitAnimation: "hit_j",
-            });
-            this.spineEnemy = new BattleSpineActor(enemy, templet, {
-                body: "body/skin13",
-                head: "head/skin57",
-                weapon: "weapon_j/skin13",
-            }, {
-                width: 250, height: 325, facing: -1,
-                idleAnimation: "idle_j", attackAnimation: "attack1_j1",
-                skillAnimation: "skill_j", hitAnimation: "hit_j",
-                faceTint: [0.9, 0.8, 0.72, 1],
-            });
-        }).catch((error: unknown) => {
-            this.spineLoading = false;
-            this.spineLoadFailed = true;
-            console.warn("战斗 Spine 角色加载失败：", error);
-        });
-    }
 }

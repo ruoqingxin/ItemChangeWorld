@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>战斗状态表现规范</title><style>
+
+:root{
+  --panel:rgba(44,39,36,.72); --panel-2:rgba(27,24,22,.92); --panel-3:rgba(58,52,47,.95);
+  --line:rgba(165,141,116,.8); --line-soft:rgba(165,141,116,.34); --line-strong:#d9b586;
+  --text:#ece4d5; --muted:#a99d8c; --copper:#c99d6c; --ember:#e59b5d;
+  --hp:#a3d0ae; --mp:#96b8d2; --danger:#e3907a; --seal:#b6553f;
+  --kai:"KaiTi","STKaiti","楷体",serif; --ui:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#1b1816;font-family:var(--ui);color:var(--text);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden}
+.grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none;z-index:9}
+.kai{font-family:var(--kai)}
+.ic{display:block;width:100%;height:100%}
+
+html,body{width:1280px;height:auto;overflow:visible;background:#151312}
+.page{width:1280px;padding:34px 40px 40px}
+h1{font-family:var(--kai);font-size:30px;font-weight:400;letter-spacing:6px}
+h1 small{font-family:var(--ui);font-size:13px;letter-spacing:1px;color:var(--muted);margin-left:14px}
+.note{margin-top:9px;font-size:13px;line-height:1.75;color:var(--muted);max-width:1160px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:24px}
+.cell{border:1px solid var(--line-soft);border-radius:6px;background:rgba(38,34,31,.55);padding:10px 10px 12px}
+.cell img{display:block;width:100%;border-radius:4px;border:1px solid var(--line-soft)}
+.cell .h{font-family:var(--kai);font-size:19px;letter-spacing:3px;margin:10px 2px 4px}
+.cell .d{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0 2px}
+h2{font-family:var(--kai);font-size:22px;font-weight:400;letter-spacing:4px;margin-top:28px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--copper);border-bottom:1px solid var(--line);padding:8px 10px;letter-spacing:1px}
+td{padding:8px 10px;border-bottom:1px solid var(--line-soft);color:var(--text)}
+td.c{color:var(--muted);font-variant-numeric:tabular-nums}
+tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.tl{margin-top:16px;display:flex;align-items:flex-start;gap:0}
+.tl .s{flex:1;border-top:2px solid var(--line-soft);padding-top:10px;position:relative}
+.tl .s::before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.tl .s .t{font-size:12px;color:var(--copper);font-variant-numeric:tabular-nums}
+.tl .s .x{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.ban{margin-top:26px;padding:14px 18px;border:1px solid var(--line-soft);border-radius:6px;background:rgba(38,34,31,.5)}
+.ban .t{font-family:var(--kai);font-size:16px;letter-spacing:3px;color:var(--copper)}
+.ban ul{margin:8px 0 0 18px;font-size:13px;line-height:1.8;color:var(--muted)}
+.foot{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+</style></head><body><div class="page">
+  <h1>末法寻仙 · 战斗状态表现规范<small>攻击 / 受击 / 结算 · 定版补充 · 仅效果图，未接入</small></h1>
+  <div class="note">定版把 Spine 骨骼换成了静态立绘，原有 idle / attack / skill / hit 四套动画随之失效。本页用「卡片位移 + 覆盖薄闪 + 血条残影 + 伤害飘字」四层补齐状态表达，全程不换立绘、不做粒子。时序沿用现有代码：我方出招 380 ms 后命中，敌方出招 420 ms 后命中。</div>
+  <div class="grid"><div class="cell"><img src="状态_01_我方出招.png" alt=""><div class="h">一 · 我方出招</div><div class="d">卡片前冲 14px、倾角 2°；一道余烬斩线连到目标；主钮内缩、灵力环 29 → 27；说明浮层收起。</div></div><div class="cell"><img src="状态_02_敌方受击.png" alt=""><div class="h">二 · 敌方受击</div><div class="d">目标卡后仰并覆一层骨白薄闪；伤害 −31 上浮；血条先留残影再收缩；破甲小牌淡入。</div></div><div class="cell"><img src="状态_03_我方受击.png" alt=""><div class="h">三 · 我方受击</div><div class="d">敌方回合行动条换位；我方卡反向后仰、护甲圆标泛铜；−16 与「盾 −6」并列；底部操作区整体锁暗。</div></div><div class="cell"><img src="状态_04_状态结算.png" alt=""><div class="h">四 · 结算与退场</div><div class="d">持续状态跳层并飘小字；我方挂状态小牌；阵亡卡降饱和下沉、意图消失，只留一枚淡「殁」。</div></div></div>
+  <h2>状态词汇表</h2>
+  <table><thead><tr><th style="width:150px">状态</th><th>视觉表现</th><th style="width:130px">时长</th><th style="width:160px">颜色</th></tr></thead><tbody>
+  <tr><td>出招 · 我方</td><td>卡片前冲 + 余烬斩线 + 主钮内缩</td><td class="c">0–120 ms</td><td class="c">哑铜 / 余烬橙</td></tr><tr><td>出招 · 敌方</td><td>攻击者卡轻微前冲，行动条头像换位</td><td class="c">0–120 ms</td><td class="c">哑铜</td></tr><tr><td>命中 · 物理</td><td>受击卡后仰 + 骨白薄闪 + 米白数字</td><td class="c">120–380 ms</td><td class="c">骨白 #f0e6d6</td></tr><tr><td>命中 · 法术</td><td>同上，覆盖闪与数字转余烬橙</td><td class="c">120–380 ms</td><td class="c">余烬橙 #e59b5d</td></tr><tr><td>护盾吸收</td><td>伤害数字下并列「盾 −N」，护甲圆标泛铜</td><td class="c">命中同时</td><td class="c">哑铜</td></tr><tr><td>血量变化</td><td>旧血量留浅色残影，新条 300 ms 内收缩</td><td class="c">380–680 ms</td><td class="c">半透骨白</td></tr><tr><td>持续状态</td><td>卡角小牌跳层，飘小一号 −N 结算字</td><td class="c">回合结算</td><td class="c">余烬红 / 青灰</td></tr><tr><td>阵亡退场</td><td>卡片降饱和下沉 12px、淡至 0.42，意图消失</td><td class="c">结算后</td><td class="c">墨灰</td></tr>
+  </tbody></table>
+  <h2>一次出招的时序</h2>
+  <div class="tl">
+    <div class="s"><div class="t">0 ms</div><div class="x">点招式 / 点目标<br>主钮内缩、灵力扣减</div></div>
+    <div class="s"><div class="t">120 ms</div><div class="x">我方卡前冲、余烬斩线<br>其余敌人保持压暗</div></div>
+    <div class="s"><div class="t">380 ms</div><div class="x">命中：后仰、薄闪、飘字<br>血条留残影（敌方 420 ms）</div></div>
+    <div class="s"><div class="t">680 ms</div><div class="x">血条收缩、状态牌淡入<br>卡片回位、恢复常态</div></div>
+  </div>
+  <div class="ban"><div class="t">禁止清单（沿用末法残景 · 温铜克制）</div>
+    <ul><li>不做金光爆闪、佛光、粒子爆散与全屏震动；屏幕最多一次极轻的暗角呼吸。</li><li>不引入第二张姿势立绘或帧动画；状态只由整卡变换与覆盖层表达。</li><li>伤害数字不做弹跳缩放与多层描边，不用高饱和红；护盾、治疗一律低饱和。</li><li>卡片位移不超过 14px、倾角不超过 2.5°，避免把静态立绘甩出卡片框。</li></ul></div>
+  <div class="foot">四张帧图与定版共用同一套真实配置数据：断甲刺、破甲 25%、护甲 6、回春丹与聚灵丹、余火术士 / 山门游兵 / 铁甲守卒。图内 −31 / −16 / −6 为示意值，非公式计算。状态规范为方向定版，未改预制、代码、配置或存档。</div>
+</div></body></html>

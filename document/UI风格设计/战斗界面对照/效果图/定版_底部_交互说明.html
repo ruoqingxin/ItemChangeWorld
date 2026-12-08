@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>战斗界面定版 · 主钮式交互说明</title><style>
+:root{--line:rgba(165,141,116,.7);--line-soft:rgba(165,141,116,.28);--text:#ece4d5;--muted:#a99d8c;--copper:#c99d6c;--kai:"KaiTi","STKaiti","楷体",serif;--ui:"Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;overflow:visible;background:#151312;color:var(--text);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+.page{width:1280px;padding:34px 40px 40px}
+h1{font-family:var(--kai);font-size:30px;font-weight:400;letter-spacing:5px}
+h1 small{font-family:var(--ui);font-size:13px;letter-spacing:1px;color:var(--muted);margin-left:16px}
+.note{margin-top:9px;font-size:13px;line-height:1.75;color:var(--muted)}
+.win{position:relative;width:1200px;height:290px;margin-top:22px;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:#1b1816;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.win img{position:absolute;left:0;top:-420px;width:1200px;display:block}
+.win::after{content:"";position:absolute;left:0;right:0;top:0;height:48px;background:linear-gradient(180deg,#1b1816 0%,#1b1816 52%,rgba(27,24,22,0) 100%);pointer-events:none;z-index:1}
+.pin{z-index:2;position:absolute;width:21px;height:21px;border-radius:50%;background:rgba(27,24,22,.78);border:1.5px solid var(--copper);color:var(--copper);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 2px 7px rgba(0,0,0,.7)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin-top:24px}
+.item{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line-soft);border-radius:5px;background:rgba(44,39,36,.42)}
+.item .n{flex:0 0 23px;height:23px;border-radius:50%;border:1px solid var(--line);color:var(--copper);font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.item .t{font-family:var(--kai);font-size:17px;letter-spacing:2px;margin-bottom:4px}
+.item .d{font-size:12.5px;line-height:1.7;color:var(--muted)}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12px;line-height:1.8;color:var(--muted)}
+.foot b{color:var(--copper);font-weight:600}
+</style></head><body><div class="page">
+  <h1>末法寻仙 · 战斗界面定版<small>底部三 · 主钮式　|　2026-12-08　|　仅效果图，未接入</small></h1>
+  <div class="note">上半部分沿用方案一「残景对峙」：残景背景、左上行动顺序条、我方大卡与三张敌人卡、敌人头顶意图、选中目标时其余敌人压暗。底部为老大选定的主钮式，下图为定版界面底部放大。</div>
+  <div class="win">
+    <img src="定版_战斗界面_主钮式.png" alt="定版战斗界面底部">
+    <span class="pin" style="left:150px;top:92px">1</span><span class="pin" style="left:410px;top:180px">2</span><span class="pin" style="left:880px;top:232px">3</span><span class="pin" style="left:1110px;top:172px">4</span><span class="pin" style="left:985px;top:56px">5</span><span class="pin" style="left:1135px;top:220px">6</span>
+  </div>
+  <div class="legend">
+    <div class="item"><div class="n">1</div><div><div class="t">丹药囊</div><div class="d">五格成排，用项目现成丹瓶图标；每回合限用一次，用后整格置灰，回合开始恢复。</div></div></div><div class="item"><div class="n">2</div><div><div class="t">招式分区</div><div class="d">淡铜细弧把丹药、其余招式、主钮串成一条动线，左端「招式」小牌标明分区，不再是散落的圆点。</div></div></div><div class="item"><div class="n">3</div><div><div class="t">其余招式</div><div class="d">六个小圆钮沿浅弧排开：普攻、防御、五个主动。点任意小钮即切换为主钮，主钮图标、名称、消耗、说明浮层同步更新。</div></div></div><div class="item"><div class="n">4</div><div><div class="t">主钮</div><div class="d">当前选中招式。主钮与小钮尺寸约 1.5 : 1，选中态靠金边、发光与灵力环区分，不靠尺寸硬拉差距；右上角铜色圆标是灵力消耗；点主钮或点敌人即出招，无确认按钮。</div></div></div><div class="item"><div class="n">5</div><div><div class="t">灵力环</div><div class="d">主钮外圈就是灵力条，按「当前/上限」显示弧长；灵力不足的招式置灰不可选。环色已降饱和，不再与暖灰铜冲突。</div></div></div><div class="item"><div class="n">6</div><div><div class="t">名称与定位</div><div class="d">主钮下方是当前招式名与「单攻 · 破甲」定位牌；小钮名字下方的小牌是冷却（冷 1）或每战剩余次数（余 2），与右上角消耗圆标彻底分开。</div></div></div>
+  </div>
+  <div class="foot"><b>通用约定</b>　顶部只留回合与计时，去掉标题；点招式显示说明与预计伤害，再点目标即出招，无确认按钮；招式、敌人、丹药名称均取自现行配置表。<br><b>注意</b>　图中预计伤害（31 / 13 / 16 / 14）为示意值，不是按公式计算；灵力环弧长按 29/36 绘制。此稿为方向定版，未改预制、代码、配置或存档。</div>
+</div></body></html>

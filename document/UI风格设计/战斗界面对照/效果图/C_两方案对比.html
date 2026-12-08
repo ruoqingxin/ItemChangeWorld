@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>战斗界面效果图对比</title>
+<style>
+
+:root{
+  --panel:rgba(44,39,36,.66); --panel-2:rgba(27,24,22,.9); --panel-3:rgba(58,52,47,.92);
+  --line:rgba(165,141,116,.8); --line-soft:rgba(165,141,116,.34); --line-strong:#d9b586;
+  --text:#ece4d5; --muted:#a99d8c; --copper:#c99d6c; --ember:#e59b5d;
+  --hp:#a3d0ae; --mp:#96b8d2; --danger:#e3907a; --seal:#b6553f;
+  --kai:"KaiTi","STKaiti","楷体",serif; --ui:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#1b1816;font-family:var(--ui);color:var(--text);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden}
+.grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none}
+.kai{font-family:var(--kai)}
+.ic{display:block}
+
+html,body{width:1280px;height:auto;overflow:visible;background:#151312}
+.page{width:1280px;padding:36px 40px 44px}
+h1{font-family:var(--kai);font-size:30px;font-weight:400;letter-spacing:6px;color:var(--text)}
+h1 small{font-family:var(--ui);font-size:13px;letter-spacing:1px;color:var(--muted);margin-left:14px}
+.note{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+.refs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+.ref{border:1px solid var(--line-soft);border-radius:6px;padding:12px 14px;background:rgba(44,39,36,.5)}
+.ref .rn{font-size:14px;color:var(--copper);margin-bottom:6px}
+.ref ul{padding-left:16px;font-size:12.5px;line-height:1.75;color:var(--text);opacity:.85}
+.plan{margin-top:30px}
+.ph{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.ph .k{font-family:var(--kai);font-size:24px;letter-spacing:4px;color:var(--text)}
+.ph .s{font-size:13px;color:var(--muted)}
+.plan img{display:block;width:1200px;border:1px solid var(--line);border-radius:4px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+ul.pts{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;margin-top:12px;padding-left:18px;font-size:13px;line-height:1.8;color:var(--text);opacity:.9}
+</style></head><body><div class="page">
+  <h1>末法寻仙 · 战斗界面效果图<small>1280 × 720 · 仅效果图，未接入预制与代码</small></h1>
+  <div class="note">两个方向使用同一套真实数据：开局五主动（裂帛、断甲刺、饮血刃、截脉、血偿）加普攻、防御；敌人取自敌人配置表；丹药取自物品配置表。配色沿用已定版的暖炭灰 + 哑铜。</div>
+  <div class="refs"><div class="ref"><div class="rn">崩坏：星穹铁道</div><ul><li>左上行动顺序条</li><li>右下扇形技能钮，选中者放大</li><li>选中目标时其余敌人压暗</li><li>技能旁标消耗与类型</li></ul></div><div class="ref"><div class="rn">杀戮尖塔</div><ul><li>敌人头顶意图图标 + 数值</li><li>状态层数用小片标在角色旁</li><li>预计伤害提前显示</li></ul></div><div class="ref"><div class="rn">重返未来：1999 / 月圆之夜 / 炉石传说</div><ul><li>底部手牌区</li><li>拖线指向目标</li><li>牌面式技能，信息集中在牌上</li><li>血条下方资源点</li></ul></div></div>
+
+  <div class="plan">
+    <div class="ph"><span class="k">方案一 · 残景对峙</span><span class="s">卡片浮在场景之上，界面轻，圆形招式钮扇形排开——最贴近你提的「圆形按钮、彼此断开」</span></div>
+    <img src="A_残景对峙.png" alt="">
+    <ul class="pts">
+      <li>左上行动顺序条：谁先出手一眼可见</li>
+      <li>敌人头顶意图：图标 + 数值 + 附加效果</li>
+      <li>选中目标：四角括号 + 脚下光环，其余敌人压暗</li>
+      <li>红色预判条：预计伤害与附带效果</li>
+      <li>右下扇形招式钮：选中的放大，标灵力消耗、冷却、剩余次数</li>
+      <li>中央招式说明：点招式即显示，再点目标出招，无需确认键</li>
+    </ul>
+  </div>
+
+  <div class="plan">
+    <div class="ph"><span class="k">方案二 · 案上符牌</span><span class="s">去掉场景，做成桌面打牌：重边框、手牌、拖线指向——更像卡牌对战</span></div>
+    <img src="B_案上符牌.png" alt="">
+    <ul class="pts">
+      <li>四角铜线边框把整屏框成一张案台</li>
+      <li>敌人意图改为右上角朱印：一字 + 数值</li>
+      <li>招式做成符牌：牌面即全部信息</li>
+      <li>虚线从选中的符牌指向目标，可拖可点</li>
+      <li>灵力条放在我方卡片正下方，随卡片读</li>
+      <li>没有场景后，氛围全靠底纹与边框承担</li>
+    </ul>
+  </div>
+</div></body></html>

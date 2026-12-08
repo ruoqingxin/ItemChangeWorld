@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>战斗界面底部对比</title><style>
+
+:root{
+  --panel:rgba(44,39,36,.72); --panel-2:rgba(27,24,22,.92); --panel-3:rgba(58,52,47,.95);
+  --line:rgba(165,141,116,.8); --line-soft:rgba(165,141,116,.34); --line-strong:#d9b586;
+  --text:#ece4d5; --muted:#a99d8c; --copper:#c99d6c; --ember:#e59b5d;
+  --hp:#a3d0ae; --mp:#96b8d2; --danger:#e3907a; --seal:#b6553f;
+  --kai:"KaiTi","STKaiti","楷体",serif; --ui:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#1b1816;font-family:var(--ui);color:var(--text);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden}
+.grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none;z-index:9}
+.kai{font-family:var(--kai)}
+.ic{display:block;width:100%;height:100%}
+
+html,body{width:1280px;height:auto;overflow:visible;background:#151312}
+.page{width:1280px;padding:36px 40px 44px}
+h1{font-family:var(--kai);font-size:30px;font-weight:400;letter-spacing:6px}
+h1 small{font-family:var(--ui);font-size:13px;letter-spacing:1px;color:var(--muted);margin-left:14px}
+.note{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+.plan{margin-top:28px}
+.ph{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.ph .k{font-family:var(--kai);font-size:24px;letter-spacing:4px}
+.ph .s{font-size:13px;color:var(--muted)}
+.crop{width:1200px;height:272px;overflow:hidden;border:1px solid var(--line);border-radius:4px;box-shadow:0 16px 40px rgba(0,0,0,.5);background:#1b1816}
+.crop img{display:block;width:1200px;margin-top:-412px}
+ul.pts{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;margin-top:12px;padding-left:18px;font-size:13px;line-height:1.8}
+</style></head><body><div class="page">
+  <h1>末法寻仙 · 战斗界面底部三方案<small>方案一「残景对峙」上半部分不变，只换底部 · 仅效果图</small></h1>
+  <div class="note">三版共同改动：招式按钮换成图形图标（普攻、防御沿用项目现有剑、盾图标，其余新画）；消耗、冷却、每战次数都标在按钮上；丹药、灵力、招式的组织方式各不相同。</div>
+  <div class="plan"><div class="ph"><span class="k">底部一 · 整栏式</span><span class="s">最规整：一条操作栏，左丹药、中灵力、右招式，一眼扫完</span></div>
+    <div class="crop"><img src="A1_底部_整栏式.png" alt=""></div>
+    <ul class="pts"><li>丹药五格成排，下方注明每回合限用一次</li><li>灵力做成水滴加蓝条，与招式消耗同色</li><li>招式沿浅弧排开，选中的放大发光</li><li>代价：形式偏常规，修仙味最淡</li></ul></div>
+  <div class="plan"><div class="ph"><span class="k">底部二 · 符签式</span><span class="s">最有修仙味：招式是五支符签，普攻、防御独立成大钮</span></div>
+    <div class="crop"><img src="A2_底部_符签式.png" alt=""></div>
+    <ul class="pts"><li>丹药带直接挂在我方卡片下方，属于角色</li><li>五支符签扇形展开，竖排名字，选中的抽高</li><li>普攻、防御做成右侧两个大圆钮，与招式分开</li><li>代价：占位较高，符签上的字偏小</li></ul></div>
+  <div class="plan"><div class="ph"><span class="k">底部三 · 主钮式</span><span class="s">最聚焦：当前招式放大成主钮，灵力变成它的外圈</span></div>
+    <div class="crop"><img src="A3_底部_主钮式.png" alt=""></div>
+    <ul class="pts"><li>主钮里是当前选招式，外圈蓝环就是灵力，随消耗缩短</li><li>其余招式收成小钮排在左侧，点谁谁变主钮</li><li>丹药独立成一个小药囊面板</li><li>代价：小钮上的名字最小，适合招式名较短的现在</li></ul></div>
+</div></body></html>
