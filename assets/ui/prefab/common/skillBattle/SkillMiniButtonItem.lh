@@ -1,113 +1,109 @@
 {
+  "_$ver": 1,
   "_$id": "mini_item",
   "_$type": "GWidget",
   "name": "SkillMiniButtonItem",
-  "x": 0,
-  "y": 0,
-  "width": 1280,
-  "height": 720,
+  "width": 70,
+  "height": 110,
   "mouseThrough": true,
   "_$child": [
     {
       "_$id": "mini_face",
       "_$type": "GImage",
       "name": "mini_face",
-      "x": 0,
-      "y": 0,
+      "x": 4,
+      "y": 4,
       "width": 62,
       "height": 62,
+      "_mouseState": 1,
       "src": "ui/texture/skillBattle/cards/ui/btn-mini.png",
-      "autoSize": false,
-      "mouseEnabled": false
+      "autoSize": false
     },
     {
       "_$id": "mini_glyph",
       "_$type": "GImage",
       "name": "mini_glyph",
-      "x": 15,
-      "y": 15,
+      "x": 19,
+      "y": 19,
       "width": 32,
       "height": 32,
+      "_mouseState": 1,
       "src": "ui/texture/skillBattle/cards/ui/glyph-default.png",
-      "autoSize": false,
-      "mouseEnabled": false
+      "autoSize": false
     },
     {
       "_$id": "mini_cost_badge",
       "_$type": "GImage",
       "name": "mini_cost_badge",
-      "x": 40,
-      "y": -2,
+      "x": 46,
       "width": 24,
       "height": 24,
+      "_mouseState": 1,
       "src": "ui/texture/skillBattle/cards/ui/badge-cost.png",
-      "autoSize": false,
-      "mouseEnabled": false
+      "autoSize": false
     },
     {
       "_$id": "mini_cost_text",
       "_$type": "GTextField",
       "name": "mini_cost_text",
-      "x": 40,
-      "y": -2,
+      "x": 46,
       "width": 24,
       "height": 24,
+      "_mouseState": 1,
       "text": "2",
       "fontSize": 11,
       "color": "#1b1816",
       "align": "center",
       "valign": "middle",
-      "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "wordWrap": true
     },
     {
       "_$id": "mini_name",
       "_$type": "GTextField",
       "name": "mini_name",
-      "x": -15,
+      "x": -11,
       "y": 67,
       "width": 92,
       "height": 20,
+      "_mouseState": 1,
       "text": "普攻",
+      "font": "KaiTi",
       "fontSize": 14,
       "color": "#ece4d5",
       "align": "center",
       "valign": "middle",
-      "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false,
-      "font": "KaiTi"
+      "wordWrap": true
     },
     {
       "_$id": "mini_tag_face",
       "_$type": "GImage",
       "name": "mini_tag_face",
-      "x": 5,
+      "x": 9,
       "y": 88,
       "width": 52,
       "height": 15,
+      "_mouseState": 1,
       "src": "ui/texture/skillBattle/cards/ui/tag-mini.png",
-      "autoSize": false,
-      "mouseEnabled": false
+      "autoSize": false
     },
     {
       "_$id": "mini_tag_text",
       "_$type": "GTextField",
       "name": "mini_tag_text",
-      "x": 5,
+      "x": 9,
       "y": 88,
       "width": 52,
       "height": 15,
+      "_mouseState": 1,
       "text": "冷 1",
       "fontSize": 10,
       "color": "#c99d6c",
       "align": "center",
       "valign": "middle",
-      "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "wordWrap": true
     }
-  ],
-  "_$ver": 1
+  ]
 }

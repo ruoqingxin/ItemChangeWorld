@@ -4,19 +4,43 @@
   "name": "OrderAvatarItem",
   "x": 0,
   "y": 0,
-  "width": 1280,
-  "height": 720,
+  "width": 70,
+  "height": 70,
   "mouseThrough": true,
   "_$child": [
+    {
+      "_$id": "order_slot",
+      "_$type": "GImage",
+      "name": "order_slot",
+      "x": 3,
+      "y": 3,
+      "width": 64,
+      "height": 64,
+      "src": "ui/texture/skillBattle/cards/ui/slot-order.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    },
     {
       "_$id": "avatar_face",
       "_$type": "GImage",
       "name": "avatar_face",
-      "x": 0,
-      "y": 0,
+      "x": 4,
+      "y": 4,
       "width": 62,
       "height": 62,
       "src": "ui/texture/skillBattle/cards/avatar-player.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    },
+    {
+      "_$id": "order_ring",
+      "_$type": "GImage",
+      "name": "order_ring",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 68,
+      "src": "ui/texture/skillBattle/cards/ui/ring-avatar.png",
       "autoSize": false,
       "mouseEnabled": false
     }

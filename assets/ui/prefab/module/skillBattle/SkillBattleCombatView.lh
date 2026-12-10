@@ -1,6 +1,6 @@
 {
   "_$ver": 1,
-  "_$id": "8413fe48c7724f55ba0c6476180b20b9",
+  "_$id": "0dc088c35211282df9e02be91842c097",
   "_$type": "GWidget",
   "name": "SkillBattleCombatView",
   "width": 1280,
@@ -10,53 +10,52 @@
       "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
       "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
       "adapter": {
-        "_$ref": "e381e994abe463a0e76d8cdde7eb83c3"
+        "_$ref": "3f22b4d7be3247868706fdd1176c2f76"
       },
-      "mapperType": 4,
       "elements": [
         {
           "_$ref": "da866c4af8a64ad2abb295995d5f0717"
         },
         {
-          "_$ref": "209d06b64ce202cec7b0e4f928b2b198"
+          "_$ref": "3fe5d13be6f3ea5cecf8f435f77627e5"
         },
         {
-          "_$ref": "0d994f30cadba6dab018358e86ba5880"
+          "_$ref": "291d618b1fe8a87c199d71c5a166c188"
         },
         {
-          "_$ref": "1d8b8ebcc26f74fd3ee5809bcd8386a2"
+          "_$ref": "940fc3836cbf2033797a0c5d35dfac7f"
         },
         {
-          "_$ref": "2d7f3bf050e31285e093f038fb939eb4"
+          "_$ref": "aab8e7679aa6a42a5a61d46544554ff2"
         },
         {
-          "_$ref": "845e48464beeb8c605bb55d5df99cd29"
+          "_$ref": "f7e079160ca1137f45594aeaef09449a"
         },
         {
-          "_$ref": "0adfa2e85fb872b2b3f06b26ca89a966"
+          "_$ref": "32ede6d3104476a8755c7cd67bcd4bcf"
         },
         {
-          "_$ref": "0f48ce8fb29afe86229f6bf3f282adcd"
+          "_$ref": "f59a2811fe360d4b845be72a094ef9b0"
         },
         {
-          "_$ref": "634a8ccd8a50495ed97e43061be65ceb"
+          "_$ref": "ebfdc59cacf382f3d0fdcac1e1dd59a7"
         },
         {
-          "_$ref": "2cd4682ac2e9df849c0c713b0710cc25"
+          "_$ref": "0a579943f76423c3ff9c36977327a8da"
         },
         {
-          "_$ref": "a96075cbf06b133ea9dd396abd7f07b2"
+          "_$ref": "ab18ff37768dd3aabe72bef86fc943f7"
         }
-      ]
+      ],
+      "prefabs": null,
+      "mapperType": 4
     }
   ],
   "_$child": [
     {
-      "_$id": "e381e994abe463a0e76d8cdde7eb83c3",
+      "_$id": "3f22b4d7be3247868706fdd1176c2f76",
       "_$type": "GWidget",
       "name": "adapter",
-      "x": 0,
-      "y": 0,
       "width": 1280,
       "height": 720,
       "mouseThrough": true,
@@ -67,180 +66,206 @@
           "name": "screenBackground",
           "width": 1280,
           "height": 720,
-          "zOrder": -10,
-          "mouseEnabled": false,
-          "autoSize": false,
-          "alpha": 1,
-          "src": "ui/texture/skillBattle/cards/battle-bg-warm.png"
+          "alpha": 0,
+          "_mouseState": 1,
+          "src": "ui/texture/skillBattle/cards/battle-bg-warm.png",
+          "autoSize": false
         },
         {
+          "_$id": "f493ba80bb27ebfcd1a79cc6638df877",
+          "_$type": "GImage",
+          "name": "img_battleFrame",
+          "width": 1280,
+          "height": 720,
+          "_mouseState": 1,
+          "src": "ui/texture/skillBattle/cards/ui/frame.png",
+          "autoSize": false
+        },
+        {
+          "_$id": "ab18ff37768dd3aabe72bef86fc943f7",
           "_$type": "GWidget",
           "name": "battleCardArea",
-          "x": 0,
-          "y": 0,
           "width": 1280,
           "height": 720,
           "mouseThrough": true,
           "_$child": [
             {
+              "_$id": "3fe5d13be6f3ea5cecf8f435f77627e5",
               "_$type": "GWidget",
               "name": "battleTopArea",
-              "x": 0,
-              "y": 0,
               "width": 1280,
-              "height": 720,
+              "height": 57,
               "mouseThrough": true,
               "_$child": [
                 {
-                  "_$type": "GImage",
-                  "name": "img_battleFrame",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "src": "ui/texture/skillBattle/cards/ui/frame.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "70e5b709def1b02b2ea88b26410c17fb"
-                },
-                {
+                  "_$id": "60cf5e55b0894814ce19813a79404bbd",
                   "_$type": "GTextField",
                   "name": "txt_roundCard",
                   "x": 1050,
-                  "y": 16,
+                  "y": 13,
                   "width": 120,
                   "height": 30,
+                  "_mouseState": 1,
                   "text": "第 1 回合",
+                  "font": "KaiTi",
                   "fontSize": 18,
                   "color": "#c99d6c",
                   "align": "right",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "font": "KaiTi",
-                  "_$id": "ca9f6df16c3e9117dc69da2634cf5470"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "3c09aab38f9609d79a318ff7ba332c01",
                   "_$type": "GTextField",
                   "name": "txt_timeCard",
                   "x": 1190,
-                  "y": 18,
+                  "y": 14,
                   "width": 74,
                   "height": 28,
+                  "_mouseState": 1,
                   "text": "20:00",
                   "fontSize": 15,
                   "color": "#ece4d5",
-                  "align": "left",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "ebeb744341ba9e9808b4f781c7461d56"
+                  "wordWrap": true
                 }
-              ],
-              "_$id": "209d06b64ce202cec7b0e4f928b2b198"
+              ]
             },
             {
+              "_$id": "291d618b1fe8a87c199d71c5a166c188",
               "_$type": "GWidget",
               "name": "orderAvatarArea",
-              "x": 0,
-              "y": 0,
-              "width": 1280,
-              "height": 720,
+              "x": 9,
+              "y": 15,
+              "width": 83,
+              "height": 329,
               "mouseThrough": true,
               "_$child": [
                 {
-                  "_$id": "93464bcd40811a407b21d2d6991815a3",
-                  "name": "orderAvatarArea0",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
-                  "_$child": [
-                    {
-                      "_$override": "avatar_face",
-                      "name": "img_orderAvatar0",
-                      "x": 20,
-                      "y": 24
-                    }
-                  ]
-                },
-                {
-                  "_$id": "e9ff5f017c54ff2189e84bec9e37966b",
-                  "name": "orderAvatarArea1",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
-                  "_$child": [
-                    {
-                      "_$override": "avatar_face",
-                      "name": "img_orderAvatar1",
-                      "x": 20,
-                      "y": 82
-                    }
-                  ]
-                },
-                {
-                  "_$id": "5239d32f4620497aa38494528b4da7c6",
-                  "name": "orderAvatarArea2",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
-                  "_$child": [
-                    {
-                      "_$override": "avatar_face",
-                      "name": "img_orderAvatar2",
-                      "x": 20,
-                      "y": 140
-                    }
-                  ]
-                },
-                {
-                  "_$id": "a9ca5cde533ecb687c49d16d2b2b40ae",
-                  "name": "orderAvatarArea3",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
-                  "_$child": [
-                    {
-                      "_$override": "avatar_face",
-                      "name": "img_orderAvatar3",
-                      "x": 20,
-                      "y": 198
-                    }
-                  ]
-                },
-                {
+                  "_$id": "a68142a28e3c82890058796868e18385",
                   "_$type": "GImage",
-                  "name": "img_orderRing",
-                  "x": 17,
-                  "y": 21,
-                  "width": 68,
-                  "height": 68,
-                  "src": "ui/texture/skillBattle/cards/ui/ring-avatar.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "29c2e5886650d3170526802b79ddf998"
+                  "name": "img_orderRail",
+                  "width": 83,
+                  "height": 329,
+                  "_mouseState": 1,
+                  "src": "ui/texture/skillBattle/cards/ui/panel-order-2.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "44c2e352eacfd98e2b3b1acfde025fe0",
+                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
+                  "name": "orderAvatarArea0",
+                  "active": true,
+                  "x": 8,
+                  "y": 6,
+                  "width": 70,
+                  "height": 70,
+                  "visible": true,
+                  "_$child": [
+                    {
+                      "_$override": "order_slot",
+                      "name": "img_orderSlot0"
+                    },
+                    {
+                      "_$override": "avatar_face",
+                      "name": "img_orderAvatar0"
+                    },
+                    {
+                      "_$override": "order_ring",
+                      "name": "img_orderRing0"
+                    }
+                  ]
+                },
+                {
+                  "_$id": "97c77c803fbd92e03a51ed88a5e5a267",
+                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
+                  "name": "orderAvatarArea1",
+                  "active": true,
+                  "x": 8,
+                  "y": 89,
+                  "width": 70,
+                  "height": 70,
+                  "visible": true,
+                  "_$child": [
+                    {
+                      "_$override": "order_slot",
+                      "name": "img_orderSlot1"
+                    },
+                    {
+                      "_$override": "avatar_face",
+                      "name": "img_orderAvatar1"
+                    },
+                    {
+                      "_$override": "order_ring",
+                      "name": "img_orderRing1"
+                    }
+                  ]
+                },
+                {
+                  "_$id": "ff7d0bd3801cd3bcc030c976218608a9",
+                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
+                  "name": "orderAvatarArea2",
+                  "active": true,
+                  "x": 8,
+                  "y": 172,
+                  "width": 70,
+                  "height": 70,
+                  "visible": true,
+                  "_$child": [
+                    {
+                      "_$override": "order_slot",
+                      "name": "img_orderSlot2"
+                    },
+                    {
+                      "_$override": "avatar_face",
+                      "name": "img_orderAvatar2"
+                    },
+                    {
+                      "_$override": "order_ring",
+                      "name": "img_orderRing2"
+                    }
+                  ]
+                },
+                {
+                  "_$id": "2360ad11fa048374cbd1e04a7c76c035",
+                  "_$prefab": "e3f1a2b4-5c6d-4e7f-8a90-1b2c3d4e5f60",
+                  "name": "orderAvatarArea3",
+                  "active": true,
+                  "x": 8,
+                  "y": 255,
+                  "width": 70,
+                  "height": 70,
+                  "visible": true,
+                  "_$child": [
+                    {
+                      "_$override": "order_slot",
+                      "name": "img_orderSlot3"
+                    },
+                    {
+                      "_$override": "avatar_face",
+                      "name": "img_orderAvatar3"
+                    },
+                    {
+                      "_$override": "order_ring",
+                      "name": "img_orderRing3"
+                    }
+                  ]
                 }
-              ],
-              "_$id": "0d994f30cadba6dab018358e86ba5880"
+              ]
             },
             {
-              "_$id": "b472fc1d8deeb0202f37b1474e3716bb",
+              "_$id": "2863f0bf2ddf40a948baf0a655a966fd",
+              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
               "name": "heroCardArea",
+              "active": true,
               "x": 112,
               "y": 150,
               "width": 236,
               "height": 340,
-              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
+              "visible": true,
+              "alpha": 1,
               "_$child": [
                 {
                   "_$override": "card_hero_base",
@@ -365,14 +390,69 @@
               ]
             },
             {
-              "_$id": "d010115bf4dee09f90291450d0ef60e6",
+              "_$id": "f1d3ec79f2bc9dab34368b4f4bdf20ed",
+              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
               "name": "enemyCardArea0",
+              "active": true,
               "x": 648,
               "y": 132,
               "width": 180,
               "height": 252,
-              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
+              "visible": true,
+              "alpha": 1,
               "_$child": [
+                {
+                  "_$override": "card_hero_base",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_art",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_fade",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_name",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_hp",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_hp_bg",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_hp_fill",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_mp_bg",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_mp_fill",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_armor",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_armor_value",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_chip",
+                  "visible": false
+                },
+                {
+                  "_$override": "card_hero_chip_text",
+                  "visible": false
+                },
                 {
                   "_$override": "card_enemy_base",
                   "name": "img_enemyCard0"
@@ -440,7 +520,21 @@
                 {
                   "_$override": "card_enemy_hit",
                   "name": "img_enemyHit0"
-                },
+                }
+              ]
+            },
+            {
+              "_$id": "42754a92fec428a57ec1b031f0a16499",
+              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
+              "name": "enemyCardArea1",
+              "active": true,
+              "x": 850,
+              "y": 168,
+              "width": 180,
+              "height": 252,
+              "visible": true,
+              "alpha": 1,
+              "_$child": [
                 {
                   "_$override": "card_hero_base",
                   "visible": false
@@ -492,18 +586,7 @@
                 {
                   "_$override": "card_hero_chip_text",
                   "visible": false
-                }
-              ]
-            },
-            {
-              "_$id": "6227e71d04471667da1858067393dc56",
-              "name": "enemyCardArea1",
-              "x": 850,
-              "y": 168,
-              "width": 180,
-              "height": 252,
-              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
-              "_$child": [
+                },
                 {
                   "_$override": "card_enemy_base",
                   "name": "img_enemyCard1"
@@ -571,7 +654,21 @@
                 {
                   "_$override": "card_enemy_hit",
                   "name": "img_enemyHit1"
-                },
+                }
+              ]
+            },
+            {
+              "_$id": "4ce067685d4e432c05043a1066631128",
+              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
+              "name": "enemyCardArea2",
+              "active": true,
+              "x": 1052,
+              "y": 128,
+              "width": 180,
+              "height": 252,
+              "visible": true,
+              "alpha": 1,
+              "_$child": [
                 {
                   "_$override": "card_hero_base",
                   "visible": false
@@ -623,18 +720,7 @@
                 {
                   "_$override": "card_hero_chip_text",
                   "visible": false
-                }
-              ]
-            },
-            {
-              "_$id": "289acf97ccacec93d3f228ca02eeb30d",
-              "name": "enemyCardArea2",
-              "x": 1052,
-              "y": 128,
-              "width": 180,
-              "height": 252,
-              "_$prefab": "8f4c2a91-6b7d-4e30-9c15-2d8e7f0a3b64",
-              "_$child": [
+                },
                 {
                   "_$override": "card_enemy_base",
                   "name": "img_enemyCard2"
@@ -702,1124 +788,740 @@
                 {
                   "_$override": "card_enemy_hit",
                   "name": "img_enemyHit2"
-                },
-                {
-                  "_$override": "card_hero_base",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_art",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_fade",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_name",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_hp",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_hp_bg",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_hp_fill",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_mp_bg",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_mp_fill",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_armor",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_armor_value",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_chip",
-                  "visible": false
-                },
-                {
-                  "_$override": "card_hero_chip_text",
-                  "visible": false
                 }
               ]
             },
             {
+              "_$id": "940fc3836cbf2033797a0c5d35dfac7f",
               "_$type": "GWidget",
               "name": "tipArea",
-              "x": 0,
-              "y": 0,
-              "width": 1280,
-              "height": 720,
+              "x": 392,
+              "y": 132,
+              "width": 236,
+              "height": 190,
               "mouseThrough": true,
               "_$child": [
                 {
+                  "_$id": "a5f92d085e055ca164260a0f431f2d63",
+                  "_$type": "GImage",
+                  "name": "img_tipPanel",
+                  "width": 236,
+                  "height": 190,
+                  "_mouseState": 1,
+                  "src": "ui/texture/skillBattle/cards/ui/panel-tip.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "d493720c7720dca28ce849a0e2f4e722",
                   "_$type": "GImage",
                   "name": "img_tipGlyph",
-                  "x": 410,
-                  "y": 150,
+                  "x": 18,
+                  "y": 18,
                   "width": 32,
                   "height": 32,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/glyph-default.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "72197b419ba753255dc49c115435d457"
+                  "autoSize": false
                 },
                 {
+                  "_$id": "d5e0f3a215f803b3ce9e89a4e7cc9eb9",
                   "_$type": "GTextField",
                   "name": "txt_tipName",
-                  "x": 464,
-                  "y": 152,
+                  "x": 72,
+                  "y": 20,
                   "width": 150,
                   "height": 32,
+                  "_mouseState": 1,
                   "text": "断甲刺",
+                  "font": "KaiTi",
                   "fontSize": 22,
                   "color": "#ece4d5",
-                  "align": "left",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "font": "KaiTi",
-                  "_$id": "c08124b249ba77c43e19143e6ae31083"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "508947326be5496427d9649cda501fed",
                   "_$type": "GTextField",
                   "name": "txt_tipCost",
-                  "x": 464,
-                  "y": 184,
+                  "x": 72,
+                  "y": 52,
                   "width": 150,
                   "height": 20,
+                  "_mouseState": 1,
                   "text": "灵力 2 · 单攻 · 物理",
                   "fontSize": 12,
                   "color": "#c99d6c",
-                  "align": "left",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "c406ca8869cb1ad28755987df5138bbf"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "a70ea9e8c5d699b0029b5f8c93df2638",
                   "_$type": "GTextField",
                   "name": "txt_tipDesc",
-                  "x": 408,
-                  "y": 220,
+                  "x": 16,
+                  "y": 88,
                   "width": 204,
                   "height": 54,
+                  "_mouseState": 1,
                   "text": "点选招式查看说明与预计伤害",
                   "fontSize": 12,
                   "color": "#a99d8c",
-                  "align": "left",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "386937ca1b49b4fd90c66f5dae3be5e1"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "2039f14b217b695d79b903ada159db91",
                   "_$type": "GTextField",
                   "name": "txt_tipDamage",
-                  "x": 408,
-                  "y": 280,
+                  "x": 16,
+                  "y": 148,
                   "width": 130,
                   "height": 20,
+                  "_mouseState": 1,
                   "text": "预计伤害  —",
                   "fontSize": 12,
                   "color": "#a99d8c",
-                  "align": "left",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "c132149d2b47f93402d20dfd798b473c"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "17d9d6751b687f5878862eade6361375",
                   "_$type": "GTextField",
                   "name": "txt_tipCd",
-                  "x": 518,
-                  "y": 280,
+                  "x": 126,
+                  "y": 148,
                   "width": 94,
                   "height": 20,
+                  "_mouseState": 1,
                   "text": "冷却  无",
                   "fontSize": 12,
                   "color": "#a99d8c",
                   "align": "right",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "cd7b47667eca3a8f4e8508015c2cd668"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "22c4fad0fe07b923018cad737614d823",
                   "_$type": "GTextField",
                   "name": "txt_tipNote",
-                  "x": 408,
-                  "y": 300,
+                  "x": 16,
+                  "y": 168,
                   "width": 204,
                   "height": 18,
+                  "_mouseState": 1,
                   "text": "",
                   "fontSize": 10,
                   "color": "#c99d6c",
-                  "align": "left",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "580e0344b64705da8daeef8093c371b1"
+                  "wordWrap": true
                 }
-              ],
-              "_$id": "1d8b8ebcc26f74fd3ee5809bcd8386a2"
+              ]
             },
             {
+              "_$id": "aab8e7679aa6a42a5a61d46544554ff2",
               "_$type": "GWidget",
               "name": "pouchArea",
-              "x": 0,
-              "y": 0,
-              "width": 1280,
-              "height": 720,
+              "x": 112,
+              "y": 560,
+              "width": 236,
+              "height": 104,
               "mouseThrough": true,
               "_$child": [
                 {
-                  "_$type": "GTextField",
-                  "name": "txt_pouchLabel",
-                  "x": 126,
-                  "y": 570,
-                  "width": 90,
-                  "height": 24,
-                  "text": "丹 药",
-                  "fontSize": 16,
-                  "color": "#c99d6c",
-                  "align": "left",
-                  "valign": "middle",
-                  "wordWrap": true,
-                  "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "font": "KaiTi",
-                  "_$id": "63ecf9c6c1f94f8c4d8c97a2bce9138a"
+                  "_$id": "dddc1ed717be901bf91bc6878cc5734a",
+                  "_$type": "GImage",
+                  "name": "img_pouchPanel",
+                  "width": 236,
+                  "height": 104,
+                  "_mouseState": 1,
+                  "src": "ui/texture/skillBattle/cards/ui/panel-pouch.png",
+                  "autoSize": false
                 },
                 {
+                  "_$id": "1a509a92e16dd563f31573fa12b2454b",
+                  "_$type": "GTextField",
+                  "name": "txt_pouchLabel",
+                  "x": 14,
+                  "y": 10,
+                  "width": 90,
+                  "height": 24,
+                  "_mouseState": 1,
+                  "text": "丹 药",
+                  "font": "KaiTi",
+                  "fontSize": 16,
+                  "color": "#c99d6c",
+                  "valign": "middle",
+                  "overflow": "shrink",
+                  "wordWrap": true
+                },
+                {
+                  "_$id": "621d0a61fc11de9c992085b1777e39ab",
                   "_$type": "GTextField",
                   "name": "txt_pouchHint",
-                  "x": 230,
-                  "y": 572,
+                  "x": 118,
+                  "y": 12,
                   "width": 104,
                   "height": 20,
+                  "_mouseState": 1,
                   "text": "每回合限用一次",
                   "fontSize": 11,
                   "color": "#a99d8c",
                   "align": "right",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "03e9cdda9ab69d36e34268acf7b1aaa3"
+                  "wordWrap": true
                 },
                 {
-                  "_$id": "51363c09e4145fd78c799b00328c3f5e",
-                  "name": "potionSlotArea0",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
+                  "_$id": "at3k3ofr",
                   "_$prefab": "f4a2b3c5-6d7e-4f80-9a01-2c3d4e5f6071",
-                  "_$child": [
-                    {
-                      "_$override": "potion_slot",
-                      "name": "img_potionSlot0",
-                      "x": 117,
-                      "y": 603
-                    },
-                    {
-                      "_$override": "potion_icon",
-                      "name": "img_potion0",
-                      "x": 123,
-                      "y": 607
-                    }
-                  ]
+                  "name": "PotionSlotItem0",
+                  "active": true,
+                  "x": 6,
+                  "y": 42,
+                  "visible": true
                 },
                 {
-                  "_$id": "f256890c37fb19b72ffd5d8ba04759a2",
-                  "name": "potionSlotArea1",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
+                  "_$id": "vo932a8r",
                   "_$prefab": "f4a2b3c5-6d7e-4f80-9a01-2c3d4e5f6071",
-                  "_$child": [
-                    {
-                      "_$override": "potion_slot",
-                      "name": "img_potionSlot1",
-                      "x": 159,
-                      "y": 603
-                    },
-                    {
-                      "_$override": "potion_icon",
-                      "name": "img_potion1",
-                      "x": 165,
-                      "y": 607
-                    }
-                  ]
+                  "name": "PotionSlotItem1",
+                  "active": true,
+                  "x": 52,
+                  "y": 42,
+                  "visible": true
                 },
                 {
-                  "_$id": "94171c41c12ff2d0968f1d190803a770",
-                  "name": "potionSlotArea2",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
+                  "_$id": "nkb62lhk",
                   "_$prefab": "f4a2b3c5-6d7e-4f80-9a01-2c3d4e5f6071",
-                  "_$child": [
-                    {
-                      "_$override": "potion_slot",
-                      "name": "img_potionSlot2",
-                      "x": 201,
-                      "y": 603
-                    },
-                    {
-                      "_$override": "potion_icon",
-                      "name": "img_potion2",
-                      "x": 207,
-                      "y": 607
-                    }
-                  ]
+                  "name": "PotionSlotItem2",
+                  "active": true,
+                  "x": 98,
+                  "y": 42,
+                  "visible": true
                 },
                 {
-                  "_$id": "6ad79c9e22cc2e2fa9ad344d6e4c9d62",
-                  "name": "potionSlotArea3",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
+                  "_$id": "abl48wbf",
                   "_$prefab": "f4a2b3c5-6d7e-4f80-9a01-2c3d4e5f6071",
-                  "_$child": [
-                    {
-                      "_$override": "potion_slot",
-                      "name": "img_potionSlot3",
-                      "x": 243,
-                      "y": 603
-                    },
-                    {
-                      "_$override": "potion_icon",
-                      "name": "img_potion3",
-                      "x": 249,
-                      "y": 607
-                    }
-                  ]
+                  "name": "PotionSlotItem3",
+                  "active": true,
+                  "x": 144,
+                  "y": 42,
+                  "visible": true
                 },
                 {
-                  "_$id": "0663c5a87355b068a053b49dc9391e37",
-                  "name": "potionSlotArea4",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
+                  "_$id": "1fysssuf",
                   "_$prefab": "f4a2b3c5-6d7e-4f80-9a01-2c3d4e5f6071",
-                  "_$child": [
-                    {
-                      "_$override": "potion_slot",
-                      "name": "img_potionSlot4",
-                      "x": 285,
-                      "y": 603
-                    },
-                    {
-                      "_$override": "potion_icon",
-                      "name": "img_potion4",
-                      "x": 291,
-                      "y": 607
-                    }
-                  ]
+                  "name": "PotionSlotItem4",
+                  "active": true,
+                  "x": 190,
+                  "y": 42,
+                  "visible": true
                 }
-              ],
-              "_$id": "2d7f3bf050e31285e093f038fb939eb4"
+              ]
             },
             {
+              "_$id": "f7e079160ca1137f45594aeaef09449a",
               "_$type": "GWidget",
               "name": "skillArea",
-              "x": 0,
-              "y": 0,
-              "width": 1280,
-              "height": 720,
+              "x": 438,
+              "y": 465,
+              "width": 782,
+              "height": 241,
               "mouseThrough": true,
               "_$child": [
                 {
-                  "_$type": "GImage",
-                  "name": "img_ringMp",
-                  "x": 1065,
-                  "y": 507,
-                  "width": 130,
-                  "height": 130,
-                  "src": "ui/texture/skillBattle/cards/ui/ring-mp.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "f71446f0c8468e1b0013e5d5a3bc7277"
-                },
-                {
-                  "_$type": "GImage",
-                  "name": "img_ringMpArc",
-                  "x": 1065,
-                  "y": 507,
-                  "width": 130,
-                  "height": 130,
-                  "src": "ui/texture/skillBattle/cards/ui/ring-mp-8.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "a498f5394c41c150b12ca48176ae2e28"
-                },
-                {
-                  "_$type": "GTextField",
-                  "name": "txt_mpValue",
-                  "x": 1086,
-                  "y": 465,
-                  "width": 88,
-                  "height": 22,
-                  "text": "灵力 36/36",
-                  "fontSize": 11,
-                  "color": "#d5e2ea",
-                  "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
-                  "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "b02a652b870b21804451f1e7112290f7"
-                },
-                {
-                  "_$id": "fe6affe8a0575e8d74939f1d77c9b924",
-                  "name": "mainButtonArea",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "b6c4d5e7-8f90-41a2-bc23-4e5f60718293",
+                  "_$id": "8m1098fq",
+                  "_$type": "GWidget",
+                  "name": "box_mainButton",
+                  "x": 623,
+                  "y": 37,
+                  "width": 140,
+                  "height": 140,
                   "_$child": [
                     {
-                      "_$override": "main_face",
-                      "name": "img_btnMain",
-                      "x": 1084,
-                      "y": 526
+                      "_$id": "30c283d110691fe7b905ef067847b9ba",
+                      "_$type": "GImage",
+                      "name": "img_ringMp",
+                      "x": 5,
+                      "y": 5,
+                      "width": 130,
+                      "height": 130,
+                      "_mouseState": 1,
+                      "src": "ui/texture/skillBattle/cards/ui/ring-mp.png",
+                      "autoSize": false
                     },
                     {
-                      "_$override": "main_glyph",
-                      "name": "img_glyphMain",
-                      "x": 1114,
-                      "y": 556
+                      "_$id": "704f8abf1bcea93a9fb649c2ed9bbfa7",
+                      "_$type": "GImage",
+                      "name": "img_ringMpArc",
+                      "x": 5,
+                      "y": 5,
+                      "width": 130,
+                      "height": 130,
+                      "_mouseState": 1,
+                      "src": "ui/texture/skillBattle/cards/ui/ring-mp-8.png",
+                      "autoSize": false
                     },
                     {
-                      "_$override": "main_cost_badge",
-                      "name": "img_costMain",
-                      "x": 1136,
-                      "y": 516
+                      "_$id": "e5f90ddef11004a0073f8364efae3ee5",
+                      "_$type": "GImage",
+                      "name": "img_mpPlate",
+                      "x": 25,
+                      "y": -23,
+                      "width": 88,
+                      "height": 22,
+                      "_mouseState": 1,
+                      "src": "ui/texture/skillBattle/cards/ui/plate-mp.png",
+                      "autoSize": false,
+                      "_$child": [
+                        {
+                          "_$id": "fd41022044be3d188f8d40e215f9a011",
+                          "_$type": "GTextField",
+                          "name": "txt_mpValue",
+                          "width": 88,
+                          "height": 22,
+                          "_mouseState": 1,
+                          "text": "灵力 36/36",
+                          "fontSize": 11,
+                          "color": "#d5e2ea",
+                          "align": "center",
+                          "valign": "middle",
+                          "overflow": "shrink",
+                          "wordWrap": true
+                        }
+                      ]
                     },
                     {
-                      "_$override": "main_cost_text",
-                      "name": "txt_costMain",
-                      "x": 1136,
-                      "y": 516
-                    },
-                    {
-                      "_$override": "main_name",
-                      "name": "txt_mainName",
-                      "x": 1040,
-                      "y": 644
-                    },
-                    {
-                      "_$override": "main_tag",
-                      "name": "txt_mainTag",
-                      "x": 1082,
-                      "y": 660
+                      "_$id": "nd28a37l",
+                      "_$prefab": "b6c4d5e7-8f90-41a2-bc23-4e5f60718293",
+                      "name": "mainButtonArea",
+                      "active": true,
+                      "x": 14,
+                      "y": 24,
+                      "visible": true
                     }
                   ]
                 },
                 {
+                  "_$id": "7b359b0723ef9dc5e75db46438c791aa",
+                  "_$type": "GImage",
+                  "name": "img_groupPlate",
+                  "y": 167,
+                  "width": 76,
+                  "height": 22,
+                  "_mouseState": 1,
+                  "src": "ui/texture/skillBattle/cards/ui/plate-group.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "f2d3547427ad79c8ec7ebb3fa7a30e51",
                   "_$type": "GTextField",
                   "name": "txt_groupTag",
-                  "x": 438,
-                  "y": 634,
+                  "y": 169,
                   "width": 76,
                   "height": 18,
+                  "_mouseState": 1,
                   "text": "招 式",
+                  "font": "KaiTi",
                   "fontSize": 12,
                   "color": "#c99d6c",
                   "align": "center",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "font": "KaiTi",
-                  "_$id": "1707ae319bb42ef10ffb41ab8390abf6"
+                  "wordWrap": true
                 },
                 {
-                  "_$id": "a3c52531efe8f294a3d6d7c8e38f6e84",
+                  "_$id": "oq46v9ki",
+                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
                   "name": "miniButtonArea0",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
-                  "_$child": [
-                    {
-                      "_$override": "mini_face",
-                      "name": "img_btnMini0",
-                      "x": 570,
-                      "y": 587
-                    },
-                    {
-                      "_$override": "mini_glyph",
-                      "name": "img_glyphMini0",
-                      "x": 585,
-                      "y": 602
-                    },
-                    {
-                      "_$override": "mini_cost_badge",
-                      "name": "img_costMini0",
-                      "x": 610,
-                      "y": 585
-                    },
-                    {
-                      "_$override": "mini_cost_text",
-                      "name": "txt_costMini0",
-                      "x": 610,
-                      "y": 585
-                    },
-                    {
-                      "_$override": "mini_name",
-                      "name": "txt_miniName0",
-                      "x": 555,
-                      "y": 654
-                    },
-                    {
-                      "_$override": "mini_tag_face",
-                      "name": "img_tagMini0",
-                      "x": 575,
-                      "y": 675
-                    },
-                    {
-                      "_$override": "mini_tag_text",
-                      "name": "txt_tagMini0",
-                      "x": 575,
-                      "y": 675
-                    }
-                  ]
+                  "active": true,
+                  "x": 127,
+                  "y": 118,
+                  "visible": true
                 },
                 {
-                  "_$id": "0946049dabda7d2dab0845fdb363f597",
+                  "_$id": "41ppo1to",
+                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
                   "name": "miniButtonArea1",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
-                  "_$child": [
-                    {
-                      "_$override": "mini_face",
-                      "name": "img_btnMini1",
-                      "x": 651,
-                      "y": 599
-                    },
-                    {
-                      "_$override": "mini_glyph",
-                      "name": "img_glyphMini1",
-                      "x": 666,
-                      "y": 614
-                    },
-                    {
-                      "_$override": "mini_cost_badge",
-                      "name": "img_costMini1",
-                      "x": 691,
-                      "y": 597
-                    },
-                    {
-                      "_$override": "mini_cost_text",
-                      "name": "txt_costMini1",
-                      "x": 691,
-                      "y": 597
-                    },
-                    {
-                      "_$override": "mini_name",
-                      "name": "txt_miniName1",
-                      "x": 636,
-                      "y": 666
-                    },
-                    {
-                      "_$override": "mini_tag_face",
-                      "name": "img_tagMini1",
-                      "x": 656,
-                      "y": 687
-                    },
-                    {
-                      "_$override": "mini_tag_text",
-                      "name": "txt_tagMini1",
-                      "x": 656,
-                      "y": 687
-                    }
-                  ]
+                  "active": true,
+                  "x": 208,
+                  "y": 130,
+                  "visible": true
                 },
                 {
-                  "_$id": "587c008c2c3017a158d91b4e772f8e58",
+                  "_$id": "ettventi",
+                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
                   "name": "miniButtonArea2",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
-                  "_$child": [
-                    {
-                      "_$override": "mini_face",
-                      "name": "img_btnMini2",
-                      "x": 732,
-                      "y": 603
-                    },
-                    {
-                      "_$override": "mini_glyph",
-                      "name": "img_glyphMini2",
-                      "x": 747,
-                      "y": 618
-                    },
-                    {
-                      "_$override": "mini_cost_badge",
-                      "name": "img_costMini2",
-                      "x": 772,
-                      "y": 601
-                    },
-                    {
-                      "_$override": "mini_cost_text",
-                      "name": "txt_costMini2",
-                      "x": 772,
-                      "y": 601
-                    },
-                    {
-                      "_$override": "mini_name",
-                      "name": "txt_miniName2",
-                      "x": 717,
-                      "y": 670
-                    },
-                    {
-                      "_$override": "mini_tag_face",
-                      "name": "img_tagMini2",
-                      "x": 737,
-                      "y": 691
-                    },
-                    {
-                      "_$override": "mini_tag_text",
-                      "name": "txt_tagMini2",
-                      "x": 737,
-                      "y": 691
-                    }
-                  ]
+                  "active": true,
+                  "x": 290,
+                  "y": 134,
+                  "visible": true
                 },
                 {
-                  "_$id": "5e7e78089bdeec934d37a50a90cba308",
+                  "_$id": "u2xxt0zr",
+                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
                   "name": "miniButtonArea3",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
-                  "_$child": [
-                    {
-                      "_$override": "mini_face",
-                      "name": "img_btnMini3",
-                      "x": 813,
-                      "y": 593
-                    },
-                    {
-                      "_$override": "mini_glyph",
-                      "name": "img_glyphMini3",
-                      "x": 828,
-                      "y": 608
-                    },
-                    {
-                      "_$override": "mini_cost_badge",
-                      "name": "img_costMini3",
-                      "x": 853,
-                      "y": 591
-                    },
-                    {
-                      "_$override": "mini_cost_text",
-                      "name": "txt_costMini3",
-                      "x": 853,
-                      "y": 591
-                    },
-                    {
-                      "_$override": "mini_name",
-                      "name": "txt_miniName3",
-                      "x": 798,
-                      "y": 660
-                    },
-                    {
-                      "_$override": "mini_tag_face",
-                      "name": "img_tagMini3",
-                      "x": 818,
-                      "y": 681
-                    },
-                    {
-                      "_$override": "mini_tag_text",
-                      "name": "txt_tagMini3",
-                      "x": 818,
-                      "y": 681
-                    }
-                  ]
+                  "active": true,
+                  "x": 371,
+                  "y": 124,
+                  "visible": true
                 },
                 {
-                  "_$id": "9531118ad4dfea98cc18a8824baf20f8",
+                  "_$id": "v6aaa2x7",
+                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
                   "name": "miniButtonArea4",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
-                  "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
-                  "_$child": [
-                    {
-                      "_$override": "mini_face",
-                      "name": "img_btnMini4",
-                      "x": 894,
-                      "y": 575
-                    },
-                    {
-                      "_$override": "mini_glyph",
-                      "name": "img_glyphMini4",
-                      "x": 909,
-                      "y": 590
-                    },
-                    {
-                      "_$override": "mini_cost_badge",
-                      "name": "img_costMini4",
-                      "x": 934,
-                      "y": 573
-                    },
-                    {
-                      "_$override": "mini_cost_text",
-                      "name": "txt_costMini4",
-                      "x": 934,
-                      "y": 573
-                    },
-                    {
-                      "_$override": "mini_name",
-                      "name": "txt_miniName4",
-                      "x": 879,
-                      "y": 642
-                    },
-                    {
-                      "_$override": "mini_tag_face",
-                      "name": "img_tagMini4",
-                      "x": 899,
-                      "y": 663
-                    },
-                    {
-                      "_$override": "mini_tag_text",
-                      "name": "txt_tagMini4",
-                      "x": 899,
-                      "y": 663
-                    }
-                  ]
+                  "active": true,
+                  "x": 452,
+                  "y": 106,
+                  "visible": true
                 },
                 {
-                  "_$id": "3769c172793c1475da33e553d849be84",
-                  "name": "miniButtonArea5",
-                  "x": 0,
-                  "y": 0,
-                  "width": 1280,
-                  "height": 720,
+                  "_$id": "hs6znpym",
                   "_$prefab": "a5b3c4d6-7e8f-4091-ab12-3d4e5f607182",
-                  "_$child": [
-                    {
-                      "_$override": "mini_face",
-                      "name": "img_btnMini5",
-                      "x": 975,
-                      "y": 549
-                    },
-                    {
-                      "_$override": "mini_glyph",
-                      "name": "img_glyphMini5",
-                      "x": 990,
-                      "y": 564
-                    },
-                    {
-                      "_$override": "mini_cost_badge",
-                      "name": "img_costMini5",
-                      "x": 1015,
-                      "y": 547
-                    },
-                    {
-                      "_$override": "mini_cost_text",
-                      "name": "txt_costMini5",
-                      "x": 1015,
-                      "y": 547
-                    },
-                    {
-                      "_$override": "mini_name",
-                      "name": "txt_miniName5",
-                      "x": 960,
-                      "y": 616
-                    },
-                    {
-                      "_$override": "mini_tag_face",
-                      "name": "img_tagMini5",
-                      "x": 980,
-                      "y": 637
-                    },
-                    {
-                      "_$override": "mini_tag_text",
-                      "name": "txt_tagMini5",
-                      "x": 980,
-                      "y": 637
-                    }
-                  ]
+                  "name": "miniButtonArea5",
+                  "active": true,
+                  "x": 533,
+                  "y": 79,
+                  "visible": true
                 }
-              ],
-              "_$id": "845e48464beeb8c605bb55d5df99cd29"
+              ]
             },
             {
+              "_$id": "32ede6d3104476a8755c7cd67bcd4bcf",
               "_$type": "GWidget",
               "name": "cardNavArea",
-              "x": 0,
-              "y": 0,
-              "width": 1280,
-              "height": 720,
+              "x": 18,
+              "y": 174,
+              "width": 1062,
+              "height": 486,
               "mouseThrough": true,
               "_$child": [
                 {
+                  "_$id": "8ed75f39cf960390ea64444f9acfd66b",
+                  "_$type": "GImage",
+                  "name": "img_arcLine",
+                  "x": 332,
+                  "y": 412,
+                  "width": 730,
+                  "height": 74,
+                  "_mouseState": 1,
+                  "src": "ui/texture/skillBattle/cards/ui/line-arc.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "2f743921333977ef9465ab8853917595",
                   "_$type": "GWidget",
                   "name": "btn_cardReport",
-                  "x": 18,
-                  "y": 174,
                   "width": 66,
                   "height": 22,
-                  "mouseEnabled": true,
-                  "_$id": "54b59a630e656cbd53afe86cb244ee9b"
+                  "_mouseState": 2
                 },
                 {
+                  "_$id": "89574512f46cd62775c397dbca665cc3",
                   "_$type": "GWidget",
                   "name": "btn_cardBuild",
-                  "x": 18,
-                  "y": 200,
+                  "y": 26,
                   "width": 66,
                   "height": 22,
-                  "mouseEnabled": true,
-                  "_$id": "dda85b026bd35a3161a9c43b8938beaa"
+                  "_mouseState": 2
                 },
                 {
+                  "_$id": "5859664717cb1cfa6ac02a3acbd37e72",
                   "_$type": "GTextField",
                   "name": "txt_cardReport",
-                  "x": 18,
-                  "y": 174,
                   "width": 66,
                   "height": 22,
+                  "_mouseState": 1,
                   "text": "记录",
                   "fontSize": 12,
                   "color": "#c99d6c",
                   "align": "center",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "43403eb9aa17adf89bf8dee85984f210"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "889bd399e3805f3c13cf4e3067b4342b",
                   "_$type": "GTextField",
                   "name": "txt_cardBuild",
-                  "x": 18,
-                  "y": 200,
+                  "y": 26,
                   "width": 66,
                   "height": 22,
+                  "_mouseState": 1,
                   "text": "构筑",
                   "fontSize": 12,
                   "color": "#c99d6c",
                   "align": "center",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "0e607b5d9189b6a54685054e81d8e54b"
+                  "wordWrap": true
                 }
-              ],
-              "_$id": "0adfa2e85fb872b2b3f06b26ca89a966"
+              ]
             },
             {
+              "_$id": "f59a2811fe360d4b845be72a094ef9b0",
               "_$type": "GWidget",
               "name": "optionArea",
-              "x": 0,
-              "y": 0,
-              "width": 1280,
-              "height": 720,
+              "x": 392,
+              "y": 314,
+              "width": 232,
+              "height": 56,
               "mouseThrough": true,
               "_$child": [
                 {
+                  "_$id": "f1786eb4032f9c9fe01e733ac7adb8a7",
                   "_$type": "GImage",
                   "name": "img_option0",
-                  "x": 392,
-                  "y": 314,
                   "width": 112,
                   "height": 26,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/chip-plain.png",
                   "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "2a8de500411352da165ac2d13ef854b5"
+                  "_$child": [
+                    {
+                      "_$id": "def4125f4e6bcf72011443512ff98315",
+                      "_$type": "GTextField",
+                      "name": "txt_option0",
+                      "x": 4,
+                      "width": 104,
+                      "height": 26,
+                      "_mouseState": 1,
+                      "text": "保留雷印",
+                      "fontSize": 12,
+                      "color": "#a99d8c",
+                      "align": "center",
+                      "valign": "middle",
+                      "overflow": "shrink",
+                      "wordWrap": true
+                    }
+                  ]
                 },
                 {
-                  "_$type": "GTextField",
-                  "name": "txt_option0",
-                  "x": 396,
-                  "y": 314,
-                  "width": 104,
-                  "height": 26,
-                  "text": "保留雷印",
-                  "fontSize": 12,
-                  "color": "#a99d8c",
-                  "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
-                  "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "45edcefe42416c10195be9e8e41ac00c"
-                },
-                {
+                  "_$id": "270fe8c751a8fff7694fec7f37f4225e",
                   "_$type": "GImage",
                   "name": "img_option1",
-                  "x": 512,
-                  "y": 314,
+                  "x": 120,
                   "width": 112,
                   "height": 26,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/chip-plain.png",
                   "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "995aaeb0df615589aede4202d04284bc"
+                  "_$child": [
+                    {
+                      "_$id": "d20cfb4bdc481149b849696ceb6bf2f0",
+                      "_$type": "GTextField",
+                      "name": "txt_option1",
+                      "x": 4,
+                      "width": 104,
+                      "height": 26,
+                      "_mouseState": 1,
+                      "text": "保留雷印",
+                      "fontSize": 12,
+                      "color": "#a99d8c",
+                      "align": "center",
+                      "valign": "middle",
+                      "overflow": "shrink",
+                      "wordWrap": true
+                    }
+                  ]
                 },
                 {
-                  "_$type": "GTextField",
-                  "name": "txt_option1",
-                  "x": 516,
-                  "y": 314,
-                  "width": 104,
-                  "height": 26,
-                  "text": "保留雷印",
-                  "fontSize": 12,
-                  "color": "#a99d8c",
-                  "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
-                  "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "0a18e039790f4b43c2801f80a54e887f"
-                },
-                {
+                  "_$id": "85729e333cec51ab5c36ec9c0b5bc6a4",
                   "_$type": "GImage",
                   "name": "img_option2",
-                  "x": 392,
-                  "y": 344,
+                  "y": 30,
                   "width": 112,
                   "height": 26,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/chip-plain.png",
                   "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "966bc63d2bbc7e8742d8a8ff2ae6e684"
+                  "_$child": [
+                    {
+                      "_$id": "ea463829dec6a44ba8449dffd806df13",
+                      "_$type": "GTextField",
+                      "name": "txt_option2",
+                      "x": 4,
+                      "width": 104,
+                      "height": 26,
+                      "_mouseState": 1,
+                      "text": "保留雷印",
+                      "fontSize": 12,
+                      "color": "#a99d8c",
+                      "align": "center",
+                      "valign": "middle",
+                      "overflow": "shrink",
+                      "wordWrap": true
+                    }
+                  ]
                 },
                 {
-                  "_$type": "GTextField",
-                  "name": "txt_option2",
-                  "x": 396,
-                  "y": 344,
-                  "width": 104,
-                  "height": 26,
-                  "text": "保留雷印",
-                  "fontSize": 12,
-                  "color": "#a99d8c",
-                  "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
-                  "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "fb21954e40fddc87eebf8225e43069fa"
-                },
-                {
+                  "_$id": "6bf6e7f6e2f3bfbcafa5e1008255fea2",
                   "_$type": "GImage",
                   "name": "img_option3",
-                  "x": 512,
-                  "y": 344,
+                  "x": 120,
+                  "y": 30,
                   "width": 112,
                   "height": 26,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/chip-plain.png",
                   "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "bb12ad66613ac689ca5bd870b4e5006f"
-                },
-                {
-                  "_$type": "GTextField",
-                  "name": "txt_option3",
-                  "x": 516,
-                  "y": 344,
-                  "width": 104,
-                  "height": 26,
-                  "text": "保留雷印",
-                  "fontSize": 12,
-                  "color": "#a99d8c",
-                  "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
-                  "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "b217477cd7bf74a201dd026d476e43be"
+                  "_$child": [
+                    {
+                      "_$id": "ecdb49dbc3bdab3cc21542a3dbed8a05",
+                      "_$type": "GTextField",
+                      "name": "txt_option3",
+                      "x": 4,
+                      "width": 104,
+                      "height": 26,
+                      "_mouseState": 1,
+                      "text": "保留雷印",
+                      "fontSize": 12,
+                      "color": "#a99d8c",
+                      "align": "center",
+                      "valign": "middle",
+                      "overflow": "shrink",
+                      "wordWrap": true
+                    }
+                  ]
                 }
-              ],
-              "_$id": "0f48ce8fb29afe86229f6bf3f282adcd"
+              ]
             },
             {
+              "_$id": "ebfdc59cacf382f3d0fdcac1e1dd59a7",
               "_$type": "GWidget",
               "name": "lockArea",
-              "x": 0,
-              "y": 0,
+              "y": 498,
               "width": 1280,
-              "height": 720,
+              "height": 222,
               "mouseThrough": true,
               "_$child": [
                 {
+                  "_$id": "74fbd608372d8bd52a61516b558331ce",
                   "_$type": "GImage",
                   "name": "img_lock",
-                  "x": 0,
-                  "y": 500,
+                  "y": 2,
                   "width": 1280,
                   "height": 220,
+                  "alpha": 0.5,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/lock.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "ac1100c8cd4f205d8d1fefd939fb658c"
+                  "autoSize": false
                 },
                 {
+                  "_$id": "1c34013a21df50dedb6012c108384c3e",
                   "_$type": "GTextField",
                   "name": "txt_lock",
                   "x": 470,
-                  "y": 498,
                   "width": 340,
                   "height": 24,
+                  "_mouseState": 1,
                   "text": "敌方行动中 · 不可操作",
                   "fontSize": 13,
                   "color": "#a99d8c",
                   "align": "center",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "bae79524913e44bbb22ab7f309e7b802"
+                  "wordWrap": true
                 }
-              ],
-              "_$id": "634a8ccd8a50495ed97e43061be65ceb"
+              ]
             },
             {
+              "_$id": "0a579943f76423c3ff9c36977327a8da",
               "_$type": "GWidget",
               "name": "effectsArea",
-              "x": 0,
-              "y": 0,
               "width": 1280,
               "height": 720,
               "mouseThrough": true,
               "_$child": [
                 {
+                  "_$id": "1586b17ccb8c8b0507d23650b488d069",
                   "_$type": "GImage",
                   "name": "img_slash",
                   "x": 348,
                   "y": 300,
                   "width": 700,
                   "height": 360,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/slash.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "4847146a5bf7f1ada5acb717f222f297"
+                  "autoSize": false
                 },
                 {
+                  "_$id": "13a8e1d47ad49c1dc883cc5d635924f7",
                   "_$type": "GImage",
                   "name": "img_flash",
-                  "x": 0,
-                  "y": 0,
                   "width": 180,
                   "height": 252,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/flash.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "da94e2c00c29b988bdc9d593c91abf9b"
+                  "autoSize": false
                 },
                 {
+                  "_$id": "9319e58eee48cebfbb40d49e1aedbea7",
                   "_$type": "GImage",
                   "name": "img_ghost",
-                  "x": 0,
-                  "y": 0,
                   "width": 220,
                   "height": 5,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/bar-ghost.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "b72ff3231a7cb5434fc0e1317a66776d"
+                  "autoSize": false
                 },
                 {
+                  "_$id": "2bc970a29301ed06b24b0b2dda4a0949",
                   "_$type": "GImage",
                   "name": "img_roundVeil",
-                  "x": 0,
-                  "y": 0,
                   "width": 1280,
                   "height": 720,
+                  "_mouseState": 1,
                   "src": "ui/texture/skillBattle/cards/ui/veil.png",
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "_$id": "722dda1a010a87c4c1d1f2278ba67a70"
+                  "autoSize": false
                 },
                 {
+                  "_$id": "50dfe2c275019a5036d7ff545cda4359",
                   "_$type": "GTextField",
                   "name": "txt_damage",
-                  "x": 0,
-                  "y": 0,
                   "width": 240,
                   "height": 34,
+                  "_mouseState": 1,
                   "text": "",
                   "fontSize": 24,
                   "color": "#f0e6d6",
                   "align": "center",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "e6320c9a566a08b6b930e80300c56a49"
+                  "wordWrap": true
                 },
                 {
+                  "_$id": "99810b89b94d38295b3190aab61aa27e",
                   "_$type": "GTextField",
                   "name": "txt_notice",
                   "x": 400,
                   "y": 486,
                   "width": 480,
                   "height": 26,
+                  "_mouseState": 1,
                   "text": "",
                   "fontSize": 14,
                   "color": "#e59b5d",
                   "align": "center",
                   "valign": "middle",
-                  "wordWrap": true,
                   "overflow": "shrink",
-                  "mouseEnabled": false,
-                  "_$id": "a4759002dbb6368a5c43649a34b2854c"
+                  "wordWrap": true
                 }
-              ],
-              "_$id": "2cd4682ac2e9df849c0c713b0710cc25"
+              ]
             }
-          ],
-          "_$id": "a96075cbf06b133ea9dd396abd7f07b2"
+          ]
         },
         {
-          "_$id": "4b417cb34c3be6bd49edc7fb72f68778",
+          "_$id": "2d7d8c14cf7720530aed618c9642f1bf",
           "_$type": "GWidget",
           "name": "mirrorArea",
-          "x": 0,
-          "y": 0,
+          "x": 651,
+          "y": 89,
           "width": 1280,
           "height": 720,
           "mouseThrough": true,
@@ -1832,35 +1534,32 @@
               "y": 4,
               "width": 250,
               "height": 46,
+              "visible": false,
+              "_mouseState": 1,
               "text": "第 1 回合",
-              "zOrder": 1,
               "fontSize": 22,
               "color": "#e3e8de",
               "align": "center",
               "valign": "middle",
-              "wordWrap": true,
               "overflow": "shrink",
-              "mouseEnabled": false,
-              "visible": false
+              "wordWrap": true
             },
             {
               "_$id": "36e2daf97dbd4218b1d4088acfa1a2af",
               "_$type": "GTextField",
               "name": "durability",
-              "x": 0,
               "y": 120,
               "width": 390,
               "height": 40,
+              "visible": false,
+              "_mouseState": 1,
               "text": "",
-              "zOrder": 1,
               "fontSize": 22,
               "color": "#e3e8de",
               "align": "center",
               "valign": "middle",
-              "wordWrap": true,
               "overflow": "shrink",
-              "mouseEnabled": false,
-              "visible": false
+              "wordWrap": true
             },
             {
               "_$id": "6e78bb8cde054804a97ee5cb80d49ea0",
@@ -1870,16 +1569,15 @@
               "y": 338,
               "width": 600,
               "height": 48,
+              "visible": false,
+              "_mouseState": 1,
               "text": "",
-              "zOrder": 1,
               "fontSize": 22,
               "color": "#e3e8de",
               "align": "center",
               "valign": "middle",
-              "wordWrap": true,
               "overflow": "shrink",
-              "mouseEnabled": false,
-              "visible": false
+              "wordWrap": true
             }
           ]
         }

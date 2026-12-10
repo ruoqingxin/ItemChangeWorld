@@ -111,10 +111,17 @@ const ENEMY_NODES = [
     { id: "card_enemy_hit", final: i => `img_enemyHit${i}`, node: rawImg("card_enemy_hit", 0, 0, 180, 252, "hit.png", { mouseEnabled: true }) },
 ];
 
-/** 行动顺序头像：单张圆形头像，四实例按数据切 skin。 */
+/**
+ * 行动顺序头像项：70×70 独立单元（暗槽 + 头像 + 行动铜环都在项内），竖排复用。
+ * 老大 2026-12-09 在 IDE 改成相对坐标项，脚本固化这一形态，重跑不再回到全屏占位。
+ * 实例内节点用相对坐标，override 只改名不覆盖坐标；当前行动方由渲染器显示本项铜环。
+ */
 const AVATAR_NODES = [
-    { id: "avatar_face", node: rawImg("avatar_face", 0, 0, 62, 62, `${CARDS}avatar-player.png`) },
+    { id: "order_slot", node: rawImg("order_slot", 3, 3, 64, 64, "slot-order.png") },
+    { id: "avatar_face", node: rawImg("avatar_face", 4, 4, 62, 62, `${CARDS}avatar-player.png`) },
+    { id: "order_ring", node: rawImg("order_ring", 0, 0, 68, 68, "ring-avatar.png") },
 ];
+const AVATAR_SIZE = { w: 70, h: 70 };
 
 /** 丹药格：槽底 + 药品图标，五实例。 */
 const POTION_NODES = [
@@ -140,10 +147,21 @@ const MAIN_NODES = [
     { id: "main_cost_badge", node: rawImg("main_cost_badge", 52, -10, 24, 24, "badge-cost.png") },
     { id: "main_cost_text", node: rawTxt("main_cost_text", 52, -10, 24, 24, "2", 12, C.ink, "center") },
     { id: "main_name", node: rawTxt("main_name", -44, 118, 180, 26, "断甲刺", 19, C.text, "center", true) },
+    // 主钮定位牌底：从 frame.png 拆出，进共用预制体，改一次所有实例同步。
+    { id: "main_tag_face", node: rawImg("main_tag_face", -2, 134, 96, 19, "plate-main.png") },
     { id: "main_tag", node: rawTxt("main_tag", -2, 134, 96, 19, "单攻 · 物理", 11, C.copper, "center") },
 ];
 
 // ---------------------------------------------------------------- 实例装配
+
+/** 共用模板节点 id → 实际尺寸，供区域收缩时计算 override 节点包围盒。 */
+const SHARED_TEMPLATE = {
+    card: Object.fromEntries([...HERO_NODES, ...ENEMY_NODES].map(n => [n.id, { w: n.node.width, h: n.node.height }])),
+    avatar: Object.fromEntries(AVATAR_NODES.map(n => [n.id, { w: n.node.width, h: n.node.height }])),
+    potion: Object.fromEntries(POTION_NODES.map(n => [n.id, { w: n.node.width, h: n.node.height }])),
+    mini: Object.fromEntries(MINI_NODES.map(n => [n.id, { w: n.node.width, h: n.node.height }])),
+    main: Object.fromEntries(MAIN_NODES.map(n => [n.id, { w: n.node.width, h: n.node.height }])),
+};
 
 /**
  * 摆一个共用预制体实例。实例容器固定 0,0 全屏，内部节点用绝对坐标覆盖，
@@ -155,7 +173,27 @@ function sharedInstance(name, sharedKey, overrides) {
         _$prefab: SHARED[sharedKey].uuid, _$child: [],
     });
     for (const o of overrides) {
-        node._$child.push({ _$override: o.id, name: o.name, x: o.x, y: o.y });
+        // _w/_h 只供 boundsOf 计算区域内容包围盒用，写盘前会剥掉，不进 IDE 序列化。
+        const tpl = SHARED_TEMPLATE[sharedKey]?.[o.id] || {};
+        node._$child.push({ _$override: o.id, name: o.name, x: o.x, y: o.y,
+            _w: tpl.w || 0, _h: tpl.h || 0 });
+        nestedRefs.push([node._$id, o.id]);
+    }
+    return node;
+}
+
+/**
+ * 行动头像实例：70×70 相对坐标项，摆在父区域里按 y 竖排。
+ * 与全屏占位实例不同，实例节点自身是 70×70，内部节点保持预制体相对坐标，
+ * override 只改节点名供渲染器取用；包围盒按实例自身尺寸计，不读内部 override 坐标。
+ */
+function avatarInstance(name, x, y, overrides) {
+    const node = make({
+        _$id: uid(), name, x, y, width: AVATAR_SIZE.w, height: AVATAR_SIZE.h,
+        _$prefab: SHARED.avatar.uuid, _$overrideRelative: true, _$child: [],
+    });
+    for (const o of overrides) {
+        node._$child.push({ _$override: o.id, name: o.name });
         nestedRefs.push([node._$id, o.id]);
     }
     return node;
@@ -192,6 +230,7 @@ const MAIN_LAYOUT = [
     { id: "main_cost_badge", name: () => "img_costMain", x: () => 1136, y: () => 516 },
     { id: "main_cost_text", name: () => "txt_costMain", x: () => 1136, y: () => 516 },
     { id: "main_name", name: () => "txt_mainName", x: () => 1040, y: () => 644 },
+    { id: "main_tag_face", name: () => "img_mainTagFace", x: () => 1082, y: () => 660 },
     { id: "main_tag", name: () => "txt_mainTag", x: () => 1082, y: () => 660 },
 ];
 
@@ -206,10 +245,11 @@ function writeSharedPrefabs() {
         main: MAIN_NODES.map(item => item.node),
     };
     for (const [key, entry] of Object.entries(SHARED)) {
+        const rootSize = key === "avatar" ? AVATAR_SIZE : { w: 1280, h: 720 };
         const unit = {
             _$id: key === "card" ? "battle_card_item" : `${key}_item`,
             _$type: "GWidget", name: entry.name,
-            x: 0, y: 0, width: 1280, height: 720, mouseThrough: true,
+            x: 0, y: 0, width: rootSize.w, height: rootSize.h, mouseThrough: true,
             _$child: groups[key], _$ver: 1,
         };
         const file = path.join(sharedDir, entry.file);
@@ -230,21 +270,26 @@ const POUCH = { x: 112, y: 560 };
 const TIP = { x: 392, y: 132 };
 
 const layers = [];
-// 顶部框架：背景薄雾与回合/计时，收进区域容器便于节点树阅读。
+// 顶部框架：frame.png 只保留上下薄雾这一层整屏氛围；头像槽、说明板、药囊板、
+// 细弧与小牌都已拆成独立切图，分别挂到各自区域节点，不再烤在同一张底图上。
 layers.push(box("battleTopArea", 0, 0, 1280, 720, [
     img("img_battleFrame", 0, 0, 1280, 720, "frame.png"),
     txt("txt_roundCard", 1050, 16, 120, 30, "第 1 回合", 18, C.copper, "right", true),
     txt("txt_timeCard", 1190, 18, 74, 28, "20:00", 15, C.text),
 ]));
 
-// 左上行动顺序条：头像四实例共用一张预制体，铜环是独立行动指示器留在区域内。
-const orderArea = [];
+// 左上行动顺序条：4 枚独立头像项竖排，每枚含暗槽、头像、铜环，共用 OrderAvatarItem。
+// 单敌人只显示前两枚（我方 + 敌人）；铜环只当前行动方亮起，由渲染器按数据切换。
+// 定版：项 70×70、纵向步进 70（等于项高，避免相邻暗槽重叠），首项落在 (17,21)。
+// 竖条胶囊底板放最底层：默认 2 格高，渲染器按实际头像数切 panel-order-{n}.png 并改 height。
+const orderArea = [img("img_orderRail", 17, 21, 70, 140, "panel-order-2.png")];
 for (let i = 0; i < 4; i++) {
-    orderArea.push(sharedInstance(`orderAvatarArea${i}`, "avatar", [
-        { id: "avatar_face", name: `img_orderAvatar${i}`, x: 20, y: 24 + i * 58 },
+    orderArea.push(avatarInstance(`orderAvatarArea${i}`, 17, 21 + i * 70, [
+        { id: "order_slot", name: `img_orderSlot${i}` },
+        { id: "avatar_face", name: `img_orderAvatar${i}` },
+        { id: "order_ring", name: `img_orderRing${i}` },
     ]));
 }
-orderArea.push(img("img_orderRing", 17, 21, 68, 68, "ring-avatar.png"));
 layers.push(box("orderAvatarArea", 0, 0, 1280, 720, orderArea));
 
 // 我方与敌方卡片共用同一张 BattleCardItem 预制体，四个实例直接摆在卡片层。
@@ -255,8 +300,9 @@ for (let i = 0; i < 3; i++) {
     layers.push(cardInstance(`enemyCardArea${i}`, slot.x, slot.y, 180, 252, ENEMY_NODES, HERO_NODES, i));
 }
 
-// 招式说明浮层：七个文字/图标收进一个区域。
+// 招式说明浮层：底板从 frame.png 拆出，七个文字/图标收进一个区域。
 layers.push(box("tipArea", 0, 0, 1280, 720, [
+    img("img_tipPanel", 392, 132, 236, 190, "panel-tip.png"),
     img("img_tipGlyph", 410, 150, 32, 32, "glyph-default.png"),
     txt("txt_tipName", 464, 152, 150, 32, "断甲刺", 22, C.text, "left", true),
     txt("txt_tipCost", 464, 184, 150, 20, "灵力 2 · 单攻 · 物理", 12, C.copper),
@@ -266,8 +312,9 @@ layers.push(box("tipArea", 0, 0, 1280, 720, [
     txt("txt_tipNote", 408, 300, 204, 18, "", 10, C.copper),
 ]));
 
-// 丹药栏：标签、提示与五格槽，五格共用一张预制体。
+// 丹药栏：底板从 frame.png 拆出，标签、提示与五格槽，五格共用一张预制体。
 const pouchArea = [
+    img("img_pouchPanel", 112, 560, 236, 104, "panel-pouch.png"),
     txt("txt_pouchLabel", 126, 570, 90, 24, "丹 药", 16, C.copper, "left", true),
     txt("txt_pouchHint", 230, 572, 104, 20, "每回合限用一次", 11, C.muted, "right"),
 ];
@@ -284,6 +331,9 @@ layers.push(box("pouchArea", 0, 0, 1280, 720, pouchArea));
 const skillArea = [
     img("img_ringMp", 1065, 507, 130, 130, "ring-mp.png"),
     img("img_ringMpArc", 1065, 507, 130, 130, "ring-mp-8.png"),
+    // 灵力牌与招式牌底：从 frame.png 拆出，分别归到 skillArea。
+    img("img_mpPlate", 1086, 465, 88, 22, "plate-mp.png"),
+    img("img_groupPlate", 438, 632, 76, 22, "plate-group.png"),
     txt("txt_mpValue", 1086, 465, 88, 22, "灵力 36/36", 11, "#d5e2ea", "center"),
     sharedInstance("mainButtonArea", "main", MAIN_LAYOUT.map(item => ({
         id: item.id, name: item.name(0), x: item.x(MAIN), y: item.y(MAIN),
@@ -298,8 +348,9 @@ MINI.forEach((pos, i) => {
 });
 layers.push(box("skillArea", 0, 0, 1280, 720, skillArea));
 
-// 记录 / 构筑：与两枚圆框拉开间距独立成行。
+// 记录 / 构筑：与两枚圆框拉开间距独立成行。底部细弧从 frame.png 拆出归到本区域。
 layers.push(box("cardNavArea", 0, 0, 1280, 720, [
+    img("img_arcLine", 350, 586, 730, 74, "line-arc.png"),
     hot("btn_cardReport", 18, 174, 66, 22),
     hot("btn_cardBuild", 18, 200, 66, 22),
     txt("txt_cardReport", 18, 174, 66, 22, "记录", 12, C.copper, "center"),
@@ -331,6 +382,89 @@ layers.push(box("effectsArea", 0, 0, 1280, 720, [
     txt("txt_notice", 400, 486, 480, 26, "", 14, C.ember, "center"),
 ]));
 
+// ---------------------------------------------------------------- 区域贴合内容
+/**
+ * 各 Area 原本都是 0,0,1280,720 全屏占位，IDE 里看不出实际管辖范围。
+ * 这里自底向上把每个"逻辑区域"收缩到子节点内容包围盒：容器 x/y 移到内容左上角，
+ * width/height 改成内容尺寸，直接子节点坐标同步减去偏移，保证绝对位置与收缩前一致。
+ *
+ * 三类容器保持全屏、不收缩：
+ *  - battleCardArea：整棵区域的根， heroic/enemy 卡实例按绝对坐标 pos() 定位；
+ *  - battleTopArea：frame 薄雾与回合/计时，薄雾本身铺满全屏；
+ *  - effectsArea：veil 暗角铺满全屏，斩线/飘字按绝对坐标 pos() 定位。
+ * 共用预制体实例（xxxArea0…）跟随父区域平移：改的是内部 _$override 的 x/y，
+ * 实例节点自身维持 0,0,1280,720 占位，避免破坏共用模板的绝对坐标约定。
+ */
+function fitsContent(name) {
+    return name === "orderAvatarArea" || name === "tipArea" || name === "pouchArea"
+        || name === "skillArea" || name === "cardNavArea" || name === "optionArea"
+        || name === "lockArea";
+}
+
+/** 读取一个节点（含共用预制体实例）内容包围盒，坐标相对该节点。 */
+function boundsOf(node) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const add = (x, y, w, h) => {
+        minX = Math.min(minX, x); minY = Math.min(minY, y);
+        maxX = Math.max(maxX, x + w); maxY = Math.max(maxY, y + h);
+    };
+    const walk = (child, ox, oy) => {
+        if (!child || typeof child !== "object") return;
+        const x = ox + (typeof child.x === "number" ? child.x : 0);
+        const y = oy + (typeof child.y === "number" ? child.y : 0);
+        if (child._$prefab) {
+            // 相对坐标实例（行动头像项）：实例自身即 70×70 单元，内部 override 不带坐标，
+            // 包围盒按实例自身 x/y/宽高计，不能读内部 0,0。
+            if (child._$overrideRelative) {
+                add(x, y, child.width || 0, child.height || 0);
+                return;
+            }
+            // 全屏占位实例：内部节点坐标来自共用预制体模板，按 override 的实际 x/y 计。
+            for (const o of child._$child || []) {
+                if (o.visible === false) continue;
+                add(x + (o.x || 0), y + (o.y || 0), o._w || 0, o._h || 0);
+            }
+            return;
+        }
+        if (child._$type) add(x, y, child.width || 0, child.height || 0);
+        for (const c of child._$child || []) walk(c, x, y);
+    };
+    for (const child of node._$child || []) walk(child, 0, 0);
+    return maxX === -Infinity ? null : { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+}
+
+/** 把节点所有直接子节点（含实例 override）的坐标平移 -dx,-dy。 */
+function shiftChildren(node, dx, dy) {
+    for (const child of node._$child || []) {
+        if (child._$prefab) {
+            if (child._$overrideRelative) {
+                if (typeof child.x === "number") child.x -= dx;
+                if (typeof child.y === "number") child.y -= dy;
+                continue;
+            }
+            for (const o of child._$child || []) {
+                if (typeof o.x === "number") o.x -= dx;
+                if (typeof o.y === "number") o.y -= dy;
+            }
+        } else {
+            if (typeof child.x === "number") child.x -= dx;
+            if (typeof child.y === "number") child.y -= dy;
+        }
+    }
+}
+
+/** 自底向上收缩区域：先处理子区域，再收缩自身。root 是 battleCardArea。 */
+function fitRegions(root) {
+    if (!root) return;
+    for (const child of root._$child || []) fitRegions(child);
+    if (!fitsContent(root.name)) return;
+    const box = boundsOf(root);
+    if (!box) return;
+    shiftChildren(root, box.x, box.y);
+    root.x = box.x; root.y = box.y;
+    root.width = box.w; root.height = box.h;
+}
+
 // 注入：先清掉上一次写入的整组区域与绑定，避免重复节点和悬空引用。
 const adapter = data._$child[0];
 const mapper = data._$comp.find(component => Array.isArray(component.elements));
@@ -352,7 +486,9 @@ if (previous.length) {
         !(Array.isArray(entry._$ref) ? stale.has(entry._$ref[0]) : stale.has(entry._$ref)));
 }
 adapter._$child = (adapter._$child || []).filter(child => !REGIONS.includes(child.name));
-adapter._$child.push(box("battleCardArea", 0, 0, 1280, 720, layers));
+const battleRoot = box("battleCardArea", 0, 0, 1280, 720, layers);
+adapter._$child.push(battleRoot);
+fitRegions(battleRoot);
 for (const id of bound) mapper.elements.push({ _$ref: id });
 for (const ref of nestedRefs) mapper.elements.push({ _$ref: ref });
 
@@ -372,6 +508,17 @@ const background = find(data, "screenBackground");
 if (!background) throw new Error("预制体缺少 screenBackground");
 background.src = `${CARDS}battle-bg-warm.png`;
 background.alpha = 1;
+
+/** 剥掉仅供包围盒计算的临时字段，避免写进 .lh 的 override。 */
+function stripTemps(node) {
+    if (!node || typeof node !== "object") return;
+    delete node._w; delete node._h; delete node._$overrideRelative;
+    for (const value of Object.values(node)) {
+        if (Array.isArray(value)) value.forEach(stripTemps);
+        else if (value && typeof value === "object") stripTemps(value);
+    }
+}
+stripTemps(data);
 
 writeSharedPrefabs();
 fs.writeFileSync(prefab, `${JSON.stringify(data, null, 2)}\n`);

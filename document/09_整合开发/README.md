@@ -17,7 +17,7 @@
 老大明确“可以 帮我接入项目内”，并追加一条持续开发约束：**尽量不用代码构建 UI，能直接改预制体就改预制体**。据此把定版「残景对峙 + 主钮式」与四层状态表现接入正式战斗页，静态框架、卡片、按钮、文字、图标、底板全部落在 `.lh` 预制体，代码只保留节点绑定、数据刷新、交互与状态动画；不在 `Laya.Graphics` 里画静态界面。此条为后续 UI 开发的持续约束，细则见[第 08 号文档](08_界面交互与资源要求.md#战斗界面与状态表现接入2026-12-08实施记录)。
 
 - **预制体**：`assets/ui/prefab/module/skillBattle/SkillBattleBattleView.lh` 由 `tools/import-battle-card-prefab.cjs` 注入 168 个定版节点（全屏框架、行动顺序条、我方大卡、三张敌人小卡、说明浮层、丹药囊、灵力环与主钮、六个小钮、记录/构筑、附加选项、锁暗层与动态层），全部登记进 ElementMapper；`screenBackground.src` 换为 `ui/texture/skillBattle/cards/battle-bg-warm.png`。
-- **运行时资源**：立绘、暖灰背景、四张圆形头像在 `assets/ui/texture/skillBattle/cards/`，49 张静态 UI 切图在 `cards/ui/`，由 `tools/prepare-battle-card-assets.cjs` 与 `tools/prepare-battle-card-ui.cjs` 生成；`.meta` 一律由 LayaAirIDE 导入时自动生成，脚本不写。`node tools/ui-assets.cjs --write` 同步依赖图，复检为 `24 prefabs, 682 images`。
+- **运行时资源**：立绘、暖灰背景、四张圆形头像在 `assets/ui/texture/skillBattle/cards/`，49 张静态 UI 切图在 `cards/ui/`，由 `tools/prepare-battle-card-assets.cjs` 与 `tools/prepare-battle-card-ui.cjs` 生成；`.meta` 由脚本按 IDE 等价格式首次落盘（新图写、已有不覆盖，老大 2026-12-09 改口）；`node tools/ui-assets.cjs --write` 同步依赖图。当前复检为 `30 prefabs, 689 images`（详见 08 文档 2026-12-09 拆分小节）。
 - **代码**：新增 `src/script/module/skillBattle/render/BattleCardRenderer.ts` 作节点绑定器；改造 `controller/BattleScreenController.ts` 接主钮式交互并遍历 `combat.enemies` 渲染敌人卡，目标索引经 `BattleAction.target` 传给规则层；删除失效的 `render/BattleSpineActor.ts` 与 `ui/BattleUISkin.ts`（含 `.meta`）。旧按钮节点保留作热区，内嵌旧文本由代码隐藏。
 - **交互**：点小钮切换主钮；点主钮或点敌人卡直接出招，无确认按钮；丹药点格即服、不占行动；灵力不足置灰；顶部只留回合与计时；选中目标时其余敌人压暗。主钮 92px / 小钮 62px（约 1.5 : 1）不变。
 - **状态**：卡片位移、骨白/余烬薄闪、血条半透残影与收缩、伤害飘字（含「盾 −N」）、护甲泛铜、敌方回合底部锁暗、阵亡「殁」、回合切换极轻暗角呼吸；沿用 380 ms（我方打敌人）/ 420 ms（敌方打我方）命中延迟；不做粒子爆散、金光爆闪或全屏震动。

@@ -2,8 +2,8 @@
  * 战斗界面定版切图。静态框架、卡片、按钮、血条等全部预先生成为 PNG，
  * 由 SkillBattleBattleView.lh 中的 GImage 节点引用；运行时代码不再绘制静态 UI。
  * 源图风格取自 document/UI风格设计/战斗界面对照/效果图/定版_战斗界面_主钮式.png。
- * .meta 一律由 LayaAirIDE 在导入资源时自动生成，脚本不创建、不修改；
- * EditorSettings.textureType 为 2，IDE 会写入正确的精灵纹理与预乘透明设置。
+ * 新切图的 .meta 由脚本按 LayaAirIDE 导入格式首次落盘（textureType 2 / sRGB / 预乘透明），
+ * 已存在的 .meta 不覆盖，保住 IDE 分配的 UUID；格式与 EditorSettings.textureType=2 一致。
  */
 const fs = require("node:fs");
 const path = require("node:path");
@@ -60,22 +60,41 @@ const assets = [];
 
 function define(name, w, h, body) { assets.push({ name, w, h, body }); }
 
-// —— 全屏静态框架：薄雾、行动条、说明浮层、丹药囊、细弧、分区牌、灵力牌。
+// —— 全屏薄雾：frame.png 只保留上下薄雾这一层整屏氛围，其余装饰全部拆成独立切图，
+// 分别挂到各自区域节点，避免把头像槽、说明板、药囊板、细弧、小牌烤在同一张底图上。
 const frame = [];
 frame.push(`<rect x="0" y="0" width="1280" height="180" fill="url(#fadeTop)"/>`);
 frame.push(`<rect x="0" y="470" width="1280" height="250" fill="url(#fadeBottom)"/>`);
-// 正式遭遇为单敌人，行动条只画两枚圆形头像槽位；不再按四头像画长底板导致空半截。
-frame.push(`<circle cx="51" cy="55" r="32" fill="#1e1b19" fill-opacity=".52" stroke="#a58d74" stroke-opacity=".34"/>`);
-frame.push(`<circle cx="51" cy="113" r="32" fill="#1e1b19" fill-opacity=".52" stroke="#a58d74" stroke-opacity=".34"/>`);
-frame.push(`<rect x="392" y="132" width="236" height="190" rx="9" fill="url(#panel)" stroke="#a58d74" stroke-opacity=".8"/>`);
-frame.push(`<rect x="397" y="137" width="226" height="180" rx="6" fill="none" stroke="#a58d74" stroke-opacity=".34"/>`);
-frame.push(`<rect x="112" y="560" width="236" height="104" rx="12" fill="url(#panel)" stroke="#a58d74" stroke-opacity=".8"/>`);
-frame.push(`<rect x="116" y="564" width="228" height="96" rx="9" fill="none" stroke="#a58d74" stroke-opacity=".34"/>`);
-frame.push(`<path d="M350 602 C 430 606, 496 644, 578 640 S 870 656, 1032 606 S 1072 592, 1080 586" fill="none" stroke="#a58d74" stroke-opacity=".26"/>`);
-frame.push(`<rect x="438" y="632" width="76" height="22" rx="11" fill="#1b1816" fill-opacity=".82" stroke="#a58d74" stroke-opacity=".34"/>`);
-frame.push(`<rect x="1086" y="465" width="88" height="22" rx="11" fill="#1b1816" fill-opacity=".92" stroke="#8aa6b8" stroke-opacity=".7"/>`);
-frame.push(`<rect x="1082" y="660" width="96" height="19" rx="10" fill="#1b1816" fill-opacity=".7" stroke="#a58d74" stroke-opacity=".34"/>`);
 define("frame.png", 1280, 720, frame.join(""));
+
+// 行动条头像槽暗圆：两枚各自作为独立节点，放在 orderAvatarArea（半径 32、直径 64）。
+define("slot-order.png", 64, 64,
+    `<circle cx="32" cy="32" r="32" fill="#1e1b19" fill-opacity=".52" stroke="#a58d74" stroke-opacity=".34"/>`);
+// 行动顺序条背景：圆角胶囊竖条，包住头像项。老大 2026-12-09 在 IDE 改用九宫拉伸，
+// 一张图适配任意高度（高度随实际敌人数由渲染器设），不再按格数出多张切图。
+// 文件名沿用 panel-order-2.png 以保住 IDE 加的九宫 meta（sizeGrid）；已有 meta 不覆盖。
+// 项 70×70、居中 x=35；胶囊上下端半圆，透出场景背景，"记录/构筑"在竖条外下方。
+define("panel-order-2.png", 70, 140,
+    `<rect x="1" y="1" width="68" height="138" rx="34" fill="#1b1816" fill-opacity=".58" stroke="#a58d74" stroke-opacity=".5"/>
+<line x1="35" y1="35" x2="35" y2="105" stroke="#a58d74" stroke-opacity=".3"/>`);
+// 招式说明浮层底板：236×190，外框 + 内描边，放 tipArea。
+define("panel-tip.png", 236, 190,
+    `<rect x="0" y="0" width="236" height="190" rx="9" fill="url(#panel)" stroke="#a58d74" stroke-opacity=".8"/>
+<rect x="5" y="5" width="226" height="180" rx="6" fill="none" stroke="#a58d74" stroke-opacity=".34"/>`);
+// 丹药囊底板：236×104，外框 + 内描边，放 pouchArea。
+define("panel-pouch.png", 236, 104,
+    `<rect x="0" y="0" width="236" height="104" rx="12" fill="url(#panel)" stroke="#a58d74" stroke-opacity=".8"/>
+<rect x="4" y="4" width="228" height="96" rx="9" fill="none" stroke="#a58d74" stroke-opacity=".34"/>`);
+// 底部细弧：取自原整屏图 350→1080 段，相对坐标重绘放 cardNavArea。
+define("line-arc.png", 730, 74,
+    `<path d="M0 16 C 80 20, 146 58, 228 54 S 520 70, 682 20 S 722 6, 730 0" fill="none" stroke="#a58d74" stroke-opacity=".26"/>`);
+// 三块分区小牌：招式牌、灵力牌（蓝边）、主钮下方牌，尺寸与配色照原整屏图。
+define("plate-group.png", 76, 22,
+    `<rect x="0" y="0" width="76" height="22" rx="11" fill="#1b1816" fill-opacity=".82" stroke="#a58d74" stroke-opacity=".34"/>`);
+define("plate-mp.png", 88, 22,
+    `<rect x="0" y="0" width="88" height="22" rx="11" fill="#1b1816" fill-opacity=".92" stroke="#8aa6b8" stroke-opacity=".7"/>`);
+define("plate-main.png", 96, 19,
+    `<rect x="0" y="0" width="96" height="19" rx="10" fill="#1b1816" fill-opacity=".7" stroke="#a58d74" stroke-opacity=".34"/>`);
 
 // —— 卡片底：我方大卡、敌人小卡、选中目标态、阵亡态。
 function card(w, h, strong) {
@@ -188,12 +207,36 @@ define("slash.png", 700, 360,
 define("veil.png", 1280, 720,
     `<rect x="0" y="0" width="1280" height="720" fill="#0c0a09" fill-opacity=".28"/>`);
 
+const crypto = require("node:crypto");
+
+/**
+ * 新切图的 .meta 按 LayaAirIDE 导入格式落盘：textureType 2（精灵纹理）、sRGB、预乘透明，
+ * 与 settings/EditorSettings.json 的 textureType=2 一致。已有 .meta 一律不覆盖，保住 IDE
+ * 已分配的 UUID；只有新文件首次生成，UUID 用随机 32 位十六进制（标准 UUID v4 形式）。
+ */
+function writeMeta(target) {
+    const meta = `${target}.meta`;
+    if (fs.existsSync(meta)) return false;
+    const hex = crypto.randomBytes(16);
+    hex[6] = (hex[6] & 0x0f) | 0x40;
+    hex[8] = (hex[8] & 0x3f) | 0x80;
+    const h = hex.toString("hex");
+    const uuid = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+    fs.writeFileSync(meta, `${JSON.stringify({
+        uuid,
+        importer: { textureType: 2, sRGB: true, premultiplyAlpha: true },
+    }, null, 2)}\n`);
+    return true;
+}
+
 async function main() {
+    let created = 0;
     for (const item of assets) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${item.w}" height="${item.h}" viewBox="0 0 ${item.w} ${item.h}">${DEFS}${item.body}</svg>`;
         const target = path.join(out, item.name);
         await sharp(Buffer.from(svg), { density: 96 }).png().toFile(target);
+        if (writeMeta(target)) created++;
     }
-    console.log(`战斗界面切图 ${assets.length} 张 → ${path.relative(root, out)}`);
+    console.log(`战斗界面切图 ${assets.length} 张（新 meta ${created} 张）→ ${path.relative(root, out)}`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

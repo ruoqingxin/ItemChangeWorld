@@ -160,6 +160,11 @@ const MINI_POSITIONS = [
 ];
 const POUCH = { x: 112, y: 560 };
 const TIP = { x: 392, y: 132 };
+/** 行动头像项尺寸，与新渲染器 / 生成脚本保持一致。 */
+const ORDER_ITEM_SIZE = 70;
+/** 回退视图行动条仍是 70 间距、4 格 280；九宫竖条高度按此基准换算。 */
+const ORDER_RAIL_STEP = 70;
+const ORDER_RAIL_EXTRA = 4 * ORDER_RAIL_STEP - 280;
 const SKILL_KEYS = ["skill1", "skill2", "skill3", "skill4", "upgrade0", "qFall", "qEnd"];
 
 export class BattleCardRenderer {
@@ -335,26 +340,41 @@ export class BattleCardRenderer {
         this.text("txt_timeCard", model.time);
     }
 
-    /** 左上行动顺序条：头像切 skin，当前行动方叠铜圈并放大。 */
+    /**
+     * 左上行动顺序条：4 枚共用头像项竖排，含暗槽、头像、铜环。
+     * 只切 skin、按当前行动方缩放头像并亮该项铜环；坐标均为项内相对坐标。
+     */
     private bindOrderRail(model: IBattleCardModel): void {
         const units = [{ name: "散修", player: true }, ...model.enemies.map(e => ({ name: e.name, player: false }))];
-        units.slice(0, 4).forEach((unit, i) => {
-            const active = model.enemyTurn ? i > 0 : i === 0;
+        const activeIndex = model.enemyTurn ? 1 : 0;
+        // 胶囊竖条底板：统一用九宫图 panel-order-2.png，按实际单位数换算高度，
+        // 单敌人只包两枚；不能切 1/3/4 图（已无九宫，拉伸会把圆角拉扁）。
+        const railCount = Math.max(1, Math.min(units.length, 4));
+        const rail = this.el<Laya.GImage>("img_orderRail");
+        if (rail) {
+            rail.src = `${UI_ROOT}panel-order-2.png`;
+            rail.height = railCount * ORDER_RAIL_STEP + ORDER_RAIL_EXTRA;
+            rail.visible = true;
+        }
+        for (let i = 0; i < 4; i++) {
+            const unit = units[i];
+            if (!unit) {
+                this.show(`orderAvatarArea${i}`, false);
+                continue;
+            }
+            this.show(`orderAvatarArea${i}`, true);
+            this.show(`img_orderSlot${i}`, true);
+            const active = i === activeIndex;
             const size = active ? 62 : 50;
             const node = this.el<Laya.GWidget>(`img_orderAvatar${i}`);
             if (node) {
-                node.pos(51 - size / 2, 24 + i * 58 + (62 - size) / 2);
+                node.pos(ORDER_ITEM_SIZE / 2 - size / 2, ORDER_ITEM_SIZE / 2 - size / 2);
                 node.width = size; node.height = size;
                 node.visible = true;
                 node.alpha = active ? 1 : 0.72;
                 (node as Laya.GImage).src = avatarFor(unit.name, unit.player);
             }
-        });
-        const activeIndex = model.enemyTurn ? 1 : 0;
-        const ring = this.el<Laya.GWidget>("img_orderRing");
-        if (ring && units.length > activeIndex) {
-            ring.pos(51 - 34, 24 + activeIndex * 58 - 3);
-            ring.visible = true;
+            this.show(`img_orderRing${i}`, active);
         }
     }
 

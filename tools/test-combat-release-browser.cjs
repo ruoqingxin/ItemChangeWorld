@@ -166,7 +166,8 @@ async function main(){
                 const v=window.__skillBattlePreview,m=v.panel.cards.model;
                 return {targetable:m.enemies.map(e=>e.targetable),highlight:m.enemies.map(e=>e.highlight),
                     potionHint:m.potionHint,mainEnabled:m.mainEnabled,mainReason:m.mainReason,
-                    reportY:v.view.getElement("txt_cardReport",false).y};
+                    // 区域已收缩到内容包围盒，节点局部坐标归零；叠加父区域坐标还原定版绝对位置。
+                    reportY:v.view.getElement("txt_cardReport",false).y + v.view.getElement("cardNavArea",false).y};
             });
             // 所有存活敌人卡都可点；单敌人时不画无意义的选中铜框；记录/构筑已移出长底板。
             assert.deepEqual(details.targetable,[true]);assert.deepEqual(details.highlight,[false]);

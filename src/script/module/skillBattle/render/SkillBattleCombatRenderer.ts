@@ -164,6 +164,24 @@ const ENEMY_SLOTS = [
  * 子节点坐标一律不改；w/h 是放大后的视觉包围盒，供斩线、飘字等动态层定位。
  */
 const SOLO_SLOT = { x: 796, y: 138, w: 252, h: 353, scale: 1.4 };
+/**
+ * 从整屏 frame.png 拆出的静态底板节点：薄雾仍在 battleTopArea，其余按归属分别挂到
+ * 说明浮层 / 丹药囊 / 技能栏 / 卡片导航。行动条暗槽已随共用头像项下沉到项内，
+ * 由 bindOrderRail 恢复。每次 render 恢复这些节点可见，避免被控制器的全量显隐扫描清掉；
+ * 只控制显隐，不参与数据绑定与坐标重算。
+ */
+const DECOR_BASES = [
+    "img_tipPanel", "img_pouchPanel", "img_arcLine",
+    "img_mpPlate", "img_groupPlate", "img_mainTagFace",
+] as const;
+/** 行动头像项尺寸，与 tools/import-battle-card-prefab.cjs 的 AVATAR_SIZE 一致。 */
+const ORDER_ITEM_SIZE = 70;
+/**
+ * 行动条九宫竖条的高度换算：IDE 定版 4 格总高 329、项间距 83，
+ * 单枚占 83，剩余 329-4*83=-3 为上下留边补偿；按实际单位数换算，避免固定高度空槽。
+ */
+const ORDER_RAIL_STEP = 83;
+const ORDER_RAIL_EXTRA = 329 - 4 * ORDER_RAIL_STEP;
 const MINI_POSITIONS = [
     { x: 601, y: 618 }, { x: 682, y: 630 }, { x: 763, y: 634 },
     { x: 844, y: 624 }, { x: 925, y: 606 }, { x: 1006, y: 580 },
@@ -327,6 +345,9 @@ export class SkillBattleCombatRenderer {
         for (const node of this.nodes) { node.visible = false; node.alpha = 1; }
         if (this.area) this.area.visible = true;
         this.show("img_battleFrame", true);
+        // 从 frame.png 拆出的静态底板：控制器 refresh 会按 ElementMapper 扫描隐藏节点，
+        // 这些装饰虽在同区域的 Area 容器内，仍可能被收进扫描，随每次 render 显式恢复。
+        for (const base of DECOR_BASES) this.show(base, true);
         this.show("txt_groupTag", true);
         this.show("heroCardArea", true);
         // 控制器的 refresh 会按 ElementMapper 扫描隐藏所有节点，共用预制体的实例容器
@@ -358,31 +379,47 @@ export class SkillBattleCombatRenderer {
         this.text("txt_timeCard", model.time);
     }
 
-    /** 左上行动顺序条：头像切 skin，当前行动方叠铜圈并放大。 */
+    /**
+     * 左上行动顺序条：4 枚共用头像项竖排。每枚含暗槽、头像、铜环（都在项内），
+     * 这里只切 skin、按当前行动方缩放头像并亮起该项铜环；坐标均为项内相对坐标。
+     * 正式遭遇单敌人只显示前两枚，空项连实例容器一起隐藏，避免压住「记录/构筑」。
+     */
     private bindOrderRail(model: IBattleCardModel): void {
         const units = [{ name: "散修", player: true }, ...model.enemies.map(e => ({ name: e.name, player: false }))];
-        units.slice(0, 4).forEach((unit, i) => {
-            const active = model.enemyTurn ? i > 0 : i === 0;
+        const activeIndex = model.enemyTurn ? 1 : 0;
+        // 胶囊竖条底板：老大在 IDE 用九宫图（panel-order-2.png 的 meta 带 sizeGrid），
+        // 一张图适配任意高度，不再按格数切 src（切到没九宫的图会把圆角拉扁）。
+        // 高度随实际单位数缩放，单敌人只包两枚，避免固定 4 格空出两格压住「记录/构筑」。
+        // 基准 4 格=329、项间距 83，均来自 IDE 定版；x/y/width 保持预制体里的值。
+        const railCount = Math.max(1, Math.min(units.length, 4));
+        const rail = this.el<Laya.GImage>("img_orderRail");
+        if (rail) {
+            rail.src = `${CARD_ROOT}ui/panel-order-2.png`;
+            rail.height = railCount * ORDER_RAIL_STEP + ORDER_RAIL_EXTRA;
+            rail.visible = true;
+        }
+        for (let i = 0; i < 4; i++) {
+            const unit = units[i];
+            if (!unit) {
+                this.show(`orderAvatarArea${i}`, false);
+                continue;
+            }
+            this.show(`orderAvatarArea${i}`, true);
+            // 暗槽也是项内节点，render 开头全量隐藏后需显式恢复。
+            this.show(`img_orderSlot${i}`, true);
+            const active = i === activeIndex;
             const size = active ? 62 : 50;
+            // 头像在项内 70×70 居中：中心 35 → pos = 35 - size/2。
             const node = this.el<Laya.GWidget>(`img_orderAvatar${i}`);
             if (node) {
-                node.pos(51 - size / 2, 24 + i * 58 + (62 - size) / 2);
+                node.pos(ORDER_ITEM_SIZE / 2 - size / 2, ORDER_ITEM_SIZE / 2 - size / 2);
                 node.width = size; node.height = size;
                 node.visible = true;
                 node.alpha = active ? 1 : 0.72;
                 (node as Laya.GImage).src = avatarFor(unit.name, unit.player);
             }
-        });
-        // 空槽位连实例容器一起隐藏：单敌人时不该露出多余头像压住记录/构筑文字。
-        for (let i = units.length; i < 4; i++) {
-            this.show(`img_orderAvatar${i}`, false);
-            this.show(`orderAvatarArea${i}`, false);
-        }
-        const activeIndex = model.enemyTurn ? 1 : 0;
-        const ring = this.el<Laya.GWidget>("img_orderRing");
-        if (ring && units.length > activeIndex) {
-            ring.pos(51 - 34, 24 + activeIndex * 58 - 3);
-            ring.visible = true;
+            // 铜环只在当前行动方那一枚亮起，其余项内铜环隐藏。
+            this.show(`img_orderRing${i}`, active);
         }
     }
 

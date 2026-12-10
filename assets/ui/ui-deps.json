@@ -87,7 +87,9 @@
     "ui/atlas/module/skillBattle/skill-2.png",
     "ui/atlas/module/skillBattle/skill-3.png",
     "ui/atlas/module/skillBattle/skill-4.png",
-    "ui/texture/skillBattle/cards/avatar-player.png"
+    "ui/texture/skillBattle/cards/avatar-player.png",
+    "ui/texture/skillBattle/cards/ui/ring-avatar.png",
+    "ui/texture/skillBattle/cards/ui/slot-order.png"
   ],
   "ui/prefab/common/skillBattle/PotionSlotItem.lh": [
     "ui/atlas/module/inventory/item-301.png",
@@ -126,7 +128,8 @@
     "ui/atlas/module/skillBattle/skill-4.png",
     "ui/texture/skillBattle/cards/ui/badge-cost.png",
     "ui/texture/skillBattle/cards/ui/btn-main.png",
-    "ui/texture/skillBattle/cards/ui/glyph-default.png"
+    "ui/texture/skillBattle/cards/ui/glyph-default.png",
+    "ui/texture/skillBattle/cards/ui/plate-main.png"
   ],
   "ui/prefab/common/skillBattle/SkillMiniButtonItem.lh": [
     "ui/atlas/module/skillBattle/bar-frame.png",
@@ -1999,8 +2002,13 @@
     "ui/texture/skillBattle/cards/ui/flash.png",
     "ui/texture/skillBattle/cards/ui/frame.png",
     "ui/texture/skillBattle/cards/ui/glyph-default.png",
+    "ui/texture/skillBattle/cards/ui/line-arc.png",
     "ui/texture/skillBattle/cards/ui/lock.png",
-    "ui/texture/skillBattle/cards/ui/ring-avatar.png",
+    "ui/texture/skillBattle/cards/ui/panel-order-2.png",
+    "ui/texture/skillBattle/cards/ui/panel-pouch.png",
+    "ui/texture/skillBattle/cards/ui/panel-tip.png",
+    "ui/texture/skillBattle/cards/ui/plate-group.png",
+    "ui/texture/skillBattle/cards/ui/plate-mp.png",
     "ui/texture/skillBattle/cards/ui/ring-mp-8.png",
     "ui/texture/skillBattle/cards/ui/ring-mp.png",
     "ui/texture/skillBattle/cards/ui/slash.png",
@@ -2211,8 +2219,13 @@
     "ui/texture/skillBattle/cards/ui/flash.png",
     "ui/texture/skillBattle/cards/ui/frame.png",
     "ui/texture/skillBattle/cards/ui/glyph-default.png",
+    "ui/texture/skillBattle/cards/ui/line-arc.png",
     "ui/texture/skillBattle/cards/ui/lock.png",
-    "ui/texture/skillBattle/cards/ui/ring-avatar.png",
+    "ui/texture/skillBattle/cards/ui/panel-order-2.png",
+    "ui/texture/skillBattle/cards/ui/panel-pouch.png",
+    "ui/texture/skillBattle/cards/ui/panel-tip.png",
+    "ui/texture/skillBattle/cards/ui/plate-group.png",
+    "ui/texture/skillBattle/cards/ui/plate-mp.png",
     "ui/texture/skillBattle/cards/ui/ring-mp-8.png",
     "ui/texture/skillBattle/cards/ui/ring-mp.png",
     "ui/texture/skillBattle/cards/ui/slash.png",
