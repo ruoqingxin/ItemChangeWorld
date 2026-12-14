@@ -2,7 +2,7 @@ import { GameplayScreenControllerFactory } from "../../gameplay/utils/GameplaySc
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { BattleScreenController } from "../controller/BattleScreenController";
-import { SkillBattleCombatRenderer, findNodeByName } from "../render/SkillBattleCombatRenderer";
+import { SkillBattleCombatRenderer, findNodeByName, INSTANCE_NODE } from "../render/SkillBattleCombatRenderer";
 import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 
 /**
@@ -22,7 +22,14 @@ export class SkillBattleCombatView extends UIBaseView {
     public getElement<T extends Laya.Sprite = Laya.Sprite>(name: string, showTips: boolean = true): T {
         let node = super.getElement<T>(name, false);
         if (!node && this.view) {
-            node = findNodeByName(this.view, name) as T;
+            // 主钮 / 小钮 / 丹药格已改成共用预制实例，内部节点用默认名且实例间重名：
+            // 语义名先映射到「实例容器 + 容器内默认名」，按唯一实例名定位后再在容器内取。
+            const ref = INSTANCE_NODE[name];
+            if (ref) {
+                const host = findNodeByName(this.view, ref.host);
+                if (host) node = findNodeByName(host, ref.inner) as T;
+            }
+            if (!node) node = findNodeByName(this.view, name) as T;
             if (node && this.uiElement) (this.uiElement as any)[name] = node;
         }
         if (!node && showTips) console.error("找不到节点：" + name);

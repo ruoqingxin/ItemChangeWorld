@@ -23,6 +23,41 @@ export function findNodeByName(root: Laya.Node, name: string): Laya.Node | null 
     return null;
 }
 
+/**
+ * 共用预制体实例内部节点的定位映射。
+ * IDE 定版把主钮 / 小钮 / 丹药格换成 SkillMainButtonItem / SkillMiniButtonItem / PotionSlotItem
+ * 实例，内部节点用的是共用预制默认名（main_face / mini_face / potion_slot …），且 6 个小钮、
+ * 5 个丹药格内部重名。这里把渲染器沿用的定版语义名映射到「实例容器名 + 容器内默认名」，
+ * el() 先按唯一的实例名定位容器，再在容器内找内部节点，保证取到第 i 个实例的那一份。
+ * 行动条实例保留了带编号的 override（img_orderSlotN 等），不走这张表。
+ */
+export const INSTANCE_NODE: Record<string, { host: string; inner: string }> = (() => {
+    const map: Record<string, { host: string; inner: string }> = {
+        img_btnMain: { host: "mainButtonArea", inner: "main_face" },
+        img_glyphMain: { host: "mainButtonArea", inner: "main_glyph" },
+        img_costMain: { host: "mainButtonArea", inner: "main_cost_badge" },
+        txt_costMain: { host: "mainButtonArea", inner: "main_cost_text" },
+        txt_mainName: { host: "mainButtonArea", inner: "main_name" },
+        txt_mainTag: { host: "mainButtonArea", inner: "main_tag" },
+        img_mainTagFace: { host: "mainButtonArea", inner: "main_tag_face" },
+    };
+    const mini: Record<string, string> = {
+        img_btnMini: "mini_face", img_glyphMini: "mini_glyph", img_costMini: "mini_cost_badge",
+        txt_costMini: "mini_cost_text", txt_miniName: "mini_name",
+        img_tagMini: "mini_tag_face", txt_tagMini: "mini_tag_text",
+    };
+    for (let i = 0; i < 6; i++) {
+        for (const [prefix, inner] of Object.entries(mini)) {
+            map[`${prefix}${i}`] = { host: `miniButtonArea${i}`, inner };
+        }
+    }
+    for (let i = 0; i < 5; i++) {
+        map[`img_potionSlot${i}`] = { host: `PotionSlotItem${i}`, inner: "potion_slot" };
+        map[`img_potion${i}`] = { host: `PotionSlotItem${i}`, inner: "potion_icon" };
+    }
+    return map;
+})();
+
 /** 定版操作层配色，仅用于运行时文字与飘字着色。 */
 const C = {
     text: "#ece4d5", muted: "#a99d8c", copper: "#c99d6c", ember: "#e59b5d",
@@ -353,7 +388,10 @@ export class SkillBattleCombatRenderer {
         // 控制器的 refresh 会按 ElementMapper 扫描隐藏所有节点，共用预制体的实例容器
         // 虽以 Area 结尾仍被收进该扫描；这里随每次 render 显式恢复，否则只剩单实例的主钮可见。
         for (let i = 0; i < 4; i++) this.show(`orderAvatarArea${i}`, true);
-        for (let i = 0; i < 5; i++) this.show(`potionSlotArea${i}`, true);
+        for (let i = 0; i < 5; i++) this.show(`PotionSlotItem${i}`, true);
+        // 定版把主钮实例又套进 box_mainButton（含灵力环 img_ringMp），这个父容器同样会被
+        // 控制器的全量显隐扫描清掉；只恢复子实例 mainButtonArea 不够，父不可见整棵都不显示。
+        this.show("box_mainButton", true);
         this.show("mainButtonArea", true);
         for (let i = 0; i < 6; i++) this.show(`miniButtonArea${i}`, true);
 

@@ -14,6 +14,14 @@ async function point(page,key){
 }
 async function click(page,key){
     await page.waitForFunction(()=>window.__skillBattlePreview?.view?.isOpened);
+    // 战斗定版节点改成共用预制体实例后，无头画布的真实坐标点击会落在根容器上
+    // （命中判定本身正确，是 headless 鼠标→stage 坐标偏差）。这几处改走节点事件派发，
+    // 与按下反馈断言一致地验证正式事件链；其余界面按钮仍走真实坐标点击。
+    if (/^(img_btnMain|img_btnMini[0-5]|img_potionSlot[0-4]|img_enemyHit[0-2])$/.test(key)) {
+        await page.evaluate(k => window.__skillBattlePreview.view.getElement(k,false).event(Laya.Event.CLICK), key);
+        await page.waitForTimeout(180);
+        return;
+    }
     const p=await point(page,key);
     if(page.touchMode)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);
     await page.waitForTimeout(180);

@@ -115,14 +115,24 @@ define("card-dead.png", 180, 252, card(180, 252, false) +
     `<rect x="0" y="0" width="180" height="252" rx="9" fill="#151312" fill-opacity=".55"/>`);
 
 // —— 圆形按钮：主钮 92px，小钮 62px，比例约 1.5 : 1。
-function circleBtn(r, fill, glow) {
-    const c = r, d = r * 2;
+// clean=true 保留定版的温铜金线双环，但去掉 r+5 的暖光晕：那圈超出画布会被裁断，
+// 留下一圈淡色脏边（放大后像没抠干净的毛边）。柔光交给预制外的灵力环 img_ringMp。
+function circleBtn(r, fill, glow, clean) {
+    const c = r;
+    if (clean) {
+        // 圆要比画布半径小一圈：描边一半会溢出边界被裁，正方向（0/90/180/270°）
+        // 会比斜角少 2.5px，四边出现被切平的缺角。留 3.5px 给 2px 描边。
+        const cr = r - 3.5;
+        return `<circle cx="${c}" cy="${c}" r="${cr}" fill="url(#${fill})" stroke="#d9b586" stroke-opacity="1" stroke-width="2"/>
+<circle cx="${c}" cy="${c}" r="${cr - 4}" fill="none" stroke="#d9b586" stroke-opacity=".5" stroke-width="1"/>
+<circle cx="${c}" cy="${c}" r="${cr - 9}" fill="#6a5744" fill-opacity=".55"/>`;
+    }
     return `${glow ? `<circle cx="${c}" cy="${c}" r="${r + 5}" fill="#d9b586" fill-opacity=".14"/>` : ""}
 <circle cx="${c}" cy="${c}" r="${r}" fill="url(#${fill})" stroke="${glow ? "#d9b586" : "#a58d74"}" stroke-opacity="${glow ? 1 : .34}" stroke-width="${glow ? 2 : 1}"/>
 <circle cx="${c}" cy="${c}" r="${r - 4}" fill="none" stroke="#d9b586" stroke-opacity="${glow ? .5 : 0}" stroke-width="1"/>
 <circle cx="${c}" cy="${c}" r="${r - 9}" fill="${glow ? "#6a5744" : "#000000"}" fill-opacity="${glow ? .55 : .22}"/>`;
 }
-define("btn-main.png", 92, 92, circleBtn(46, "btn", true));
+define("btn-main.png", 92, 92, circleBtn(46, "btn", false, true));
 define("btn-main-off.png", 92, 92, circleBtn(46, "mini", false));
 define("btn-mini.png", 62, 62, circleBtn(31, "mini", false));
 define("btn-mini-off.png", 62, 62, circleBtn(31, "mini", false) +
