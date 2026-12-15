@@ -1,0 +1,344 @@
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const build = path.resolve(process.argv[2] || path.join(__dirname, "..", "bin/gameplay-tests"));
+const engine = require(path.join(build, "script/module/skillBattle/realm/RealmEngine.js"));
+const catalog = require(path.join(build, "script/module/skillBattle/realm/RealmCatalog.js"));
+const { round2 } = require(path.join(build, "script/module/skillBattle/realm/RealmTypes.js"));
+const { runRealmBattle, runUntil, createRealmBattle, currentStats, combineStats, castAllowed, publicCdLeft, skillCdLeft } = engine;
+
+let passed = 0;
+function test(name, body) {
+    try { body(); passed += 1; }
+    catch (error) { console.error(`失败：${name}`); throw error; }
+}
+function slot(id, count = 1) { return { talismanId: id, count, core: true, revealed: true }; }
+function slots(ids, count = 1) { return [0, 1, 2, 3, 4].map(index => ids[index] ? slot(ids[index], count) : null); }
+function lifeOf(report, source) {
+    return report.events.filter(event => event.sourceId === source).reduce((sum, event) => sum + event.life, 0);
+}
+
+test("主表数量、特性池和六套样本面板", () => {
+    assert.equal(catalog.TALISMANS.length, 36);
+    assert.equal(catalog.GEAR.length, 24);
+    assert.equal(catalog.TRAITS.length, 24);
+    assert.equal(catalog.ENEMIES.length, 18);
+    assert.equal(new Set(catalog.TALISMANS.map(row => row.id)).size, 36);
+    const direct = catalog.TALISMANS.filter(row => row.direct);
+    assert.equal(direct.length, 16);
+    assert.ok(direct.every(row => row.role === "攻伐" && !["F008", "F021"].includes(row.id)));
+    for (const gear of catalog.GEAR) {
+        assert.equal(new Set(gear.traits).size, 4);
+        for (const trait of gear.traits) assert.equal(catalog.TRAITS.find(row => row.id === trait).slot, gear.slot);
+    }
+    catalog.SAMPLES.forEach((sample, index) => {
+        const stats = catalog.residentStats(catalog.NAKED, catalog.sampleGear(index));
+        assert.deepEqual([stats.hp, stats.atk, stats.armor, stats.speed, stats.spirit, stats.luck], [...sample.panel]);
+    });
+    const panels = catalog.enumeratePanels();
+    assert.equal(panels.sets, 512);
+    assert.equal(panels.unique, 379);
+    assert.deepEqual(panels.max, { hp: 350, atk: 32, armor: 25, speed: 19, spirit: 24, luck: 4 });
+});
+
+test("T01 纯普攻", () => {
+    const report = runRealmBattle({ player: { slots: slots(["F019"], 2) }, enemy: { templateId: "M001" }, autoEnemy: false });
+    assert.equal(report.result, "kill");
+    assert.equal(report.time, 16);
+    assert.equal(round2(report.playerHp), 168.57);
+    assert.equal(report.slots[0].count, 2);
+    assert.equal(report.events.filter(event => event.note === "attack" && event.from === "player").length, 8);
+});
+
+test("T02 0秒火球", () => {
+    const report = runRealmBattle({
+        player: { slots: slots(["F019"], 2) }, enemy: { templateId: "M001" }, autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    });
+    assert.equal(report.result, "kill");
+    assert.equal(report.time, 12);
+    assert.equal(round2(report.playerHp), 186.43);
+    assert.equal(report.slots[0].count, 1);
+});
+
+test("T03 0秒和6秒火球", () => {
+    const report = runRealmBattle({
+        player: { slots: slots(["F019"], 2) }, enemy: { templateId: "M001" }, autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }, { at: 6, type: "cast", slot: 0 }],
+    });
+    assert.equal(report.result, "kill");
+    assert.equal(report.time, 8);
+    assert.equal(round2(report.playerHp), 204.29);
+    assert.equal(report.slots[0].count, 0);
+    assert.equal(report.slots[0].talismanId, "F019");
+});
+
+test("T04 爆炎冷却", () => {
+    const early = runUntil({ player: { slots: slots(["F022", "F001"]) }, enemy: { templateId: "M001", base: { hp: 5000 }, hp: 5000, freezeAttack: true }, autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }] }, 1.49);
+    assert.equal(castAllowed(early, "player", 1).ok, false);
+    const ready = runUntil({ player: { slots: slots(["F022", "F001"]) }, enemy: { templateId: "M001", base: { hp: 5000 }, hp: 5000, freezeAttack: true }, autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }] }, 1.5);
+    assert.equal(castAllowed(ready, "player", 1).ok, true);
+    const hit = runUntil({ player: { slots: slots(["F022"]) }, enemy: { templateId: "M001", base: { hp: 5000, armor: 0 }, hp: 5000, freezeAttack: true }, autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }] }, 2.5);
+    assert.ok(hit.events.some(event => event.sourceId === "F022" && event.step === 250 && event.life === 50));
+    assert.equal(skillCdLeft(hit.player, "F022"), 3.5);
+});
+
+test("T05 迅疾与撤退拒绝", () => {
+    const moved = runUntil({
+        player: { progress: 0.9, slots: slots(["F035"]) },
+        enemy: { templateId: "M001", base: { hp: 5000 }, hp: 5000, freezeAttack: true },
+        autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    assert.equal(moved.player.progress, 4000);
+    assert.equal(moved.player.slots[0].count, 0);
+    assert.ok(moved.events.some(event => event.note === "attack" && event.from === "player"));
+    const blocked = runUntil({
+        player: { progress: 0.9, slots: slots(["F035"]) },
+        enemy: { templateId: "M001", freezeAttack: true }, autoEnemy: false,
+        commands: [{ at: 0, type: "retreat" }, { at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    assert.equal(blocked.player.slots[0].count, 1);
+    assert.equal(blocked.player.progress, 7200);
+    assert.equal(castAllowed(blocked, "player", 0).reason, "撤退中不能使用该符");
+});
+
+test("T06 同属性取极值", () => {
+    assert.deepEqual(combineStats({ hp: 100, atk: 32, armor: 0, speed: 10, spirit: 0, luck: 0 }, {
+        trait: { atk: 5 }, buffs: [{ stat: "atk", value: 9 }, { stat: "atk", value: 14 }], debuffs: [{ stat: "atk", value: 9 }],
+    }).atk, 42);
+    assert.deepEqual(combineStats({ hp: 100, atk: 32, armor: 0, speed: 10, spirit: 0, luck: 0 }, {
+        trait: { atk: 5 }, buffs: [{ stat: "atk", value: 9 }], debuffs: [{ stat: "atk", value: 9 }],
+    }).atk, 37);
+    const state = runUntil({
+        player: { base: { hp: 500, atk: 32, armor: 0, speed: 0, spirit: 0 }, hp: 500, traits: ["WT04"], diefeng: 5, freezeAttack: true, slots: slots(["F024", "F033"]) },
+        enemy: { templateId: "M001", base: { hp: 500 }, hp: 500, freezeAttack: true, slots: slots(["F029"]) },
+        autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }, { at: 2, side: "enemy", type: "cast", slot: 0 }],
+    }, 2);
+    assert.equal(currentStats(state, state.player).atk, 42);
+    const later = runUntil({
+        player: { base: { hp: 500, atk: 32, armor: 0, speed: 0, spirit: 0 }, hp: 500, traits: ["WT04"], diefeng: 5, freezeAttack: true, slots: slots(["F024", "F033"]) },
+        enemy: { templateId: "M001", base: { hp: 500 }, hp: 500, freezeAttack: true, slots: slots(["F029"]) },
+        autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }, { at: 2, side: "enemy", type: "cast", slot: 0 }],
+    }, 8.01);
+    assert.equal(currentStats(later, later.player).atk, 37);
+});
+
+test("T07 强攻覆盖到期当步", () => {
+    const state = runUntil({
+        player: { slots: slots(["F033"]) },
+        enemy: { templateId: "M001", base: { hp: 5000, armor: 0 }, hp: 5000, freezeAttack: true },
+        autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 12);
+    const at = step => state.events.find(event => event.note === "attack" && event.from === "player" && event.step === step);
+    assert.equal(at(1000).raw, 27);
+    assert.equal(at(1200).raw, 18);
+});
+
+test("T08 解毒取消末跳", () => {
+    const state = runUntil({
+        player: { base: { hp: 500, armor: 0 }, hp: 500, slots: slots(["F012"]), freezeAttack: true },
+        enemy: { templateId: "M001", base: { hp: 5000, armor: 0 }, hp: 5000, freezeAttack: true, slots: slots(["F008"]) },
+        autoEnemy: false, commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 6, type: "cast", slot: 0 }],
+    }, 6);
+    const dots = state.events.filter(event => event.sourceId === "F008" && event.note === "dot");
+    assert.equal(dots.length, 5);
+    assert.equal(dots.reduce((sum, event) => sum + event.raw, 0), 45);
+    assert.ok(dots.every(event => event.step < 600));
+});
+
+test("T09 岩甲、护盾和同刻顺序", () => {
+    const state = runUntil({
+        player: { freezeAttack: true },
+        enemy: { templateId: "M001", base: { hp: 200, armor: 0 }, hp: 200, shield: 20, rock: true, freezeAttack: true },
+        autoEnemy: false,
+        scheduled: [
+            { step: 0, sourceId: "术法", from: "player", to: "enemy", raw: 100, kind: "spell", direct: true },
+            { step: 0, sourceId: "普攻", from: "player", to: "enemy", raw: 20, kind: "attack", direct: true },
+            { step: 0, sourceId: "毒", from: "player", to: "enemy", raw: 9, kind: "dot", direct: false },
+        ],
+    }, 0);
+    const events = state.events.filter(event => ["术法", "普攻", "毒"].includes(event.sourceId));
+    assert.deepEqual(events.map(event => event.life), [15, 20, 9]);
+    assert.equal(events.reduce((sum, event) => sum + event.life, 0), 44);
+    assert.equal(events[0].reduced, 65);
+    assert.equal(events[0].shield, 20);
+});
+
+test("T10 水爆削盾不溢伤", () => {
+    const state = runUntil({
+        player: { slots: slots(["F015"]) },
+        enemy: { templateId: "M001", base: { hp: 100, armor: 0 }, hp: 100, shield: 1, freezeAttack: true },
+        autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const event = state.events.find(row => row.sourceId === "F015" && row.note === "spell");
+    assert.equal(event.shield, 1);
+    assert.equal(event.life, 28);
+    assert.equal(state.enemy.hp, 72);
+});
+
+test("T11 反震先于饮血", () => {
+    const report = runRealmBattle({
+        player: { base: { hp: 2, atk: 30, armor: 0, speed: 10, spirit: 0 }, hp: 2, traits: ["WT01"], progress: 0.995 },
+        enemy: { templateId: "M001", base: { hp: 10, atk: 1, armor: 0, speed: 0, spirit: 0 }, hp: 10, shield: 10, traits: ["DT05"], freezeAttack: true },
+        autoEnemy: false,
+    });
+    assert.equal(report.result, "mutual");
+    assert.equal(report.playerHp, 0);
+    const counter = report.events.find(event => event.sourceId === "反震");
+    assert.equal(counter.life, 2);
+    assert.equal(report.events.find(event => event.note === "attack").life, 10);
+    assert.ok(!report.events.some(event => event.sourceId === "WT01" && event.heal > 0));
+});
+
+test("T12 燃血支付与血饲", () => {
+    const denied = runUntil({
+        player: { base: { hp: 10, atk: 18, armor: 0, speed: 0, spirit: 0 }, hp: 10, shield: 100, slots: slots(["F023"]) },
+        enemy: { templateId: "M001", freezeAttack: true }, autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    assert.equal(denied.player.hp, 10);
+    assert.equal(denied.player.slots[0].count, 1);
+    assert.equal(denied.player.publicCd, 0);
+    const paid = runUntil({
+        player: { base: { hp: 11, atk: 18, armor: 0, speed: 0, spirit: 0 }, hp: 11, traits: ["DT07"], slots: slots(["F023"]) },
+        enemy: { templateId: "M001", base: { hp: 500 }, hp: 500, freezeAttack: true }, autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    assert.equal(paid.player.hp, 1);
+    assert.equal(paid.player.shields.find(row => row.sourceId === "DT07").amount, 10);
+    assert.equal(paid.player.slots[0].count, 0);
+});
+
+test("T13 回春乘灵性和药引", () => {
+    const state = runUntil({
+        player: { base: { hp: 100, atk: 18, armor: 0, speed: 0, spirit: 20 }, hp: 40, traits: ["AT01"], slots: slots(["F009"]) },
+        enemy: { templateId: "M001", freezeAttack: true }, autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const healing = state.events.find(event => event.sourceId === "F009" && event.note === "治疗");
+    assert.equal(round2(healing.heal), 54.25);
+    assert.equal(round2(state.player.hp), 94.25);
+});
+
+test("T14 劫修穿戴与重试快照", () => {
+    const gear = [catalog.makeGear("W005", "WT01", 80, "sword"), catalog.makeGear("D003", "DT01", 70, "armor")];
+    const state = createRealmBattle({ enemy: { templateId: "M008", gear }, autoEnemy: false });
+    assert.deepEqual([state.enemy.resident.hp, state.enemy.resident.atk, state.enemy.resident.armor, state.enemy.resident.speed, state.enemy.resident.spirit], [145, 13, 11, 15, 0]);
+    const fled = runRealmBattle({
+        player: { freezeAttack: true }, enemy: { templateId: "M008", gear, freezeAttack: true }, autoEnemy: false,
+        commands: [{ at: 0, type: "retreat" }], maxSteps: 400,
+    });
+    assert.equal(fled.result, "retreat");
+    assert.deepEqual(fled.snapshotGear, gear);
+    assert.equal(fled.chargeReturnMove, true);
+});
+
+test("T15 同刻死亡优先于撤退", () => {
+    const dead = runRealmBattle({
+        player: { base: { hp: 1, atk: 1, armor: 0, speed: 10, spirit: 0 }, hp: 1 },
+        enemy: { templateId: "M001", base: { hp: 100000, atk: 10, armor: 0, speed: 0, spirit: 0 }, hp: 100000, progress: 0.25 },
+        autoEnemy: false, commands: [{ at: 0, type: "retreat" }],
+    });
+    assert.equal(dead.result, "death");
+    assert.equal(dead.time, 3);
+    assert.equal(dead.chargeReturnMove, false);
+    const won = runRealmBattle({
+        player: { freezeAttack: true },
+        enemy: { templateId: "M001", base: { hp: 40, armor: 0 }, hp: 40, freezeAttack: true },
+        autoEnemy: false, commands: [{ at: 0, type: "retreat" }],
+        scheduled: [{ step: 300, sourceId: "F022", from: "player", to: "enemy", raw: 50, kind: "spell", direct: true }],
+    });
+    assert.equal(won.result, "kill");
+    assert.equal(won.time, 3);
+    assert.equal(won.chargeReturnMove, false);
+});
+
+test("T16 地脉归元截止", () => {
+    const broken = runUntil({
+        player: { freezeAttack: true },
+        enemy: { templateId: "B001", phase: "dipai", base: { armor: 0 }, freezeAttack: true },
+        autoEnemy: false, scheduled: [{ step: 600, sourceId: "破盾", from: "player", to: "enemy", raw: 100, kind: "spell", direct: true, pierce: 1 }],
+    }, 6);
+    assert.equal(broken.challenges.dipaiBroken, true);
+    assert.equal(broken.enemy.flags.exhausting, true);
+    assert.equal(broken.events.some(event => event.sourceId === "地脉归元" && event.note === "治疗"), false);
+    const held = runUntil({
+        player: { freezeAttack: true },
+        enemy: { templateId: "B001", phase: "dipai", base: { armor: 0 }, hp: 560, freezeAttack: true },
+        autoEnemy: false, scheduled: [{ step: 600, sourceId: "破盾", from: "player", to: "enemy", raw: 99, kind: "spell", direct: true, pierce: 1 }],
+    }, 6);
+    assert.equal(held.challenges.dipaiBroken, false);
+    assert.equal(held.enemy.shields.find(row => row.tag === "guiyuan").amount, 1);
+    assert.equal(held.enemy.hp, 640);
+});
+
+test("T17 回生刚好打断", () => {
+    const state = runUntil({
+        player: { freezeAttack: true },
+        enemy: { templateId: "B002", phase: "regen", freezeAttack: true },
+        autoEnemy: false, scheduled: [{ step: 300, sourceId: "打断", from: "player", to: "enemy", raw: 60, kind: "spell", direct: true, pierce: 1 }],
+    }, 3);
+    assert.equal(state.challenges.regenInterrupted, true);
+    assert.equal(state.enemy.vitality, 0);
+    assert.equal(Number(state.enemy.flags.regenDone || 0), 0);
+    assert.ok(!state.events.some(event => event.sourceId === "回生术"));
+});
+
+test("T18 玄符真人切换与搜刮", () => {
+    const opened = createRealmBattle({ enemy: { templateId: "B003" }, autoEnemy: false });
+    assert.deepEqual([opened.enemy.resident.hp, opened.enemy.resident.atk, opened.enemy.resident.armor, opened.enemy.resident.speed, opened.enemy.resident.spirit], [740, 8, 3, 10, 32]);
+    const switched = runUntil({
+        player: { freezeAttack: true }, enemy: { templateId: "B003" }, autoEnemy: false,
+        commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }],
+        scheduled: [{ step: 50, sourceId: "压血", from: "player", to: "enemy", raw: 300, kind: "spell", direct: true, pierce: 1 }],
+    }, 0.5);
+    assert.equal(switched.enemy.setIndex, 1);
+    assert.equal(publicCdLeft(switched.enemy), 1);
+    const killed = runRealmBattle({
+        player: { base: { hp: 5000 }, hp: 5000, freezeAttack: true }, enemy: { templateId: "B003", freezeAttack: true }, autoEnemy: false,
+        commands: [0, 150, 300, 450, 600, 750, 900].map((step, index) => ({ at: step / 100, side: "enemy", type: "cast", slot: [2, 1, 0, 3, 2, 1, 0][index] })),
+        scheduled: [{ step: 950, sourceId: "终结", from: "player", to: "enemy", raw: 5000, kind: "spell", direct: true, pierce: 1 }],
+    });
+    assert.equal(killed.result, "kill");
+    assert.equal(killed.lootTalismans, 23);
+});
+
+test("T19 耐久归零后主副减半", () => {
+    const worn = catalog.applyWear([catalog.makeGear("W001", "WT01", 1, "sword")], 1)[0];
+    assert.equal(worn.durability, 0);
+    assert.equal(worn.traitId, "WT01");
+    const stats = catalog.residentStats(catalog.NAKED, [worn]);
+    assert.equal(stats.atk - catalog.NAKED.atk, 3);
+    assert.equal(stats.speed - catalog.NAKED.speed, 0.5);
+    const report = runRealmBattle({
+        player: { gear: [catalog.makeGear("W001", "WT01", 1, "sword")] },
+        enemy: { templateId: "M002", freezeAttack: true }, autoEnemy: false,
+    });
+    assert.equal(report.result, "kill");
+    assert.equal(report.gear[0].durability, 0);
+    assert.equal(report.gear[0].traitId, "WT01");
+});
+
+test("T20 归灵空数值消耗机会", () => {
+    const state = runUntil({
+        player: { traits: ["AT03"], slots: slots(["F017", "F028", "F033", "F019"]) },
+        enemy: { templateId: "M001", base: { hp: 5000, armor: 0 }, hp: 5000, freezeAttack: true },
+        autoEnemy: false,
+        commands: [0, 1.5, 3, 4.5].map((at, index) => ({ at, type: "cast", slot: index })),
+    }, 4.5);
+    const casts = state.events.filter(event => event.note === "施放");
+    assert.deepEqual(casts.map(event => event.sourceId), ["F017", "F028", "F033", "F019"]);
+    assert.equal(casts[2].raw, 0);
+    const fire = state.events.find(event => event.sourceId === "F019" && event.note === "spell");
+    assert.equal(fire.raw, 38);
+});
+
+test("同一种子的修士生成可复现", () => {
+    const first = catalog.rollCultivator(catalog.ENEMIES.find(row => row.id === "M008"), 7);
+    const second = catalog.rollCultivator(catalog.ENEMIES.find(row => row.id === "M008"), 7);
+    assert.deepEqual(first, second);
+    assert.equal(catalog.rollCultivator(catalog.ENEMIES.find(row => row.id === "B001"), 1).xiMing, false);
+});
+
+console.log(`凡阶战斗内核：${passed} 项通过`);
