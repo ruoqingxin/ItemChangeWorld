@@ -1,0 +1,361 @@
+import type { UIBaseView } from "../../../games/ui/UIBaseView";
+import {
+    castAllowed,
+    createRealmBattle,
+    currentStats,
+    publicCdLeft,
+    skillCdLeft,
+    stepRealmBattle,
+} from "../realm/RealmEngine";
+import type { CombatUnit, RealmState } from "../realm/RealmEngine";
+import {
+    ENEMIES,
+    SAMPLES,
+    bindSlots,
+    gearById,
+    sampleGear,
+    talismanById,
+    traitById,
+} from "../realm/RealmCatalog";
+import { round2 } from "../realm/RealmTypes";
+import type { RealmEvent, TalismanDef } from "../realm/RealmTypes";
+import {
+    SkillBattleCombatRenderer,
+} from "../render/SkillBattleCombatRenderer";
+import type {
+    IBattleCardEnemy,
+    IBattleCardModel,
+    IBattleCardOption,
+    IBattleCardSkill,
+} from "../render/SkillBattleCombatRenderer";
+
+const MAX_STEPS = 180000;
+const STEPS_PER_FRAME = 5;
+const SPIRIT_RING_MAX = 30;
+
+const RESULT_TEXT = {
+    kill: "击杀",
+    repel: "击退",
+    retreat: "撤退",
+    death: "阵亡",
+    mutual: "同归于尽",
+    timeout: "超时",
+} as const;
+
+/** 独立演武控制器只持有内存状态，直接推进凡阶内核的同一份战斗状态。 */
+export class RealmCombatTestController {
+    readonly cards: SkillBattleCombatRenderer;
+    state: RealmState;
+    sampleIndex = 0;
+    enemyIndex = 0;
+    selectedSlot = 0;
+    notice = "";
+    opened = false;
+
+    constructor(view: UIBaseView) {
+        this.cards = new SkillBattleCombatRenderer(view, view.view, {
+            onSkill: key => this.onAction(key),
+            onCast: () => this.cast(),
+            onTarget: () => {},
+            onPotion: () => {},
+            onReport: () => this.showReport(),
+            onBuild: () => this.showBuild(),
+        });
+    }
+
+    open(): void {
+        this.opened = true;
+        this.startBattle();
+        Laya.timer.loop(50, this, this.onFrame);
+    }
+
+    close(): void {
+        this.opened = false;
+        Laya.timer.clear(this, this.onFrame);
+        this.cards.dispose();
+    }
+
+    private startBattle(): void {
+        const sample = SAMPLES[this.sampleIndex];
+        this.state = createRealmBattle({
+            seed: 1,
+            player: {
+                gear: sampleGear(this.sampleIndex),
+                slots: bindSlots(Array.from(sample.slots)),
+            },
+            enemy: { templateId: ENEMIES[this.enemyIndex].id },
+            autoEnemy: true,
+        });
+        this.selectedSlot = 0;
+        this.notice = `凡阶演武 · ${sample.name} · ${ENEMIES[this.enemyIndex].name}`;
+        this.render();
+    }
+
+    private onFrame(): void {
+        if (!this.opened || this.state.result) return;
+        const firstEvent = this.state.events.length;
+        for (let i = 0; i < STEPS_PER_FRAME && !this.state.result; i++) stepRealmBattle(this.state);
+        if (!this.state.result && this.state.stepIndex >= MAX_STEPS) this.state.result = "timeout";
+        const events = this.state.events.slice(firstEvent);
+        if (events.length) this.notice = this.eventNotice(events);
+        this.render(events);
+    }
+
+    private eventNotice(events: RealmEvent[]): string {
+        const event = [...events].reverse().find(row => row.life > 0 || row.heal > 0 || row.reduced > 0);
+        if (!event) return this.notice;
+        if (event.heal > 0) return `${event.sourceId} · 回复 ${this.number(event.heal)}`;
+        if (event.life > 0) return `${event.sourceId} · 生命 −${this.number(event.life)}`;
+        return `${event.sourceId} · 减伤 ${this.number(event.reduced)}`;
+    }
+
+    private onAction(key: string): void {
+        if (key.startsWith("slot")) {
+            const slot = Number(key.slice(4));
+            if (slot >= 0 && slot < 5) {
+                this.selectedSlot = slot;
+                this.notice = "";
+                this.render();
+            }
+            return;
+        }
+        if (key === "restart") {
+            this.startBattle();
+        } else if (key === "sample") {
+            this.sampleIndex = (this.sampleIndex + 1) % SAMPLES.length;
+            this.startBattle();
+        } else if (key === "enemyPrev" || key === "enemy" || key === "enemyNext") {
+            const direction = key === "enemyPrev" ? -1 : 1;
+            this.enemyIndex = (this.enemyIndex + direction + ENEMIES.length) % ENEMIES.length;
+            this.startBattle();
+        } else if (key === "retreat") {
+            this.schedule(this.state.player.retreatLeft >= 0 ? "cancelRetreat" : "retreat");
+        } else if (key === "report") {
+            this.showReport();
+        }
+    }
+
+    private cast(): void {
+        if (this.state.result) {
+            this.notice = `本场${RESULT_TEXT[this.state.result]}，点第一项重开`;
+            this.render();
+            return;
+        }
+        const allowed = castAllowed(this.state, "player", this.selectedSlot);
+        if (!allowed.ok) {
+            this.notice = allowed.reason;
+            this.render();
+            return;
+        }
+        this.schedule("cast");
+        this.notice = `已安排施放${talismanById(this.state.player.slots[this.selectedSlot].talismanId).name}`;
+        this.render();
+    }
+
+    private schedule(type: "cast" | "retreat" | "cancelRetreat"): void {
+        this.state.commands.push({
+            at: this.state.stepIndex / 100,
+            type,
+            ...(type === "cast" ? { slot: this.selectedSlot } : {}),
+        });
+    }
+
+    private showReport(): void {
+        const events = this.state.events.slice(-3).reverse().map(event => {
+            const time = `${(event.step / 100).toFixed(2)}秒`;
+            if (event.heal > 0) return `${time} ${event.sourceId} 回复${this.number(event.heal)}`;
+            if (event.life > 0) return `${time} ${event.sourceId} 伤害${this.number(event.life)}`;
+            return `${time} ${event.sourceId}${event.note ? ` ${event.note}` : ""}`;
+        });
+        this.notice = events.length ? events.join(" ｜ ") : "尚无战斗事件";
+        this.render();
+    }
+
+    private showBuild(): void {
+        const sample = SAMPLES[this.sampleIndex];
+        const gear = sampleGear(this.sampleIndex).map(item =>
+            `${gearById(item.gearId).name}·${traitById(item.traitId).name}`).join(" / ");
+        const slots = Array.from(sample.slots).map(id => talismanById(id).name).join(" / ");
+        this.notice = `${sample.name}：${gear} ｜ 符匣：${slots}`;
+        this.render();
+    }
+
+    private render(events: RealmEvent[] = []): void {
+        if (!this.state) return;
+        const card = this.makeModel();
+        this.cards.render(card);
+        const impact = [...events].reverse().find(row => row.life > 0);
+        if (impact) {
+            const shield = round2(impact.shield);
+            this.cards.playImpact(impact.to === "player" ? "player" : "enemy", 0,
+                round2(impact.life), shield, impact.sourceId.startsWith("F"));
+        } else if (events.some(row => row.sourceId === "符匣切换")) {
+            this.cards.playRoundBreath();
+        }
+    }
+
+    private makeModel(): IBattleCardModel {
+        const state = this.state;
+        const player = state.player;
+        const enemy = state.enemy;
+        const playerStats = currentStats(state, player);
+        const ended = !!state.result;
+        const skills: IBattleCardSkill[] = player.slots.map((bound, slot) => {
+            const def = bound ? talismanById(bound.talismanId) : null;
+            const allowed = !ended && castAllowed(state, "player", slot);
+            const publicCd = publicCdLeft(player);
+            const sameCd = def ? skillCdLeft(player, def.id) : 0;
+            const cd = Math.max(publicCd, sameCd);
+            const reason = ended ? "本场已结束" : allowed.reason;
+            return {
+                key: `slot${slot}`,
+                name: def?.name ?? "空符槽",
+                cost: bound?.count ?? 0,
+                tag: reason ? this.shortReason(reason) : cd > 0 ? `冷 ${this.number(cd)}` : `${bound?.count ?? 0} 张`,
+                enabled: allowed.ok,
+                disabledReason: reason,
+                description: def ? this.describeTalisman(def) : "此槽未绑定符箓",
+                kindText: def
+                    ? `库存 ${bound.count} · 公共冷却 ${this.number(publicCd)} · 同种冷却 ${this.number(sameCd)}`
+                    : "未绑定",
+                expectedDamage: def?.amount ?? 0,
+                cdText: cd > 0 ? `${this.number(cd)} 秒` : "无",
+            };
+        });
+        const selected = skills[this.selectedSlot] ?? skills[0];
+        const enemyCard: IBattleCardEnemy = {
+            index: 0,
+            name: enemy.name,
+            hp: round2(enemy.hp),
+            maxHp: round2(enemy.maxHp),
+            shield: round2(enemy.shields.reduce((sum, row) => sum + row.amount, 0)),
+            intentLabel: enemy.charge ? "蓄力" : "自动",
+            intentValue: 0,
+            intentExtra: enemy.charge
+                ? `剩余 ${this.number(Math.max(0, enemy.charge.untilStep - state.stepIndex) / 100)} 秒`
+                : this.enemyResourceText(enemy),
+            statuses: this.statusList(enemy),
+            dead: enemy.hp <= 0,
+            dimmed: false,
+            targetable: false,
+            highlight: false,
+            predictedDamage: 0,
+            predictedNote: "",
+        };
+        const options = this.options();
+        return {
+            round: 0,
+            metaLabel: `实时 · ${SAMPLES[this.sampleIndex].name}`,
+            time: this.timeText(),
+            player: {
+                name: "演武修士",
+                hp: round2(player.hp),
+                maxHp: round2(player.maxHp),
+                mp: round2(playerStats.spirit),
+                maxMp: SPIRIT_RING_MAX,
+                armor: round2(playerStats.armor),
+                statuses: this.statusList(player),
+                resourceText: `灵性 ${this.number(playerStats.spirit)} · 攻 ${this.number(playerStats.atk)} · 甲 ${this.number(playerStats.armor)}`,
+            },
+            enemies: [enemyCard],
+            skills,
+            selectedKey: `slot${this.selectedSlot}`,
+            mainTag: "凡阶符匣",
+            mainEnabled: !!selected?.enabled,
+            mainReason: ended ? `本场${RESULT_TEXT[state.result]}` : selected?.disabledReason ?? "",
+            expectedDamage: selected?.expectedDamage ?? 0,
+            expectedNote: "",
+            potions: [],
+            potionHint: "双方自动普攻 · 手动施符",
+            options,
+            notice: this.notice,
+            locked: false,
+            lockText: "",
+            enemyTurn: false,
+        };
+    }
+
+    private options(): IBattleCardOption[] {
+        if (this.state.result) {
+            return [
+                { key: "restart", label: `重开 · ${SAMPLES[this.sampleIndex].name}`, selected: false },
+                { key: "sample", label: "换样本", selected: false },
+                { key: "enemy", label: "换敌人", selected: false },
+                { key: "report", label: "战报", selected: false },
+            ];
+        }
+        const retreating = this.state.player.retreatLeft >= 0;
+        return [
+            { key: "sample", label: `样本：${SAMPLES[this.sampleIndex].name}`, selected: false },
+            { key: "enemyPrev", label: "敌人 ‹", selected: false },
+            { key: "enemyNext", label: "敌人 ›", selected: false },
+            { key: "retreat", label: retreating ? "取消撤退" : "撤退", selected: retreating },
+        ];
+    }
+
+    private describeTalisman(def: TalismanDef): string {
+        const amount = def.amount == null ? 0 : this.number(def.amount);
+        const duration = def.duration == null ? "" : `，持续 ${this.number(def.duration)} 秒`;
+        const delay = def.delay ? `，${this.number(def.delay)} 秒后` : "";
+        if (def.kind === "hit") return `${delay}造成 ${amount} 点术法伤害${def.pierce ? `，忽略 ${this.number(def.pierce * 100)}% 护甲` : ""}`;
+        if (def.kind === "multi") return `${def.hits?.map(hit => this.number(hit.amount)).join(" / ") ?? amount} 点分段伤害`;
+        if (def.kind === "stat") return `令${def.stat === "armor" ? "护甲" : def.stat === "atk" ? "物攻" : def.stat === "speed" ? "速度" : "灵性"} ${def.amount! > 0 ? "+" : ""}${amount}${duration}`;
+        if (def.kind === "edge") return `下次普攻基础增加 ${amount}${duration}`;
+        if (def.kind === "poison" || def.kind === "burn") return `每秒 ${amount}，共 ${def.ticks} 次`;
+        if (def.kind === "heal" || def.kind === "hot") return `回复 ${amount}${delay || (def.ticks ? `，共 ${def.ticks} 跳` : "")}`;
+        if (def.kind === "cleansePoison") return "清除全部可解普通中毒";
+        if (def.kind === "speedHit") return `速度较高时造成 ${this.number(def.alt ?? def.amount)} 点伤害，否则 ${amount}`;
+        if (def.kind === "shred") return `先削盾至多 ${this.number(def.shred)}，再造成 ${amount} 点伤害`;
+        if (def.kind === "dispelDebuff") return "净化一个普通减益";
+        if (def.kind === "payHit") return `支付 ${this.number(def.pay)} 生命，造成 ${amount} 点伤害`;
+        if (def.kind === "payStat") return `支付 ${this.number(def.pay)} 生命，提升属性 ${amount}${duration}`;
+        if (def.kind === "shield") return `获得 ${amount} 点护盾${duration}`;
+        if (def.kind === "rock") return `${duration}内减免下次直接攻击 ${this.number((def.ratio ?? 0) * 100)}%`;
+        if (def.kind === "execute") return `造成 ${amount} 点伤害；目标生命不高于 30% 时改为 ${this.number(def.alt)}`;
+        if (def.kind === "progress") return `普攻进度增加 ${this.number(def.amount! * 100)} 个百分点`;
+        if (def.kind === "dispelBuff") return "驱散敌方一个普通增益";
+        return `${def.role}符`;
+    }
+
+    private statusList(unit: CombatUnit): string[] {
+        const rows = unit.statuses.slice(0, 3).map(row => {
+            const value = row.value ? ` ${row.value > 0 ? "+" : ""}${this.number(row.value)}` : "";
+            return `${row.name}${value}`;
+        });
+        const shield = unit.shields.reduce((sum, row) => sum + row.amount, 0);
+        if (shield > 0) rows.push(`护盾 ${this.number(shield)}`);
+        if (unit.charge) rows.push("蓄力中");
+        if (unit.retreatLeft >= 0) rows.push(`撤退 ${this.number(unit.retreatLeft / 100)}秒`);
+        if (unit.templateId === "B001" && unit.rage > 0) rows.push(`怒意 ${this.number(unit.rage / 100)}`);
+        if (unit.templateId === "B002" && unit.vitality > 0) rows.push(`生机 ${this.number(unit.vitality)}`);
+        return rows.length ? [rows.join(" · ")] : [];
+    }
+
+    private enemyResourceText(enemy: CombatUnit): string {
+        if (enemy.templateId === "B001") return `怒 ${this.number(enemy.rage / 100)}`;
+        if (enemy.templateId === "B002") return `生机 ${this.number(enemy.vitality)}`;
+        if (enemy.sets) return `符匣 ${enemy.setIndex + 1}/3`;
+        return "";
+    }
+
+    private timeText(): string {
+        const seconds = this.state.stepIndex / 100;
+        const minutes = Math.floor(seconds / 60);
+        return `${String(minutes).padStart(2, "0")}:${(seconds % 60).toFixed(2).padStart(5, "0")}`;
+    }
+
+    private shortReason(reason: string): string {
+        if (reason.includes("库存")) return "空";
+        if (reason.includes("冷却")) return "冷却";
+        if (reason.includes("满血")) return "满血";
+        if (reason.includes("撤退")) return "撤退";
+        if (reason.includes("状态")) return "无目标";
+        if (reason.includes("生命")) return "生命";
+        return "不可";
+    }
+
+    private number(value: number): string {
+        const rounded = round2(value);
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+    }
+}

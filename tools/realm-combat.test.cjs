@@ -4,7 +4,7 @@ const build = path.resolve(process.argv[2] || path.join(__dirname, "..", "bin/ga
 const engine = require(path.join(build, "script/module/skillBattle/realm/RealmEngine.js"));
 const catalog = require(path.join(build, "script/module/skillBattle/realm/RealmCatalog.js"));
 const { round2 } = require(path.join(build, "script/module/skillBattle/realm/RealmTypes.js"));
-const { runRealmBattle, runUntil, createRealmBattle, currentStats, combineStats, castAllowed, publicCdLeft, skillCdLeft } = engine;
+const { runRealmBattle, runUntil, createRealmBattle, stepRealmBattle, currentStats, combineStats, castAllowed, publicCdLeft, skillCdLeft } = engine;
 
 let passed = 0;
 function test(name, body) {
@@ -80,6 +80,23 @@ test("T04 爆炎冷却", () => {
     const hit = runUntil({ player: { slots: slots(["F022"]) }, enemy: { templateId: "M001", base: { hp: 5000, armor: 0 }, hp: 5000, freezeAttack: true }, autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }] }, 2.5);
     assert.ok(hit.events.some(event => event.sourceId === "F022" && event.step === 250 && event.life === 50));
     assert.equal(skillCdLeft(hit.player, "F022"), 3.5);
+});
+
+test("交互步进与整场运行共用同一状态", () => {
+    const setup = {
+        player: { slots: slots(["F022"]) },
+        enemy: { templateId: "M001", base: { hp: 500, armor: 0 }, hp: 500, freezeAttack: true },
+        autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    };
+    const stepped = createRealmBattle(setup);
+    for (let i = 0; i < 251; i++) stepRealmBattle(stepped);
+    const batch = runUntil(setup, 2.5);
+    assert.equal(stepped.stepIndex, batch.stepIndex);
+    assert.equal(stepped.player.hp, batch.player.hp);
+    assert.equal(stepped.enemy.hp, batch.enemy.hp);
+    assert.equal(stepped.player.slots[0].count, batch.player.slots[0].count);
+    assert.deepEqual(stepped.events, batch.events);
 });
 
 test("T05 迅疾与撤退拒绝", () => {

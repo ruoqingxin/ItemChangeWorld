@@ -149,10 +149,14 @@ export interface IBattleCardOption { key: string; label: string; selected: boole
 
 export interface IBattleCardModel {
     round: number;
+    /** 测试页可覆盖回合标题；正式战斗不传，仍显示“第 N 回合”。 */
+    metaLabel?: string;
     time: string;
     player: {
         name: string; hp: number; maxHp: number; mp: number; maxMp: number;
         armor: number; statuses: string[];
+        /** 测试页用“灵性”等实际资源说明覆盖固定灵力文案。 */
+        resourceText?: string;
     };
     enemies: IBattleCardEnemy[];
     skills: IBattleCardSkill[];
@@ -412,7 +416,7 @@ export class SkillBattleCombatRenderer {
 
     private bindMeta(model: IBattleCardModel): void {
         this.show("txt_roundCard", true);
-        this.text("txt_roundCard", `第 ${model.round} 回合`);
+        this.text("txt_roundCard", model.metaLabel ?? `第 ${model.round} 回合`);
         this.show("txt_timeCard", true);
         this.text("txt_timeCard", model.time);
     }
@@ -485,7 +489,8 @@ export class SkillBattleCombatRenderer {
         const step = Math.max(0, Math.min(8, Math.round(ratio * 8)));
         this.show("img_ringMp", true); this.show("img_ringMpArc", true);
         this.src("img_ringMpArc", `${UI_ROOT}ring-mp-${step}.png`);
-        this.show("txt_mpValue", true); this.text("txt_mpValue", `灵力 ${p.mp}/${p.maxMp}`);
+        this.show("txt_mpValue", true);
+        this.text("txt_mpValue", p.resourceText ?? `灵力 ${p.mp}/${p.maxMp}`);
     }
 
     /** 遍历 enemies 渲染卡片；单敌人放大居中，双敌人左右，三敌人按定版错落。 */

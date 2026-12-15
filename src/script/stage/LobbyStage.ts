@@ -4,8 +4,9 @@ import { StageEnum } from "./StageEnum";
 
 import { UIManager } from "../games/ui/UIManager";
 import { UILayer } from "../games/ui/UILayer";
-import { openGameEntry } from "../module/gameplay/utils/GameplayNavigation";
+import { openGameEntry, openRealmCombatTestScreen } from "../module/gameplay/utils/GameplayNavigation";
 import { LobbySettingsView } from "../module/lobby/view/LobbySettingsView";
+import DeviceUtils from "../utils/DeviceUtils";
 
 
 export class LobbyStage extends asgard.stage.BaseStage {
@@ -35,7 +36,12 @@ export class LobbyStage extends asgard.stage.BaseStage {
         asgard.events.EventsDispatcher.init(GameConst.appName);
 
         LobbySettingsView.applySavedAudio();
-        openGameEntry();
+        if (DeviceUtils.ins().isDevelop() &&
+            new URLSearchParams(window.location.search).get("realmCombatTest") === "1") {
+            openRealmCombatTestScreen();
+        } else {
+            openGameEntry();
+        }
     }
 
     onExit(): void {

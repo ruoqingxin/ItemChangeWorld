@@ -16,6 +16,7 @@ import { LobbySettingsView } from "../../lobby/view/LobbySettingsView";
 import { LobbySaveView } from "../../lobby/view/LobbySaveView";
 import type { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 import { MarketView } from "../../market/view/MarketView";
+import { RealmCombatTestView } from "../../skillBattle/view/RealmCombatTestView";
 
 export type SkillBattleScreen = SkillBattlePage;
 export let currentSkillBattleView: UIBaseView;
@@ -27,13 +28,19 @@ export function closeSkillBattleScreens(): void {
     for (const view of [SkillBattleStartView, SkillBattleCombatView, SkillBattleMapView,
         SkillBattleSettlementView, SkillBattleInventoryView, SkillBattleBuildView,
         SkillBattleConfirmView, SkillBattleReportView, SkillBattleBuildInfoView,
-        LobbyView, LobbySettingsView, LobbySaveView, MarketView]) ui.closeForm<UIBaseView>(view);
+        LobbyView, LobbySettingsView, LobbySaveView, MarketView, RealmCombatTestView]) ui.closeForm<UIBaseView>(view);
 }
 
 export function openGameEntry(): void {
     closeSkillBattleScreens();
     GameplayManager.onTrialExpired = () => {};
     currentSkillBattleView = UIManager.ins().openForm(LobbySaveView);
+}
+
+/** 独立演武直接打开原生测试页，不读取或创建探索档。 */
+export function openRealmCombatTestScreen(): void {
+    closeSkillBattleScreens();
+    currentSkillBattleView = UIManager.ins().openForm(RealmCombatTestView);
 }
 
 export function closeInventoryScreen(): void {

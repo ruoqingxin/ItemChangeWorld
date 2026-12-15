@@ -14,12 +14,12 @@
       "_$child": [
         {
           "_$id": "save_panel", "_$type": "GWidget", "name": "box_save_dialog",
-          "x": 380, "y": 184, "width": 520, "height": 352, "mouseEnabled": true,
+          "x": 380, "y": 156, "width": 520, "height": 408, "mouseEnabled": true,
           "relations": [{"_$type": "Relation", "target": {"_$ref": "save_adapter"}, "data": [6, 0, 13, 0]}],
           "_$child": [
             {
               "_$id": "save_panel_skin", "_$type": "GImage", "name": "img_save_panel",
-              "width": 520, "height": 352, "autoSize": false, "mouseEnabled": false,
+              "width": 520, "height": 408, "autoSize": false, "mouseEnabled": false,
               "src": "ui/texture/lobby/settings-panel.png"
             },
             {
@@ -82,8 +82,25 @@
               ]
             },
             {
+              "_$id": "save_realm_combat", "_$type": "GWidget", "name": "btn_realm_combat",
+              "x": 150, "y": 328, "width": 220, "height": 40, "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "save_realm_combat_skin", "_$type": "GImage", "name": "img_realm_combat",
+                  "width": 220, "height": 40, "autoSize": false, "mouseEnabled": false,
+                  "src": "ui/atlas/module/lobby/hud-strip.png", "color": "#cbb48a"
+                },
+                {
+                  "_$id": "save_realm_combat_label", "_$type": "GTextField", "name": "txt_realm_combat",
+                  "x": 12, "y": 2, "width": 196, "height": 36, "text": "独立演武",
+                  "font": "Microsoft YaHei", "fontSize": 18, "color": "#fff0c9",
+                  "align": "center", "valign": "middle", "mouseEnabled": false
+                }
+              ]
+            },
+            {
               "_$id": "save_skin_preview", "_$type": "GWidget", "name": "btn_skin_preview",
-              "x": 150, "y": 322, "width": 220, "height": 24, "mouseEnabled": true,
+              "x": 150, "y": 376, "width": 220, "height": 24, "mouseEnabled": true,
               "_$child": [
                 {
                   "_$id": "save_skin_preview_label", "_$type": "GTextField", "name": "txt_skin_preview",
@@ -106,7 +123,7 @@
       {"_$ref": "save_background"}, {"_$ref": "save_adapter"}, {"_$ref": "save_panel"},
       {"_$ref": "save_title"}, {"_$ref": "save_detail"}, {"_$ref": "save_status"},
       {"_$ref": "save_error"}, {"_$ref": "save_confirm"}, {"_$ref": "save_confirm_label"},
-      {"_$ref": "save_reset"}, {"_$ref": "save_skin_preview"}
+      {"_$ref": "save_reset"}, {"_$ref": "save_realm_combat"}, {"_$ref": "save_skin_preview"}
     ]
   }]
 }

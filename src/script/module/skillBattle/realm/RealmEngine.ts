@@ -395,6 +395,11 @@ export function runUntil(setup: RealmSetup, seconds: number): RealmState {
     return state;
 }
 
+/** 交互界面按逻辑步推进同一状态，不重建战斗，也不另算一套规则。 */
+export function stepRealmBattle(state: RealmState): void {
+    if (!state.result) tick(state);
+}
+
 function tick(state: RealmState): void {
     state.phase = 1; advance(state);
     state.phase = 2; receive(state);
