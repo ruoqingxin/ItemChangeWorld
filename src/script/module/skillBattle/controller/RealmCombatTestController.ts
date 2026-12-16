@@ -11,6 +11,7 @@ import type { CombatUnit, RealmState } from "../realm/RealmEngine";
 import {
     ENEMIES,
     SAMPLES,
+    TALISMANS,
     bindSlots,
     gearById,
     sampleGear,
@@ -143,9 +144,10 @@ export class RealmCombatTestController {
     private eventNotice(events: RealmEvent[]): string {
         const event = [...events].reverse().find(row => row.life > 0 || row.heal > 0 || row.reduced > 0);
         if (!event) return this.notice;
-        if (event.heal > 0) return `${event.sourceId} · 回复 ${this.number(event.heal)}`;
-        if (event.life > 0) return `${event.sourceId} · 生命 −${this.number(event.life)}`;
-        return `${event.sourceId} · 减伤 ${this.number(event.reduced)}`;
+        const name = TALISMANS.find(row => row.id === event.sourceId)?.name ?? event.sourceId;
+        if (event.heal > 0) return `${name} · 回复 ${this.number(event.heal)}`;
+        if (event.life > 0) return `${name} · 生命 −${this.number(event.life)}`;
+        return `${name} · 减伤 ${this.number(event.reduced)}`;
     }
 
     private onAction(key: string): void {
@@ -236,8 +238,10 @@ export class RealmCombatTestController {
         const impact = [...events].reverse().find(row => row.life > 0);
         if (impact) {
             const shield = round2(impact.shield);
+            const def = TALISMANS.find(row => row.id === impact.sourceId);
+            const note = def ? `${def.name} · ${def.role}` : "";
             this.cards.playImpact(impact.to === "player" ? "player" : "enemy", 0,
-                round2(impact.life), shield, impact.sourceId.startsWith("F"));
+                round2(impact.life), shield, impact.sourceId.startsWith("F"), note);
         } else if (events.some(row => row.sourceId === "符匣切换")) {
             this.cards.playRoundBreath();
         }
@@ -249,13 +253,34 @@ export class RealmCombatTestController {
         const enemy = state.enemy;
         const playerStats = currentStats(state, player);
         const ended = !!state.result;
+        const playerShield = round2(player.shields.reduce((sum, row) => sum + row.amount, 0));
+        const publicCdAll = publicCdLeft(player);
         const skills: IBattleCardSkill[] = player.slots.map((bound, slot) => {
             const def = bound ? talismanById(bound.talismanId) : null;
             const allowed = !ended && castAllowed(state, "player", slot);
-            const publicCd = publicCdLeft(player);
+            const publicCd = publicCdAll;
             const sameCd = def ? skillCdLeft(player, def.id) : 0;
             const cd = Math.max(publicCd, sameCd);
             const reason = ended ? "本场已结束" : allowed.reason;
+            let stateText = "可用";
+            if (ended) stateText = "本场已结束";
+            else if (!def || !bound) stateText = "空符槽";
+            else if (sameCd > 0) stateText = "同符冷却中";
+            else if (!allowed.ok) {
+                if (reason.includes("冷却")) stateText = publicCd > 0 ? "共用冷却中" : "同符冷却中";
+                else if (reason.includes("库存")) stateText = "用尽";
+                else if (reason.includes("已施符")) stateText = "本步已施";
+                else if (reason.includes("撤退")) stateText = "撤退中";
+                else if (reason.includes("生命")) stateText = "生命不足";
+                else if (reason.includes("满血")) stateText = "满血";
+                else if (reason.includes("解毒")) stateText = "无可解毒";
+                else if (reason.includes("净化")) stateText = "无减益";
+                else if (reason.includes("驱散")) stateText = "无增益";
+                else if (reason.includes("无法行动")) stateText = "已倒下";
+                else stateText = "不可用";
+            }
+            // 符牌级冷却态只表现同符冷却；共用冷却由符匣下方独立进度条呈现。
+            const coolRatio = sameCd > 0 ? Math.min(1, sameCd / 6) : 0;
             return {
                 key: `slot${slot}`,
                 name: def?.name ?? "空符槽",
@@ -270,22 +295,30 @@ export class RealmCombatTestController {
                     : "未绑定",
                 expectedDamage: def?.amount ?? 0,
                 cdText: cd > 0 ? `${this.second(cd)}秒` : "",
+                element: def?.element ?? "",
+                roleText: def?.role ?? "",
+                effectText: def ? this.shortEffect(def) : "",
+                stateText,
+                coolRatio,
+                coolValue: sameCd > 0 ? this.second(sameCd) : "",
             };
         });
         const selected = skills[this.selectedSlot] ?? skills[0];
         const enemyStats = currentStats(state, enemy);
+        const enemyShield = enemy.shields.reduce((sum, row) => sum + row.amount, 0);
+        const enemyStatus = this.statusText(enemy);
         const enemyCard: IBattleCardEnemy = {
             index: 0,
             name: enemy.name,
             hp: round2(enemy.hp),
             maxHp: round2(enemy.maxHp),
-            shield: round2(enemy.shields.reduce((sum, row) => sum + row.amount, 0)),
+            shield: round2(enemyShield),
             intentLabel: enemy.charge ? "蓄力" : "自动",
             intentValue: 0,
             intentExtra: enemy.charge
                 ? `剩余 ${this.number(Math.max(0, enemy.charge.untilStep - state.stepIndex) / 100)} 秒`
                 : this.enemyResourceText(enemy),
-            statuses: [this.hudLine(enemy, enemyStats, enemy.sets ? this.enemyResourceText(enemy) : "")],
+            statuses: enemyStatus ? [enemyStatus] : [],
             dead: enemy.hp <= 0,
             dimmed: false,
             targetable: false,
@@ -293,8 +326,13 @@ export class RealmCombatTestController {
             predictedDamage: 0,
             predictedNote: "",
             nextText: this.nextAttackText(enemy, enemyStats),
+            atk: round2(enemyStats.atk),
+            armor: round2(enemyStats.armor),
+            speed: round2(enemyStats.speed),
+            progress: Math.min(1, Math.max(0, enemy.progress / PROG_SCALE)),
         };
         const options = this.options();
+        const playerStatus = this.statusText(player);
         return {
             round: 0,
             metaLabel: this.runMode ? `实时 · ${this.state.enemy.name}` : `实时 · ${SAMPLES[this.sampleIndex].name}`,
@@ -306,9 +344,13 @@ export class RealmCombatTestController {
                 mp: round2(playerStats.spirit),
                 maxMp: SPIRIT_RING_MAX,
                 armor: round2(playerStats.armor),
-                statuses: [this.hudLine(player, playerStats, "")],
+                statuses: playerStatus ? [playerStatus] : [],
                 nextText: this.nextAttackText(player, playerStats),
                 resourceText: `灵性 ${this.number(playerStats.spirit)} · 攻 ${this.number(playerStats.atk)} · 甲 ${this.number(playerStats.armor)}`,
+                atk: round2(playerStats.atk),
+                speed: round2(playerStats.speed),
+                shield: playerShield,
+                progress: Math.min(1, Math.max(0, player.progress / PROG_SCALE)),
             },
             enemies: [enemyCard],
             skills,
@@ -329,6 +371,9 @@ export class RealmCombatTestController {
             publicCdText: publicCdLeft(player) > 0
                 ? `共用冷却 ${this.second(publicCdLeft(player))}秒`
                 : "共用冷却 就绪",
+            publicCdValue: publicCdLeft(player) > 0
+                ? `${this.second(publicCdLeft(player))} 秒`
+                : "就绪",
         };
     }
 
@@ -382,20 +427,6 @@ export class RealmCombatTestController {
         return `${def.role}符`;
     }
 
-    private statusList(unit: CombatUnit): string[] {
-        const rows = unit.statuses.slice(0, 3).map(row => {
-            const value = row.value ? ` ${row.value > 0 ? "+" : ""}${this.number(row.value)}` : "";
-            return `${row.name}${value}`;
-        });
-        const shield = unit.shields.reduce((sum, row) => sum + row.amount, 0);
-        if (shield > 0) rows.push(`护盾 ${this.number(shield)}`);
-        if (unit.charge) rows.push("蓄力中");
-        if (unit.retreatLeft >= 0) rows.push(`撤退 ${this.number(unit.retreatLeft / 100)}秒`);
-        if (unit.templateId === "B001" && unit.rage > 0) rows.push(`怒意 ${this.number(unit.rage / 100)}`);
-        if (unit.templateId === "B002" && unit.vitality > 0) rows.push(`生机 ${this.number(unit.vitality)}`);
-        return rows.length ? [rows.join(" · ")] : [];
-    }
-
     private enemyResourceText(enemy: CombatUnit): string {
         if (enemy.templateId === "B001") return `怒 ${this.number(enemy.rage / 100)}`;
         if (enemy.templateId === "B002") return `生机 ${this.number(enemy.vitality)}`;
@@ -424,10 +455,67 @@ export class RealmCombatTestController {
         return `下一击 ${this.second(steps / 100)}秒`;
     }
 
-    private hudLine(unit: CombatUnit, stats: { atk: number; armor: number }, extra: string): string {
-        const body = this.statusList(unit)[0] ?? "";
-        const stat = `攻${this.number(stats.atk)} 甲${this.number(stats.armor)}`;
-        return [body, extra, stat].filter(Boolean).join(" · ");
+    /** 顶栏附加状态短语：保留增益/减益、蓄力与首领专属资源；护盾和撤退另有位置。 */
+    private statusText(unit: CombatUnit): string {
+        const rows = unit.statuses.slice(0, 3).map(row => {
+            const value = row.value ? ` ${row.value > 0 ? "+" : ""}${this.number(row.value)}` : "";
+            return `${row.name}${value}`;
+        });
+        if (unit.charge) rows.push("蓄力中");
+        if (unit.templateId === "B001" && unit.rage > 0) rows.push(`怒意 ${this.number(unit.rage / 100)}`);
+        if (unit.templateId === "B002" && unit.vitality > 0) rows.push(`生机 ${this.number(unit.vitality)}`);
+        return rows.join(" · ");
+    }
+
+    /** 符牌短效果，压缩到符牌右侧一行内。 */
+    private shortEffect(def: TalismanDef): string {
+        const n = (value: number) => this.number(value);
+        switch (def.kind) {
+            case "hit":
+                return def.delay
+                    ? `${n(def.amount ?? 0)} · 延迟${n(def.delay)}秒`
+                    : `伤害 ${n(def.amount ?? 0)}${def.pierce ? ` · 穿${n(def.pierce * 100)}%` : ""}`;
+            case "multi":
+                return `伤害 ${def.hits?.map(hit => n(hit.amount)).join("+") ?? n(def.amount ?? 0)}`;
+            case "stat": {
+                const label = def.stat === "armor" ? "甲" : def.stat === "atk" ? "攻" : def.stat === "speed" ? "速" : "灵";
+                const value = def.amount ?? 0;
+                return `${label} ${value > 0 ? "+" : "−"}${n(Math.abs(value))}${def.duration ? ` · ${n(def.duration)}秒` : ""}`;
+            }
+            case "edge":
+                return `下击 +${n(def.amount ?? 0)}${def.duration ? ` · ${n(def.duration)}秒` : ""}`;
+            case "poison":
+            case "burn":
+                return `每跳 ${n(def.amount ?? 0)} · ${def.ticks ?? 0}次`;
+            case "heal":
+                return `回复 ${n(def.amount ?? 0)}${def.delay ? ` · 延迟${n(def.delay)}秒` : ""}`;
+            case "hot":
+                return `回复 ${n(def.amount ?? 0)} · ${def.ticks ?? 0}跳`;
+            case "cleansePoison":
+                return "清除中毒";
+            case "speedHit":
+                return `伤害 ${n(def.alt ?? def.amount ?? 0)}/${n(def.amount ?? 0)}`;
+            case "shred":
+                return `削盾${n(def.shred ?? 0)} · 伤害${n(def.amount ?? 0)}`;
+            case "dispelDebuff":
+                return "净化减益";
+            case "payHit":
+                return `损血${n(def.pay ?? 0)} · 伤害${n(def.amount ?? 0)}`;
+            case "payStat":
+                return `损血${n(def.pay ?? 0)} · 属性+${n(def.amount ?? 0)}`;
+            case "shield":
+                return `护盾${n(def.amount ?? 0)}${def.duration ? ` · ${n(def.duration)}秒` : ""}`;
+            case "rock":
+                return `减伤${n((def.ratio ?? 0) * 100)}%${def.duration ? ` · ${n(def.duration)}秒` : ""}`;
+            case "execute":
+                return `伤害 ${n(def.amount ?? 0)}/${n(def.alt ?? 0)}`;
+            case "progress":
+                return `普攻 +${n((def.amount ?? 0) * 100)}%`;
+            case "dispelBuff":
+                return "驱散增益";
+            default:
+                return def.role;
+        }
     }
 
     private second(value: number): string {

@@ -1,25 +1,34 @@
 /**
- * 凡阶实时战斗界面。
- * 布局取参考图的上下结构：顶栏双方血条和下一击、中间立绘对峙、底部五格符匣和共用冷却。
- * 皮肤沿用暖炭灰铜边、现有血条和 Q 版立绘，代码只改文字、尺寸、透明度和位移。
+ * 凡阶实时战斗界面（最终定版「末法残景 · 温铜克制」）。
+ * 静态切角面板、状态条、符牌、符印与冷却遮罩全部来自预制体节点和 realm/ 切图；
+ * 代码只负责节点绑定、文字刷新、宽度/切图切换与受击飘字等状态动效。
  */
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import { portraitFor } from "./SkillBattleCombatRenderer";
 import type { IBattleCardCallbacks, IBattleCardModel, IBattleCardSkill } from "./SkillBattleCombatRenderer";
 
 const CARD_ROOT = "ui/texture/skillBattle/cards/";
+const REALM_ROOT = "ui/texture/skillBattle/realm/";
 const FLASH = `${CARD_ROOT}ui/flash.png`;
 const FLASH_MAGIC = `${CARD_ROOT}ui/flash-magic.png`;
 
-/** 与 RealmCombatTestView.lh 里的立绘和血条坐标一致。 */
-const PLAYER = { x: 136, y: 126, w: 277, h: 460 };
-const ENEMY = { right: 1120, y: 186, h: 400 };
-const PLAYER_FILL = { x: 113, max: 284 };
-const ENEMY_FILL = { x: 883, max: 284 };
-const CD_FILL = { x: 283, max: 714 };
+/** 立绘位置：与 RealmCombatTestView.lh 中的初始节点坐标一致。 */
+const PLAYER = { x: 171, y: 101, h: 458 };
+const ENEMY = { right: 1184, y: 198, h: 352 };
+
+/** 气血条与普攻进度条几何，取自预制体节点。 */
+const HP_FILL_MAX = 351;
+const HP_PLAYER_X = 115;
+const HP_ENEMY_RIGHT = 1165;
+const PROG_MAX = 44;
+const PROG_PLAYER_X = 204;
+const PROG_ENEMY_RIGHT = 1057;
+const SHARED_CD_MAX = 358;
+const CARD_CD_MAX = 117;
+
 const FLOAT = {
-    player: { x: 180, y: 250 },
-    enemy: { x: 860, y: 260 },
+    player: { x: 170, y: 150, noteY: 198 },
+    enemy: { x: 948, y: 132, noteY: 180 },
 };
 
 const ASPECT: Record<string, number> = {
@@ -27,7 +36,27 @@ const ASPECT: Record<string, number> = {
     "card-enemy-spear.png": 372 / 460,
     "card-enemy-guard.png": 436 / 460,
     "card-enemy-mage.png": 451 / 460,
+    "card-enemy-wolf.png": 1244 / 1386,
+    "card-enemy-rat.png": 1513 / 1281,
+    "card-enemy-boar.png": 1398 / 1419,
 };
+
+/** 五行到符牌插画与朱印的映射；无属性按符箓类型选画、用中性「无」印。 */
+const ELEMENT_ART: Record<string, string> = {
+    金: "metal", 木: "wood", 水: "water", 火: "fire", 土: "earth",
+};
+const ELEMENT_CHAR: Record<string, string> = {
+    金: "金", 木: "木", 水: "水", 火: "火", 土: "土", 无: "无",
+};
+
+const CARD_SLOT = `${REALM_ROOT}slot.png`;
+const CARD_SLOT_COOL = `${REALM_ROOT}slot-cool.png`;
+const CHIP = `${REALM_ROOT}chip.png`;
+const CHIP_COOL = `${REALM_ROOT}chip-cool.png`;
+const DOT = `${REALM_ROOT}status-dot.png`;
+const DOT_COOL = `${REALM_ROOT}status-dot-cool.png`;
+const VEILS = Array.from({ length: 13 }, (_, i) =>
+    `${REALM_ROOT}cool-veil-${String(i).padStart(2, "0")}.png`);
 
 export class RealmCombatRenderer {
     private readonly view: UIBaseView;
@@ -83,48 +112,64 @@ export class RealmCombatRenderer {
         this.commandKeys = model.options.map(option => option.key);
         this.text("txt_autoTitle", "自动普攻");
         this.text("txt_notice", model.notice);
-        this.text("txt_playerName", model.player.name);
-        this.text("txt_playerHp", `${this.amount(model.player.hp)}/${this.amount(model.player.maxHp)}`);
-        this.text("txt_playerNext", model.player.nextText ?? "");
-        this.text("txt_playerStatus", model.player.statuses[0] ?? "");
+        const notice = this.field("txt_notice");
+        if (notice) notice.visible = !!model.notice;
+
+        this.paintPlate("player", model.player, true);
         const enemy = model.enemies[0];
-        this.text("txt_enemyName", enemy?.name ?? "");
-        this.text("txt_enemyHp", enemy ? `${this.amount(enemy.hp)}/${this.amount(enemy.maxHp)}` : "");
-        this.text("txt_enemyNext", enemy?.nextText ?? "");
-        this.text("txt_enemyStatus", enemy?.statuses[0] ?? "");
-        this.fill("img_playerHpFill", PLAYER_FILL, model.player.maxHp ? model.player.hp / model.player.maxHp : 0, false);
-        this.fill("img_enemyHpFill", ENEMY_FILL, enemy?.maxHp ? enemy.hp / enemy.maxHp : 0, true);
-        this.fill("img_cdFill", CD_FILL, model.publicCdRatio ?? 0, false);
-        this.text("txt_cd", model.publicCdText ?? "共用冷却");
-        this.placePortrait("img_player", "img_flashPlayer", portraitFor(model.player.name, true), PLAYER.h, PLAYER.x + PLAYER.w, PLAYER.y);
         if (enemy) {
+            this.paintPlate("enemy", enemy, false);
+            this.src("img_enemyAvatar", `${REALM_ROOT}avatar-${avatarKeyFor(enemy.name)}.png`);
             this.placePortrait("img_enemy", "img_flashEnemy", portraitFor(enemy.name), ENEMY.h, ENEMY.right, ENEMY.y);
+        } else {
+            const portrait = this.image("img_enemy");
+            if (portrait) portrait.visible = false;
+            const flash = this.image("img_flashEnemy");
+            if (flash) flash.visible = false;
         }
+        this.placePortrait("img_player", "img_flashPlayer", portraitFor(model.player.name, true), PLAYER.h,
+            PLAYER.x + Math.round(PLAYER.h * (ASPECT["card-player.png"] ?? 409 / 680)), PLAYER.y);
+
+        this.text("txt_cd", "共用冷却");
+        this.text("txt_cdValue", model.publicCdValue ?? (model.publicCdRatio ? "处理中" : "就绪"));
+        this.width("img_cdFill", SHARED_CD_MAX, model.publicCdRatio ?? 0, false, 0);
         this.paintPortraitState();
         this.paintCards();
         this.paintCommands();
     }
 
-    /** 受击只移立绘、闪一下并飘字，不更换静态图。 */
-    playImpact(side: "player" | "enemy", _index: number, amount: number, shield: number, magic: boolean): void {
+    /** 受击只移立绘、闪一下并飘字，不更换静态图。note 为「符名 · 类型」注脚。 */
+    playImpact(side: "player" | "enemy", _index: number, amount: number, shield: number, magic: boolean, note: string = ""): void {
         this.hitUntil[side] = Date.now() + 160;
         const flash = this.image(side === "player" ? "img_flashPlayer" : "img_flashEnemy");
         if (flash) flash.src = magic ? FLASH_MAGIC : FLASH;
         const label = this.field(side === "player" ? "txt_floatPlayer" : "txt_floatEnemy");
+        const sub = this.field(side === "player" ? "txt_floatPlayerNote" : "txt_floatEnemyNote");
+        const origin = FLOAT[side];
         if (!label) {
             this.paintPortraitState();
             return;
         }
         const shieldText = shield > 0 ? `  盾 ${this.amount(shield)}` : "";
-        label.text = `-${this.amount(amount)}${shieldText}`;
-        label.color = magic ? "#e59b5d" : "#fff6ea";
+        label.text = `−${this.amount(amount)}${shieldText}`;
+        label.color = "#f7eddd";
         label.visible = true;
         label.alpha = 1;
-        const origin = FLOAT[side];
         label.pos(origin.x, origin.y);
         Laya.Tween.clearAll(label);
-        Laya.Tween.to(label, { y: origin.y - 42, alpha: 0 }, 560, null,
+        Laya.Tween.to(label, { y: origin.y - 38, alpha: 0 }, 560, null,
             Laya.Handler.create(this, () => { label.visible = false; }));
+        if (sub) {
+            sub.text = note;
+            sub.visible = !!note;
+            sub.alpha = 1;
+            sub.pos(origin.x, origin.noteY);
+            Laya.Tween.clearAll(sub);
+            if (note) {
+                Laya.Tween.to(sub, { y: origin.noteY - 30, alpha: 0 }, 560, null,
+                    Laya.Handler.create(this, () => { sub.visible = false; }));
+            }
+        }
         this.paintPortraitState();
     }
 
@@ -135,10 +180,92 @@ export class RealmCombatRenderer {
     }
 
     dispose(): void {
-        for (const name of ["txt_floatPlayer", "txt_floatEnemy", "img_player", "img_enemy"]) {
+        for (const name of ["txt_floatPlayer", "txt_floatEnemy", "txt_floatPlayerNote", "txt_floatEnemyNote",
+            "img_player", "img_enemy"]) {
             const node = this.node(name);
             if (node) Laya.Tween.clearAll(node);
         }
+    }
+
+    /** 顶栏状态牌：名号、气血、下一击与进度、实时属性、护盾徽标。 */
+    private paintPlate(side: "player" | "enemy", unit: {
+        name: string; hp: number; maxHp: number; armor?: number; atk?: number; speed?: number;
+        shield?: number; progress?: number; statuses: string[]; nextText?: string;
+    }, isPlayer: boolean): void {
+        const p = side;
+        this.text(`txt_${p}Name`, unit.name);
+        this.text(`txt_${p}Hp`, this.amount(unit.hp));
+        this.text(`txt_${p}HpMax`, `/ ${this.amount(unit.maxHp)}`);
+        this.paintNext(p, unit.nextText);
+
+        // 气血条：我方左起、敌方右起；骨白残影条始终整宽垫底。
+        const ratio = unit.maxHp > 0 ? Math.min(1, Math.max(0, unit.hp / unit.maxHp)) : 0;
+        const width = Math.max(0, Math.round(HP_FILL_MAX * ratio));
+        const fill = this.image(`img_${p}HpFill`);
+        if (fill) {
+            fill.width = Math.max(1, width);
+            fill.x = isPlayer ? HP_PLAYER_X : HP_ENEMY_RIGHT - Math.max(1, width);
+            fill.visible = width > 0;
+        }
+        if (!isPlayer) {
+            const edge = this.image("img_enemyHpEdge");
+            if (edge) {
+                edge.x = fill ? fill.x : HP_PLAYER_X;
+                edge.visible = width > 0;
+            }
+        }
+
+        // 普攻进度：我方左起、敌方右起。
+        this.width(`img_${p}ProgFill`, PROG_MAX, unit.progress ?? 0, !isPlayer, isPlayer ? PROG_PLAYER_X : 0);
+
+        // 属性与护盾徽标
+        const atk = this.amount(unit.atk ?? 0);
+        const armor = this.amount(unit.armor ?? 0);
+        const speed = this.amount(unit.speed ?? 0);
+        this.text(`txt_${p}Stats`, `攻 ${atk}  甲 ${armor}  速 ${speed}`);
+        const shield = Math.round((unit.shield ?? 0) * 100) / 100;
+        const hasShield = shield > 0;
+        const chip = this.image(`img_${p}ShieldChip`);
+        const shieldText = this.field(`txt_${p}Shield`);
+        if (chip) chip.visible = hasShield;
+        if (shieldText) {
+            shieldText.visible = hasShield;
+            shieldText.text = hasShield ? `盾 ${this.amount(shield)}` : "";
+        }
+
+        // 状态短语：只列增益/减益与蓄力，护盾、撤退已在其它位置呈现。
+        const status = unit.statuses[0] ?? "";
+        const statusNode = this.field(`txt_${p}Status`);
+        if (statusNode) {
+            statusNode.text = status;
+            statusNode.visible = !!status;
+        }
+    }
+
+    private paintNext(prefix: "player" | "enemy", nextText: string | undefined): void {
+        const raw = (nextText ?? "").trim();
+        let label = "下一击";
+        let value = "—";
+        if (!raw) {
+            label = "";
+            value = "";
+        } else if (raw.startsWith("下一击")) {
+            value = raw.replace(/^下一击\s*/, "") || "—";
+        } else if (raw.startsWith("蓄力")) {
+            label = "蓄力";
+            value = raw.replace(/^蓄力\s*/, "");
+        } else if (raw.startsWith("普攻暂停")) {
+            label = "普攻";
+            value = "暂停";
+        } else if (raw.includes("倒下")) {
+            label = "已";
+            value = "倒下";
+        } else {
+            label = "";
+            value = raw;
+        }
+        this.text(`txt_${prefix}NextLabel`, label);
+        this.text(`txt_${prefix}Next`, value);
     }
 
     private release(name: string): void {
@@ -151,34 +278,115 @@ export class RealmCombatRenderer {
         for (let i = 0; i < 5; i++) this.paintCard(i, skills[i]);
     }
 
+    /** 单格符牌：插画窗、五行朱印、符名、库存、类型签、效果数值、状态行与冷却遮罩。 */
     private paintCard(index: number, skill: IBattleCardSkill | undefined): void {
-        const card = this.node(`btn_card${index}`);
-        if (card) {
-            card.visible = true;
-            card.alpha = this.pressed.has(card.name) ? 0.72 : skill?.enabled === false ? 0.48 : 1;
+        const name = `btn_card${index}`;
+        const box = this.node(name);
+        if (box) {
+            box.visible = true;
+            box.alpha = this.pressed.has(name) ? 0.82 : 1;
         }
+        const empty = !skill || !skill.name || skill.name === "空符槽";
+        const cooling = !!skill && (skill.coolRatio ?? 0) > 0;
+        const unavailable = !!skill && !skill.enabled && !cooling;
+        const element = skill?.element ?? "";
+        const artKey = elementArtKey(element, skill?.roleText ?? "");
+
+        this.src(`img_cardFace${index}`, cooling ? CARD_SLOT_COOL : CARD_SLOT);
+        this.src(`img_cardArt${index}`, `${REALM_ROOT}art-${empty ? "fire" : artKey}.png`);
+        const art = this.image(`img_cardArt${index}`);
+        if (art) art.alpha = empty ? 0.35 : unavailable ? 0.72 : 1;
+
+        const showSeal = !empty;
+        const sealBg = this.image(`img_cardSealBg${index}`);
+        if (sealBg) {
+            sealBg.visible = showSeal;
+            if (showSeal) this.src(`img_cardSealBg${index}`, `${REALM_ROOT}seal-${ELEMENT_ART[element] ?? "none"}.png`);
+        }
+        const sealText = this.field(`txt_cardSeal${index}`);
+        if (sealText) {
+            sealText.visible = showSeal;
+            sealText.text = showSeal ? (ELEMENT_CHAR[element] ?? "无") : "";
+        }
+
         this.text(`txt_cardName${index}`, skill?.name ?? "空符槽");
-        this.text(`txt_cardCount${index}`, `×${skill?.cost ?? 0}`);
-        this.text(`txt_cardMark${index}`, skill?.mark || "空");
-        const waiting = skill?.cdText && skill.cdText !== "无" ? skill.cdText : "";
-        const reason = !waiting && skill && !skill.enabled && skill.tag && skill.tag !== "空" ? skill.tag : "";
-        const overlay = waiting || reason;
-        const cd = this.field(`txt_cardCd${index}`);
-        if (cd) {
-            cd.text = overlay;
-            cd.visible = !!overlay;
+        this.text(`txt_cardCount${index}`, skill ? `×${skill.cost}` : "×0");
+        const role = skill?.roleText ?? "";
+        this.text(`txt_cardRole${index}`, role);
+        const chipBg = this.image(`img_cardChipBg${index}`);
+        const chipText = this.field(`txt_cardRole${index}`);
+        if (chipBg) {
+            chipBg.visible = !!role;
+            this.src(`img_cardChipBg${index}`, cooling ? CHIP_COOL : CHIP);
         }
-        const mark = this.field(`txt_cardMark${index}`);
-        if (mark) mark.alpha = overlay ? 0.28 : 1;
+        if (chipText) chipText.visible = !!role;
+        this.text(`txt_cardEffect${index}`, skill?.effectText ?? "");
+        const stateText = empty ? "" : (skill?.stateText ?? (skill?.enabled ? "可用" : "不可用"));
+        this.text(`txt_cardState${index}`, stateText);
+
+        // 状态点、文案与冷却遮罩随冷却/可用态换色。
+        const dot = this.image(`img_cardDot${index}`);
+        if (dot) {
+            dot.visible = !empty;
+            dot.alpha = unavailable ? 0.6 : 1;
+            this.src(`img_cardDot${index}`, cooling ? DOT_COOL : DOT);
+        }
+        const roleColor = cooling ? "#f0cda4" : "#d9cab5";
+        const coolingText = (skill?.stateText ?? "").includes("冷却");
+        const stateColor = cooling ? "#e2a56d" : coolingText ? "#d9a878" : (skill && !skill.enabled ? "#d29a86" : "#a19587");
+        this.color(`txt_cardName${index}`, cooling ? "#f7eee1" : "#f3eadc");
+        this.color(`txt_cardCount${index}`, cooling ? "#eab078" : "#cba982");
+        this.color(`txt_cardRole${index}`, roleColor);
+        this.color(`txt_cardEffect${index}`, cooling ? "#c9a98a" : "#a19587");
+        this.color(`txt_cardState${index}`, stateColor);
+        const stateLabel = this.field(`txt_cardState${index}`);
+        if (stateLabel) stateLabel.visible = !!stateText;
+
+        const ratio = cooling ? Math.min(1, Math.max(0, skill?.coolRatio ?? 0)) : 0;
+        const veil = this.image(`img_cardVeil${index}`);
+        if (veil) {
+            veil.visible = cooling;
+            if (cooling) {
+                const frame = Math.min(12, Math.max(1, Math.round(ratio * 12)));
+                this.src(`img_cardVeil${index}`, VEILS[frame]);
+            }
+        }
+        const coolText = this.field(`txt_cardCool${index}`);
+        if (coolText) {
+            coolText.visible = cooling;
+            coolText.text = cooling ? (skill?.coolValue ?? "") : "";
+        }
+        const trackBg = this.image(`img_cardCoolTrackBg${index}`);
+        if (trackBg) trackBg.visible = cooling;
+        const trackFill = this.image(`img_cardCoolTrackFill${index}`);
+        if (trackFill) {
+            trackFill.visible = cooling && ratio > 0;
+            trackFill.width = Math.max(2, Math.round(CARD_CD_MAX * ratio));
+        }
     }
 
     private paintCommands(): void {
         const options = this.model?.options ?? [];
+        const count = Math.min(4, options.length);
+        const total = count * 68 + Math.max(0, count - 1) * 4;
+        const start = Math.round(640 - total / 2);
         for (let i = 0; i < 4; i++) {
             const option = options[i];
             const button = this.node(`btn_cmd${i}`);
-            if (button) button.visible = !!option;
-            this.text(`txt_cmd${i}`, option?.label ?? "");
+            if (button) {
+                button.visible = !!option;
+                if (option) button.x = start + i * 72;
+            }
+            const label = this.field(`txt_cmd${i}`);
+            if (label) {
+                label.text = option?.label ?? "";
+                const retreat = !!option && option.key === "retreat";
+                label.color = option?.selected ? "#eab77f" : retreat ? "#f0e2cf" : "#b3a696";
+            }
+            const face = this.image(`img_cmdFace${i}`);
+            if (face && option) {
+                this.src(`img_cmdFace${i}`, option.selected ? `${REALM_ROOT}btn-cmd-sel.png` : `${REALM_ROOT}btn-cmd.png`);
+            }
         }
     }
 
@@ -212,10 +420,10 @@ export class RealmCombatRenderer {
         const flash = this.image(flashName);
         if (!image) return;
         const file = path.slice(path.lastIndexOf("/") + 1);
-        const aspect = ASPECT[file] ?? image.width / Math.max(1, image.height);
+        const aspect = ASPECT[file] ?? 409 / 680;
         const width = Math.round(height * aspect);
         const x = right - width;
-        image.src = path;
+        this.src(name, path);
         image.width = width;
         image.height = height;
         image.pos(x, y);
@@ -226,14 +434,25 @@ export class RealmCombatRenderer {
         }
     }
 
-    private fill(name: string, slot: { x: number; max: number }, ratio: number, fromRight: boolean): void {
+    /** 按比例设置进度条宽度；adopt 为 true 时贴右端。 */
+    private width(name: string, max: number, ratio: number, anchorRight: boolean, leftX: number): void {
         const node = this.image(name);
         if (!node) return;
         const clamped = Math.min(1, Math.max(0, ratio));
-        const width = Math.round(slot.max * clamped);
+        const width = Math.round(max * clamped);
         node.visible = width > 0;
         node.width = Math.max(1, width);
-        node.x = fromRight ? slot.x + slot.max - Math.max(1, width) : slot.x;
+        node.x = anchorRight ? (PROG_ENEMY_RIGHT - Math.max(1, width)) : leftX;
+    }
+
+    private src(name: string, value: string): void {
+        const node = this.image(name);
+        if (node && node.src !== value) node.src = value;
+    }
+
+    private color(name: string, value: string): void {
+        const node = this.field(name);
+        if (node && node.color !== value) node.color = value;
     }
 
     private text(name: string, value: string): void {
@@ -257,4 +476,24 @@ export class RealmCombatRenderer {
     private field(name: string): Laya.GTextField | null {
         return this.node(name) as Laya.GTextField | null;
     }
+}
+
+/** 敌人名称到圆头像文件名。 */
+function avatarKeyFor(name: string): string {
+    if (name.includes("狼")) return "wolf";
+    if (name.includes("鼠")) return "rat";
+    if (name.includes("猪")) return "boar";
+    if (name.includes("术") || name.includes("火")) return "mage";
+    if (name.includes("守") || name.includes("甲")) return "guard";
+    return "spear";
+}
+
+/** 五行（或无属性按类型）选符牌插画。 */
+function elementArtKey(element: string, role: string): string {
+    if (ELEMENT_ART[element]) return ELEMENT_ART[element];
+    if (role === "治愈") return "wood";
+    if (role === "护身") return "earth";
+    if (role === "减益") return "water";
+    if (role === "增益") return "fire";
+    return "metal";
 }

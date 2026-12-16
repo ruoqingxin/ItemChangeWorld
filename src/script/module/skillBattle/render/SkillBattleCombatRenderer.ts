@@ -69,6 +69,9 @@ const PORTRAITS = {
     spear: `${CARD_ROOT}card-enemy-spear.png`,
     guard: `${CARD_ROOT}card-enemy-guard.png`,
     mage: `${CARD_ROOT}card-enemy-mage.png`,
+    wolf: `${CARD_ROOT}card-enemy-wolf.png`,
+    rat: `${CARD_ROOT}card-enemy-rat.png`,
+    boar: `${CARD_ROOT}card-enemy-boar.png`,
 } as const;
 
 const AVATARS = [
@@ -88,6 +91,9 @@ const SKINS = ["frame", "card-hero", "card-enemy", "card-enemy-target", "card-de
 /** 按敌人名称中的身份字选立绘，避免依赖配置表 id 或额外映射表。 */
 export function portraitFor(name: string, player = false): string {
     if (player) return PORTRAITS.player;
+    if (name.includes("狼")) return PORTRAITS.wolf;
+    if (name.includes("鼠")) return PORTRAITS.rat;
+    if (name.includes("猪")) return PORTRAITS.boar;
     if (name.includes("术") || name.includes("火")) return PORTRAITS.mage;
     if (name.includes("守") || name.includes("甲")) return PORTRAITS.guard;
     return PORTRAITS.spear;
@@ -130,6 +136,11 @@ export interface IBattleCardEnemy {
     predictedNote: string;
     /** 凡阶实时战顶栏：下一击、蓄力或普攻暂停。 */
     nextText?: string;
+    /** 凡阶实时战顶栏属性与普攻进度（0~1）。 */
+    atk?: number;
+    armor?: number;
+    speed?: number;
+    progress?: number;
 }
 
 export interface IBattleCardSkill {
@@ -146,6 +157,13 @@ export interface IBattleCardSkill {
     kindText: string;
     expectedDamage: number;
     cdText: string;
+    /** 凡阶实时战符牌：五行、类型签、短效果、状态行、同符冷却比例（0~1）。 */
+    element?: string;
+    roleText?: string;
+    effectText?: string;
+    stateText?: string;
+    coolRatio?: number;
+    coolValue?: string;
 }
 
 export interface IBattleCardPotion { slot: number; icon: string; enabled: boolean; }
@@ -163,6 +181,11 @@ export interface IBattleCardModel {
         resourceText?: string;
         /** 凡阶实时战顶栏：下一击、蓄力或普攻暂停。 */
         nextText?: string;
+        /** 凡阶实时战顶栏：实时属性、护盾与普攻进度（0~1）。 */
+        atk?: number;
+        speed?: number;
+        shield?: number;
+        progress?: number;
     };
     enemies: IBattleCardEnemy[];
     skills: IBattleCardSkill[];
@@ -185,6 +208,8 @@ export interface IBattleCardModel {
     publicCdRatio?: number;
     /** 底部共用冷却文案。 */
     publicCdText?: string;
+    /** 底部共用冷却剩余秒数文案（就绪时显示「就绪」）。 */
+    publicCdValue?: string;
 }
 
 export interface IBattleCardCallbacks {
