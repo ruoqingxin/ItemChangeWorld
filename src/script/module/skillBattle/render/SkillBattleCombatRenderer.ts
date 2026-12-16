@@ -128,12 +128,16 @@ export interface IBattleCardEnemy {
     highlight: boolean;
     predictedDamage: number;
     predictedNote: string;
+    /** 凡阶实时战顶栏：下一击、蓄力或普攻暂停。 */
+    nextText?: string;
 }
 
 export interface IBattleCardSkill {
     key: string;
     name: string;
     cost: number;
+    /** 符匣卡面中心字。正式符图标补齐前，用符箓角色的首字占位。 */
+    mark?: string;
     tag: string;
     enabled: boolean;
     /** 不可用原因（灵力不足 / 冷却 / 次数用尽…），供说明浮层与主钮提示。 */
@@ -157,6 +161,8 @@ export interface IBattleCardModel {
         armor: number; statuses: string[];
         /** 测试页用“灵性”等实际资源说明覆盖固定灵力文案。 */
         resourceText?: string;
+        /** 凡阶实时战顶栏：下一击、蓄力或普攻暂停。 */
+        nextText?: string;
     };
     enemies: IBattleCardEnemy[];
     skills: IBattleCardSkill[];
@@ -175,6 +181,10 @@ export interface IBattleCardModel {
     locked: boolean;
     lockText: string;
     enemyTurn: boolean;
+    /** 玩家公共冷却剩余比例，1 表示刚进入冷却。 */
+    publicCdRatio?: number;
+    /** 底部共用冷却文案。 */
+    publicCdText?: string;
 }
 
 export interface IBattleCardCallbacks {

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>凡阶 · 符匣对峙</title>
+<style>
+:root{
+  --ink:#1c1917;
+  --panel:rgba(36,32,29,.92);
+  --panel-2:rgba(24,21,19,.94);
+  --line:rgba(186,158,126,.78);
+  --line-soft:rgba(186,158,126,.28);
+  --line-strong:#e2c29a;
+  --text:#f3eadf;
+  --muted:#cbbba6;
+  --copper:#e0b98a;
+  --ember:#e7b07a;
+  --kai:"KaiTi","STKaiti","SimKai","楷体",serif;
+  --ui:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#161311;font-family:var(--ui);color:var(--text);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(16,14,12,.2) 0%,rgba(16,14,12,0) 18%,rgba(16,14,12,0) 64%,rgba(16,14,12,.4) 100%)}
+.kai{font-family:var(--kai)}
+
+.actor{position:absolute;z-index:2;filter:drop-shadow(0 16px 10px rgba(0,0,0,.42))}
+.actor.player{left:220px;top:108px;height:400px}
+.actor.enemy{right:156px;top:116px;height:392px}
+.shade{position:absolute;z-index:1;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.36),rgba(0,0,0,0) 70%)}
+.shade.player{left:286px;top:494px;width:128px}
+.shade.enemy{right:214px;top:496px;width:146px}
+
+.plate{position:absolute;z-index:3;top:16px;width:438px;height:90px;padding:12px 16px 10px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(49,44,40,.9),rgba(27,24,22,.94));
+  border:1px solid var(--line);
+  box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,248,236,.06)}
+.plate::before{content:"";position:absolute;inset:4px;border-radius:7px;border:1px solid var(--line-soft);pointer-events:none}
+.plate.left{left:18px}
+.plate.right{right:18px}
+.head{display:flex;align-items:center;gap:12px}
+.plate.right .head{flex-direction:row-reverse}
+.name{width:78px;font-size:28px;letter-spacing:4px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.65)}
+.plate.right .name{text-align:right}
+.bars{flex:1;min-width:0}
+.hp{position:relative;height:18px;border-radius:9px;background:#140f0d;border:1px solid rgba(186,158,126,.4);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.55)}
+.hp i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:8px}
+.hp.mine i{background:linear-gradient(180deg,#e7f6ec 0%,#b7d7c0 42%,#6fa884 100%)}
+.hp.foe i{background:linear-gradient(180deg,#f8d2c6 0%,#e39a8a 46%,#b85c4e 100%)}
+.hp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.4px;color:#fffaf3;text-shadow:0 1px 2px rgba(0,0,0,.85);font-variant-numeric:tabular-nums}
+.charge{margin-top:6px;height:5px;border-radius:3px;background:#140f0d;overflow:hidden;border:1px solid rgba(186,158,126,.22)}
+.charge i{display:block;height:100%;border-radius:3px}
+.charge.mine i{width:42%;background:linear-gradient(90deg,#8d6844,#f0c48a)}
+.charge.foe i{width:78%;margin-left:auto;background:linear-gradient(90deg,#a45a49,#f0b09a)}
+.next{margin-top:7px;font-size:13px;letter-spacing:1px;color:var(--muted)}
+.plate.right .next{text-align:right}
+
+.banner{position:absolute;z-index:4;top:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 10px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(18,15,13,.62),rgba(18,15,13,0) 72%)}
+.banner .t{font-size:34px;letter-spacing:8px;color:#f7efe4;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.55)}
+.banner .rule{width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong))}
+.banner .rule.r{transform:scaleX(-1)}
+
+.pouch{position:absolute;z-index:3;left:160px;top:522px;width:960px;height:182px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(48,43,39,.94),rgba(24,21,19,.97));
+  border:1px solid var(--line);
+  box-shadow:0 16px 36px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,248,236,.05)}
+.pouch::before{content:"";position:absolute;inset:5px;border-radius:8px;border:1px solid var(--line-soft);pointer-events:none}
+.hd{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;align-items:center;gap:14px}
+.ttl{font-size:20px;letter-spacing:4px;color:var(--copper)}
+.lock{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:1px;color:#cbbba6}
+.lock svg{width:16px;height:16px;display:block}
+.cards{position:absolute;left:20px;right:20px;top:36px;display:flex;justify-content:center;gap:14px}
+.card{position:relative;width:156px;height:100px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(62,56,50,.98),rgba(32,28,25,.98));
+  border:1px solid rgba(201,168,130,.72);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.card::after{content:"";position:absolute;inset:4px;border-radius:5px;border:1px solid rgba(186,158,126,.2);pointer-events:none}
+.ico{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f0d7b4;
+  background:radial-gradient(circle at 50% 38%,#4a433d,#241f1c 74%);
+  border:1px solid rgba(226,194,154,.55);
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
+.ico svg{width:24px;height:24px;display:block}
+.nm{margin-top:3px;font-size:18px;letter-spacing:2px;color:#f6eee4}
+.ct{font-size:13px;letter-spacing:1px;color:var(--ember);font-variant-numeric:tabular-nums}
+.card.empty{opacity:.46;filter:grayscale(.65) brightness(.86);border-style:dashed}
+.card.empty .ct{color:#b7aa9a}
+.cd{position:absolute;left:0;right:0;bottom:9px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.cd .track{width:520px;height:5px;border-radius:3px;background:rgba(255,244,230,.1);border:1px solid rgba(186,158,126,.38);overflow:hidden}
+.cd .track i{display:block;width:30%;height:100%;background:linear-gradient(90deg,#b18455,#f6d7a2)}
+.cd .lab{font-size:13px;letter-spacing:1px;color:#ddd0c0}
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="bg" src="../../../../art/reference/battle/battle-bg-warm.png" alt="">
+  <div class="veil"></div>
+  <div class="shade player"></div>
+  <div class="shade enemy"></div>
+  <img class="actor player" src="../../../../art/reference/battle/battle-player.png" alt="散修">
+  <img class="actor enemy" src="../../../../art/reference/battle/battle-enemy-spear.png" alt="山鼠">
+
+  <div class="plate left">
+    <div class="head">
+      <span class="name kai">散修</span>
+      <div class="bars">
+        <div class="hp mine"><i style="width:76%"></i><b>76/100</b></div>
+        <div class="charge mine"><i></i></div>
+      </div>
+    </div>
+    <div class="next">下一击 1.2秒</div>
+  </div>
+
+  <div class="banner">
+    <i class="rule"></i>
+    <span class="t kai">自动普攻</span>
+    <i class="rule r"></i>
+  </div>
+
+  <div class="plate right">
+    <div class="head">
+      <span class="name kai">山鼠</span>
+      <div class="bars">
+        <div class="hp foe"><i style="width:60%"></i><b>36/60</b></div>
+        <div class="charge foe"><i></i></div>
+      </div>
+    </div>
+    <div class="next">下一击 0.4秒</div>
+  </div>
+
+  <div class="pouch">
+    <div class="hd">
+      <span class="ttl kai">符匣</span>
+      <span class="lock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2"/><path d="M8 10 V7.2 a4 4 0 0 1 8 0 V10"/></svg>
+        战中不可补符
+      </span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 L7.2 13 H12 L9.6 21.5 L18.2 10.2 H13.2 L15.4 2.5"/></svg></div>
+        <div class="nm kai">雷击符</div>
+        <div class="ct">×2</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 L18.6 6.1 V12.2 C18.6 16.3 15.8 19.1 12 20.8 C8.2 19.1 5.4 16.3 5.4 12.2 V6.1 Z"/></svg></div>
+        <div class="nm kai">护身符</div>
+        <div class="ct">×1</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.2"/><path d="M12 8.1 V12.2 L15.1 14.3"/></svg></div>
+        <div class="nm kai">迟行符</div>
+        <div class="ct">×3</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.2 2.2c.2 2.8-.8 4.6-2 6.4-.8 1.1-1.5 2.1-1.4 3.5.1.8.3 1.3.7 1.8-1.3-1.2-2-2.7-2.2-4 .2 2.6-.2 4.4-1.6 6.2C4.4 18.2 6.6 21.6 12 21.6s7.8-2.6 7.8-6.4c0-3.2-2-5.3-3.4-7.6-.3 1.7-1.2 2.8-1.1 4 .1.6.3 1 .6 1.3-.9-.9-1.4-2-1.3-3.2.2-2.8 1.5-5.1 2.6-7.5z"/></svg></div>
+        <div class="nm kai">火球符</div>
+        <div class="ct">×2</div>
+      </div>
+      <div class="card empty">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4 V9.2"/><path d="M12 15.2 C8.2 13.4 6.9 9.3 8.6 7.2 C11.1 9.1 12 12.2 12 15.2 Z"/><path d="M12 13.4 C15.8 11.6 17.7 8.1 16.1 6 C13.6 8.1 12 11.2 12 13.4 Z"/></svg></div>
+        <div class="nm kai">回春符</div>
+        <div class="ct">×0</div>
+      </div>
+    </div>
+    <div class="cd">
+      <div class="track"><i></i></div>
+      <div class="lab">共用冷却 0.3秒</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

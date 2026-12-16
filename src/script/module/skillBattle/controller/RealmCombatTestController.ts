@@ -17,14 +17,12 @@ import {
     talismanById,
     traitById,
 } from "../realm/RealmCatalog";
-import { round2 } from "../realm/RealmTypes";
+import { PROG_SCALE, round2 } from "../realm/RealmTypes";
 import type { RealmEvent, TalismanDef } from "../realm/RealmTypes";
 import { realmLaunch } from "../realm/RealmLaunch";
 import { realmSetup } from "../realm/RealmRun";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
-import {
-    SkillBattleCombatRenderer,
-} from "../render/SkillBattleCombatRenderer";
+import { RealmCombatRenderer } from "../render/RealmCombatRenderer";
 import type {
     IBattleCardEnemy,
     IBattleCardModel,
@@ -47,7 +45,7 @@ const RESULT_TEXT = {
 
 /** 独立演武控制器只持有内存状态，直接推进凡阶内核的同一份战斗状态。 */
 export class RealmCombatTestController {
-    readonly cards: SkillBattleCombatRenderer;
+    readonly cards: RealmCombatRenderer;
     state: RealmState;
     sampleIndex = 0;
     enemyIndex = 0;
@@ -60,7 +58,7 @@ export class RealmCombatTestController {
     onFinished: (() => void) | null = null;
 
     constructor(view: UIBaseView) {
-        this.cards = new SkillBattleCombatRenderer(view, view.view, {
+        this.cards = new RealmCombatRenderer(view, {
             onSkill: key => this.onAction(key),
             onCast: () => this.cast(),
             onTarget: () => {},
@@ -90,6 +88,8 @@ export class RealmCombatTestController {
             this.startRunBattle();
             return;
         }
+        // 演武页可能比正式入口更早打开。先取统一配置，目录里的样本和敌人才可用。
+        GameplayManager.getConfig();
         const sample = SAMPLES[this.sampleIndex];
         this.state = createRealmBattle({
             seed: 1,
@@ -153,8 +153,7 @@ export class RealmCombatTestController {
             const slot = Number(key.slice(4));
             if (slot >= 0 && slot < 5) {
                 this.selectedSlot = slot;
-                this.notice = "";
-                this.render();
+                this.cast();
             }
             return;
         }
@@ -261,6 +260,7 @@ export class RealmCombatTestController {
                 key: `slot${slot}`,
                 name: def?.name ?? "空符槽",
                 cost: bound?.count ?? 0,
+                mark: def ? def.role.slice(0, 1) : "空",
                 tag: reason ? this.shortReason(reason) : cd > 0 ? `冷 ${this.number(cd)}` : `${bound?.count ?? 0} 张`,
                 enabled: allowed.ok,
                 disabledReason: reason,
@@ -269,10 +269,11 @@ export class RealmCombatTestController {
                     ? `库存 ${bound.count} · 公共冷却 ${this.number(publicCd)} · 同种冷却 ${this.number(sameCd)}`
                     : "未绑定",
                 expectedDamage: def?.amount ?? 0,
-                cdText: cd > 0 ? `${this.number(cd)} 秒` : "无",
+                cdText: cd > 0 ? `${this.second(cd)}秒` : "",
             };
         });
         const selected = skills[this.selectedSlot] ?? skills[0];
+        const enemyStats = currentStats(state, enemy);
         const enemyCard: IBattleCardEnemy = {
             index: 0,
             name: enemy.name,
@@ -284,13 +285,14 @@ export class RealmCombatTestController {
             intentExtra: enemy.charge
                 ? `剩余 ${this.number(Math.max(0, enemy.charge.untilStep - state.stepIndex) / 100)} 秒`
                 : this.enemyResourceText(enemy),
-            statuses: this.statusList(enemy),
+            statuses: [this.hudLine(enemy, enemyStats, enemy.sets ? this.enemyResourceText(enemy) : "")],
             dead: enemy.hp <= 0,
             dimmed: false,
             targetable: false,
             highlight: false,
             predictedDamage: 0,
             predictedNote: "",
+            nextText: this.nextAttackText(enemy, enemyStats),
         };
         const options = this.options();
         return {
@@ -298,13 +300,14 @@ export class RealmCombatTestController {
             metaLabel: this.runMode ? `实时 · ${this.state.enemy.name}` : `实时 · ${SAMPLES[this.sampleIndex].name}`,
             time: this.timeText(),
             player: {
-                name: "演武修士",
+                name: "散修",
                 hp: round2(player.hp),
                 maxHp: round2(player.maxHp),
                 mp: round2(playerStats.spirit),
                 maxMp: SPIRIT_RING_MAX,
                 armor: round2(playerStats.armor),
-                statuses: this.statusList(player),
+                statuses: [this.hudLine(player, playerStats, "")],
+                nextText: this.nextAttackText(player, playerStats),
                 resourceText: `灵性 ${this.number(playerStats.spirit)} · 攻 ${this.number(playerStats.atk)} · 甲 ${this.number(playerStats.armor)}`,
             },
             enemies: [enemyCard],
@@ -322,6 +325,10 @@ export class RealmCombatTestController {
             locked: false,
             lockText: "",
             enemyTurn: false,
+            publicCdRatio: publicCdLeft(player) / 1.5,
+            publicCdText: publicCdLeft(player) > 0
+                ? `共用冷却 ${this.second(publicCdLeft(player))}秒`
+                : "共用冷却 就绪",
         };
     }
 
@@ -400,6 +407,32 @@ export class RealmCombatTestController {
         const seconds = this.state.stepIndex / 100;
         const minutes = Math.floor(seconds / 60);
         return `${String(minutes).padStart(2, "0")}:${(seconds % 60).toFixed(2).padStart(5, "0")}`;
+    }
+
+    /** 顶栏下一击。撤退和蓄力会停掉普攻进度，这时不把剩余时间伪装成继续倒数。 */
+    private nextAttackText(unit: CombatUnit, stats: { speed: number }): string {
+        if (unit.hp <= 0) return "已倒下";
+        if (unit.charge) {
+            const left = Math.max(0, unit.charge.untilStep - this.state.stepIndex) / 100;
+            return `蓄力 ${this.second(left)}秒`;
+        }
+        if (unit.attackPaused || unit.retreatLeft >= 0) return "普攻暂停";
+        const add = Math.round((10 + stats.speed) * 2);
+        if (add <= 0) return "下一击 —";
+        const remain = Math.max(0, PROG_SCALE - unit.progress);
+        const steps = remain === 0 ? 0 : Math.ceil(remain / add);
+        return `下一击 ${this.second(steps / 100)}秒`;
+    }
+
+    private hudLine(unit: CombatUnit, stats: { atk: number; armor: number }, extra: string): string {
+        const body = this.statusList(unit)[0] ?? "";
+        const stat = `攻${this.number(stats.atk)} 甲${this.number(stats.armor)}`;
+        return [body, extra, stat].filter(Boolean).join(" · ");
+    }
+
+    private second(value: number): string {
+        const rounded = Math.round(value * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
     }
 
     private shortReason(reason: string): string {

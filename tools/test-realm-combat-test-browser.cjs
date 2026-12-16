@@ -45,11 +45,9 @@ async function main() {
                     enemy: view.panel.enemyIndex,
                     template: view.panel.state.enemy.templateId,
                     step: view.panel.state.stepIndex,
-                    title: view.getElement("txt_roundCard", false).text,
-                    activeMini: Array.from({ length: 6 }, (_, i) =>
-                        view.getElement(`img_btnMini${i}`, false)?.visible).filter(Boolean).length,
-                    potionVisible: Array.from({ length: 5 }, (_, i) =>
-                        view.getElement(`img_potionSlot${i}`, false)?.visible).filter(Boolean).length,
+                    title: view.getElement("txt_autoTitle", false).text,
+                    cards: Array.from({ length: 5 }, (_, i) => view.getElement(`btn_card${i}`, false)?.visible).filter(Boolean).length,
+                    tray: view.getElement("txt_cd", false).text,
                     storage: Object.keys(localStorage).sort(),
                 };
             });
@@ -57,11 +55,11 @@ async function main() {
             assert.equal(initial.enemy, 0);
             assert.equal(initial.template, "M001");
             assert(initial.step > 0, "实时时钟没有推进");
-            assert.match(initial.title, /^实时 · 均衡/);
-            assert.equal(initial.activeMini, 4);
-            assert.equal(initial.potionVisible, 0);
+            assert.equal(initial.title, "自动普攻");
+            assert.equal(initial.cards, 5);
+            assert.match(initial.tray, /^共用冷却/);
 
-            await dispatch(page, "img_btnMain");
+            await dispatch(page, "btn_card0");
             await page.waitForFunction(() => window.__skillBattlePreview.view.panel.state.events
                 .some(event => event.sourceId === "F019" && event.note === "施放"));
             assert.equal(await page.evaluate(() =>
@@ -69,20 +67,18 @@ async function main() {
 
             await page.waitForFunction(() =>
                 window.__skillBattlePreview.view.panel.state.player.publicCd === 0);
-            await dispatch(page, "img_btnMini0");
-            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.panel.selectedSlot), 1);
-            await dispatch(page, "img_btnMain");
+            await dispatch(page, "btn_card1");
             await page.waitForFunction(() => window.__skillBattlePreview.view.panel.state.events
                 .some(event => event.sourceId === "F022" && event.note === "施放"));
 
-            await dispatch(page, "img_option3");
+            await dispatch(page, "btn_cmd3");
             await page.waitForFunction(() => window.__skillBattlePreview.view.panel.state.player.retreatLeft >= 0);
-            await dispatch(page, "img_option3");
+            await dispatch(page, "btn_cmd3");
             await page.waitForFunction(() => window.__skillBattlePreview.view.panel.state.player.retreatLeft < 0);
 
-            await dispatch(page, "img_option0");
+            await dispatch(page, "btn_cmd0");
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.panel.sampleIndex), 1);
-            await dispatch(page, "img_option2");
+            await dispatch(page, "btn_cmd2");
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.panel.enemyIndex), 1);
             assert.equal(await page.evaluate(() =>
                 window.__skillBattlePreview.view.panel.state.enemy.templateId), "M002");
