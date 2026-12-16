@@ -63,7 +63,7 @@ function talisman(partial: TalismanDef): TalismanDef { return partial; }
 export const TALISMANS: TalismanDef[] = [
     talisman({ id: "F001", name: "金光符", element: "金", role: "攻伐", direct: true, kind: "hit", amount: 35 }),
     talisman({ id: "F002", name: "飞针符", element: "金", role: "攻伐", direct: true, kind: "multi", hits: [{ delay: 0, amount: 14 }, { delay: 0.4, amount: 14 }, { delay: 0.8, amount: 14 }] }),
-    talisman({ id: "F003", name: "金刃符", element: "金", role: "攻伐", direct: true, kind: "hit", amount: 30, pierce: 0.5 }),
+    talisman({ id: "F003", name: "金刃符", element: "金", role: "攻伐", direct: true, kind: "hit", amount: 32, pierce: 0.5 }),
     talisman({ id: "F004", name: "飞剑符", element: "金", role: "攻伐", direct: true, kind: "hit", amount: 43, delay: 1 }),
     talisman({ id: "F005", name: "破甲符", element: "金", role: "减益", direct: false, kind: "stat", stat: "armor", amount: -15, duration: 8 }),
     talisman({ id: "F006", name: "锐锋符", element: "金", role: "增益", direct: false, kind: "edge", amount: 28, duration: 6 }),

@@ -5,6 +5,10 @@ import type { BattleResult } from "../../skillBattle/types/BattleTypes";
 import type { ExpeditionCommand, ExpeditionConfig, ExpeditionNode, ExpeditionSource, ExpeditionState } from "../types/ExpeditionRunTypes";
 import { EXPEDITION_LOOT_FAMILIES, isBattleNode } from "../types/ExpeditionRunTypes";
 import { ENEMIES } from "../../skillBattle/utils/CombatConfig";
+import { ENEMIES as REALM_ENEMIES, enemyById } from "../../skillBattle/realm/RealmCatalog";
+import { runRealmBattle } from "../../skillBattle/realm/RealmEngine";
+import { acceptRealmCommand, captureRealmRun, realmSetup } from "../../skillBattle/realm/RealmRun";
+import { round2 } from "../../skillBattle/realm/RealmTypes";
 import { MarketRules } from "../../market/utils/MarketRules";
 
 
@@ -307,6 +311,41 @@ export class ExpeditionRules {
         s.flow!.phase="ended";s.flow!.endReason="defeat";s.flow!.pending=null;
         Inventory.settle(s,"defeat");return false;
     }
+    /** 同一节点重试沿用第一次抽到的实时敌人。 */
+    private static realmTemplateId(seed: number, node: ExpeditionNode): string {
+        if (node.realmTemplateId) return node.realmTemplateId;
+        const rank = node.kind === "boss" ? "boss" : node.kind === "elite" ? "elite" : "normal";
+        const pool = REALM_ENEMIES.filter(row => row.rank === rank);
+        return pool[new Random(seed, `realm:${node.key}`).below(pool.length)].id;
+    }
+    private static wearEquipment(s: ExpeditionState, amount: number): void {
+        for (const item of Inventory.equipped(s)) {
+            if (item.durability == null || !item.equipment) continue;
+            item.durability = Math.max(0, item.durability - amount);
+            item.equipment.durability = item.durability;
+        }
+    }
+    /** 用开战时写入的快照重放内核，不接受界面直接上报的生命。 */
+    private static settleRealm(c: ExpeditionConfig, s: ExpeditionState, seed: number): void {
+        const snapshot = s.realm;
+        if (!snapshot) throw new Error("没有进行中的战斗");
+        const report = runRealmBattle(realmSetup(snapshot));
+        const survived = report.result === "kill" || report.result === "repel" || report.result === "retreat";
+        s.realm = null;
+        if (report.result === "death" || report.result === "mutual") {
+            s.hp = 0;
+            s.flow!.phase = "ended"; s.flow!.endReason = "defeat"; s.flow!.pending = null;
+            Inventory.settle(s, "defeat");
+            return;
+        }
+        s.hp = round2(report.playerHp);
+        if (survived) this.wearEquipment(s, enemyById(snapshot.templateId).wear);
+        if (report.result === "kill") {
+            if (s.map.cleared.includes(s.node)) throw new Error("战后来源重复");
+            s.map.cleared.push(s.node);
+            this.makeSource(c, s, seed);
+        }
+    }
     private static battleConfig(c: ExpeditionConfig,s: ExpeditionState) {
         return {...c.build,encounters:s.map.nodes.filter(isBattleNode).map(n=>{
             const template=c.build.encounters.find(e=>e.id===`battle:${n.encounterKey}`);
@@ -321,12 +360,15 @@ export class ExpeditionRules {
         if (!Number.isSafeInteger(at) || at < 0) throw new Error("操作时间无效");
         if (s.deadlineAt !== null && (command.type === "timeout" ? at < s.deadlineAt : at >= s.deadlineAt))
             throw new Error("已到截止，须先结算超时");
+        if (s.realm && !["realmAct", "realmSettle", "abandon", "timeout", "warnings"].includes(command.type))
+            throw new Error("请先完成当前战斗");
         const ready = () => {
-            if (s.phase !== "active" || s.flow?.phase !== "ready" || s.flow.pending)
+            if (s.phase !== "active" || s.flow?.phase !== "ready" || s.flow.pending || s.realm)
                 throw new Error("请先完成当前选择或战斗");
         };
         const finish = (reason: "extract" | "abandon" | "timeout") => {
             if (s.phase !== "active" || !s.flow) throw new Error("当前未入境");
+            s.realm = null;
             s.flow = Build.apply(c.build,s.flow,{ type: reason },at).state;
             Inventory.settle(s,reason);
         };
@@ -387,6 +429,28 @@ export class ExpeditionRules {
                 }
                 break;
             }
+            case "realmFight": {
+                ready();
+                const n = this.node(c, s.node, s);
+                if (!isBattleNode(n) || s.map.cleared.includes(n.id)) throw new Error("此处没有待战敌人");
+                const cost = n.kind === "boss" ? c.rules.bossCost : n.kind === "elite" ? c.rules.eliteCost : c.rules.normalCost;
+                if (s.stamina! < cost) throw new Error(`体力不足，开战需要 ${cost}，当前 ${s.stamina}`);
+                s.stamina! -= cost;
+                const firstChallenge = (n.battleCount ?? 0) === 0;
+                n.battleCount = (n.battleCount ?? 0) + 1;
+                n.realmTemplateId = this.realmTemplateId(seed, n);
+                s.realm = captureRealmRun(c, s, n.id, n.realmTemplateId, firstChallenge, (seed ^ (n.battleCount * 997) ^ n.id) >>> 0);
+                break;
+            }
+            case "realmAct": {
+                if (!s.realm) throw new Error("没有进行中的战斗");
+                if (s.realm.commands.length >= 64) throw new Error("战斗指令过多");
+                s.realm.commands.push(acceptRealmCommand(command.action));
+                break;
+            }
+            case "realmSettle":
+                this.settleRealm(c, s, seed);
+                break;
             case "borrow": case "insight":
                 ready();
                 if (this.node(c,s.node,s).kind !== command.type || s.map.used.includes(s.node)) throw new Error("此处奖励不可用");

@@ -195,5 +195,39 @@ test("战斗确认和实际药品、血蓝、三装备进入同一保存事务",
     const restored=new M(new SkillBattleManager(),storage,()=>1000,c);assert.equal(restored.error,"");
     assert.equal(restored.inventory.hp,previous);assert.deepEqual(restored.archive,m.archive);
 });
+
+test("实时开战写入节点次数，读档后重试不再视为首次",()=>{
+    const storage=memory(),m=new M(new SkillBattleManager(),storage,()=>1000,c);
+    m.prepare(c,733);m.inventoryCommand({type:"enter"});m.mapCommand({type:"debugEnemyBlocking",enabled:false});
+    const route=(()=>{const s=m.inventory,target=s.map.nodes.find(n=>n.kind==="normal"),queue=[[s.node]],seen=new Set();
+        while(queue.length){const p=queue.shift(),v=p[p.length-1];if(v===target.id)return p;seen.add(v);for(const [a,b]of s.map.edges){
+            const n=a===v?b:b===v?a:null;if(n&&!seen.has(n))queue.push([...p,n]);}}})();
+    for(const node of route.slice(1))m.mapCommand({type:"travel",node});
+    const nodeId=m.inventory.node;
+    const before=m.inventory.map.nodes.find(n=>n.id===nodeId);
+    assert.equal(before.battleCount,undefined);
+    const other=m.inventory.map.nodes.find(n=>n.kind==="normal"&&n.id!==nodeId);
+    m.mapCommand({type:"realmFight"});
+    assert.equal(m.inventory.map.nodes.find(n=>n.id===nodeId).battleCount,1);
+    assert.equal(other.battleCount,undefined);
+    assert.equal(m.inventory.realm.firstChallenge,true);
+    assert.equal(typeof m.inventory.realm.templateId,"string");
+    const mid=new M(new SkillBattleManager(),storage,()=>1000,c);
+    assert.equal(mid.inventory.map.nodes.find(n=>n.id===nodeId).battleCount,1);
+    assert.equal(mid.inventory.realm.firstChallenge,true);
+    mid.mapCommand({type:"realmAct",action:{at:0,type:"retreat"}});
+    mid.mapCommand({type:"realmSettle"});
+    assert.equal(mid.inventory.realm,null);
+    assert.equal(mid.inventory.map.nodes.find(n=>n.id===nodeId).battleCount,1);
+    const restored=new M(new SkillBattleManager(),storage,()=>1000,c);
+    assert.equal(restored.error,"");
+    assert.equal(restored.inventory.map.nodes.find(n=>n.id===nodeId).battleCount,1);
+    if(restored.inventory.phase==="active"){
+        restored.mapCommand({type:"realmFight"});
+        assert.equal(restored.inventory.realm.firstChallenge,false);
+        assert.equal(restored.inventory.map.nodes.find(n=>n.id===nodeId).battleCount,2);
+        restored.mapCommand({type:"realmSettle"});
+    }
+});
 console.log(`正式客户端规则与事务：${checks} 组通过；装备生成2304次。`);
 module.exports={checks};

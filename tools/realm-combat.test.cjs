@@ -358,4 +358,203 @@ test("同一种子的修士生成可复现", () => {
     assert.equal(catalog.rollCultivator(catalog.ENEMIES.find(row => row.id === "B001"), 1).xiMing, false);
 });
 
+
+function hutiShield(state) {
+    return round2(state.player.shields.filter(row => row.tag === "huti").reduce((sum, row) => sum + row.amount, 0));
+}
+function drinkGear(durability = 100) {
+    return [
+        catalog.makeGear("W001", "WT01", durability, "w"),
+        catalog.makeGear("D001", "DT01", durability, "d"),
+        catalog.makeGear("A001", "AT05", durability, "a"),
+    ];
+}
+function retreatAfterFirst(setup) {
+    const state = createRealmBattle(setup);
+    const opening = hutiShield(state);
+    const started = state.player.hp;
+    let armed = false;
+    while (!state.result && state.stepIndex < 5000) {
+        const mark = state.events.length;
+        stepRealmBattle(state);
+        if (!armed && state.events.slice(mark).some(event => event.from === "player" && event.note === "attack")) {
+            state.commands.push({ at: state.stepIndex / 100, type: "retreat" });
+            armed = true;
+        }
+    }
+    return { state, opening, net: round2(state.player.hp - started) };
+}
+
+test("T21 金刃符32攻击0甲", () => {
+    assert.equal(catalog.talismanById("F003").amount, 32);
+    const state = runUntil({
+        player: { base: { hp: 240, atk: 18, armor: 0, speed: 0, spirit: 0 }, freezeAttack: true, slots: slots(["F003"]) },
+        enemy: { templateId: "M001", base: { hp: 500, armor: 0 }, hp: 500, freezeAttack: true },
+        autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const hit = state.events.find(event => event.sourceId === "F003" && event.note === "spell");
+    assert.equal(round2(hit.life), 32);
+});
+
+test("T22 金刃符32攻击30甲", () => {
+    const state = runUntil({
+        player: { base: { hp: 240, atk: 18, armor: 0, speed: 0, spirit: 0 }, freezeAttack: true, slots: slots(["F003"]) },
+        enemy: { templateId: "M001", base: { hp: 500, armor: 30 }, hp: 500, freezeAttack: true },
+        autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const hit = state.events.find(event => event.sourceId === "F003" && event.note === "spell");
+    assert.equal(round2(hit.life), 24.62);
+});
+
+test("T23 金刃符32攻击35甲", () => {
+    const state = runUntil({
+        player: { base: { hp: 240, atk: 18, armor: 0, speed: 0, spirit: 0 }, freezeAttack: true, slots: slots(["F003"]) },
+        enemy: { templateId: "M001", base: { hp: 500, armor: 35 }, hp: 500, freezeAttack: true },
+        autoEnemy: false, commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const hit = state.events.find(event => event.sourceId === "F003" && event.note === "spell");
+    assert.equal(round2(hit.life), 23.70);
+});
+
+test("T24 首次挑战穿戴护体", () => {
+    const state = createRealmBattle({ player: { gear: drinkGear() }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: true });
+    assert.equal(hutiShield(state), round2(state.player.maxHp * 0.06));
+    assert.equal(hutiShield(state), 16.8);
+});
+
+test("T25 同节点撤退后重新挑战", () => {
+    const first = retreatAfterFirst({ player: { gear: drinkGear(), hp: 112 }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: true });
+    assert.equal(first.state.result, "retreat");
+    assert.equal(first.opening, 16.8);
+    assert.equal(first.net, 3);
+    const worn = catalog.applyWear(drinkGear(), 1);
+    const second = retreatAfterFirst({ player: { gear: worn, hp: first.state.player.hp }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: false });
+    assert.equal(second.opening, 0);
+    assert.equal(second.net, -12.62);
+});
+
+test("T26 撤退后更换其他护体防具", () => {
+    const first = retreatAfterFirst({ player: { gear: drinkGear(), hp: 112 }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: true });
+    const worn = catalog.applyWear(first.state.player.gear, 0);
+    const swapped = [catalog.applyWear([drinkGear()[0]], 1)[0], catalog.makeGear("D003", "DT01", 99, "d2"), catalog.applyWear([drinkGear()[2]], 1)[0]];
+    const second = retreatAfterFirst({ player: { gear: swapped, hp: first.state.player.hp }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: false });
+    assert.equal(second.opening, 0);
+    assert.equal(second.net, -12.62);
+    assert.equal(worn.length, 3);
+});
+
+test("T27 耐久归零后重复挑战", () => {
+    const first = retreatAfterFirst({ player: { gear: drinkGear(0), hp: 104 }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: true });
+    assert.equal(first.opening, 15.6);
+    assert.equal(first.net, 1.33);
+    const second = retreatAfterFirst({ player: { gear: drinkGear(0), hp: first.state.player.hp }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: false });
+    assert.equal(second.opening, 0);
+    assert.equal(second.net, -14.27);
+});
+
+test("T28 首次未穿护体，重试时穿戴", () => {
+    const bare = [catalog.makeGear("W001", "WT01", 100, "w"), catalog.makeGear("D002", "DT05", 100, "d"), catalog.makeGear("A001", "AT05", 100, "a")];
+    const first = createRealmBattle({ player: { gear: bare }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: true });
+    assert.equal(hutiShield(first), 0);
+    const second = createRealmBattle({ player: { gear: drinkGear() }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: false });
+    assert.equal(hutiShield(second), 0);
+});
+
+test("T29 其他未挑战节点仍给护体", () => {
+    const retry = createRealmBattle({ player: { gear: drinkGear() }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: false });
+    const other = createRealmBattle({ player: { gear: drinkGear() }, enemy: { templateId: "M002" }, autoEnemy: false, firstChallenge: true });
+    assert.equal(hutiShield(retry), 0);
+    assert.equal(hutiShield(other), 16.8);
+});
+
+test("T30 新一次探索重新允许护体", () => {
+    const again = createRealmBattle({ player: { gear: drinkGear() }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: true });
+    assert.equal(hutiShield(again), 16.8);
+});
+
+test("T31 主动回春后撤退保留治疗", () => {
+    const report = runRealmBattle({
+        player: { gear: catalog.sampleGear(0), hp: 140, freezeAttack: true, slots: slots(["F009"]) },
+        enemy: { templateId: "M001", base: { atk: 0 }, freezeAttack: true },
+        autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }, { at: 0.1, type: "retreat" }],
+    });
+    assert.equal(report.result, "retreat");
+    assert.equal(round2(report.playerHp), 184.1);
+    assert.equal(round2(report.events.find(event => event.sourceId === "F009" && event.heal > 0).heal), 44.1);
+});
+
+test("T32 饮血加养元击杀山鼠", () => {
+    const gear = [
+        catalog.makeGear("W001", "WT01", 100, "w"),
+        catalog.makeGear("D005", "DT04", 100, "d"),
+        catalog.makeGear("A007", "AT05", 100, "a"),
+    ];
+    const opened = createRealmBattle({ player: { gear, hp: 152.5 }, enemy: { templateId: "M002" }, autoEnemy: false });
+    const report = runRealmBattle({ player: { gear, hp: 152.5 }, enemy: { templateId: "M002" }, autoEnemy: false });
+    assert.equal(report.result, "kill");
+    assert.equal(round2(report.playerHp - opened.player.hp), 3.24);
+    assert.equal(round2(report.events.find(event => event.sourceId === "DT04").heal), 10);
+});
+
+test("T33 撤退后的节点记录可随存档重放", () => {
+    const fought = { battleCount: 1, firstChallenge: false };
+    const restored = JSON.parse(JSON.stringify(fought));
+    const state = createRealmBattle({ player: { gear: drinkGear() }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: restored.battleCount === 0 });
+    assert.equal(restored.firstChallenge, false);
+    assert.equal(hutiShield(state), 0);
+});
+
+test("T34 未开战不消耗首次机会", () => {
+    const node = { battleCount: 0 };
+    const looked = JSON.parse(JSON.stringify(node));
+    assert.equal(looked.battleCount, 0);
+    const state = createRealmBattle({ player: { gear: drinkGear() }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: looked.battleCount === 0 });
+    assert.equal(hutiShield(state), 16.8);
+});
+
+test("T35 取消撤退不重复触发开场护体", () => {
+    const state = runUntil({
+        player: { gear: drinkGear(), freezeAttack: true },
+        enemy: { templateId: "M001", freezeAttack: true },
+        autoEnemy: false,
+        commands: [{ at: 0, type: "retreat" }, { at: 0.01, type: "cancelRetreat" }],
+    }, 0.05);
+    assert.equal(state.player.shields.filter(row => row.tag === "huti").length, 1);
+    assert.equal(hutiShield(state), 16.8);
+    assert.equal(state.player.retreatLeft, -1);
+});
+
+test("T36 同一节点六次撤退只有首次有护体", () => {
+    let gear = drinkGear();
+    let hp = 112;
+    const nets = [];
+    const shields = [];
+    for (let i = 0; i < 6; i++) {
+        const played = retreatAfterFirst({ player: { gear, hp }, enemy: { templateId: "M001" }, autoEnemy: false, firstChallenge: i === 0 });
+        assert.equal(played.state.result, "retreat");
+        nets.push(played.net);
+        shields.push(played.opening);
+        hp = played.state.player.hp;
+        gear = catalog.applyWear(gear, 1);
+    }
+    assert.deepEqual(shields, [16.8, 0, 0, 0, 0, 0]);
+    assert.deepEqual(nets, [3, -12.62, -12.62, -12.62, -12.62, -12.62]);
+});
+
+test("不同帧打包不改变同一指令的结果", () => {
+    const setup = {
+        player: { slots: slots(["F019"], 2) }, enemy: { templateId: "M001" }, autoEnemy: false,
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    };
+    const full = runRealmBattle(setup);
+    const state = createRealmBattle(setup);
+    while (!state.result && state.stepIndex < 180000) {
+        for (let i = 0; i < 5 && !state.result; i++) stepRealmBattle(state);
+    }
+    assert.equal(state.result, full.result);
+    assert.equal(state.stepIndex, full.step);
+    assert.equal(round2(state.player.hp), round2(full.playerHp));
+    assert.equal(state.events.length, full.events.length);
+});
 console.log(`凡阶战斗内核：${passed} 项通过`);

@@ -1,4 +1,4 @@
-/** 凡阶战斗内核类型。规则以《战斗系统设计文档 V1.0》为准。 */
+/** 凡阶战斗内核类型。现行规则以《战斗系统设计文档 V1.0.1》为准。 */
 
 export type Side = "player" | "enemy";
 export type StatName = "hp" | "atk" | "armor" | "speed" | "spirit" | "luck";
@@ -140,6 +140,8 @@ export interface UnitSetup {
 
 export interface RealmSetup {
     seed?: number;
+    /** 缺省视为首次挑战。同一节点的重试、换装和耐久归零重试传 false。 */
+    firstChallenge?: boolean;
     player?: UnitSetup;
     enemy: { templateId: string } & UnitSetup;
     commands?: RealmCommand[];
@@ -169,7 +171,7 @@ export interface RealmEvent {
     note: string;
 }
 
-export const REALM_VERSION = "V1.0";
+export const REALM_VERSION = "V1.0.1";
 export const STRATEGY_VERSION = "v1.0-ref-1";
 export const PROG_SCALE = 8000;
 

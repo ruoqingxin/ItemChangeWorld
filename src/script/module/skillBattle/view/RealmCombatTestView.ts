@@ -1,6 +1,7 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { RealmCombatTestController } from "../controller/RealmCombatTestController";
+import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import {
     findNodeByName,
     INSTANCE_NODE,
@@ -30,6 +31,7 @@ export class RealmCombatTestView extends UIBaseView {
 
     protected onConstruct(): void {
         this.panel = new RealmCombatTestController(this);
+        this.panel.onFinished = () => openSkillBattleScreen("map");
     }
 
     onOpen(): void {

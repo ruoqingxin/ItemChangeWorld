@@ -8,6 +8,7 @@ import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRule
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { UIColors } from "../../common/ui/UIStyleTokens";
+import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
 
 type MapPoint = { x: number; y: number };
 type MapBatch = { index: number; startX: number; endX: number; nodeIds: number[] };
@@ -247,7 +248,11 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 if (key === "expUse") {
                     const c = this.expedition.archive!.config, id = s.node, n = Rules.node(c, id, s);
                     if (isBattleNode(n) && !s.map.cleared.includes(id)) {
-                        this.expedition.mapCommand({ type: "fight" }); this.navigate("battle"); return;
+                        // 地图确认开战进入实时内核。查看节点和换装不走到这里。
+                        this.expedition.mapCommand({ type: "realmFight" });
+                        if (!realmLaunch.open) throw new Error("实时战斗界面尚未就绪");
+                        realmLaunch.open("run");
+                        return;
                     }
                     if (s.map.used.includes(id)) return;
                     if (n.kind === "extract") {

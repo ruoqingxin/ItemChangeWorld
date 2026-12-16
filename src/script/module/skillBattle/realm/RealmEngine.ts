@@ -138,6 +138,8 @@ export interface RealmState {
     version: string;
     strategy: string;
     seed: number;
+    /** 玩家护体是否按首次挑战结算。敌人自身的开场盾不受这面旗影响。 */
+    firstChallenge: boolean;
     stepIndex: number;
     phase: number;
     seq: number;
@@ -313,7 +315,7 @@ export function createRealmBattle(setup: RealmSetup): RealmState {
     const enemySetup = setup.enemy;
     const enemy = buildUnit("enemy", enemySetup, enemySetup.templateId, seed ^ 0x9e3779b9);
     const state: RealmState = {
-        version: REALM_VERSION, strategy: setup.strategy ?? STRATEGY_VERSION, seed, stepIndex: 0, phase: 0, seq: 1, uid: 1,
+        version: REALM_VERSION, strategy: setup.strategy ?? STRATEGY_VERSION, seed, firstChallenge: setup.firstChallenge !== false, stepIndex: 0, phase: 0, seq: 1, uid: 1,
         result: "", player, enemy, events: [], commands: setup.commands ?? [], hits: (setup.scheduled ?? []).map(hit => normalizeScheduled(hit)),
         basics: [], casts: [], autoEnemy: setup.autoEnemy !== false, autoPlayer: !!setup.autoPlayer,
         yangyuanReady: setup.yangyuanReady !== false, snap: { player: { stats: player.resident, hp: player.hp, ratio: 1 }, enemy: { stats: enemy.resident, hp: enemy.hp, ratio: 1 } },
@@ -351,7 +353,8 @@ function addShield(state: RealmState | null, unit: CombatUnit, amount: number, u
 
 function opening(state: RealmState): void {
     for (const unit of [state.player, state.enemy]) {
-        if (has(unit, "DT01")) {
+        // 护体只在本次探索首次挑战该节点时给玩家。重试、换装和耐久归零都不重置。
+        if (has(unit, "DT01") && (unit.side !== "player" || state.firstChallenge)) {
             addShield(state, unit, unit.maxHp * 0.06, 800, "DT01", "huti");
             reveal(unit, "DT01");
         }

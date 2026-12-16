@@ -17,6 +17,7 @@ import { LobbySaveView } from "../../lobby/view/LobbySaveView";
 import type { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 import { MarketView } from "../../market/view/MarketView";
 import { RealmCombatTestView } from "../../skillBattle/view/RealmCombatTestView";
+import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
 
 export type SkillBattleScreen = SkillBattlePage;
 export let currentSkillBattleView: UIBaseView;
@@ -37,11 +38,13 @@ export function openGameEntry(): void {
     currentSkillBattleView = UIManager.ins().openForm(LobbySaveView);
 }
 
-/** 独立演武直接打开原生测试页，不读取或创建探索档。 */
-export function openRealmCombatTestScreen(): void {
+/** 独立演武不读探索档。秘境确认开战传入 run，沿用同一内核和界面。 */
+export function openRealmCombatTestScreen(kind: "drill" | "run" = "drill"): void {
+    realmLaunch.kind = kind;
     closeSkillBattleScreens();
     currentSkillBattleView = UIManager.ins().openForm(RealmCombatTestView);
 }
+realmLaunch.open = openRealmCombatTestScreen;
 
 export function closeInventoryScreen(): void {
     const previous = inventoryReturnView;
@@ -85,6 +88,10 @@ export function openLobbyScreen(): void {
 
 export function openSkillBattleScreen(screen: SkillBattleScreen): void {
     const state = GameplayManager.getMapTrial().inventory;
+    if (state?.phase !== "ended" && state?.realm) {
+        openRealmCombatTestScreen("run");
+        return;
+    }
     if (state?.phase === "ended") screen = "settlement";
     else if (state?.phase === "active" && state.flow?.phase === "battle") screen = "battle";
     else if (state?.phase === "active" && state.flow?.pending) screen = "build";

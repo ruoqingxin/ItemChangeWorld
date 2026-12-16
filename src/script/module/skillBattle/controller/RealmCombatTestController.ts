@@ -19,6 +19,9 @@ import {
 } from "../realm/RealmCatalog";
 import { round2 } from "../realm/RealmTypes";
 import type { RealmEvent, TalismanDef } from "../realm/RealmTypes";
+import { realmLaunch } from "../realm/RealmLaunch";
+import { realmSetup } from "../realm/RealmRun";
+import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import {
     SkillBattleCombatRenderer,
 } from "../render/SkillBattleCombatRenderer";
@@ -51,6 +54,10 @@ export class RealmCombatTestController {
     selectedSlot = 0;
     notice = "";
     opened = false;
+    /** 秘境开战和独立演武共用控制器，用这个标记区分存档结算。 */
+    runMode = false;
+    private runSettled = false;
+    onFinished: (() => void) | null = null;
 
     constructor(view: UIBaseView) {
         this.cards = new SkillBattleCombatRenderer(view, view.view, {
@@ -65,6 +72,9 @@ export class RealmCombatTestController {
 
     open(): void {
         this.opened = true;
+        this.runMode = realmLaunch.kind === "run";
+        realmLaunch.kind = "drill";
+        this.runSettled = false;
         this.startBattle();
         Laya.timer.loop(50, this, this.onFrame);
     }
@@ -76,6 +86,10 @@ export class RealmCombatTestController {
     }
 
     private startBattle(): void {
+        if (this.runMode) {
+            this.startRunBattle();
+            return;
+        }
         const sample = SAMPLES[this.sampleIndex];
         this.state = createRealmBattle({
             seed: 1,
@@ -91,8 +105,33 @@ export class RealmCombatTestController {
         this.render();
     }
 
+    private startRunBattle(): void {
+        const realm = GameplayManager.getMapTrial().inventory?.realm;
+        if (!realm) throw new Error("没有进行中的战斗");
+        this.state = createRealmBattle(realmSetup(realm));
+        this.selectedSlot = 0;
+        this.notice = `${realm.firstChallenge ? "首次挑战" : "再次挑战"} · ${this.state.enemy.name}`;
+        this.render();
+    }
+
+    private settleRun(): void {
+        if (this.runSettled) return;
+        this.runSettled = true;
+        try {
+            GameplayManager.getMapTrial().mapCommand({ type: "realmSettle" });
+            this.notice = `本场${RESULT_TEXT[this.state.result]}`;
+        } catch (error) {
+            this.notice = (error as Error).message;
+        }
+        this.render();
+    }
+
     private onFrame(): void {
-        if (!this.opened || this.state.result) return;
+        if (!this.opened) return;
+        if (this.state.result) {
+            if (this.runMode) this.settleRun();
+            return;
+        }
         const firstEvent = this.state.events.length;
         for (let i = 0; i < STEPS_PER_FRAME && !this.state.result; i++) stepRealmBattle(this.state);
         if (!this.state.result && this.state.stepIndex >= MAX_STEPS) this.state.result = "timeout";
@@ -117,6 +156,15 @@ export class RealmCombatTestController {
                 this.notice = "";
                 this.render();
             }
+            return;
+        }
+        if (key === "back") {
+            this.onFinished?.();
+            return;
+        }
+        if (this.runMode) {
+            if (key === "retreat") this.schedule(this.state.player.retreatLeft >= 0 ? "cancelRetreat" : "retreat");
+            else if (key === "report") this.showReport();
             return;
         }
         if (key === "restart") {
@@ -153,11 +201,13 @@ export class RealmCombatTestController {
     }
 
     private schedule(type: "cast" | "retreat" | "cancelRetreat"): void {
-        this.state.commands.push({
+        const command = {
             at: this.state.stepIndex / 100,
             type,
             ...(type === "cast" ? { slot: this.selectedSlot } : {}),
-        });
+        };
+        if (this.runMode) GameplayManager.getMapTrial().mapCommand({ type: "realmAct", action: command });
+        this.state.commands.push(command);
     }
 
     private showReport(): void {
@@ -245,7 +295,7 @@ export class RealmCombatTestController {
         const options = this.options();
         return {
             round: 0,
-            metaLabel: `实时 · ${SAMPLES[this.sampleIndex].name}`,
+            metaLabel: this.runMode ? `实时 · ${this.state.enemy.name}` : `实时 · ${SAMPLES[this.sampleIndex].name}`,
             time: this.timeText(),
             player: {
                 name: "演武修士",
@@ -276,6 +326,14 @@ export class RealmCombatTestController {
     }
 
     private options(): IBattleCardOption[] {
+        if (this.runMode) {
+            if (this.state.result) return [{ key: "back", label: "返回地图", selected: false }];
+            const retreating = this.state.player.retreatLeft >= 0;
+            return [
+                { key: "retreat", label: retreating ? "取消撤退" : "撤退", selected: retreating },
+                { key: "report", label: "战报", selected: false },
+            ];
+        }
         if (this.state.result) {
             return [
                 { key: "restart", label: `重开 · ${SAMPLES[this.sampleIndex].name}`, selected: false },

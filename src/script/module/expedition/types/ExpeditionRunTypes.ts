@@ -14,6 +14,10 @@ export interface ExpeditionNode {
     mainOrder: number; x: number; y: number;
     encounterKey?: string;
     enemyId?: number;
+    /** 实时战斗使用的敌人模板。确认开战时写入，重试不重抽。 */
+    realmTemplateId?: string;
+    /** 本局已经确认开战的次数。查看、换装和放弃不增加。 */
+    battleCount?: number;
     icon?: string;
     searchMin?: number; searchMax?: number; searchWeight?: number;
 }
@@ -30,6 +34,21 @@ export interface ExpeditionConfig extends InventoryConfig {
         normalMin: number; normalMax: number; eliteMin: number; eliteMax: number;
         insightMin: number; insightMax: number; borrowMin: number; borrowMax: number };
 }
+export interface RealmRunCommand {
+    at: number;
+    type: "cast" | "retreat" | "cancelRetreat";
+    slot?: number;
+}
+export interface RealmRunSnapshot {
+    nodeId: number;
+    templateId: string;
+    firstChallenge: boolean;
+    seed: number;
+    hp: number;
+    base: { hp: number; atk: number; armor: number; speed: number; spirit: number; luck: number };
+    traits: string[];
+    commands: RealmRunCommand[];
+}
 export interface ExpeditionSource {
     node: number; entries: InventoryItem[]; opened: boolean; revealed: number; progressMs: number;
 }
@@ -37,13 +56,16 @@ export interface ExpeditionState extends InventoryState {
     map: { version: string; generatorVersion: 4; nodes: ExpeditionNode[]; edges: Array<[number,number]>; present: number[]; visible: number[];
         cleared: number[]; used: number[]; sources: ExpeditionSource[]; warnings: number[]; warning: number | null;
         debugEnemyBlocking?: boolean };
+    /** 已确认、尚未结算的实时战斗。结算或放弃后清空。 */
+    realm?: RealmRunSnapshot | null;
 }
 export type ExpeditionCommand = InventoryCommand |
     { type: "buyMarketGoods"; offer: MarketGoods; to: InventoryLocation } |
     { type: "sellMarketItem"; uid: string; from: InventoryLocation } |
     { type: "debugEnemyBlocking"; enabled: boolean } |
     { type: "travel"; node: number } | { type: "borrow" | "insight" | "recover" } |
-    { type: "search"; deltaMs: number } | { type: "warnings" | "openSource" | "interactSource" | "fight" };
+    { type: "search"; deltaMs: number } | { type: "warnings" | "openSource" | "interactSource" | "fight" } |
+    { type: "realmFight" } | { type: "realmAct"; action: RealmRunCommand } | { type: "realmSettle" };
 export interface ExpeditionSave {
     version: 4; runId: string; createdAt: number; seed: number; config: ExpeditionConfig;
     commands: Array<{ at: number; command: ExpeditionCommand }>; state: ExpeditionState;
