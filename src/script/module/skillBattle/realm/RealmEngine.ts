@@ -1,5 +1,5 @@
 /** 凡阶实时战斗内核。0.01 秒一步，同一步里按十步顺序结算。 */
-import { B003_SETS, NAKED, applyWear, b003Slots, enemyById, emptySlots, makeGear, residentStats, rollCultivator, talismanById, wearAmount } from "./RealmCatalog";
+import { B003_SETS, NAKED, REALM_RULE, applyWear, b003Slots, enemyById, emptySlots, makeGear, residentStats, rollCultivator, talismanById, wearAmount } from "./RealmCatalog";
 import type { BattleResult, CombatStat, GearInstance, RealmCommand, RealmEvent, RealmSetup, ScheduledHit, Side, Stats, TalismanDef, TalismanSlot, UnitSetup } from "./RealmTypes";
 import { PROG_SCALE, REALM_VERSION, STRATEGY_VERSION, emptyStats, toStep } from "./RealmTypes";
 
@@ -355,7 +355,7 @@ function opening(state: RealmState): void {
     for (const unit of [state.player, state.enemy]) {
         // 护体只在本次探索首次挑战该节点时给玩家。重试、换装和耐久归零都不重置。
         if (has(unit, "DT01") && (unit.side !== "player" || state.firstChallenge)) {
-            addShield(state, unit, unit.maxHp * 0.06, 800, "DT01", "huti");
+            addShield(state, unit, unit.maxHp * REALM_RULE.guardPercent / 100, REALM_RULE.guardSeconds * 100, "DT01", "huti");
             reveal(unit, "DT01");
         }
         if (unit.templateId === "M006") addShield(state, unit, 40, null, "岩壳", "rockshell");
@@ -914,7 +914,7 @@ function follow(state: RealmState): void {
     for (const unit of [state.player, state.enemy]) {
         const basics = due.filter(hit => hit.basic && hit.from === unit.side);
         if (unit.hp > 0 && has(unit, "WT01")) {
-            const gain = basics.reduce((sum, hit) => sum + hit.life, 0) * 0.1;
+            const gain = basics.reduce((sum, hit) => sum + hit.life, 0) * REALM_RULE.drinkPercent / 100;
             if (gain > 0) { heal(state, unit, gain, "WT01"); reveal(unit, "WT01"); }
         }
         if (unit.hp > 0 && unit.templateId === "B002" && !unit.flags.final) {
@@ -1085,7 +1085,7 @@ function conclude(state: RealmState): void {
     else if (enemyDead) {
         state.result = "kill";
         if (state.yangyuanReady && has(state.player, "DT04") && !state.player.flags.yangyuan) {
-            heal(state, state.player, 10, "DT04");
+            heal(state, state.player, REALM_RULE.nurture, "DT04");
             state.player.flags.yangyuan = true;
             reveal(state.player, "DT04");
         }

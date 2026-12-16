@@ -259,6 +259,52 @@ export enum EQuality {
     legendary = 6,
 }
 
+export enum ERealmRace {
+    /**
+     * 野兽
+     */
+    beast = 1,
+    /**
+     * 妖兽
+     */
+    monster = 2,
+    /**
+     * 修士
+     */
+    cultivator = 3,
+    /**
+     * 灵植
+     */
+    plant = 4,
+}
+
+export enum ERealmStat {
+    /**
+     * 生命
+     */
+    hp = 1,
+    /**
+     * 物攻
+     */
+    atk = 2,
+    /**
+     * 护甲
+     */
+    armor = 3,
+    /**
+     * 速度
+     */
+    speed = 4,
+    /**
+     * 灵性
+     */
+    spirit = 5,
+    /**
+     * 气运
+     */
+    luck = 6,
+}
+
 export enum EStat {
     /**
      * 生命
@@ -284,6 +330,60 @@ export enum EStat {
      * 速度
      */
     speed = 6,
+}
+
+export enum ETalismanElement {
+    /**
+     * 金
+     */
+    metal = 1,
+    /**
+     * 木
+     */
+    wood = 2,
+    /**
+     * 水
+     */
+    water = 3,
+    /**
+     * 火
+     */
+    fire = 4,
+    /**
+     * 土
+     */
+    earth = 5,
+    /**
+     * 无
+     */
+    none = 6,
+}
+
+export enum ETalismanRole {
+    /**
+     * 攻伐
+     */
+    attack = 1,
+    /**
+     * 治愈
+     */
+    heal = 2,
+    /**
+     * 护身
+     */
+    guard = 3,
+    /**
+     * 增益
+     */
+    buff = 4,
+    /**
+     * 减益
+     */
+    debuff = 5,
+    /**
+     * 特殊
+     */
+    special = 6,
 }
 
 export class Ibattle_parameterConfig {
@@ -1326,6 +1426,681 @@ export class IpotionConfig {
      * 双恢复的灵力恢复量
      */
     readonly secondary_amount: number
+
+
+}
+
+export class Irealm_boss_spellConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.set_no = _buf_.ReadInt()
+        this.sort = _buf_.ReadInt()
+        this.talisman_id = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 符匣套序号，从 1 开始
+     */
+    readonly set_no: number
+    /**
+     * 套内顺序
+     */
+    readonly sort: number
+    /**
+     * 符箓编号
+     */
+    readonly talisman_id: number
+
+
+}
+
+export class Irealm_cultivator_gearConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.cultivator_id = _buf_.ReadInt()
+        this.slot = _buf_.ReadInt()
+        this.gear_id = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 修士生成编号
+     */
+    readonly cultivator_id: number
+    /**
+     * 部位
+     */
+    readonly slot: EEquipmentSlot
+    /**
+     * 装备编号
+     */
+    readonly gear_id: number
+
+
+}
+
+export class Irealm_cultivator_slotConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.cultivator_id = _buf_.ReadInt()
+        this.sort = _buf_.ReadInt()
+        this.count_min = _buf_.ReadInt()
+        this.count_max = _buf_.ReadInt()
+        this.chance = _buf_.ReadInt()
+        this.core = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 修士生成编号
+     */
+    readonly cultivator_id: number
+    /**
+     * 符匣栏顺序
+     */
+    readonly sort: number
+    /**
+     * 数量下限
+     */
+    readonly count_min: number
+    /**
+     * 数量上限
+     */
+    readonly count_max: number
+    /**
+     * 出现概率，百分数
+     */
+    readonly chance: number
+    /**
+     * 是否核心符
+     */
+    readonly core: number
+
+
+}
+
+export class Irealm_cultivator_spellConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.slot_id = _buf_.ReadInt()
+        this.sort = _buf_.ReadInt()
+        this.talisman_id = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 符匣栏编号
+     */
+    readonly slot_id: number
+    /**
+     * 候选顺序
+     */
+    readonly sort: number
+    /**
+     * 符箓编号
+     */
+    readonly talisman_id: number
+
+
+}
+
+export class Irealm_cultivatorConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.code = _buf_.ReadString()
+        this.name = _buf_.ReadString()
+        this.weapon = _buf_.ReadInt()
+        this.armor = _buf_.ReadInt()
+        this.trinket = _buf_.ReadInt()
+        this.dur_min = _buf_.ReadInt()
+        this.dur_max = _buf_.ReadInt()
+        this.trial = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 生成行为码
+     */
+    readonly code: string
+    /**
+     * 中文名称
+     */
+    readonly name: string
+    /**
+     * 武器出现概率，百分数
+     */
+    readonly weapon: number
+    /**
+     * 防具出现概率，百分数
+     */
+    readonly armor: number
+    /**
+     * 饰品出现概率，百分数
+     */
+    readonly trinket: number
+    /**
+     * 耐久下限
+     */
+    readonly dur_min: number
+    /**
+     * 耐久上限
+     */
+    readonly dur_max: number
+    /**
+     * 是否试验配置
+     */
+    readonly trial: number
+
+
+}
+
+export class Irealm_enemyConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.code = _buf_.ReadString()
+        this.name = _buf_.ReadString()
+        this.rank = _buf_.ReadInt()
+        this.race = _buf_.ReadInt()
+        this.hp = _buf_.ReadInt()
+        this.atk = _buf_.ReadInt()
+        this.armor = _buf_.ReadInt()
+        this.speed = _buf_.ReadInt()
+        this.spirit = _buf_.ReadInt()
+        this.wear = _buf_.ReadInt()
+        this.cultivator_id = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 敌人行为码
+     */
+    readonly code: string
+    /**
+     * 中文名称
+     */
+    readonly name: string
+    /**
+     * 敌人级别
+     */
+    readonly rank: EEnemyTier
+    /**
+     * 种族
+     */
+    readonly race: ERealmRace
+    /**
+     * 基础生命
+     */
+    readonly hp: number
+    /**
+     * 基础物攻
+     */
+    readonly atk: number
+    /**
+     * 基础护甲
+     */
+    readonly armor: number
+    /**
+     * 基础速度
+     */
+    readonly speed: number
+    /**
+     * 基础灵性
+     */
+    readonly spirit: number
+    /**
+     * 战后每件装备耐久消耗
+     */
+    readonly wear: number
+    /**
+     * 修士生成编号；0 表示没有
+     */
+    readonly cultivator_id: number
+
+
+}
+
+export class Irealm_gear_traitConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.gear_id = _buf_.ReadInt()
+        this.trait_id = _buf_.ReadInt()
+        this.sort = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 装备编号，引用实时装备表
+     */
+    readonly gear_id: number
+    /**
+     * 特性编号，引用实时特性表
+     */
+    readonly trait_id: number
+    /**
+     * 同一装备内的排列顺序
+     */
+    readonly sort: number
+
+
+}
+
+export class Irealm_gearConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.code = _buf_.ReadString()
+        this.name = _buf_.ReadString()
+        this.slot = _buf_.ReadInt()
+        this.main_stat = _buf_.ReadInt()
+        this.main_value = _buf_.ReadInt()
+        this.sub_stat = _buf_.ReadInt()
+        this.sub_value = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 装备行为码
+     */
+    readonly code: string
+    /**
+     * 中文名称
+     */
+    readonly name: string
+    /**
+     * 装备部位
+     */
+    readonly slot: EEquipmentSlot
+    /**
+     * 主属性
+     */
+    readonly main_stat: ERealmStat
+    /**
+     * 主属性数值
+     */
+    readonly main_value: number
+    /**
+     * 副属性
+     */
+    readonly sub_stat: ERealmStat
+    /**
+     * 副属性数值
+     */
+    readonly sub_value: number
+
+
+}
+
+export class Irealm_ruleConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.version = _buf_.ReadString()
+        this.player_hp = _buf_.ReadInt()
+        this.player_atk = _buf_.ReadInt()
+        this.player_armor = _buf_.ReadInt()
+        this.player_speed = _buf_.ReadInt()
+        this.player_spirit = _buf_.ReadInt()
+        this.player_luck = _buf_.ReadInt()
+        this.guard_percent = _buf_.ReadInt()
+        this.guard_seconds = _buf_.ReadInt()
+        this.drink_percent = _buf_.ReadInt()
+        this.nurture = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 实时战斗规则版本
+     */
+    readonly version: string
+    /**
+     * 裸装生命
+     */
+    readonly player_hp: number
+    /**
+     * 裸装物攻
+     */
+    readonly player_atk: number
+    /**
+     * 裸装护甲
+     */
+    readonly player_armor: number
+    /**
+     * 裸装速度
+     */
+    readonly player_speed: number
+    /**
+     * 裸装灵性
+     */
+    readonly player_spirit: number
+    /**
+     * 裸装气运
+     */
+    readonly player_luck: number
+    /**
+     * 护体盾占最大生命的百分比，只在该节点首次挑战生效
+     */
+    readonly guard_percent: number
+    /**
+     * 护体盾持续时间，单位秒
+     */
+    readonly guard_seconds: number
+    /**
+     * 饮血吸取普攻实际生命伤害的百分比
+     */
+    readonly drink_percent: number
+    /**
+     * 养元在正常击杀时回复的生命
+     */
+    readonly nurture: number
+
+
+}
+
+export class Irealm_sample_gearConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.sample_id = _buf_.ReadInt()
+        this.sort = _buf_.ReadInt()
+        this.gear_id = _buf_.ReadInt()
+        this.trait_id = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 样本编号
+     */
+    readonly sample_id: number
+    /**
+     * 穿戴顺序
+     */
+    readonly sort: number
+    /**
+     * 装备编号
+     */
+    readonly gear_id: number
+    /**
+     * 特性编号
+     */
+    readonly trait_id: number
+
+
+}
+
+export class Irealm_sample_spellConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.sample_id = _buf_.ReadInt()
+        this.sort = _buf_.ReadInt()
+        this.talisman_id = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 样本编号
+     */
+    readonly sample_id: number
+    /**
+     * 符位顺序
+     */
+    readonly sort: number
+    /**
+     * 符箓编号
+     */
+    readonly talisman_id: number
+
+
+}
+
+export class Irealm_sampleConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.name = _buf_.ReadString()
+        this.hp = _buf_.ReadInt()
+        this.atk = _buf_.ReadInt()
+        this.armor = _buf_.ReadInt()
+        this.speed = _buf_.ReadInt()
+        this.spirit = _buf_.ReadInt()
+        this.luck = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 样本名称
+     */
+    readonly name: string
+    /**
+     * 样本面板生命
+     */
+    readonly hp: number
+    /**
+     * 样本面板物攻
+     */
+    readonly atk: number
+    /**
+     * 样本面板护甲
+     */
+    readonly armor: number
+    /**
+     * 样本面板速度
+     */
+    readonly speed: number
+    /**
+     * 样本面板灵性
+     */
+    readonly spirit: number
+    /**
+     * 样本面板气运
+     */
+    readonly luck: number
+
+
+}
+
+export class Irealm_talisman_hitConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.talisman_id = _buf_.ReadInt()
+        this.sort = _buf_.ReadInt()
+        this.delay = _buf_.ReadFloat()
+        this.amount = _buf_.ReadFloat()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 符箓编号
+     */
+    readonly talisman_id: number
+    /**
+     * 命中顺序
+     */
+    readonly sort: number
+    /**
+     * 该段延迟秒数
+     */
+    readonly delay: number
+    /**
+     * 该段基础伤害
+     */
+    readonly amount: number
+
+
+}
+
+export class Irealm_talismanConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.code = _buf_.ReadString()
+        this.name = _buf_.ReadString()
+        this.element = _buf_.ReadInt()
+        this.role = _buf_.ReadInt()
+        this.direct = _buf_.ReadInt()
+        this.kind = _buf_.ReadString()
+        this.amount = _buf_.ReadFloat()
+        this.alt = _buf_.ReadFloat()
+        this.delay = _buf_.ReadFloat()
+        this.ticks = _buf_.ReadInt()
+        this.duration = _buf_.ReadFloat()
+        this.stat = _buf_.ReadInt()
+        this.pay = _buf_.ReadInt()
+        this.pierce = _buf_.ReadFloat()
+        this.shred = _buf_.ReadFloat()
+        this.ratio = _buf_.ReadFloat()
+        this.cap = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 符箓行为码
+     */
+    readonly code: string
+    /**
+     * 中文名称
+     */
+    readonly name: string
+    /**
+     * 五行
+     */
+    readonly element: ETalismanElement
+    /**
+     * 职能
+     */
+    readonly role: ETalismanRole
+    /**
+     * 是否直接攻击
+     */
+    readonly direct: number
+    /**
+     * 结算行为码
+     */
+    readonly kind: string
+    /**
+     * 主数值；没有则填 0
+     */
+    readonly amount: number
+    /**
+     * 条件数值；没有则填 0
+     */
+    readonly alt: number
+    /**
+     * 延迟秒数；没有则填 0
+     */
+    readonly delay: number
+    /**
+     * 持续跳数；没有则填 0
+     */
+    readonly ticks: number
+    /**
+     * 持续秒数；没有则填 0
+     */
+    readonly duration: number
+    /**
+     * 改变的属性；0 表示不改变
+     */
+    readonly stat: number
+    /**
+     * 自损生命；没有则填 0
+     */
+    readonly pay: number
+    /**
+     * 无视护甲比例；没有则填 0
+     */
+    readonly pierce: number
+    /**
+     * 削甲数值；没有则填 0
+     */
+    readonly shred: number
+    /**
+     * 岩甲减伤比例；没有则填 0
+     */
+    readonly ratio: number
+    /**
+     * 岩甲吸收上限；没有则填 0
+     */
+    readonly cap: number
+
+
+}
+
+export class Irealm_traitConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.code = _buf_.ReadString()
+        this.name = _buf_.ReadString()
+        this.slot = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 特性行为码
+     */
+    readonly code: string
+    /**
+     * 中文名称
+     */
+    readonly name: string
+    /**
+     * 适用部位
+     */
+    readonly slot: EEquipmentSlot
 
 
 }
@@ -2739,6 +3514,696 @@ export class market_goods {
 
 }
 
+/**
+ * 实时战斗规则
+ */
+export class realm_rule {
+    private _dataMap: Map<number, Irealm_ruleConfig>
+
+    private _dataList: Irealm_ruleConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_ruleConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_ruleConfig
+            _v = new Irealm_ruleConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_ruleConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_ruleConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_ruleConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时演武样本
+ */
+export class realm_sample {
+    private _dataMap: Map<number, Irealm_sampleConfig>
+
+    private _dataList: Irealm_sampleConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_sampleConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_sampleConfig
+            _v = new Irealm_sampleConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_sampleConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_sampleConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_sampleConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时演武样本装备
+ */
+export class realm_sample_gear {
+    private _dataMap: Map<number, Irealm_sample_gearConfig>
+
+    private _dataList: Irealm_sample_gearConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_sample_gearConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_sample_gearConfig
+            _v = new Irealm_sample_gearConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_sample_gearConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_sample_gearConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_sample_gearConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时演武样本符箓
+ */
+export class realm_sample_spell {
+    private _dataMap: Map<number, Irealm_sample_spellConfig>
+
+    private _dataList: Irealm_sample_spellConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_sample_spellConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_sample_spellConfig
+            _v = new Irealm_sample_spellConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_sample_spellConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_sample_spellConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_sample_spellConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 玄符真人符匣
+ */
+export class realm_boss_spell {
+    private _dataMap: Map<number, Irealm_boss_spellConfig>
+
+    private _dataList: Irealm_boss_spellConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_boss_spellConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_boss_spellConfig
+            _v = new Irealm_boss_spellConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_boss_spellConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_boss_spellConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_boss_spellConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时符箓
+ */
+export class realm_talisman {
+    private _dataMap: Map<number, Irealm_talismanConfig>
+
+    private _dataList: Irealm_talismanConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_talismanConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_talismanConfig
+            _v = new Irealm_talismanConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_talismanConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_talismanConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_talismanConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时符箓多段命中
+ */
+export class realm_talisman_hit {
+    private _dataMap: Map<number, Irealm_talisman_hitConfig>
+
+    private _dataList: Irealm_talisman_hitConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_talisman_hitConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_talisman_hitConfig
+            _v = new Irealm_talisman_hitConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_talisman_hitConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_talisman_hitConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_talisman_hitConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时敌人
+ */
+export class realm_enemy {
+    private _dataMap: Map<number, Irealm_enemyConfig>
+
+    private _dataList: Irealm_enemyConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_enemyConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_enemyConfig
+            _v = new Irealm_enemyConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_enemyConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_enemyConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_enemyConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时修士生成
+ */
+export class realm_cultivator {
+    private _dataMap: Map<number, Irealm_cultivatorConfig>
+
+    private _dataList: Irealm_cultivatorConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_cultivatorConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_cultivatorConfig
+            _v = new Irealm_cultivatorConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_cultivatorConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_cultivatorConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_cultivatorConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时修士装备池
+ */
+export class realm_cultivator_gear {
+    private _dataMap: Map<number, Irealm_cultivator_gearConfig>
+
+    private _dataList: Irealm_cultivator_gearConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_cultivator_gearConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_cultivator_gearConfig
+            _v = new Irealm_cultivator_gearConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_cultivator_gearConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_cultivator_gearConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_cultivator_gearConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时修士符匣栏
+ */
+export class realm_cultivator_slot {
+    private _dataMap: Map<number, Irealm_cultivator_slotConfig>
+
+    private _dataList: Irealm_cultivator_slotConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_cultivator_slotConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_cultivator_slotConfig
+            _v = new Irealm_cultivator_slotConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_cultivator_slotConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_cultivator_slotConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_cultivator_slotConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时修士符箓候选
+ */
+export class realm_cultivator_spell {
+    private _dataMap: Map<number, Irealm_cultivator_spellConfig>
+
+    private _dataList: Irealm_cultivator_spellConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_cultivator_spellConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_cultivator_spellConfig
+            _v = new Irealm_cultivator_spellConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_cultivator_spellConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_cultivator_spellConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_cultivator_spellConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时特性
+ */
+export class realm_trait {
+    private _dataMap: Map<number, Irealm_traitConfig>
+
+    private _dataList: Irealm_traitConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_traitConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_traitConfig
+            _v = new Irealm_traitConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_traitConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_traitConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_traitConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时装备
+ */
+export class realm_gear {
+    private _dataMap: Map<number, Irealm_gearConfig>
+
+    private _dataList: Irealm_gearConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_gearConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_gearConfig
+            _v = new Irealm_gearConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_gearConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_gearConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_gearConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 实时装备特性
+ */
+export class realm_gear_trait {
+    private _dataMap: Map<number, Irealm_gear_traitConfig>
+
+    private _dataList: Irealm_gear_traitConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_gear_traitConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_gear_traitConfig
+            _v = new Irealm_gear_traitConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_gear_traitConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_gear_traitConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_gear_traitConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
 type ByteBufLoader = (file: string) => ByteBuf
 
 export class Tables {
@@ -2805,6 +4270,81 @@ export class Tables {
      * 坊市商品
      */
     get market_goods(): market_goods  { return this._market_goods;}
+    private _realm_rule: realm_rule
+    /**
+     * 实时战斗规则
+     */
+    get realm_rule(): realm_rule  { return this._realm_rule;}
+    private _realm_sample: realm_sample
+    /**
+     * 实时演武样本
+     */
+    get realm_sample(): realm_sample  { return this._realm_sample;}
+    private _realm_sample_gear: realm_sample_gear
+    /**
+     * 实时演武样本装备
+     */
+    get realm_sample_gear(): realm_sample_gear  { return this._realm_sample_gear;}
+    private _realm_sample_spell: realm_sample_spell
+    /**
+     * 实时演武样本符箓
+     */
+    get realm_sample_spell(): realm_sample_spell  { return this._realm_sample_spell;}
+    private _realm_boss_spell: realm_boss_spell
+    /**
+     * 玄符真人符匣
+     */
+    get realm_boss_spell(): realm_boss_spell  { return this._realm_boss_spell;}
+    private _realm_talisman: realm_talisman
+    /**
+     * 实时符箓
+     */
+    get realm_talisman(): realm_talisman  { return this._realm_talisman;}
+    private _realm_talisman_hit: realm_talisman_hit
+    /**
+     * 实时符箓多段命中
+     */
+    get realm_talisman_hit(): realm_talisman_hit  { return this._realm_talisman_hit;}
+    private _realm_enemy: realm_enemy
+    /**
+     * 实时敌人
+     */
+    get realm_enemy(): realm_enemy  { return this._realm_enemy;}
+    private _realm_cultivator: realm_cultivator
+    /**
+     * 实时修士生成
+     */
+    get realm_cultivator(): realm_cultivator  { return this._realm_cultivator;}
+    private _realm_cultivator_gear: realm_cultivator_gear
+    /**
+     * 实时修士装备池
+     */
+    get realm_cultivator_gear(): realm_cultivator_gear  { return this._realm_cultivator_gear;}
+    private _realm_cultivator_slot: realm_cultivator_slot
+    /**
+     * 实时修士符匣栏
+     */
+    get realm_cultivator_slot(): realm_cultivator_slot  { return this._realm_cultivator_slot;}
+    private _realm_cultivator_spell: realm_cultivator_spell
+    /**
+     * 实时修士符箓候选
+     */
+    get realm_cultivator_spell(): realm_cultivator_spell  { return this._realm_cultivator_spell;}
+    private _realm_trait: realm_trait
+    /**
+     * 实时特性
+     */
+    get realm_trait(): realm_trait  { return this._realm_trait;}
+    private _realm_gear: realm_gear
+    /**
+     * 实时装备
+     */
+    get realm_gear(): realm_gear  { return this._realm_gear;}
+    private _realm_gear_trait: realm_gear_trait
+    /**
+     * 实时装备特性
+     */
+    get realm_gear_trait(): realm_gear_trait  { return this._realm_gear_trait;}
 
     static getTableNames(): string[] {
         let names: string[] = [];
@@ -2838,6 +4378,21 @@ export class Tables {
         names.push('map_pool_quality');
         names.push('map_pool_weapon');
         names.push('market_goods');
+        names.push('realm_rule');
+        names.push('realm_sample');
+        names.push('realm_sample_gear');
+        names.push('realm_sample_spell');
+        names.push('realm_boss_spell');
+        names.push('realm_talisman');
+        names.push('realm_talisman_hit');
+        names.push('realm_enemy');
+        names.push('realm_cultivator');
+        names.push('realm_cultivator_gear');
+        names.push('realm_cultivator_slot');
+        names.push('realm_cultivator_spell');
+        names.push('realm_trait');
+        names.push('realm_gear');
+        names.push('realm_gear_trait');
         return names;
     }
 
@@ -2872,6 +4427,21 @@ export class Tables {
         this._map_pool_quality = new map_pool_quality(loader('map_pool_quality'))
         this._map_pool_weapon = new map_pool_weapon(loader('map_pool_weapon'))
         this._market_goods = new market_goods(loader('market_goods'))
+        this._realm_rule = new realm_rule(loader('realm_rule'))
+        this._realm_sample = new realm_sample(loader('realm_sample'))
+        this._realm_sample_gear = new realm_sample_gear(loader('realm_sample_gear'))
+        this._realm_sample_spell = new realm_sample_spell(loader('realm_sample_spell'))
+        this._realm_boss_spell = new realm_boss_spell(loader('realm_boss_spell'))
+        this._realm_talisman = new realm_talisman(loader('realm_talisman'))
+        this._realm_talisman_hit = new realm_talisman_hit(loader('realm_talisman_hit'))
+        this._realm_enemy = new realm_enemy(loader('realm_enemy'))
+        this._realm_cultivator = new realm_cultivator(loader('realm_cultivator'))
+        this._realm_cultivator_gear = new realm_cultivator_gear(loader('realm_cultivator_gear'))
+        this._realm_cultivator_slot = new realm_cultivator_slot(loader('realm_cultivator_slot'))
+        this._realm_cultivator_spell = new realm_cultivator_spell(loader('realm_cultivator_spell'))
+        this._realm_trait = new realm_trait(loader('realm_trait'))
+        this._realm_gear = new realm_gear(loader('realm_gear'))
+        this._realm_gear_trait = new realm_gear_trait(loader('realm_gear_trait'))
 
 
     }

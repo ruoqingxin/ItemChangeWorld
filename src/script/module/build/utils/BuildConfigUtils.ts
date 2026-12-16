@@ -3,10 +3,12 @@ import { byConfigId } from "../../../config/ConfigRows";
 import { configCategory, POTION_RESOURCES } from "../../../config/ConfigCategories";
 import type { BuildConfig } from "../types/BuildTypes";
 import { CombatConfig, ENEMIES, RULES, START_SKILLS, combatSignature } from "../../skillBattle/utils/CombatConfig";
+import { loadRealmCatalog } from "../../skillBattle/realm/RealmCatalog";
 
 export class BuildConfigUtils {
     static read(tables:Tables):BuildConfig {
         CombatConfig.load(tables);
+        loadRealmCatalog(tables);
         const version=tables.map_rule.get(1)?.map_version;
         if(!version)throw new Error("地图配置缺失");
         const first=ENEMIES[0],p=RULES.player;

@@ -12,7 +12,7 @@ export class BuildScreenController extends BattleScreenController {
     private readonly slotKeys=["skill1","skill2","skill3","skill4","upgrade0"];
     constructor(view:UIBaseView,readonly flowSession:BuildScreenControllerSession,navigate:(screen:SkillBattlePage)=>void,
         screen:"start"|"battle"|"settlement",page:SkillBattlePage=screen,rendererFactory?:import("../../gameplay/utils/CombatRendererFactory").CombatRendererFactory){super(view,flowSession,navigate,screen,page,rendererFactory);}
-    startRun():void{this.navigate(this.flowSession.flow?.phase==="battle"?"battle":this.flowSession.inventory?.phase==="active"?"map":"start");}
+    startRun():void{this.navigate(this.flowSession.inventory?.phase==="active"?"map":"start");}
     protected command(key:string):void {
         if(this.modalOpen)return;
         if(this.screen==="battle"||this.overlay){super.command(key);return;}

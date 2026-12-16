@@ -1,200 +1,211 @@
-/** 凡阶主表。数值是 V1.0 的默认测试值，还没做平衡验收。 */
-import type { CultivatorGen, EnemyDef, GearDef, GearInstance, SlotSpec, Stats, TalismanDef, TalismanSlot, TraitDef } from "./RealmTypes";
+/** 凡阶实时战斗目录。数值来自配置表，由 loadRealmCatalog 填入。 */
+import {
+    EEnemyTier, EEquipmentSlot, ERealmRace, ERealmStat, ETalismanElement, ETalismanRole, Tables,
+} from "../../../config/schema";
+import type { CultivatorGen, EnemyDef, GearDef, GearInstance, GearSlot, StatName, Stats, TalismanDef, TalismanSlot, TraitDef } from "./RealmTypes";
 import { emptyStats } from "./RealmTypes";
 
-export const NAKED: Stats = { hp: 240, atk: 18, armor: 6, speed: 10, spirit: 0, luck: 0 };
-
-export const TRAITS: TraitDef[] = [
-    { id: "WT01", name: "饮血", slot: "weapon" },
-    { id: "WT02", name: "嗜血", slot: "weapon" },
-    { id: "WT03", name: "百战", slot: "weapon" },
-    { id: "WT04", name: "叠锋", slot: "weapon" },
-    { id: "WT05", name: "猎弱", slot: "weapon" },
-    { id: "WT06", name: "逐伤", slot: "weapon" },
-    { id: "WT07", name: "识隙", slot: "weapon" },
-    { id: "WT08", name: "余烬", slot: "weapon" },
-    { id: "DT01", name: "护体", slot: "armor" },
-    { id: "DT02", name: "回甲", slot: "armor" },
-    { id: "DT03", name: "守危", slot: "armor" },
-    { id: "DT04", name: "养元", slot: "armor" },
-    { id: "DT05", name: "反震", slot: "armor" },
-    { id: "DT06", name: "守势化锋", slot: "armor" },
-    { id: "DT07", name: "血饲", slot: "armor" },
-    { id: "DT08", name: "固守", slot: "armor" },
-    { id: "AT01", name: "药引", slot: "trinket" },
-    { id: "AT02", name: "合律", slot: "trinket" },
-    { id: "AT03", name: "归灵", slot: "trinket" },
-    { id: "AT04", name: "调息", slot: "trinket" },
-    { id: "AT05", name: "节用", slot: "trinket" },
-    { id: "AT06", name: "藏锋", slot: "trinket" },
-    { id: "AT07", name: "换脉", slot: "trinket" },
-    { id: "AT08", name: "启明", slot: "trinket" },
-];
-
-export const GEAR: GearDef[] = [
-    { id: "W001", name: "青锋剑", slot: "weapon", main: ["atk", 6], sub: ["speed", 1], traits: ["WT01", "WT03", "WT04", "WT07"] },
-    { id: "W002", name: "斩岳刀", slot: "weapon", main: ["atk", 6], sub: ["hp", 20], traits: ["WT01", "WT02", "WT05", "WT04"] },
-    { id: "W003", name: "玄铁锤", slot: "weapon", main: ["atk", 6], sub: ["armor", 3], traits: ["WT07", "WT03", "WT05", "WT04"] },
-    { id: "W004", name: "赤纹剑", slot: "weapon", main: ["atk", 6], sub: ["spirit", 3], traits: ["WT08", "WT06", "WT02", "WT07"] },
-    { id: "W005", name: "流云剑", slot: "weapon", main: ["speed", 4], sub: ["atk", 2], traits: ["WT01", "WT03", "WT04", "WT06"] },
-    { id: "W006", name: "引灵幡", slot: "weapon", main: ["spirit", 8], sub: ["hp", 20], traits: ["WT06", "WT08", "WT05", "WT01"] },
-    { id: "W007", name: "御符笔", slot: "weapon", main: ["spirit", 8], sub: ["speed", 1], traits: ["WT08", "WT06", "WT07", "WT03"] },
-    { id: "W008", name: "青木杖", slot: "weapon", main: ["spirit", 8], sub: ["armor", 3], traits: ["WT01", "WT06", "WT04", "WT05"] },
-    { id: "D001", name: "玄铁甲", slot: "armor", main: ["armor", 8], sub: ["hp", 20], traits: ["DT01", "DT08", "DT03", "DT05"] },
-    { id: "D002", name: "荆棘甲", slot: "armor", main: ["armor", 8], sub: ["atk", 2], traits: ["DT05", "DT06", "DT08", "DT03"] },
-    { id: "D003", name: "轻鳞甲", slot: "armor", main: ["armor", 8], sub: ["speed", 1], traits: ["DT01", "DT04", "DT03", "DT02"] },
-    { id: "D004", name: "符纹甲", slot: "armor", main: ["armor", 8], sub: ["spirit", 3], traits: ["DT02", "DT01", "DT06", "DT08"] },
-    { id: "D005", name: "兽皮袍", slot: "armor", main: ["hp", 45], sub: ["armor", 3], traits: ["DT04", "DT03", "DT05", "DT01"] },
-    { id: "D006", name: "血纹袍", slot: "armor", main: ["hp", 45], sub: ["atk", 2], traits: ["DT07", "DT05", "DT03", "DT04"] },
-    { id: "D007", name: "青木衣", slot: "armor", main: ["hp", 45], sub: ["spirit", 3], traits: ["DT04", "DT01", "DT02", "DT03"] },
-    { id: "D008", name: "聚灵法袍", slot: "armor", main: ["spirit", 8], sub: ["hp", 20], traits: ["DT02", "DT01", "DT07", "DT08"] },
-    { id: "A001", name: "虎牙坠", slot: "trinket", main: ["atk", 6], sub: ["hp", 20], traits: ["AT02", "AT06", "AT05", "AT07"] },
-    { id: "A002", name: "疾风环", slot: "trinket", main: ["speed", 4], sub: ["atk", 2], traits: ["AT02", "AT06", "AT03", "AT05"] },
-    { id: "A003", name: "玄龟佩", slot: "trinket", main: ["armor", 8], sub: ["hp", 20], traits: ["AT04", "AT01", "AT05", "AT07"] },
-    { id: "A004", name: "聚灵玉", slot: "trinket", main: ["spirit", 8], sub: ["hp", 20], traits: ["AT08", "AT03", "AT01", "AT07"] },
-    { id: "A005", name: "血玉佩", slot: "trinket", main: ["hp", 45], sub: ["atk", 2], traits: ["AT07", "AT01", "AT04", "AT06"] },
-    { id: "A006", name: "流光珠", slot: "trinket", main: ["speed", 4], sub: ["spirit", 3], traits: ["AT02", "AT03", "AT06", "AT08"] },
-    { id: "A007", name: "纳福钱", slot: "trinket", main: ["luck", 4], sub: ["hp", 20], traits: ["AT05", "AT01", "AT04", "AT08"] },
-    { id: "A008", name: "寻灵铃", slot: "trinket", main: ["luck", 4], sub: ["spirit", 3], traits: ["AT05", "AT03", "AT08", "AT01"] },
-];
-
-function talisman(partial: TalismanDef): TalismanDef { return partial; }
-
-export const TALISMANS: TalismanDef[] = [
-    talisman({ id: "F001", name: "金光符", element: "金", role: "攻伐", direct: true, kind: "hit", amount: 35 }),
-    talisman({ id: "F002", name: "飞针符", element: "金", role: "攻伐", direct: true, kind: "multi", hits: [{ delay: 0, amount: 14 }, { delay: 0.4, amount: 14 }, { delay: 0.8, amount: 14 }] }),
-    talisman({ id: "F003", name: "金刃符", element: "金", role: "攻伐", direct: true, kind: "hit", amount: 32, pierce: 0.5 }),
-    talisman({ id: "F004", name: "飞剑符", element: "金", role: "攻伐", direct: true, kind: "hit", amount: 43, delay: 1 }),
-    talisman({ id: "F005", name: "破甲符", element: "金", role: "减益", direct: false, kind: "stat", stat: "armor", amount: -15, duration: 8 }),
-    talisman({ id: "F006", name: "锐锋符", element: "金", role: "增益", direct: false, kind: "edge", amount: 28, duration: 6 }),
-    talisman({ id: "F007", name: "木刺符", element: "木", role: "攻伐", direct: true, kind: "hit", amount: 32 }),
-    talisman({ id: "F008", name: "毒草符", element: "木", role: "攻伐", direct: false, kind: "poison", amount: 9, ticks: 6 }),
-    talisman({ id: "F009", name: "回春符", element: "木", role: "治愈", direct: false, kind: "heal", amount: 35 }),
-    talisman({ id: "F010", name: "生肌符", element: "木", role: "治愈", direct: false, kind: "hot", amount: 8, ticks: 6 }),
-    talisman({ id: "F011", name: "养血符", element: "木", role: "治愈", direct: false, kind: "heal", amount: 45, delay: 2 }),
-    talisman({ id: "F012", name: "解毒符", element: "木", role: "特殊", direct: false, kind: "cleansePoison" }),
-    talisman({ id: "F013", name: "水箭符", element: "水", role: "攻伐", direct: true, kind: "hit", amount: 34 }),
-    talisman({ id: "F014", name: "冰锥符", element: "水", role: "攻伐", direct: true, kind: "speedHit", amount: 30, alt: 48 }),
-    talisman({ id: "F015", name: "水爆符", element: "水", role: "攻伐", direct: true, kind: "shred", shred: 35, amount: 28 }),
-    talisman({ id: "F016", name: "寒气符", element: "水", role: "减益", direct: false, kind: "stat", stat: "speed", amount: -4, duration: 8 }),
-    talisman({ id: "F017", name: "轻身符", element: "水", role: "增益", direct: false, kind: "stat", stat: "speed", amount: 4, duration: 8 }),
-    talisman({ id: "F018", name: "清心符", element: "水", role: "特殊", direct: false, kind: "dispelDebuff" }),
-    talisman({ id: "F019", name: "火球符", element: "火", role: "攻伐", direct: true, kind: "hit", amount: 38 }),
-    talisman({ id: "F020", name: "连火符", element: "火", role: "攻伐", direct: true, kind: "multi", hits: [{ delay: 0, amount: 26 }, { delay: 0.6, amount: 16 }] }),
-    talisman({ id: "F021", name: "引火符", element: "火", role: "攻伐", direct: false, kind: "burn", amount: 12, ticks: 4 }),
-    talisman({ id: "F022", name: "爆炎符", element: "火", role: "攻伐", direct: true, kind: "hit", amount: 50, delay: 2.5 }),
-    talisman({ id: "F023", name: "燃血符", element: "火", role: "攻伐", direct: true, kind: "payHit", pay: 10, amount: 55 }),
-    talisman({ id: "F024", name: "烈气符", element: "火", role: "增益", direct: false, kind: "payStat", pay: 8, stat: "atk", amount: 14, duration: 8 }),
-    talisman({ id: "F025", name: "土锥符", element: "土", role: "攻伐", direct: true, kind: "hit", amount: 36 }),
-    talisman({ id: "F026", name: "地刺符", element: "土", role: "攻伐", direct: true, kind: "hit", amount: 46, delay: 1.5 }),
-    talisman({ id: "F027", name: "护体符", element: "土", role: "护身", direct: false, kind: "shield", amount: 45, duration: 6 }),
-    talisman({ id: "F028", name: "石肤符", element: "土", role: "增益", direct: false, kind: "stat", stat: "armor", amount: 15, duration: 10 }),
-    talisman({ id: "F029", name: "重压符", element: "土", role: "减益", direct: false, kind: "stat", stat: "atk", amount: -9, duration: 8 }),
-    talisman({ id: "F030", name: "岩甲符", element: "土", role: "护身", direct: false, kind: "rock", duration: 5, ratio: 0.7, cap: 65 }),
-    talisman({ id: "F031", name: "灵弹符", element: "无", role: "攻伐", direct: true, kind: "hit", amount: 30 }),
-    talisman({ id: "F032", name: "追魂符", element: "无", role: "攻伐", direct: true, kind: "execute", amount: 25, alt: 55 }),
-    talisman({ id: "F033", name: "强攻符", element: "无", role: "增益", direct: false, kind: "stat", stat: "atk", amount: 9, duration: 10 }),
-    talisman({ id: "F034", name: "聚灵符", element: "无", role: "增益", direct: false, kind: "stat", stat: "spirit", amount: 10, duration: 8 }),
-    talisman({ id: "F035", name: "迅疾符", element: "无", role: "特殊", direct: false, kind: "progress", amount: 0.6 }),
-    talisman({ id: "F036", name: "破障符", element: "无", role: "特殊", direct: false, kind: "dispelBuff" }),
-];
-
-const slot = (options: string[], count: [number, number] = [1, 1], chance = 100, core = false): SlotSpec =>
-    ({ options, count, chance, core });
-
-function cult(partial: CultivatorGen): CultivatorGen { return partial; }
-
-const LOST: CultivatorGen = cult({
-    weapon: 50, armor: 20, trinket: 5, weapons: ["W001", "W003"], armors: ["D005", "D001"], trinkets: ["A007"], durability: [10, 50],
-    slots: [slot(["F031"], [1, 2], 100, true), slot(["F007", "F013", "F025"], [1, 1], 80), slot(["F009", "F010"], [1, 1], 50), slot(["F033", "F027"], [1, 1], 20)],
-});
-const BANDIT: CultivatorGen = cult({
-    weapon: 100, armor: 50, trinket: 20, weapons: ["W001", "W002", "W005"], armors: ["D006", "D003"], trinkets: ["A001", "A002"], durability: [30, 90],
-    slots: [slot(["F033"], [1, 1], 100, true), slot(["F006"], [1, 1], 100, true), slot(["F019", "F001", "F025"], [1, 2]), slot(["F002", "F020", "F004"], [1, 1], 80), slot(["F027", "F009"], [1, 1], 30)],
-});
-const HERBAL: CultivatorGen = cult({
-    weapon: 50, armor: 40, trinket: 40, weapons: ["W008", "W006"], armors: ["D007", "D005"], trinkets: ["A004", "A008"], durability: [30, 80],
-    slots: [slot(["F009"], [1, 2], 100, true), slot(["F007"], [1, 2], 100, true), slot(["F010", "F011"], [1, 1], 80), slot(["F008"], [1, 1], 60), slot(["F012", "F018"], [1, 1], 50)],
-});
-const HERETIC: CultivatorGen = cult({
-    weapon: 100, armor: 100, trinket: 70, weapons: ["W004", "W006"], armors: ["D006", "D004"], trinkets: ["A001", "A004"], durability: [50, 100], trial: true,
-    slots: [slot(["F019"], [3, 3], 100, true), slot(["F027"], [2, 2], 100, true), slot(["F009"], [2, 2], 100, true), slot(["F033"], [1, 1], 100, true), slot(["F023"], [1, 1], 100, true)],
-});
-const POISONER: CultivatorGen = cult({
-    weapon: 100, armor: 100, trinket: 70, weapons: ["W006", "W004"], armors: ["D007", "D004"], trinkets: ["A004", "A006"], durability: [50, 100],
-    slots: [slot(["F008"], [2, 3], 100, true), slot(["F016", "F029"], [1, 2]), slot(["F010", "F009"], [1, 2]), slot(["F027", "F028"], [1, 2]), slot(["F005", "F021", "F018"], [1, 2], 80)],
-});
-const DAN: CultivatorGen = cult({
-    weapon: 100, armor: 100, trinket: 70, weapons: ["W007", "W006"], armors: ["D008", "D004"], trinkets: ["A004", "A006"], durability: [50, 100],
-    slots: [slot(["F034"], [1, 2], 100, true), slot(["F019"], [2, 3], 100, true), slot(["F022", "F004"], [2, 3]), slot(["F027", "F030"], [1, 2]), slot(["F009", "F023", "F032"], [1, 2])],
-});
-
-function beast(id: string, name: string, rank: EnemyDef["rank"], race: string, hp: number, atk: number, armor: number, speed: number, spirit: number, wear: number, cultivator?: CultivatorGen): EnemyDef {
-    return { id, name, rank, race, base: { hp, atk, armor, speed, spirit, luck: 0 }, wear, cultivator };
+export interface RealmRule {
+    version: string;
+    guardPercent: number;
+    guardSeconds: number;
+    drinkPercent: number;
+    nurture: number;
+}
+export interface RealmSample {
+    name: string;
+    gear: Array<[string, string]>;
+    slots: string[];
+    panel: number[];
 }
 
-export const ENEMIES: EnemyDef[] = [
-    beast("M001", "山野狼", "normal", "野兽", 144, 10, 0, 10, 0, 1),
-    beast("M002", "山鼠", "normal", "野兽", 68, 8, 0, 5, 0, 1),
-    beast("M003", "铁背猪", "normal", "野兽", 128, 16, 30, 4, 0, 1),
-    beast("M004", "疾风狼", "normal", "野兽", 126, 7, 3, 20, 0, 1),
-    beast("M005", "毒瘴蛇", "normal", "野兽", 130, 8, 3, 10, 0, 1),
-    beast("M006", "石甲蜥", "normal", "妖兽", 132, 12, 8, 8, 0, 1),
-    beast("M007", "落魄散修", "normal", "修士", 125, 9, 2, 8, 0, 1, LOST),
-    beast("M008", "山野劫修", "normal", "修士", 145, 11, 3, 10, 0, 1, BANDIT),
-    beast("M009", "采药散修", "normal", "修士", 135, 8, 3, 8, 3, 1, HERBAL),
-    beast("E001", "狂暴狼王", "elite", "野兽", 360, 13, 8, 15, 0, 3),
-    beast("E002", "玄甲龟", "elite", "妖兽", 300, 18, 35, 5, 0, 3),
-    beast("E003", "赤焰妖狐", "elite", "妖兽", 335, 10, 6, 12, 0, 3),
-    beast("E004", "邪道散修", "elite", "修士", 240, 13, 5, 10, 5, 3, HERETIC),
-    beast("E005", "邪道毒修", "elite", "修士", 230, 10, 4, 10, 6, 3, POISONER),
-    beast("E006", "丹阳符修", "elite", "修士", 220, 8, 3, 9, 8, 3, DAN),
-    beast("B001", "撼山妖猿", "boss", "妖兽", 800, 20, 15, 8, 0, 5),
-    beast("B002", "千年树妖", "boss", "灵植", 700, 14, 18, 6, 0, 5),
-    beast("B003", "玄符真人", "boss", "修士", 700, 8, 3, 9, 8, 5),
-];
+export let REALM_RULE: RealmRule = { version: "", guardPercent: 0, guardSeconds: 0, drinkPercent: 0, nurture: 0 };
+export let NAKED: Stats = { hp: 0, atk: 0, armor: 0, speed: 0, spirit: 0, luck: 0 };
+export let TRAITS: TraitDef[] = [];
+export let GEAR: GearDef[] = [];
+export let TALISMANS: TalismanDef[] = [];
+export let ENEMIES: EnemyDef[] = [];
+export let SAMPLES: RealmSample[] = [];
+export let B003_SETS: string[][] = [];
 
-export const SAMPLES = [
-    { name: "均衡", gear: [["W001", "WT01"], ["D001", "DT01"], ["A004", "AT08"]], slots: ["F019", "F022", "F009", "F027", "F033"], panel: [280, 24, 14, 11, 8, 0] },
-    { name: "强攻", gear: [["W001", "WT04"], ["D002", "DT06"], ["A001", "AT06"]], slots: ["F033", "F006", "F035", "F005", "F009"], panel: [260, 32, 14, 11, 0, 0] },
-    { name: "极速", gear: [["W005", "WT01"], ["D003", "DT04"], ["A002", "AT02"]], slots: ["F033", "F017", "F006", "F035", "F027"], panel: [240, 22, 14, 19, 0, 0] },
-    { name: "纯符修", gear: [["W007", "WT08"], ["D008", "DT02"], ["A004", "AT08"]], slots: ["F034", "F019", "F022", "F027", "F009"], panel: [280, 18, 6, 11, 24, 0] },
-    { name: "玄甲反击", gear: [["W003", "WT04"], ["D002", "DT06"], ["A003", "AT04"]], slots: ["F028", "F027", "F030", "F029", "F009"], panel: [260, 26, 25, 10, 0, 0] },
-    { name: "探索续航", gear: [["W001", "WT01"], ["D005", "DT04"], ["A007", "AT05"]], slots: ["F007", "F033", "F009", "F010", "F027"], panel: [305, 24, 9, 11, 0, 4] },
-] as const;
+const SLOT_NAME: Record<number, GearSlot> = {
+    [EEquipmentSlot.weapon]: "weapon",
+    [EEquipmentSlot.armor]: "armor",
+    [EEquipmentSlot.accessory]: "trinket",
+};
+const STAT_NAME: Record<number, StatName> = {
+    [ERealmStat.hp]: "hp", [ERealmStat.atk]: "atk", [ERealmStat.armor]: "armor",
+    [ERealmStat.speed]: "speed", [ERealmStat.spirit]: "spirit", [ERealmStat.luck]: "luck",
+};
+const ELEMENT_NAME: Record<number, string> = {
+    [ETalismanElement.metal]: "金", [ETalismanElement.wood]: "木", [ETalismanElement.water]: "水",
+    [ETalismanElement.fire]: "火", [ETalismanElement.earth]: "土", [ETalismanElement.none]: "无",
+};
+const ROLE_NAME: Record<number, TalismanDef["role"]> = {
+    [ETalismanRole.attack]: "攻伐", [ETalismanRole.heal]: "治愈", [ETalismanRole.guard]: "护身",
+    [ETalismanRole.buff]: "增益", [ETalismanRole.debuff]: "减益", [ETalismanRole.special]: "特殊",
+};
+const RANK_NAME: Record<number, EnemyDef["rank"]> = {
+    [EEnemyTier.normal]: "normal", [EEnemyTier.elite]: "elite", [EEnemyTier.boss]: "boss",
+};
+const RACE_NAME: Record<number, string> = {
+    [ERealmRace.beast]: "野兽", [ERealmRace.monster]: "妖兽", [ERealmRace.cultivator]: "修士", [ERealmRace.plant]: "灵植",
+};
 
-/** B003 演武三套符匣。库存对象跨阶段共用，切换只换绑定。 */
-export const B003_SETS: string[][] = [
-    ["F033", "F033", "F004", "F004", "F004", "F019", "F019", "F019", "F027", "F027", "F009"],
-    ["F034", "F034", "F022", "F022", "F022", "F005", "F005", "F008", "F008", "F028"],
-    ["F024", "F023", "F023", "F023", "F032", "F032", "F030", "F030", "F010"],
-];
+const decimal = (value: number) => Number(value.toFixed(6));
+const optional = (value: number) => {
+    const number = decimal(value);
+    return number === 0 ? undefined : number;
+};
+const byId = <T extends { id: number }>(rows: T[], label: string) => {
+    const map = new Map<number, T>();
+    for (const row of [...rows].sort((a, b) => a.id - b.id)) {
+        if (map.has(row.id)) throw new Error(`${label}编号重复：${row.id}`);
+        map.set(row.id, row);
+    }
+    return map;
+};
+const children = <T extends { sort: number }>(rows: T[], id: number, pick: (row: T) => number) =>
+    rows.filter(row => pick(row) === id).sort((a, b) => a.sort - b.sort);
 
-const gearMap = new Map(GEAR.map(row => [row.id, row]));
-const traitMap = new Map(TRAITS.map(row => [row.id, row]));
-const talismanMap = new Map(TALISMANS.map(row => [row.id, row]));
-const enemyMap = new Map(ENEMIES.map(row => [row.id, row]));
+/** 从已导出的配置表装载实时战斗目录。重复调用会覆盖内存目录。 */
+export function loadRealmCatalog(tables: Tables): void {
+    const rule = tables.realm_rule.get(1);
+    if (!rule || rule.version !== "V1.0.1") throw new Error("实时战斗规则版本无效");
+    REALM_RULE = {
+        version: rule.version, guardPercent: rule.guard_percent, guardSeconds: rule.guard_seconds,
+        drinkPercent: rule.drink_percent, nurture: rule.nurture,
+    };
+    NAKED = {
+        hp: rule.player_hp, atk: rule.player_atk, armor: rule.player_armor,
+        speed: rule.player_speed, spirit: rule.player_spirit, luck: rule.player_luck,
+    };
+    const traitRows = byId(tables.realm_trait.getDataList(), "实时特性");
+    const gearRows = byId(tables.realm_gear.getDataList(), "实时装备");
+    const talismanRows = byId(tables.realm_talisman.getDataList(), "实时符箓");
+    const links = tables.realm_gear_trait.getDataList();
+    TRAITS = [...traitRows.values()].map(row => ({
+        id: row.code, name: row.name, slot: SLOT_NAME[row.slot],
+    }));
+    GEAR = [...gearRows.values()].map(row => ({
+        id: row.code, name: row.name, slot: SLOT_NAME[row.slot],
+        main: [STAT_NAME[row.main_stat], row.main_value],
+        sub: [STAT_NAME[row.sub_stat], row.sub_value],
+        traits: children(links, row.id, link => link.gear_id).map(link => {
+            const trait = traitRows.get(link.trait_id);
+            if (!trait) throw new Error(`装备特性引用无效：${link.id}`);
+            return trait.code;
+        }),
+    }));
+    const hits = tables.realm_talisman_hit.getDataList();
+    TALISMANS = [...talismanRows.values()].map(row => {
+        const segments = children(hits, row.id, hit => hit.talisman_id);
+        const def: TalismanDef = {
+            id: row.code, name: row.name, element: ELEMENT_NAME[row.element], role: ROLE_NAME[row.role],
+            direct: row.direct === 1, kind: row.kind,
+        };
+        const amount = optional(row.amount), alt = optional(row.alt), delay = optional(row.delay);
+        const duration = optional(row.duration), pierce = optional(row.pierce), shred = optional(row.shred), ratio = optional(row.ratio);
+        if (amount !== undefined) def.amount = amount;
+        if (alt !== undefined) def.alt = alt;
+        if (delay !== undefined) def.delay = delay;
+        if (row.ticks) def.ticks = row.ticks;
+        if (duration !== undefined) def.duration = duration;
+        if (row.stat) def.stat = STAT_NAME[row.stat] as TalismanDef["stat"];
+        if (row.pay) def.pay = row.pay;
+        if (pierce !== undefined) def.pierce = pierce;
+        if (shred !== undefined) def.shred = shred;
+        if (ratio !== undefined) def.ratio = ratio;
+        if (row.cap) def.cap = row.cap;
+        if (segments.length) def.hits = segments.map(hit => ({ delay: decimal(hit.delay), amount: decimal(hit.amount) }));
+        return def;
+    });
+    const cultivators = byId(tables.realm_cultivator.getDataList(), "修士生成");
+    const pools = tables.realm_cultivator_gear.getDataList();
+    const slotRows = tables.realm_cultivator_slot.getDataList();
+    const spellRows = tables.realm_cultivator_spell.getDataList();
+    const cultivatorById = (id: number): CultivatorGen => {
+        const row = cultivators.get(id);
+        if (!row) throw new Error(`修士生成不存在：${id}`);
+        const gearOf = (slot: EEquipmentSlot) => pools
+            .filter(item => item.cultivator_id === id && item.slot === slot)
+            .sort((a, b) => a.id - b.id)
+            .map(item => {
+                const gear = gearRows.get(item.gear_id);
+                if (!gear) throw new Error(`修士装备引用无效：${item.id}`);
+                return gear.code;
+            });
+        return {
+            weapon: row.weapon, armor: row.armor, trinket: row.trinket,
+            weapons: gearOf(EEquipmentSlot.weapon), armors: gearOf(EEquipmentSlot.armor), trinkets: gearOf(EEquipmentSlot.accessory),
+            durability: [row.dur_min, row.dur_max],
+            slots: children(slotRows, id, item => item.cultivator_id).map(slot => ({
+                options: children(spellRows, slot.id, item => item.slot_id).map(spell => {
+                    const talisman = talismanRows.get(spell.talisman_id);
+                    if (!talisman) throw new Error(`修士符箓引用无效：${spell.id}`);
+                    return talisman.code;
+                }),
+                count: [slot.count_min, slot.count_max] as [number, number],
+                chance: slot.chance, core: slot.core === 1,
+            })),
+            ...(row.trial ? { trial: true } : {}),
+        };
+    };
+    ENEMIES = tables.realm_enemy.getDataList().sort((a, b) => a.id - b.id).map(row => ({
+        id: row.code, name: row.name, rank: RANK_NAME[row.rank], race: RACE_NAME[row.race],
+        base: { hp: row.hp, atk: row.atk, armor: row.armor, speed: row.speed, spirit: row.spirit, luck: 0 },
+        wear: row.wear,
+        ...(row.cultivator_id ? { cultivator: cultivatorById(row.cultivator_id) } : {}),
+    }));
+    const sampleGear = tables.realm_sample_gear.getDataList();
+    const sampleSpell = tables.realm_sample_spell.getDataList();
+    SAMPLES = tables.realm_sample.getDataList().sort((a, b) => a.id - b.id).map(row => ({
+        name: row.name,
+        gear: children(sampleGear, row.id, item => item.sample_id).map(item => {
+            const gear = gearRows.get(item.gear_id), trait = traitRows.get(item.trait_id);
+            if (!gear || !trait) throw new Error(`演武样本装备无效：${item.id}`);
+            return [gear.code, trait.code] as [string, string];
+        }),
+        slots: children(sampleSpell, row.id, item => item.sample_id).map(item => {
+            const talisman = talismanRows.get(item.talisman_id);
+            if (!talisman) throw new Error(`演武样本符箓无效：${item.id}`);
+            return talisman.code;
+        }),
+        panel: [row.hp, row.atk, row.armor, row.speed, row.spirit, row.luck],
+    }));
+    const boss = tables.realm_boss_spell.getDataList();
+    const setNos = [...new Set(boss.map(row => row.set_no))].sort((a, b) => a - b);
+    B003_SETS = setNos.map(setNo => boss.filter(row => row.set_no === setNo).sort((a, b) => a.sort - b.sort).map(row => {
+        const talisman = talismanRows.get(row.talisman_id);
+        if (!talisman) throw new Error(`首领符匣引用无效：${row.id}`);
+        return talisman.code;
+    }));
+    if (TRAITS.length !== 24 || GEAR.length !== 24 || TALISMANS.length !== 36 || ENEMIES.length !== 18 ||
+        SAMPLES.length !== 6 || B003_SETS.length !== 3 || TALISMANS.some(row => !row.id) ||
+        GEAR.some(row => row.traits.length !== 4)) throw new Error("实时战斗配置不完整");
+}
 
 export const gearById = (id: string): GearDef => {
-    const row = gearMap.get(id);
+    const row = GEAR.find(item => item.id === id);
     if (!row) throw new Error(`未知装备 ${id}`);
     return row;
 };
 export const traitById = (id: string): TraitDef => {
-    const row = traitMap.get(id);
+    const row = TRAITS.find(item => item.id === id);
     if (!row) throw new Error(`未知特性 ${id}`);
     return row;
 };
 export const talismanById = (id: string): TalismanDef => {
-    const row = talismanMap.get(id);
+    const row = TALISMANS.find(item => item.id === id);
     if (!row) throw new Error(`未知符箓 ${id}`);
     return row;
 };
 export const enemyById = (id: string): EnemyDef => {
-    const row = enemyMap.get(id);
+    const row = ENEMIES.find(item => item.id === id);
     if (!row) throw new Error(`未知敌人 ${id}`);
     return row;
 };
+
 
 export function rng(seed: number): () => number {
     let value = seed >>> 0;

@@ -198,7 +198,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             } else if (s.phase === "preparation") {
                 this.expedition.inventoryCommand({ type: "enter" }); this.mapOpen = false;
                 this.navigate(this.expedition.flow?.pending?"build":"map");
-            } else if (s.flow?.phase === "battle") this.navigate("battle");
+            } else if (s.flow?.phase === "battle") this.notice = "回合制战斗已移除";
             else this.navigate(s.flow?.pending ? "build" : "map");
         });
     }

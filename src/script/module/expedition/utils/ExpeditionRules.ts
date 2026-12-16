@@ -1,10 +1,8 @@
 import { BattleRules as Core } from "../../skillBattle/utils/BattleRules";
 import { BuildRules as Build } from "../../build/utils/BuildRules";
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
-import type { BattleResult } from "../../skillBattle/types/BattleTypes";
 import type { ExpeditionCommand, ExpeditionConfig, ExpeditionNode, ExpeditionSource, ExpeditionState } from "../types/ExpeditionRunTypes";
 import { EXPEDITION_LOOT_FAMILIES, isBattleNode } from "../types/ExpeditionRunTypes";
-import { ENEMIES } from "../../skillBattle/utils/CombatConfig";
 import { ENEMIES as REALM_ENEMIES, enemyById } from "../../skillBattle/realm/RealmCatalog";
 import { runRealmBattle } from "../../skillBattle/realm/RealmEngine";
 import { acceptRealmCommand, captureRealmRun, realmSetup } from "../../skillBattle/realm/RealmRun";
@@ -346,16 +344,9 @@ export class ExpeditionRules {
             this.makeSource(c, s, seed);
         }
     }
-    private static battleConfig(c: ExpeditionConfig,s: ExpeditionState) {
-        return {...c.build,encounters:s.map.nodes.filter(isBattleNode).map(n=>{
-            const template=c.build.encounters.find(e=>e.id===`battle:${n.encounterKey}`);
-            if(!template)throw new Error("地图敌人模板不存在");
-            return {...template,id:`battle:${n.key}`,enemyId:n.enemyId};
-        })};
-    }
     static apply(c: ExpeditionConfig, snapshot: ExpeditionState,
-        command: ExpeditionCommand, at: number, seed: number): { state: ExpeditionState; battle?: BattleResult } {
-        let s = Core.clone(snapshot), battle: BattleResult | undefined;
+        command: ExpeditionCommand, at: number, seed: number): { state: ExpeditionState } {
+        let s = Core.clone(snapshot);
         if (!command || s.phase === "ended") throw new Error("本局已结算");
         if (!Number.isSafeInteger(at) || at < 0) throw new Error("操作时间无效");
         if (s.deadlineAt !== null && (command.type === "timeout" ? at < s.deadlineAt : at >= s.deadlineAt))
@@ -389,14 +380,8 @@ export class ExpeditionRules {
                 s.flow = Build.start(c.build,seed,s.runId);
                 s.phase = "active"; s.enteredAt = at; s.deadlineAt = at + c.rules.limitMs;
                 this.generateLongRouteMap(c,s,seed);
-                {
-                    for(const n of s.map.nodes.filter(isBattleNode)) {
-                        const tier=n.kind==="boss"?3:n.kind==="elite"?2:1;
-                        const pool=ENEMIES.filter(e=>e.tier===tier);
-                        const enemy=pool[new Random(seed,`enemy:${n.key}`).below(pool.length)];
-                        n.enemyId=enemy.id;n.name=enemy.name;
-                    }
-                }
+                for (const n of s.map.nodes.filter(isBattleNode))
+                    n.name = enemyById(this.realmTemplateId(seed, n)).name;
                 break;
             case "travel": {
                 ready();
@@ -408,25 +393,6 @@ export class ExpeditionRules {
                 s.map.visible=[...s.revealed];
                 const n = this.node(c,s.node,s);
                 if (n.kind === "search" && !this.source(s)) this.makeSource(c,s,seed);
-                break;
-            }
-            case "fight": {
-                ready();
-                const n=this.node(c,s.node,s);
-                if(!isBattleNode(n)||s.map.cleared.includes(n.id))throw new Error("此处没有待战敌人");
-                const cost=n.kind==="boss"?c.rules.bossCost:n.kind==="elite"?c.rules.eliteCost:c.rules.normalCost;
-                if(s.stamina!<cost)throw new Error(`体力不足，开战需要 ${cost}，当前 ${s.stamina}`);
-                s.stamina!-=cost;
-                s.flow=Build.apply(this.battleConfig(c,s),s.flow!,{type:"battle"},at,Inventory.carry(c,s),
-                    `battle:${n.key}`).state;
-                {
-                    const initial=s.flow.battles[s.flow.battles.length-1].state;
-                    s.hp=initial.player.hp;s.mp=initial.player.mp;
-                    for(const gear of initial.equipment){
-                        const item=Inventory.item(s,gear.itemUid);item.equipment=Core.clone(gear.instance);item.durability=gear.instance.durability;
-                    }
-                    if(initial.phase==="defeat")Inventory.settle(s,"defeat");
-                }
                 break;
             }
             case "realmFight": {
@@ -507,28 +473,11 @@ export class ExpeditionRules {
                 finish("extract"); break;
             case "abandon": case "timeout": finish(command.type); break;
             case "build": {
-                if (s.phase !== "active" || !s.flow || !["choose","action","loadout"].includes(command.command.type))
-                    throw new Error("图上战斗及奖励须由对应节点发起");
-                const n=this.node(c,s.node,s);
-                const result = Build.apply(this.battleConfig(c,s),s.flow,command.command,at,Inventory.carry(c,s),
-                    `battle:${n.key}`);
-                s.flow = result.state; battle = result.battle;
-                if (battle?.ok) {
-                    s.hp = battle.state.player.hp; s.mp = battle.state.player.mp;
-                    for(const gear of battle.state.equipment){
-                        const item=Inventory.item(s,gear.itemUid);item.equipment=Core.clone(gear.instance);item.durability=gear.instance.durability;
-                    }
-                    if (command.command.type === "action" && command.command.action.type === "potion") {
-                        const item = Inventory.item(s,command.command.action.itemUid);
-                        if (item.location.space !== "battle") throw new Error("药品不在斗法匣");
-                        item.location = { space: "consumed" }; s.consumed.push(item.uid);
-                    }
-                    if (battle.state.phase === "victory") {
-                        if (s.map.cleared.includes(s.node)) throw new Error("战后来源重复");
-                        s.map.cleared.push(s.node); this.makeSource(c,s,seed);
-                    }
-                    if (s.flow.endReason === "defeat") Inventory.settle(s,"defeat");
-                }
+                if (command.command.type === "action" || command.command.type === "battle")
+                    throw new Error("回合制战斗已移除");
+                if (s.phase !== "active" || !s.flow || !["choose","loadout"].includes(command.command.type))
+                    throw new Error("图上奖励须由对应节点发起");
+                s.flow = Build.apply(c.build, s.flow, command.command, at).state;
                 break;
             }
             default: {
@@ -544,6 +493,6 @@ export class ExpeditionRules {
         if(s.flow?.phase!=="battle")Inventory.clampResources(c,s);
         s.revision++;
         Inventory.validate(c,s);
-        return { state: s, battle };
+        return { state: s };
     }
 }

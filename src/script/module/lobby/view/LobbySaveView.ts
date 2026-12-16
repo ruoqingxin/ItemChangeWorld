@@ -3,7 +3,7 @@ import { UILayer } from "../../../games/ui/UILayer";
 import { UIViewportLayout } from "../../../games/ui/UIViewportLayout";
 import { UIManager } from "../../../games/ui/UIManager";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
-import { openLobbyScreen, openRealmCombatTestScreen, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
+import { openLobbyScreen, openRealmCombatTestScreen } from "../../gameplay/utils/GameplayNavigation";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
 import { LobbySkinPreviewView } from "./LobbySkinPreviewView";
 
@@ -47,12 +47,14 @@ export class LobbySaveView extends UIBaseView {
         const trial = GameplayManager.getActive(), state = trial.inventory;
         this.resetButton.visible = !!state || !!trial.error;
         this.confirmButton.x = this.resetButton.visible ? 268 : 150;
+        this.confirmButton.visible = true;
         if (trial.error) {
-            this.title.text = "存档需要处理";
-            this.detail.text = "本地存档暂时无法读取。\n原存档已保留，请先查看并处理。";
+            this.title.text = "存档需要清除";
+            this.detail.text = "旧存档不能继续。\n清除后才能重新开始游戏。";
             this.status.text = "";
             this.errorText.text = trial.error;
-            this.confirmText.text = "查看存档";
+            this.confirmButton.visible = false;
+            this.resetButton.x = 150;
         } else if (state) {
             this.title.text = "发现存档";
             this.detail.text = "已读取本地存档。\n确认后继续上次的进度。";
@@ -74,7 +76,7 @@ export class LobbySaveView extends UIBaseView {
         try {
             const trial = GameplayManager.getActive();
             if (trial.error) {
-                openSkillBattleScreen(trial.screen);
+                this.errorText.text = "必须清除存档后才能进入游戏";
                 return;
             }
             // 只有玩家确认后才建立真实整备档，读档不会重复发放初始物品。

@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+require("./config-fixture.cjs");
 const path = require("node:path");
 const build = path.resolve(process.argv[2] || path.join(__dirname, "..", "bin/gameplay-tests"));
 const engine = require(path.join(build, "script/module/skillBattle/realm/RealmEngine.js"));

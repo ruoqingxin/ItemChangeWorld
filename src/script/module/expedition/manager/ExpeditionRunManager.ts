@@ -4,7 +4,6 @@ import { BattleRules as Core } from "../../skillBattle/utils/BattleRules";
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
 import { ExpeditionRules as Rules } from "../utils/ExpeditionRules";
 import type { GameStorage } from "../../common/types/GameStorage";
-import type { BattleAction, BattleState, BattleToken } from "../../skillBattle/types/BattleTypes";
 import type { BuildCommand, BuildSave, BuildToken } from "../../build/types/BuildTypes";
 import type { InventoryCommand, InventoryConfig, InventoryLocation } from "../../inventory/types/InventoryTypes";
 import type { ExpeditionCommand, ExpeditionConfig, ExpeditionSave } from "../types/ExpeditionRunTypes";
@@ -23,15 +22,14 @@ export class ExpeditionRunManager {
             this.data.savedText = storage.getItem(ExpeditionRunManager.key);
             if (this.data.savedText !== null) {
                 const candidate = JSON.parse(this.data.savedText);
-                if (candidate?.version === 4 && currentConfig && !Inventory.same(currentConfig,candidate.config))
+                if (candidate?.version !== 5)
+                    throw new Error("旧存档无法继续，必须清除后才能游戏");
+                if (currentConfig && !Inventory.same(currentConfig,candidate.config))
                     throw new Error("配置已改变，请明确重建探索存档");
                 ExpeditionRunManager.validate(candidate);
                 this.data.save = candidate; this.restoreManager();
             }
         } catch (e) { this.data.error = `地图档无法读取，原文保留：${(e as Error).message}`; }
-        manager.beforeCommit = (expected,action) => {
-            this.commit({ type:"build",command:{ type:"action",action } },this.token,expected);
-        };
     }
     get archive() { return Core.clone(this.data.save); }
     /** 当前正式入口的配置快照，供界面和服务复用，避免各页面重复读取配置表。 */
@@ -71,7 +69,7 @@ export class ExpeditionRunManager {
         const createdAt = this.clock(), runId = `expedition_${createdAt}_${seed}`, c = config as ExpeditionConfig;
         const state = Rules.start(c,seed,runId);
         // 新档成功写入后才替换内存，重置失败时保留原存档和读取错误。
-        this.persist({version:4,runId,createdAt,seed,config:Core.clone(c),commands:[],state});
+        this.persist({version:5,runId,createdAt,seed,config:Core.clone(c),commands:[],state});
         this.data.error = "";
         this.pauseSearch(false); this.manager.reset();
     }
@@ -90,7 +88,7 @@ export class ExpeditionRunManager {
     }
     mapCommand(command: ExpeditionCommand, token = this.token) {
         if (command.type === "buyMarketGoods" || command.type === "sellMarketItem") throw new Error("交易请使用坊市专用入口");
-        if (["travel","fight","extract","abandon"].includes(command.type)) {
+        if (["travel","realmFight","extract","abandon"].includes(command.type)) {
             this.checkToken(token); this.pauseSearch(); token = this.token;
         }
         return this.commit(command,token);
@@ -162,26 +160,19 @@ export class ExpeditionRunManager {
             this.commit({type:"search",deltaMs},this.token); elapsed -= deltaMs;
         }
     }
-    preview(action: BattleAction) { this.requireBattle(); return this.manager.preview(action); }
-    confirm(action: BattleAction, token: BattleToken) { this.requireBattle(); return this.manager.confirm(action,token); }
-    private requireBattle() {
-        this.readable(); this.expire();
-        if (this.data.save?.state.phase !== "active" || this.data.save.state.flow?.phase !== "battle") throw new Error("当前没有可操作战斗");
-    }
     private readable() { if (this.data.error) throw new Error(this.data.error); }
     private checkToken(token: BuildToken) {
         if (!this.data.save || token.runId !== this.data.save.runId || token.revision !== this.data.save.state.revision)
             throw new Error("页面修订已过期");
     }
-    private commit(command: ExpeditionCommand, token: BuildToken, expected?: BattleState) {
+    private commit(command: ExpeditionCommand, token: BuildToken) {
         this.readable(); this.checkToken(token); this.expire();
         if (this.data.writing) throw new Error("地图事务正在提交");
         const next = this.archive!, at = this.clock();
         const result = Rules.apply(next.config,next.state,command,at,next.seed);
-        if (expected && (!result.battle?.ok || !Inventory.same(result.battle.state,expected))) throw new Error("战斗与地图事务结果不一致");
         next.commands.push({at,command:Core.clone(command)}); next.state = result.state;
         this.persist(next);
-        if (!expected) this.restoreManager();
+        this.restoreManager();
         return result;
     }
     expire(): boolean {
@@ -206,11 +197,7 @@ export class ExpeditionRunManager {
         this.storage.removeItem(ExpeditionRunManager.key);
         this.data.save = null; this.data.savedText = null; this.data.error = ""; this.pauseSearch(false); this.manager.reset();
     }
-    private restoreManager() {
-        const r = this.record;
-        if (r && this.inventory?.phase === "active") this.manager.restore(r.setup,r.state);
-        else this.manager.reset();
-    }
+    private restoreManager() { this.manager.reset(); }
     private persist(next: ExpeditionSave, deadline = true) {
         if (this.data.writing) throw new Error("地图事务正在提交");
         this.data.writing = true;
@@ -225,9 +212,9 @@ export class ExpeditionRunManager {
         } finally { this.data.writing = false; }
     }
     static validate(save: ExpeditionSave): void {
-        if (!save || save.version !== 4 || !Number.isSafeInteger(save.createdAt) || save.createdAt < 0 ||
+        if (!save || save.version !== 5 || !Number.isSafeInteger(save.createdAt) || save.createdAt < 0 ||
             save.runId !== `expedition_${save.createdAt}_${save.seed}` || !Array.isArray(save.commands) || save.commands.length > 8192)
-            throw new Error("地图档版本或标识无效");
+            throw new Error(save?.version === 5 ? "地图档版本或标识无效" : "旧存档无法继续，必须清除后才能游戏");
         let state = Rules.start(save.config,save.seed,save.runId), last = save.createdAt;
         for (const entry of save.commands) {
             if (!entry || !Number.isSafeInteger(entry.at) || entry.at < last) throw new Error("操作时间逆序");

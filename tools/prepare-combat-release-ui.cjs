@@ -91,7 +91,6 @@ for(const [file,name] of [
 }
 for(const target of [
     "src/script/module/skillBattle/types/CombatTypes.ts","src/script/module/skillBattle/utils/CombatConfig.ts",
-    "src/script/module/skillBattle/utils/CombatEngine.ts",
 ])if(!fs.existsSync(path.join(root,target+".meta")))save(target+".meta",{uuid:crypto.randomUUID()});
 for(const target of [
     "src/script/module/skillBattle/utils/QingmingBattleAdapter.ts","src/script/module/skillBattle/utils/QingmingConfig.ts",
