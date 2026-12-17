@@ -224,6 +224,11 @@ export class MarketView extends UIBaseView {
         this.detail?.close();this.detail=null;this.selected=0;
     }
 
+    /** 从符箓区域等全屏弹窗返回时立即刷新符箓匣、背包与坊市货架。 */
+    protected onDisplayChange(active: boolean): void {
+        if (active && this.panel?.opened) this.panel.refresh();
+    }
+
     protected onClose(): void {
         this.closeDetail();
         this.panel?.suspend();

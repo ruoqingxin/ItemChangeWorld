@@ -95,25 +95,25 @@ async function talismanLayout(page) {
             return { x: a.x, y: a.y, r: b.x, b: b.y }; };
         const popup = bounds(p.root);
         if (popup.x < 0 || popup.y < 0 || popup.r > Laya.stage.width + 0.5 || popup.b > Laya.stage.height + 0.5) out.push("弹窗越出视口");
-        if (p.storeSlots.length !== 15) out.push("符箓区域不是 15 个 2×2 槽位");
+        if (p.storeSlots.length !== 18) out.push("符箓区域不是 18 个 2×2 槽位");
         const area = p.nodes.talismanStoreArea, cells = [];
         for (let i = 0; i < area.numChildren; i++) {
             const n = area.getChildAt(i);
             if (/^storeCell\d+$/.test(n.name || "")) cells.push(n);
         }
-        if (area.width !== 558 || area.height !== 334) out.push("符箓区域不是 10×6 普通格尺寸");
-        if (cells.length !== 60) out.push("符箓区域普通格不是 60 格");
+        if (area.width !== 670 || area.height !== 334) out.push("符箓区域不是 12×6 普通格尺寸");
+        if (cells.length !== 72) out.push("符箓区域普通格不是 72 格");
         for (const cell of cells) {
             const index = Number(cell.name.slice(9)) - 1;
             if (!cell.visible || cell.width !== 54 || cell.height !== 54 ||
                 !cell.src.endsWith("/warehouse/graphite/cell.png")) out.push("区域普通格底图与背包不一致 " + index);
-            if (Math.abs(cell.x - (index % 10) * 56) > 0.5 || Math.abs(cell.y - Math.floor(index / 10) * 56) > 0.5)
+            if (Math.abs(cell.x - (index % 12) * 56) > 0.5 || Math.abs(cell.y - Math.floor(index / 12) * 56) > 0.5)
                 out.push("区域普通格排列 " + index);
         }
         for (const slot of p.storeSlots) {
             if (slot.root.width !== 110 || slot.root.height !== 110) out.push("区域槽位不是 2×2 尺寸 " + slot.index);
-            if (Math.abs(slot.root.x - (slot.index % 5) * 112) > 0.5 ||
-                Math.abs(slot.root.y - Math.floor(slot.index / 5) * 112) > 0.5) out.push("区域槽位排列 " + slot.index);
+            if (Math.abs(slot.root.x - (slot.index % 6) * 112) > 0.5 ||
+                Math.abs(slot.root.y - Math.floor(slot.index / 6) * 112) > 0.5) out.push("区域槽位排列 " + slot.index);
             // 每张占 2×2 格且不可叠加，不能再出现旧纸符占位或叠放张数文本。
             for (const suffix of ["Hint", "Cell", "Text"]) {
                 if (slot.root.getChildByName(`storeSlot${slot.index + 1}${suffix}`)) out.push(`符箓槽残留${suffix} ${slot.index}`);
@@ -204,7 +204,7 @@ async function slotView(page) {
         assert.equal(view.labels.sourceTitle, "仓库");
         assert.deepEqual(view.store.slice(0, 4), [talismanA, talismanA, talismanB, null]);
         assert.deepEqual(view.saved.store.slice(0, 4), [talismanA, talismanA, talismanB, null]);
-        assert.equal(view.saved.store.length, 15);
+        assert.equal(view.saved.store.length, 18);
         await talismanLayout(page);
         await page.screenshot({ path: path.join(out, "inventory-open.png") });
 
@@ -299,10 +299,19 @@ async function slotView(page) {
         await talismanLayout(page);
         await page.setViewportSize({ width: 1280, height: 720 }); await page.waitForTimeout(220);
 
-        // 关闭后回到仓库界面，存档可重放且重新打开状态一致。
+        // 关闭后回到仓库界面，背包符箓匣应已按最新存档刷新，存档可重放且重新打开状态一致。
         const savedState = await slotView(page);
         await click(page, "btn_close");
         await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.path.endsWith("/SkillBattleInventoryView.lh"));
+        const bagSynced = await page.evaluate(() => {
+            const v = window.__skillBattlePreview, top = v.ui.topView, p = top.panel;
+            return {
+                equip: p.talismanBoxes.map(slot => [slot.index, slot.text.visible ? slot.text.text : null, slot.view.alpha]),
+                slots: p.state?.talismanSlots || null,
+            };
+        });
+        assert.deepEqual(bagSynced.equip, savedState.equip, "关闭符箓区域后背包界面符箓匣未及时刷新");
+        assert.deepEqual(bagSynced.slots, savedState.saved.slots);
         const raw = await page.evaluate(() => localStorage.getItem("nowchange.expedition.v1"));
         await page.reload(); await confirmStartup(page); await click(page, "btn_warehouse");
         await page.waitForFunction(() => window.__skillBattlePreview.view.path.endsWith("/SkillBattleInventoryView.lh"));
@@ -428,7 +437,7 @@ async function slotView(page) {
         await page.reload(); await confirmStartup(page);
         assert.deepEqual(await page.evaluate(() => window.__skillBattlePreview.trial.archive), marketSaved);
         assert.deepEqual(errors, []);
-        console.log("通过 符箓区域：点击符箓匣打开、符箓不入背包、10×6 格中 15 个 2×2 不可叠加槽位与装配槽交互、坊市符箓购买/出售、分页及存档重放。");
+        console.log("通过 符箓区域：点击符箓匣打开、符箓不入背包、12×6 格中 18 个 2×2 不可叠加槽位与装配槽交互、关闭返回刷新背包符箓匣、坊市符箓购买/出售、分页及存档重放。");
         await context.close();
     } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

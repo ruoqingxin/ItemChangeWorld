@@ -26,8 +26,9 @@ export class ExpeditionRunManager {
                     throw new Error("旧存档无法继续，必须清除后才能游戏");
                 if (currentConfig && !Inventory.same(currentConfig,candidate.config))
                     throw new Error("配置已改变，请明确重建探索存档");
-                // 旧版 24 槽叠加符箓区域按当前 15 槽（每张占 2×2 格、不可叠加）规则重放重建最终状态。
-                if (Array.isArray(candidate.state?.talismanStore) && candidate.state.talismanStore.length === 24) {
+                // 旧版 24 槽叠加或旧版 15 槽（10×6）符箓区域按当前 18 槽（12×6 格、每张占 2×2 格、不可叠加）规则重放重建最终状态。
+                if (Array.isArray(candidate.state?.talismanStore) &&
+                    [24, 15].includes(candidate.state.talismanStore.length)) {
                     if (!Array.isArray(candidate.commands) || !candidate.config || !Number.isSafeInteger(candidate.seed))
                         throw new Error("旧存档无法按新符箓区域规则重建");
                     let state = Rules.start(candidate.config, candidate.seed, candidate.runId), last = candidate.createdAt;

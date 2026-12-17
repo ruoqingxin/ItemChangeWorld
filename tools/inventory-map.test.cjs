@@ -570,18 +570,18 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     const leaving=at(s)("rune-a");
     assert.throws(()=>I.apply(c,s,{type:"move",move:{uid:leaving.uid,from:leaving.location,
         to:{space:"bag",x:0,y:0,rotated:false}}},1000),/符箓不能放入背包/);
-    // 拖入符箓区域：10×6 普通格中每张符箓占 2×2 格，不可叠加，共 15 张；实体计入区域库存。
+    // 拖入符箓区域：12×6 普通格中每张符箓占 2×2 格，不可叠加，共 18 张；实体计入区域库存。
     let stored=I.apply(c,s,{type:"move",move:{uid:leaving.uid,from:leaving.location,
         to:{space:"talismanStore"}}},1000).state;
     assert.equal(at(stored)("rune-a").location.space,"talismanStore");
     assert.equal(I.talismanCount(stored,attack.id),3);
-    assert.equal(stored.talismanStore.length,15);
+    assert.equal(stored.talismanStore.length,18);
     assert.equal(stored.talismanStore[0],attack.id);
     // 不可叠加：同种符箓不再合并到已有槽位，应指向下一个空槽。
     assert.equal(I.talismanStoreTarget(stored,attack.id),1);
     assert.throws(()=>I.apply(c,stored,{type:"move",move:{uid:"rune-b",from:at(stored)("rune-b").location,
         to:{space:"talismanStore",x:0,y:0,rotated:false}}},1000),/符箓区域不保留格坐标/);
-    assert.throws(()=>I.validate(c,{...stored,talismanStore:stored.talismanStore.slice(0,14)}),/符箓区域/);
+    assert.throws(()=>I.validate(c,{...stored,talismanStore:stored.talismanStore.slice(0,17)}),/符箓区域/);
     stored=I.apply(c,stored,{type:"move",move:{uid:"rune-c",from:at(stored)("rune-c").location,
         to:{space:"talismanStore"}}},1000).state;
     assert.deepEqual(stored.talismanStore.filter(Boolean),[attack.id,other.id]);
@@ -595,7 +595,7 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     const moved=I.apply(c,stored,{type:"swapTalismanStore",from:0,to:5},1000).state;
     assert.equal(moved.revision,stored.revision+1);
     assert.deepEqual(moved.talismanStore.slice(0,6),[null,other.id,attack.id,null,null,attack.id]);
-    assert.equal(moved.talismanStore.length,15);
+    assert.equal(moved.talismanStore.length,18);
     assert.equal(at(moved)("rune-e").location.space,"talismanStore");
     assert.equal(I.talismanCount(moved,attack.id),2);
     I.validate(c,moved);
@@ -605,7 +605,7 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     I.validate(c,exchanged);
     assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:4,to:0},1000),/该符箓格是空的/);
     assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:0,to:0},1000),/符箓位置没有变化/);
-    assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:0,to:15},1000),/符箓区域槽位无效/);
+    assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:0,to:18},1000),/符箓区域槽位无效/);
     assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:-1,to:3},1000),/符箓区域槽位无效/);
     // 指定空槽存放：落入指定槽位；指定槽位已被占用时拒绝且不改动。
     let targeted=start();
@@ -653,18 +653,18 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     assert.equal(battleState.talismanSlots[4],attack.id);
     assert.equal(I.talismanCount(battleState,attack.id),2);
     I.validate(c,battleState);
-    // 区域容量固定 15 张（10×6 格中每张占 2×2）：第 16 张被拒绝，满时不合并到已有槽位。
+    // 区域容量固定 18 张（12×6 格中每张占 2×2）：第 19 张被拒绝，满时不合并到已有槽位。
     let full=start();
-    const extras=Array.from({length:16},(_,i)=>I.createItem(c,attack.id,"rune-fill"+String(i).padStart(2,"0"),{space:"warehouse"},17));
+    const extras=Array.from({length:19},(_,i)=>I.createItem(c,attack.id,"rune-fill"+String(i).padStart(2,"0"),{space:"warehouse"},17));
     full.items.push(...extras);
-    for(let i=0;i<15;i++) full=I.apply(c,full,{type:"move",move:{uid:extras[i].uid,from:at(full)(extras[i].uid).location,
+    for(let i=0;i<18;i++) full=I.apply(c,full,{type:"move",move:{uid:extras[i].uid,from:at(full)(extras[i].uid).location,
         to:{space:"talismanStore"}}},1000).state;
-    assert.equal(full.talismanStore.length,15);
+    assert.equal(full.talismanStore.length,18);
     assert.ok(full.talismanStore.every(id=>id===attack.id));
     assert.equal(I.talismanStoreTarget(full,attack.id),-1);
-    assert.throws(()=>I.apply(c,full,{type:"move",move:{uid:extras[15].uid,from:at(full)(extras[15].uid).location,
-        to:{space:"talismanStore"}}},1000),/符箓区域已满（最多 15 张）/);
-    assert.equal(at(full)(extras[15].uid).location.space,"warehouse");
+    assert.throws(()=>I.apply(c,full,{type:"move",move:{uid:extras[18].uid,from:at(full)(extras[18].uid).location,
+        to:{space:"talismanStore"}}},1000),/符箓区域已满（最多 18 张）/);
+    assert.equal(at(full)(extras[18].uid).location.space,"warehouse");
     I.validate(c,full);
 
     const saved=new Map();
@@ -707,7 +707,7 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     assert.equal(again.error,"");
     assert.equal(again.inventory.items.find(i=>i.uid===bought.uid).location.space,"consumed");
 });
-test("旧24槽符箓区域存档读取时按当前15槽规则重放转换",()=>{
+test("旧24槽叠加与旧15槽符箓区域存档读取时按当前18槽规则重放转换",()=>{
     const {tables}=require("./config-fixture.cjs");
     const {MarketConfigUtils}=load("module/market/utils/MarketConfigUtils.js");
     const goods=MarketConfigUtils.read(tables);
@@ -719,13 +719,23 @@ test("旧24槽符箓区域存档读取时按当前15槽规则重放转换",()=>{
     first.prepare(c,733);
     first.buyMarketGoods(offer.id,goods,{space:"talismanStore"});
     const legacy=JSON.parse(saved.get(Session.key));
-    assert.equal(legacy.state.talismanStore.length,15);
+    assert.equal(legacy.state.talismanStore.length,18);
+    // 旧版 24 槽叠加格式：槽位长度不是 18，读档时按当前规则重放命令重建（内含 1 张已购符箓 → 占第 1 槽）。
     legacy.state.talismanStore=[tal.id,...Array.from({length:23},()=>null)];
     saved.set(Session.key,JSON.stringify(legacy));
     const loaded=new Session(new BattleManager(),storage,()=>1000,c);
     assert.equal(loaded.error,"");
-    assert.equal(loaded.inventory.talismanStore.length,15);
+    assert.equal(loaded.inventory.talismanStore.length,18);
     assert.deepEqual(loaded.inventory.talismanStore.slice(0,2),[tal.id,null]);
     assert.equal(loaded.inventory.marketPurchases.find(row=>row.goodsId===offer.id).count,1);
+    // 旧版 15 槽（10×6 格）格式：同样按当前 18 槽规则重放转换。
+    const short=JSON.parse(JSON.stringify(legacy));
+    short.state.talismanStore=[tal.id,...Array.from({length:14},()=>null)];
+    saved.set(Session.key,JSON.stringify(short));
+    const reloaded=new Session(new BattleManager(),storage,()=>1000,c);
+    assert.equal(reloaded.error,"");
+    assert.equal(reloaded.inventory.talismanStore.length,18);
+    assert.deepEqual(reloaded.inventory.talismanStore.slice(0,2),[tal.id,null]);
+    assert.equal(reloaded.inventory.marketPurchases.find(row=>row.goodsId===offer.id).count,1);
 });
 console.log(`储物与地图：${groups} 组通过`);

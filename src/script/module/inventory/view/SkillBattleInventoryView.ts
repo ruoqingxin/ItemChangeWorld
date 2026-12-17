@@ -28,5 +28,9 @@ export class SkillBattleInventoryView extends UIBaseView {
         this.panel.openHubScreen();
         this.panel.resizeTo(this.view);
     }
+    /** 从符箓区域等全屏弹窗返回时立即刷新符箓匣与列表，不等下一次定时轮询。 */
+    protected onDisplayChange(active: boolean): void {
+        if (active && this.panel?.opened) this.panel.refresh();
+    }
     protected onClose(): void { this.panel?.suspend(); }
 }

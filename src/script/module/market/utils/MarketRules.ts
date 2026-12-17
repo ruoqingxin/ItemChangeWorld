@@ -40,7 +40,7 @@ export class MarketRules {
             if (!to || to.space !== "talismanStore" || Object.keys(to).some(key => key !== "space" && key !== "storeSlot"))
                 throw new Error("符箓商品请拖入符箓匣，购买后存入符箓区域");
             if (InventoryRules.talismanStoreTarget(state, template.id) < 0)
-                throw new Error("符箓区域已满（最多 15 张），请先取出不用的符箓");
+                throw new Error("符箓区域已满（最多 18 张），请先取出不用的符箓");
             if (to.storeSlot !== undefined) {
                 if (!Number.isInteger(to.storeSlot) || to.storeSlot < 0 || to.storeSlot >= InventoryRules.TALISMAN_STORE_SLOTS)
                     throw new Error("符箓区域槽位无效");

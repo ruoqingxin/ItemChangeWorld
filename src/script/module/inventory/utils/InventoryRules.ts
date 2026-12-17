@@ -31,9 +31,9 @@ export class InventoryRules {
     static readonly WAREHOUSE_COLUMNS = 8;
     static readonly WAREHOUSE_ROWS = 7;
     static readonly BAG_COLUMNS = 8;
-    /** 符箓区域专用储物区：10 列 × 6 行普通格，每张符箓占 2×2 格（5 列 × 3 行共 15 张），不可叠加。 */
-    static readonly TALISMAN_STORE_SLOTS = 15;
-    static readonly TALISMAN_STORE_COLUMNS = 10;
+    /** 符箓区域专用储物区：12 列 × 6 行普通格，每张符箓占 2×2 格（6 列 × 3 行共 18 张），不可叠加。 */
+    static readonly TALISMAN_STORE_SLOTS = 18;
+    static readonly TALISMAN_STORE_COLUMNS = 12;
     static readonly TALISMAN_STORE_ROWS = 6;
     static bagCapacity(config: InventoryConfig, state: InventoryState): number {
         const container = state.items.find(i => i.location.space === "container");
@@ -470,12 +470,12 @@ export class InventoryRules {
         if (!Array.isArray(slots) || slots.length !== this.TALISMAN_STORE_SLOTS) throw new Error("符箓区域槽位无效");
         return slots.slice();
     }
-    /** 某张符箓应落入的槽位：不可叠加，固定取第一个空槽；区域满（15 张）时返回 -1。界面高亮与规则共用。 */
+    /** 某张符箓应落入的槽位：不可叠加，固定取第一个空槽；区域满（18 张）时返回 -1。界面高亮与规则共用。 */
     static talismanStoreTarget(state: InventoryState, _templateId?: number): number {
         const slots = this.talismanStoreSlots(state);
         return slots.findIndex(id => id == null);
     }
-    /** 存入符箓区域：指定空槽时落入该槽，否则取第一个空槽；满 15 张时拒绝。 */
+    /** 存入符箓区域：指定空槽时落入该槽，否则取第一个空槽；满 18 张时拒绝。 */
     private static storeTalisman(state: InventoryState, item: InventoryItem, templateId: number, wanted?: number): void {
         const slots = this.talismanStoreSlots(state);
         let index = wanted;
@@ -485,7 +485,7 @@ export class InventoryRules {
             if (slots[index] != null) throw new Error("该格已有符箓，请拖到空格或与区域内符箓换位");
         } else {
             index = slots.findIndex(id => id == null);
-            if (index < 0) throw new Error("符箓区域已满（最多 15 张），请先取出不用的符箓");
+            if (index < 0) throw new Error("符箓区域已满（最多 18 张），请先取出不用的符箓");
         }
         slots[index] = templateId;
         state.talismanStore = slots;

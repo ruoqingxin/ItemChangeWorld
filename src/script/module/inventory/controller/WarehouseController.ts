@@ -62,6 +62,8 @@ export class WarehouseController {
     private readonly talismanBoxes: Array<{index: number; root: Laya.GWidget; view: Laya.GWidget; text: Laya.GTextField; ctrl: InventoryItemCtrl}> = [];
     private autoRotateKey = "";
     private presentedRunId = "";
+    /** 最近一次 refresh 时存档的 revision，用于发现符箓区域等外部界面提交的改动。 */
+    private renderedRevision = Number.NaN;
     private readonly bagScrollBar: Laya.GScrollBar;
     private detailView: ItemDetailView | null = null;
     private readonly safeSpecs = [
@@ -167,9 +169,8 @@ export class WarehouseController {
         if(!this.opened||this.held)return;
         try {
             if(this.inventorySession.expire()){openSkillBattleScreen("settlement");return;}
-            const revision=this.inventorySession.token.revision;
             if(this.inventorySession.searching)this.inventorySession.advanceSearch();
-            if(revision!==this.inventorySession.token.revision||this.inventorySession.searching)this.refresh();
+            if(this.renderedRevision!==this.inventorySession.token.revision||this.inventorySession.searching)this.refresh();
         } catch(e){this.notice=(e as Error).message;this.updateNotice();}
     }
     private label(name: string,value: string): void {
@@ -325,6 +326,7 @@ export class WarehouseController {
         (this.nodes.bagItemsArea as Laya.GPanel).layout.refresh(true);
         this.refreshScroll();
         if(this.held)this.renderHeld();
+        this.renderedRevision=this.inventorySession.token.revision;
     }
     private renderEquipment(): void {
         for(const [space,name] of [["weapon","invWeapon"],["armor","invArmor"],["accessory","invAccessory"],["container","invContainer"]] as const){

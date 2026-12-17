@@ -927,7 +927,14 @@ export abstract class UIBaseView {
             return;
         }
         const active = (this._opened || this._closeInProgress) && this._manualActive && this._fullscreenActive;
+        const changed = this._view.active !== active;
         this._view.active = active;
         this._view.visible = active;
+        if (changed) this.onDisplayChange(active);
     }
+
+    /**
+     * 界面因全屏遮挡或业务切换而显示/隐藏时调用，子类可覆写以在重新显示时刷新内容。
+     */
+    protected onDisplayChange(_active: boolean): void { }
 }

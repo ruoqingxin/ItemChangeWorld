@@ -5,7 +5,7 @@ import { InventoryGridItemCtrl } from "../ctrl/InventoryGridItemCtrl";
 import { WarehouseSkinUtils } from "../utils/WarehouseSkinUtils";
 import { TalismanAreaController, type TalismanAreaContext } from "../controller/TalismanAreaController";
 
-/** 符箓区域弹窗：五格装配符槽与 24 格专用储物区，右侧随来源显示仓库符箓或坊市符箓货架。 */
+/** 符箓区域弹窗：五格装配符槽与 12×6 格（18 槽）专用储物区，右侧随来源显示仓库符箓或坊市符箓货架。 */
 export class TalismanAreaView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/inventory/TalismanAreaView.lh"; }

@@ -7,7 +7,7 @@ import type { MarketPurchaseCount } from "../../market/types/MarketTypes";
 export type InventorySpace = "warehouse" | "battle" | "safe" | "bag" | "talisman" | "talismanStore" | "weapon" | "armor" | "accessory" | "container" |
     "source" | "consumed" | "lost";
 export interface InventoryLocation { space: InventorySpace; x?: number; y?: number; rotated?: boolean; node?: number;
-    /** 仅作为 move / 坊市购买的目标落点时使用：指定存入符箓区域的第几个 2×2 槽位（0–14）。物品实际位置不保存该字段。 */
+    /** 仅作为 move / 坊市购买的目标落点时使用：指定存入符箓区域的第几个 2×2 槽位（0–17）。物品实际位置不保存该字段。 */
     storeSlot?: number; }
 export interface InventoryTemplate {
     id: number; name: string; kind: "hp" | "mp" | "mixed" | "shield" | "repair" | "stamina" | "book" | "material" | "weapon" | "armor" | "accessory" | "container" | "talisman";
@@ -43,7 +43,7 @@ export interface InventoryState {
     marketPurchases?: MarketPurchaseCount[];
     /** 符箓匣五槽，记录已放入的符种。同名符箓叠加且张数不限，实体离开背包。空槽为 null。 */
     talismanSlots?: Array<number | null>;
-    /** 符箓区域：专用符箓储物区，10 列 × 6 行普通格，每张符箓占 2×2 格且不可叠加，共 15 槽；每槽记录一张符箓的模板 ID。不占背包格、不计负重、不随战斗结算损失。 */
+    /** 符箓区域：专用符箓储物区，12 列 × 6 行普通格，每张符箓占 2×2 格且不可叠加，共 18 槽；每槽记录一张符箓的模板 ID。不占背包格、不计负重、不随战斗结算损失。 */
     talismanStore?: Array<number | null>;
 }
 export interface InventoryMove { uid: string; from: InventoryLocation; to: InventoryLocation; }

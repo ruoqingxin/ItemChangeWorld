@@ -28,7 +28,7 @@ interface HeldTalisman {
     valid: boolean; error: string; hint: string;
 }
 
-/** 符箓区域弹窗：左侧五格装配符槽与 10×6 格符箓储物区（每张占 2×2 格、不可叠加，共 15 张），右侧随来源显示仓库/来源仓库符箓页或坊市符箓货架。 */
+/** 符箓区域弹窗：左侧五格装配符槽与 12×6 格符箓储物区（每张占 2×2 格、不可叠加，共 18 张），右侧随来源显示仓库/来源仓库符箓页或坊市符箓货架。 */
 export class TalismanAreaController {
     readonly nodes: Record<string, Laya.GWidget> = {};
     readonly buttons: Record<string, Laya.GWidget> = {};
@@ -43,6 +43,8 @@ export class TalismanAreaController {
     private config: InventoryConfig;
     private state: InventoryState | null = null;
     private seed = 17;
+    /** 最近一次 refresh 时存档的 revision，用于发现其它界面提交的改动。 */
+    private renderedRevision = Number.NaN;
     private goods: MarketGoods[] = [];
     private selected = "";
     private selectedGoods = 0;
@@ -122,9 +124,8 @@ export class TalismanAreaController {
         if (!this.opened || this.held) return;
         try {
             if (this.inventorySession.expire()) { openSkillBattleScreen("settlement"); return; }
-            const revision = this.inventorySession.token.revision;
             if (this.inventorySession.searching) this.inventorySession.advanceSearch();
-            if (revision !== this.inventorySession.token.revision || this.inventorySession.searching) this.refresh();
+            if (this.renderedRevision !== this.inventorySession.token.revision || this.inventorySession.searching) this.refresh();
         } catch (e) { this.notice = (e as Error).message; this.updateNotice(); }
     }
     private label(name: string, value: string): void {
@@ -261,7 +262,7 @@ export class TalismanAreaController {
         this.state = save?.state || null;
         this.config = save?.config || this.config;
         this.seed = save?.seed ?? 17;
-        if (!this.state) return;
+        if (!this.state) { this.renderedRevision = this.inventorySession.token.revision; return; }
         this.setupGrid(Rules.WAREHOUSE_COLUMNS, Rules.WAREHOUSE_COLUMNS * Rules.WAREHOUSE_ROWS);
         for (const ctrl of this.itemCtrls.values()) ctrl.rootNode.visible = false;
         for (const ctrl of this.marketItems.values()) ctrl.rootNode.visible = false;
@@ -280,6 +281,7 @@ export class TalismanAreaController {
         else this.renderWarehouseSource();
         this.updateNotice();
         if (this.held) this.renderHeld();
+        this.renderedRevision = this.inventorySession.token.revision;
     }
     private renderEquipSlots(): void {
         if (!this.state) return;
@@ -555,18 +557,19 @@ export class TalismanAreaController {
         }
         return true;
     }
-    /** 指针落在符箓区域 5×3 个 2×2 槽位中的哪一个；不在区域内返回 null。 */
+    /** 指针落在符箓区域 6×3 个 2×2 槽位中的哪一个；不在区域内返回 null。 */
     private storeSlotAt(point: Laya.Point): number | null {
         const area = this.nodes.talismanStoreArea;
         if (!area) return null;
         const p = this.position(area);
         if (point.x < p.x || point.x >= p.x + area.width || point.y < p.y || point.y >= p.y + area.height) return null;
+        const cols = Rules.TALISMAN_STORE_COLUMNS / 2, rows = Rules.TALISMAN_STORE_ROWS / 2;
         const pitch = 2 * UIGrid.cell;
-        const col = Math.max(0, Math.min(4, Math.floor((point.x - p.x) / pitch)));
-        const row = Math.max(0, Math.min(2, Math.floor((point.y - p.y) / pitch)));
-        return row * 5 + col;
+        const col = Math.max(0, Math.min(cols - 1, Math.floor((point.x - p.x) / pitch)));
+        const row = Math.max(0, Math.min(rows - 1, Math.floor((point.y - p.y) / pitch)));
+        return row * cols + col;
     }
-    /** 外部符箓拖入区域时的实际落位：指定槽为空就用它，否则按原规则落到第一个空槽；满 15 张返回 -1。 */
+    /** 外部符箓拖入区域时的实际落位：指定槽为空就用它，否则按原规则落到第一个空槽；满 18 张返回 -1。 */
     private resolveStoreSlot(preferred: number | undefined, templateId: number): number {
         if (!this.state) return -1;
         const slots = Rules.talismanStoreSlots(this.state);

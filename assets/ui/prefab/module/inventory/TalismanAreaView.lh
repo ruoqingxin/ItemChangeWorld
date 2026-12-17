@@ -10,29 +10,29 @@
       "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
       "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
       "adapter": {
-        "_$ref": "ta_adapter_7a"
+        "_$ref": "ta_adapter_81"
       },
       "elements": [
         {
-          "_$ref": "ta_adapter_7a"
+          "_$ref": "ta_adapter_81"
         },
         {
-          "_$ref": "ta_img_78"
+          "_$ref": "ta_img_7z"
         },
         {
-          "_$ref": "ta_popup_79"
+          "_$ref": "ta_popup_80"
         },
         {
-          "_$ref": "ta_root_72"
+          "_$ref": "ta_root_7t"
         },
         {
           "_$ref": "ta_left_1"
         },
         {
-          "_$ref": "ta_txt_73"
+          "_$ref": "ta_txt_7u"
         },
         {
-          "_$ref": "ta_txt_74"
+          "_$ref": "ta_txt_7v"
         },
         {
           "_$ref": "ta_equip_2"
@@ -56,139 +56,70 @@
           "_$ref": "ta_equip_1h"
         },
         {
-          "_$ref": "ta_txt_75"
+          "_$ref": "ta_txt_7w"
         },
         {
-          "_$ref": "ta_txt_76"
+          "_$ref": "ta_txt_7x"
         },
         {
-          "_$ref": "ta_storeArea_5k"
+          "_$ref": "ta_storeArea_6b"
         },
         {
-          "_$ref": "ta_store_3h"
+          "_$ref": "ta_store_3t"
         },
         {
-          "_$ref": "ta_store_3m"
+          "_$ref": "ta_store_3y"
         },
         {
-          "_$ref": "ta_store_3r"
+          "_$ref": "ta_store_43"
         },
         {
-          "_$ref": "ta_store_3w"
+          "_$ref": "ta_store_48"
         },
         {
-          "_$ref": "ta_store_41"
+          "_$ref": "ta_store_4d"
         },
         {
-          "_$ref": "ta_store_46"
+          "_$ref": "ta_store_4i"
         },
         {
-          "_$ref": "ta_store_4b"
+          "_$ref": "ta_store_4n"
         },
         {
-          "_$ref": "ta_store_4g"
+          "_$ref": "ta_store_4s"
         },
         {
-          "_$ref": "ta_store_4l"
+          "_$ref": "ta_store_4x"
         },
         {
-          "_$ref": "ta_store_4q"
+          "_$ref": "ta_store_52"
         },
         {
-          "_$ref": "ta_store_4v"
+          "_$ref": "ta_store_57"
         },
         {
-          "_$ref": "ta_store_50"
+          "_$ref": "ta_store_5c"
         },
         {
-          "_$ref": "ta_store_55"
+          "_$ref": "ta_store_5h"
         },
         {
-          "_$ref": "ta_store_5a"
+          "_$ref": "ta_store_5m"
         },
         {
-          "_$ref": "ta_store_5f"
+          "_$ref": "ta_store_5r"
         },
         {
-          "_$ref": "ta_src_5l"
+          "_$ref": "ta_store_5w"
         },
         {
-          "_$ref": "ta_src_5n"
+          "_$ref": "ta_store_61"
         },
         {
-          "_$ref": "ta_src_5o"
-        },
-        {
-          "_$ref": "ta_src_5p"
-        },
-        {
-          "_$ref": "ta_src_5r"
-        },
-        {
-          "_$ref": "ta_src_5s"
-        },
-        {
-          "_$ref": "ta_src_5t"
-        },
-        {
-          "_$ref": "ta_src_5u"
-        },
-        {
-          "_$ref": "ta_src_5v"
-        },
-        {
-          "_$ref": "ta_src_5w"
-        },
-        {
-          "_$ref": "ta_src_5x"
-        },
-        {
-          "_$ref": "ta_src_5y"
-        },
-        {
-          "_$ref": "ta_src_5z"
-        },
-        {
-          "_$ref": "ta_src_60"
-        },
-        {
-          "_$ref": "ta_src_61"
-        },
-        {
-          "_$ref": "ta_src_62"
-        },
-        {
-          "_$ref": "ta_src_63"
-        },
-        {
-          "_$ref": "ta_src_64"
-        },
-        {
-          "_$ref": "ta_src_65"
-        },
-        {
-          "_$ref": "ta_src_66"
-        },
-        {
-          "_$ref": "ta_src_67"
-        },
-        {
-          "_$ref": "ta_src_68"
-        },
-        {
-          "_$ref": "ta_src_69"
-        },
-        {
-          "_$ref": "ta_src_6a"
-        },
-        {
-          "_$ref": "ta_src_6b"
+          "_$ref": "ta_store_66"
         },
         {
           "_$ref": "ta_src_6c"
-        },
-        {
-          "_$ref": "ta_src_6d"
         },
         {
           "_$ref": "ta_src_6e"
@@ -198,9 +129,6 @@
         },
         {
           "_$ref": "ta_src_6g"
-        },
-        {
-          "_$ref": "ta_src_6h"
         },
         {
           "_$ref": "ta_src_6i"
@@ -215,31 +143,112 @@
           "_$ref": "ta_src_6l"
         },
         {
-          "_$ref": "ta_mp_6n"
+          "_$ref": "ta_src_6m"
         },
         {
-          "_$ref": "ta_mp_6o"
+          "_$ref": "ta_src_6n"
         },
         {
-          "_$ref": "ta_mp_6r"
+          "_$ref": "ta_src_6o"
         },
         {
-          "_$ref": "ta_mp_6s"
+          "_$ref": "ta_src_6p"
         },
         {
-          "_$ref": "ta_me_6v"
+          "_$ref": "ta_src_6q"
         },
         {
-          "_$ref": "ta_txt_71"
+          "_$ref": "ta_src_6r"
         },
         {
-          "_$ref": "ta_drag_77"
+          "_$ref": "ta_src_6s"
         },
         {
-          "_$ref": "ta_fb_6w"
+          "_$ref": "ta_src_6t"
         },
         {
-          "_$ref": "ta_close_6x"
+          "_$ref": "ta_src_6u"
+        },
+        {
+          "_$ref": "ta_src_6v"
+        },
+        {
+          "_$ref": "ta_src_6w"
+        },
+        {
+          "_$ref": "ta_src_6x"
+        },
+        {
+          "_$ref": "ta_src_6y"
+        },
+        {
+          "_$ref": "ta_src_6z"
+        },
+        {
+          "_$ref": "ta_src_70"
+        },
+        {
+          "_$ref": "ta_src_71"
+        },
+        {
+          "_$ref": "ta_src_72"
+        },
+        {
+          "_$ref": "ta_src_73"
+        },
+        {
+          "_$ref": "ta_src_74"
+        },
+        {
+          "_$ref": "ta_src_75"
+        },
+        {
+          "_$ref": "ta_src_76"
+        },
+        {
+          "_$ref": "ta_src_77"
+        },
+        {
+          "_$ref": "ta_src_78"
+        },
+        {
+          "_$ref": "ta_src_79"
+        },
+        {
+          "_$ref": "ta_src_7a"
+        },
+        {
+          "_$ref": "ta_src_7b"
+        },
+        {
+          "_$ref": "ta_src_7c"
+        },
+        {
+          "_$ref": "ta_mp_7e"
+        },
+        {
+          "_$ref": "ta_mp_7f"
+        },
+        {
+          "_$ref": "ta_mp_7i"
+        },
+        {
+          "_$ref": "ta_mp_7j"
+        },
+        {
+          "_$ref": "ta_me_7m"
+        },
+        {
+          "_$ref": "ta_txt_7s"
+        },
+        {
+          "_$ref": "ta_drag_7y"
+        },
+        {
+          "_$ref": "ta_fb_7n"
+        },
+        {
+          "_$ref": "ta_close_7o"
         }
       ],
       "prefabs": null,
@@ -248,7 +257,7 @@
   ],
   "_$child": [
     {
-      "_$id": "ta_adapter_7a",
+      "_$id": "ta_adapter_81",
       "_$type": "GWidget",
       "name": "adapter",
       "width": 1280,
@@ -270,7 +279,7 @@
       ],
       "_$child": [
         {
-          "_$id": "ta_img_78",
+          "_$id": "ta_img_7z",
           "_$type": "GImage",
           "name": "img_dim",
           "x": 0,
@@ -283,19 +292,19 @@
           "mouseEnabled": false
         },
         {
-          "_$id": "ta_popup_79",
+          "_$id": "ta_popup_80",
           "_$type": "GWidget",
           "name": "box_inventory_popup",
-          "x": 48,
+          "x": 20,
           "y": 40,
-          "width": 1184,
+          "width": 1240,
           "height": 640,
           "_$child": [
             {
-              "_$id": "ta_root_72",
+              "_$id": "ta_root_7t",
               "_$type": "GWidget",
               "name": "inventoryRoot",
-              "width": 1184,
+              "width": 1240,
               "height": 640,
               "mouseThrough": true,
               "_$child": [
@@ -303,7 +312,7 @@
                   "_$id": "ta_left_1",
                   "_$type": "GImage",
                   "name": "invLeftPanel",
-                  "width": 672,
+                  "width": 732,
                   "height": 628,
                   "_mouseState": 1,
                   "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
@@ -312,7 +321,7 @@
                   "y": 5
                 },
                 {
-                  "_$id": "ta_txt_73",
+                  "_$id": "ta_txt_7u",
                   "_$type": "GTextField",
                   "name": "txt_talisman_title",
                   "x": 36,
@@ -330,10 +339,10 @@
                   "mouseEnabled": false
                 },
                 {
-                  "_$id": "ta_txt_74",
+                  "_$id": "ta_txt_7v",
                   "_$type": "GTextField",
                   "name": "txt_equip_title",
-                  "x": 43,
+                  "x": 72,
                   "y": 40,
                   "width": 320,
                   "height": 24,
@@ -351,7 +360,7 @@
                   "_$id": "ta_equip_2",
                   "_$type": "GWidget",
                   "name": "battleItemsArea",
-                  "x": 43,
+                  "x": 72,
                   "y": 66,
                   "width": 620,
                   "height": 124,
@@ -1075,10 +1084,10 @@
                   ]
                 },
                 {
-                  "_$id": "ta_txt_75",
+                  "_$id": "ta_txt_7w",
                   "_$type": "GTextField",
                   "name": "txt_store_title",
-                  "x": 43,
+                  "x": 47,
                   "y": 214,
                   "width": 140,
                   "height": 28,
@@ -1093,15 +1102,15 @@
                   "mouseEnabled": false
                 },
                 {
-                  "_$id": "ta_txt_76",
+                  "_$id": "ta_txt_7x",
                   "_$type": "GTextField",
                   "name": "txt_store_hint",
-                  "x": 190,
+                  "x": 194,
                   "y": 218,
                   "width": 450,
                   "height": 22,
                   "_mouseState": 1,
-                  "text": "10 × 6 格 · 每张符箓占 2×2 格，不可叠加（共 15 张）",
+                  "text": "12 × 6 格 · 每张符箓占 2×2 格，不可叠加（共 18 张）",
                   "font": "Microsoft YaHei",
                   "fontSize": 13,
                   "color": "#a9b8ac",
@@ -1111,12 +1120,12 @@
                   "mouseEnabled": false
                 },
                 {
-                  "_$id": "ta_storeArea_5k",
+                  "_$id": "ta_storeArea_6b",
                   "_$type": "GWidget",
                   "name": "talismanStoreArea",
-                  "x": 44,
+                  "x": 47,
                   "y": 248,
-                  "width": 558,
+                  "width": 670,
                   "height": 334,
                   "mouseThrough": true,
                   "_$child": [
@@ -1254,8 +1263,8 @@
                       "_$id": "ta_img_23",
                       "_$type": "GImage",
                       "name": "storeCell11",
-                      "x": 0,
-                      "y": 56,
+                      "x": 560,
+                      "y": 0,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1267,8 +1276,8 @@
                       "_$id": "ta_img_24",
                       "_$type": "GImage",
                       "name": "storeCell12",
-                      "x": 56,
-                      "y": 56,
+                      "x": 616,
+                      "y": 0,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1280,7 +1289,7 @@
                       "_$id": "ta_img_25",
                       "_$type": "GImage",
                       "name": "storeCell13",
-                      "x": 112,
+                      "x": 0,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1293,7 +1302,7 @@
                       "_$id": "ta_img_26",
                       "_$type": "GImage",
                       "name": "storeCell14",
-                      "x": 168,
+                      "x": 56,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1306,7 +1315,7 @@
                       "_$id": "ta_img_27",
                       "_$type": "GImage",
                       "name": "storeCell15",
-                      "x": 224,
+                      "x": 112,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1319,7 +1328,7 @@
                       "_$id": "ta_img_28",
                       "_$type": "GImage",
                       "name": "storeCell16",
-                      "x": 280,
+                      "x": 168,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1332,7 +1341,7 @@
                       "_$id": "ta_img_29",
                       "_$type": "GImage",
                       "name": "storeCell17",
-                      "x": 336,
+                      "x": 224,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1345,7 +1354,7 @@
                       "_$id": "ta_img_2a",
                       "_$type": "GImage",
                       "name": "storeCell18",
-                      "x": 392,
+                      "x": 280,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1358,7 +1367,7 @@
                       "_$id": "ta_img_2b",
                       "_$type": "GImage",
                       "name": "storeCell19",
-                      "x": 448,
+                      "x": 336,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1371,7 +1380,7 @@
                       "_$id": "ta_img_2c",
                       "_$type": "GImage",
                       "name": "storeCell20",
-                      "x": 504,
+                      "x": 392,
                       "y": 56,
                       "width": 54,
                       "height": 54,
@@ -1384,8 +1393,8 @@
                       "_$id": "ta_img_2d",
                       "_$type": "GImage",
                       "name": "storeCell21",
-                      "x": 0,
-                      "y": 112,
+                      "x": 448,
+                      "y": 56,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1397,8 +1406,8 @@
                       "_$id": "ta_img_2e",
                       "_$type": "GImage",
                       "name": "storeCell22",
-                      "x": 56,
-                      "y": 112,
+                      "x": 504,
+                      "y": 56,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1410,8 +1419,8 @@
                       "_$id": "ta_img_2f",
                       "_$type": "GImage",
                       "name": "storeCell23",
-                      "x": 112,
-                      "y": 112,
+                      "x": 560,
+                      "y": 56,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1423,8 +1432,8 @@
                       "_$id": "ta_img_2g",
                       "_$type": "GImage",
                       "name": "storeCell24",
-                      "x": 168,
-                      "y": 112,
+                      "x": 616,
+                      "y": 56,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1436,7 +1445,7 @@
                       "_$id": "ta_img_2h",
                       "_$type": "GImage",
                       "name": "storeCell25",
-                      "x": 224,
+                      "x": 0,
                       "y": 112,
                       "width": 54,
                       "height": 54,
@@ -1449,7 +1458,7 @@
                       "_$id": "ta_img_2i",
                       "_$type": "GImage",
                       "name": "storeCell26",
-                      "x": 280,
+                      "x": 56,
                       "y": 112,
                       "width": 54,
                       "height": 54,
@@ -1462,7 +1471,7 @@
                       "_$id": "ta_img_2j",
                       "_$type": "GImage",
                       "name": "storeCell27",
-                      "x": 336,
+                      "x": 112,
                       "y": 112,
                       "width": 54,
                       "height": 54,
@@ -1475,7 +1484,7 @@
                       "_$id": "ta_img_2k",
                       "_$type": "GImage",
                       "name": "storeCell28",
-                      "x": 392,
+                      "x": 168,
                       "y": 112,
                       "width": 54,
                       "height": 54,
@@ -1488,7 +1497,7 @@
                       "_$id": "ta_img_2l",
                       "_$type": "GImage",
                       "name": "storeCell29",
-                      "x": 448,
+                      "x": 224,
                       "y": 112,
                       "width": 54,
                       "height": 54,
@@ -1501,7 +1510,7 @@
                       "_$id": "ta_img_2m",
                       "_$type": "GImage",
                       "name": "storeCell30",
-                      "x": 504,
+                      "x": 280,
                       "y": 112,
                       "width": 54,
                       "height": 54,
@@ -1514,8 +1523,8 @@
                       "_$id": "ta_img_2n",
                       "_$type": "GImage",
                       "name": "storeCell31",
-                      "x": 0,
-                      "y": 168,
+                      "x": 336,
+                      "y": 112,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1527,8 +1536,8 @@
                       "_$id": "ta_img_2o",
                       "_$type": "GImage",
                       "name": "storeCell32",
-                      "x": 56,
-                      "y": 168,
+                      "x": 392,
+                      "y": 112,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1540,8 +1549,8 @@
                       "_$id": "ta_img_2p",
                       "_$type": "GImage",
                       "name": "storeCell33",
-                      "x": 112,
-                      "y": 168,
+                      "x": 448,
+                      "y": 112,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1553,8 +1562,8 @@
                       "_$id": "ta_img_2q",
                       "_$type": "GImage",
                       "name": "storeCell34",
-                      "x": 168,
-                      "y": 168,
+                      "x": 504,
+                      "y": 112,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1566,8 +1575,8 @@
                       "_$id": "ta_img_2r",
                       "_$type": "GImage",
                       "name": "storeCell35",
-                      "x": 224,
-                      "y": 168,
+                      "x": 560,
+                      "y": 112,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1579,8 +1588,8 @@
                       "_$id": "ta_img_2s",
                       "_$type": "GImage",
                       "name": "storeCell36",
-                      "x": 280,
-                      "y": 168,
+                      "x": 616,
+                      "y": 112,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1592,7 +1601,7 @@
                       "_$id": "ta_img_2t",
                       "_$type": "GImage",
                       "name": "storeCell37",
-                      "x": 336,
+                      "x": 0,
                       "y": 168,
                       "width": 54,
                       "height": 54,
@@ -1605,7 +1614,7 @@
                       "_$id": "ta_img_2u",
                       "_$type": "GImage",
                       "name": "storeCell38",
-                      "x": 392,
+                      "x": 56,
                       "y": 168,
                       "width": 54,
                       "height": 54,
@@ -1618,7 +1627,7 @@
                       "_$id": "ta_img_2v",
                       "_$type": "GImage",
                       "name": "storeCell39",
-                      "x": 448,
+                      "x": 112,
                       "y": 168,
                       "width": 54,
                       "height": 54,
@@ -1631,7 +1640,7 @@
                       "_$id": "ta_img_2w",
                       "_$type": "GImage",
                       "name": "storeCell40",
-                      "x": 504,
+                      "x": 168,
                       "y": 168,
                       "width": 54,
                       "height": 54,
@@ -1644,8 +1653,8 @@
                       "_$id": "ta_img_2x",
                       "_$type": "GImage",
                       "name": "storeCell41",
-                      "x": 0,
-                      "y": 224,
+                      "x": 224,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1657,8 +1666,8 @@
                       "_$id": "ta_img_2y",
                       "_$type": "GImage",
                       "name": "storeCell42",
-                      "x": 56,
-                      "y": 224,
+                      "x": 280,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1670,8 +1679,8 @@
                       "_$id": "ta_img_2z",
                       "_$type": "GImage",
                       "name": "storeCell43",
-                      "x": 112,
-                      "y": 224,
+                      "x": 336,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1683,8 +1692,8 @@
                       "_$id": "ta_img_30",
                       "_$type": "GImage",
                       "name": "storeCell44",
-                      "x": 168,
-                      "y": 224,
+                      "x": 392,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1696,8 +1705,8 @@
                       "_$id": "ta_img_31",
                       "_$type": "GImage",
                       "name": "storeCell45",
-                      "x": 224,
-                      "y": 224,
+                      "x": 448,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1709,8 +1718,8 @@
                       "_$id": "ta_img_32",
                       "_$type": "GImage",
                       "name": "storeCell46",
-                      "x": 280,
-                      "y": 224,
+                      "x": 504,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1722,8 +1731,8 @@
                       "_$id": "ta_img_33",
                       "_$type": "GImage",
                       "name": "storeCell47",
-                      "x": 336,
-                      "y": 224,
+                      "x": 560,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1735,8 +1744,8 @@
                       "_$id": "ta_img_34",
                       "_$type": "GImage",
                       "name": "storeCell48",
-                      "x": 392,
-                      "y": 224,
+                      "x": 616,
+                      "y": 168,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1748,7 +1757,7 @@
                       "_$id": "ta_img_35",
                       "_$type": "GImage",
                       "name": "storeCell49",
-                      "x": 448,
+                      "x": 0,
                       "y": 224,
                       "width": 54,
                       "height": 54,
@@ -1761,7 +1770,7 @@
                       "_$id": "ta_img_36",
                       "_$type": "GImage",
                       "name": "storeCell50",
-                      "x": 504,
+                      "x": 56,
                       "y": 224,
                       "width": 54,
                       "height": 54,
@@ -1774,8 +1783,8 @@
                       "_$id": "ta_img_37",
                       "_$type": "GImage",
                       "name": "storeCell51",
-                      "x": 0,
-                      "y": 280,
+                      "x": 112,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1787,8 +1796,8 @@
                       "_$id": "ta_img_38",
                       "_$type": "GImage",
                       "name": "storeCell52",
-                      "x": 56,
-                      "y": 280,
+                      "x": 168,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1800,8 +1809,8 @@
                       "_$id": "ta_img_39",
                       "_$type": "GImage",
                       "name": "storeCell53",
-                      "x": 112,
-                      "y": 280,
+                      "x": 224,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1813,8 +1822,8 @@
                       "_$id": "ta_img_3a",
                       "_$type": "GImage",
                       "name": "storeCell54",
-                      "x": 168,
-                      "y": 280,
+                      "x": 280,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1826,8 +1835,8 @@
                       "_$id": "ta_img_3b",
                       "_$type": "GImage",
                       "name": "storeCell55",
-                      "x": 224,
-                      "y": 280,
+                      "x": 336,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1839,8 +1848,8 @@
                       "_$id": "ta_img_3c",
                       "_$type": "GImage",
                       "name": "storeCell56",
-                      "x": 280,
-                      "y": 280,
+                      "x": 392,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1852,8 +1861,8 @@
                       "_$id": "ta_img_3d",
                       "_$type": "GImage",
                       "name": "storeCell57",
-                      "x": 336,
-                      "y": 280,
+                      "x": 448,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1865,8 +1874,8 @@
                       "_$id": "ta_img_3e",
                       "_$type": "GImage",
                       "name": "storeCell58",
-                      "x": 392,
-                      "y": 280,
+                      "x": 504,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1878,8 +1887,8 @@
                       "_$id": "ta_img_3f",
                       "_$type": "GImage",
                       "name": "storeCell59",
-                      "x": 448,
-                      "y": 280,
+                      "x": 560,
+                      "y": 224,
                       "width": 54,
                       "height": 54,
                       "_mouseState": 1,
@@ -1891,6 +1900,136 @@
                       "_$id": "ta_img_3g",
                       "_$type": "GImage",
                       "name": "storeCell60",
+                      "x": 616,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3h",
+                      "_$type": "GImage",
+                      "name": "storeCell61",
+                      "x": 0,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3i",
+                      "_$type": "GImage",
+                      "name": "storeCell62",
+                      "x": 56,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3j",
+                      "_$type": "GImage",
+                      "name": "storeCell63",
+                      "x": 112,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3k",
+                      "_$type": "GImage",
+                      "name": "storeCell64",
+                      "x": 168,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3l",
+                      "_$type": "GImage",
+                      "name": "storeCell65",
+                      "x": 224,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3m",
+                      "_$type": "GImage",
+                      "name": "storeCell66",
+                      "x": 280,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3n",
+                      "_$type": "GImage",
+                      "name": "storeCell67",
+                      "x": 336,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3o",
+                      "_$type": "GImage",
+                      "name": "storeCell68",
+                      "x": 392,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3p",
+                      "_$type": "GImage",
+                      "name": "storeCell69",
+                      "x": 448,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3q",
+                      "_$type": "GImage",
+                      "name": "storeCell70",
                       "x": 504,
                       "y": 280,
                       "width": 54,
@@ -1901,7 +2040,33 @@
                       "mouseEnabled": false
                     },
                     {
-                      "_$id": "ta_store_3h",
+                      "_$id": "ta_img_3r",
+                      "_$type": "GImage",
+                      "name": "storeCell71",
+                      "x": 560,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3s",
+                      "_$type": "GImage",
+                      "name": "storeCell72",
+                      "x": 616,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_store_3t",
                       "_$type": "GWidget",
                       "name": "storeSlot1",
                       "width": 110,
@@ -1909,7 +2074,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_3i",
+                          "_$id": "ta_store_3u",
                           "_$type": "GImage",
                           "name": "storeSlot1Bg",
                           "width": 110,
@@ -1920,7 +2085,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_3k",
+                          "_$id": "ta_store_3w",
                           "_$type": "GImage",
                           "name": "storeSlot1Icon",
                           "x": 0,
@@ -1933,7 +2098,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_3l",
+                          "_$id": "ta_store_3x",
                           "_$type": "GWidget",
                           "name": "storeSlot1Selection",
                           "width": 110,
@@ -1947,7 +2112,7 @@
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_3m",
+                      "_$id": "ta_store_3y",
                       "_$type": "GWidget",
                       "name": "storeSlot2",
                       "width": 110,
@@ -1955,7 +2120,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_3n",
+                          "_$id": "ta_store_3z",
                           "_$type": "GImage",
                           "name": "storeSlot2Bg",
                           "width": 110,
@@ -1966,7 +2131,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_3p",
+                          "_$id": "ta_store_41",
                           "_$type": "GImage",
                           "name": "storeSlot2Icon",
                           "x": 0,
@@ -1979,7 +2144,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_3q",
+                          "_$id": "ta_store_42",
                           "_$type": "GWidget",
                           "name": "storeSlot2Selection",
                           "width": 110,
@@ -1993,7 +2158,7 @@
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_3r",
+                      "_$id": "ta_store_43",
                       "_$type": "GWidget",
                       "name": "storeSlot3",
                       "width": 110,
@@ -2001,7 +2166,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_3s",
+                          "_$id": "ta_store_44",
                           "_$type": "GImage",
                           "name": "storeSlot3Bg",
                           "width": 110,
@@ -2012,7 +2177,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_3u",
+                          "_$id": "ta_store_46",
                           "_$type": "GImage",
                           "name": "storeSlot3Icon",
                           "x": 0,
@@ -2025,7 +2190,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_3v",
+                          "_$id": "ta_store_47",
                           "_$type": "GWidget",
                           "name": "storeSlot3Selection",
                           "width": 110,
@@ -2039,7 +2204,7 @@
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_3w",
+                      "_$id": "ta_store_48",
                       "_$type": "GWidget",
                       "name": "storeSlot4",
                       "width": 110,
@@ -2047,7 +2212,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_3x",
+                          "_$id": "ta_store_49",
                           "_$type": "GImage",
                           "name": "storeSlot4Bg",
                           "width": 110,
@@ -2058,7 +2223,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_3z",
+                          "_$id": "ta_store_4b",
                           "_$type": "GImage",
                           "name": "storeSlot4Icon",
                           "x": 0,
@@ -2071,7 +2236,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_40",
+                          "_$id": "ta_store_4c",
                           "_$type": "GWidget",
                           "name": "storeSlot4Selection",
                           "width": 110,
@@ -2085,7 +2250,7 @@
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_41",
+                      "_$id": "ta_store_4d",
                       "_$type": "GWidget",
                       "name": "storeSlot5",
                       "width": 110,
@@ -2093,7 +2258,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_42",
+                          "_$id": "ta_store_4e",
                           "_$type": "GImage",
                           "name": "storeSlot5Bg",
                           "width": 110,
@@ -2104,7 +2269,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_44",
+                          "_$id": "ta_store_4g",
                           "_$type": "GImage",
                           "name": "storeSlot5Icon",
                           "x": 0,
@@ -2117,7 +2282,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_45",
+                          "_$id": "ta_store_4h",
                           "_$type": "GWidget",
                           "name": "storeSlot5Selection",
                           "width": 110,
@@ -2131,7 +2296,7 @@
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_46",
+                      "_$id": "ta_store_4i",
                       "_$type": "GWidget",
                       "name": "storeSlot6",
                       "width": 110,
@@ -2139,7 +2304,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_47",
+                          "_$id": "ta_store_4j",
                           "_$type": "GImage",
                           "name": "storeSlot6Bg",
                           "width": 110,
@@ -2150,7 +2315,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_49",
+                          "_$id": "ta_store_4l",
                           "_$type": "GImage",
                           "name": "storeSlot6Icon",
                           "x": 0,
@@ -2163,7 +2328,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4a",
+                          "_$id": "ta_store_4m",
                           "_$type": "GWidget",
                           "name": "storeSlot6Selection",
                           "width": 110,
@@ -2172,12 +2337,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 0,
-                      "y": 112,
+                      "x": 560,
+                      "y": 0,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_4b",
+                      "_$id": "ta_store_4n",
                       "_$type": "GWidget",
                       "name": "storeSlot7",
                       "width": 110,
@@ -2185,7 +2350,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_4c",
+                          "_$id": "ta_store_4o",
                           "_$type": "GImage",
                           "name": "storeSlot7Bg",
                           "width": 110,
@@ -2196,7 +2361,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4e",
+                          "_$id": "ta_store_4q",
                           "_$type": "GImage",
                           "name": "storeSlot7Icon",
                           "x": 0,
@@ -2209,7 +2374,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4f",
+                          "_$id": "ta_store_4r",
                           "_$type": "GWidget",
                           "name": "storeSlot7Selection",
                           "width": 110,
@@ -2218,12 +2383,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 112,
+                      "x": 0,
                       "y": 112,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_4g",
+                      "_$id": "ta_store_4s",
                       "_$type": "GWidget",
                       "name": "storeSlot8",
                       "width": 110,
@@ -2231,7 +2396,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_4h",
+                          "_$id": "ta_store_4t",
                           "_$type": "GImage",
                           "name": "storeSlot8Bg",
                           "width": 110,
@@ -2242,7 +2407,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4j",
+                          "_$id": "ta_store_4v",
                           "_$type": "GImage",
                           "name": "storeSlot8Icon",
                           "x": 0,
@@ -2255,7 +2420,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4k",
+                          "_$id": "ta_store_4w",
                           "_$type": "GWidget",
                           "name": "storeSlot8Selection",
                           "width": 110,
@@ -2264,12 +2429,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 224,
+                      "x": 112,
                       "y": 112,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_4l",
+                      "_$id": "ta_store_4x",
                       "_$type": "GWidget",
                       "name": "storeSlot9",
                       "width": 110,
@@ -2277,7 +2442,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_4m",
+                          "_$id": "ta_store_4y",
                           "_$type": "GImage",
                           "name": "storeSlot9Bg",
                           "width": 110,
@@ -2288,7 +2453,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4o",
+                          "_$id": "ta_store_50",
                           "_$type": "GImage",
                           "name": "storeSlot9Icon",
                           "x": 0,
@@ -2301,7 +2466,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4p",
+                          "_$id": "ta_store_51",
                           "_$type": "GWidget",
                           "name": "storeSlot9Selection",
                           "width": 110,
@@ -2310,12 +2475,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 336,
+                      "x": 224,
                       "y": 112,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_4q",
+                      "_$id": "ta_store_52",
                       "_$type": "GWidget",
                       "name": "storeSlot10",
                       "width": 110,
@@ -2323,7 +2488,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_4r",
+                          "_$id": "ta_store_53",
                           "_$type": "GImage",
                           "name": "storeSlot10Bg",
                           "width": 110,
@@ -2334,7 +2499,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4t",
+                          "_$id": "ta_store_55",
                           "_$type": "GImage",
                           "name": "storeSlot10Icon",
                           "x": 0,
@@ -2347,7 +2512,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4u",
+                          "_$id": "ta_store_56",
                           "_$type": "GWidget",
                           "name": "storeSlot10Selection",
                           "width": 110,
@@ -2356,12 +2521,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 448,
+                      "x": 336,
                       "y": 112,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_4v",
+                      "_$id": "ta_store_57",
                       "_$type": "GWidget",
                       "name": "storeSlot11",
                       "width": 110,
@@ -2369,7 +2534,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_4w",
+                          "_$id": "ta_store_58",
                           "_$type": "GImage",
                           "name": "storeSlot11Bg",
                           "width": 110,
@@ -2380,7 +2545,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4y",
+                          "_$id": "ta_store_5a",
                           "_$type": "GImage",
                           "name": "storeSlot11Icon",
                           "x": 0,
@@ -2393,7 +2558,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_4z",
+                          "_$id": "ta_store_5b",
                           "_$type": "GWidget",
                           "name": "storeSlot11Selection",
                           "width": 110,
@@ -2402,12 +2567,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 0,
-                      "y": 224,
+                      "x": 448,
+                      "y": 112,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_50",
+                      "_$id": "ta_store_5c",
                       "_$type": "GWidget",
                       "name": "storeSlot12",
                       "width": 110,
@@ -2415,7 +2580,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_51",
+                          "_$id": "ta_store_5d",
                           "_$type": "GImage",
                           "name": "storeSlot12Bg",
                           "width": 110,
@@ -2426,7 +2591,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_53",
+                          "_$id": "ta_store_5f",
                           "_$type": "GImage",
                           "name": "storeSlot12Icon",
                           "x": 0,
@@ -2439,7 +2604,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_54",
+                          "_$id": "ta_store_5g",
                           "_$type": "GWidget",
                           "name": "storeSlot12Selection",
                           "width": 110,
@@ -2448,12 +2613,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 112,
-                      "y": 224,
+                      "x": 560,
+                      "y": 112,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_55",
+                      "_$id": "ta_store_5h",
                       "_$type": "GWidget",
                       "name": "storeSlot13",
                       "width": 110,
@@ -2461,7 +2626,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_56",
+                          "_$id": "ta_store_5i",
                           "_$type": "GImage",
                           "name": "storeSlot13Bg",
                           "width": 110,
@@ -2472,7 +2637,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_58",
+                          "_$id": "ta_store_5k",
                           "_$type": "GImage",
                           "name": "storeSlot13Icon",
                           "x": 0,
@@ -2485,7 +2650,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_59",
+                          "_$id": "ta_store_5l",
                           "_$type": "GWidget",
                           "name": "storeSlot13Selection",
                           "width": 110,
@@ -2494,12 +2659,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 224,
+                      "x": 0,
                       "y": 224,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_5a",
+                      "_$id": "ta_store_5m",
                       "_$type": "GWidget",
                       "name": "storeSlot14",
                       "width": 110,
@@ -2507,7 +2672,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_5b",
+                          "_$id": "ta_store_5n",
                           "_$type": "GImage",
                           "name": "storeSlot14Bg",
                           "width": 110,
@@ -2518,7 +2683,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_5d",
+                          "_$id": "ta_store_5p",
                           "_$type": "GImage",
                           "name": "storeSlot14Icon",
                           "x": 0,
@@ -2531,7 +2696,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_5e",
+                          "_$id": "ta_store_5q",
                           "_$type": "GWidget",
                           "name": "storeSlot14Selection",
                           "width": 110,
@@ -2540,12 +2705,12 @@
                           "_mouseState": 1
                         }
                       ],
-                      "x": 336,
+                      "x": 112,
                       "y": 224,
                       "mouseEnabled": true
                     },
                     {
-                      "_$id": "ta_store_5f",
+                      "_$id": "ta_store_5r",
                       "_$type": "GWidget",
                       "name": "storeSlot15",
                       "width": 110,
@@ -2553,7 +2718,7 @@
                       "_mouseState": 2,
                       "_$child": [
                         {
-                          "_$id": "ta_store_5g",
+                          "_$id": "ta_store_5s",
                           "_$type": "GImage",
                           "name": "storeSlot15Bg",
                           "width": 110,
@@ -2564,7 +2729,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_5i",
+                          "_$id": "ta_store_5u",
                           "_$type": "GImage",
                           "name": "storeSlot15Icon",
                           "x": 0,
@@ -2577,9 +2742,101 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_store_5j",
+                          "_$id": "ta_store_5v",
                           "_$type": "GWidget",
                           "name": "storeSlot15Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 224,
+                      "y": 224,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_5w",
+                      "_$type": "GWidget",
+                      "name": "storeSlot16",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_5x",
+                          "_$type": "GImage",
+                          "name": "storeSlot16Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_5z",
+                          "_$type": "GImage",
+                          "name": "storeSlot16Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_60",
+                          "_$type": "GWidget",
+                          "name": "storeSlot16Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 336,
+                      "y": 224,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_61",
+                      "_$type": "GWidget",
+                      "name": "storeSlot17",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_62",
+                          "_$type": "GImage",
+                          "name": "storeSlot17Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_64",
+                          "_$type": "GImage",
+                          "name": "storeSlot17Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_65",
+                          "_$type": "GWidget",
+                          "name": "storeSlot17Selection",
                           "width": 110,
                           "height": 110,
                           "visible": false,
@@ -2589,21 +2846,67 @@
                       "x": 448,
                       "y": 224,
                       "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_66",
+                      "_$type": "GWidget",
+                      "name": "storeSlot18",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_67",
+                          "_$type": "GImage",
+                          "name": "storeSlot18Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_69",
+                          "_$type": "GImage",
+                          "name": "storeSlot18Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_6a",
+                          "_$type": "GWidget",
+                          "name": "storeSlot18Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 560,
+                      "y": 224,
+                      "mouseEnabled": true
                     }
                   ]
                 },
                 {
-                  "_$id": "ta_src_5l",
+                  "_$id": "ta_src_6c",
                   "_$type": "GWidget",
                   "name": "sourceArea",
-                  "x": 704,
+                  "x": 760,
                   "y": 5,
                   "width": 464,
                   "height": 628,
                   "mouseThrough": true,
                   "_$child": [
                     {
-                      "_$id": "ta_src_5m",
+                      "_$id": "ta_src_6d",
                       "_$type": "GImage",
                       "name": "invRightPanel",
                       "width": 464,
@@ -2613,7 +2916,7 @@
                       "autoSize": false
                     },
                     {
-                      "_$id": "ta_src_5n",
+                      "_$id": "ta_src_6e",
                       "_$type": "GTextField",
                       "name": "invSourceTitle",
                       "x": 16,
@@ -2628,7 +2931,7 @@
                       "valign": "middle"
                     },
                     {
-                      "_$id": "ta_src_5o",
+                      "_$id": "ta_src_6f",
                       "_$type": "GWidget",
                       "name": "sourceItemsArea",
                       "x": 9,
@@ -2638,7 +2941,7 @@
                       "mouseThrough": true,
                       "_$child": [
                         {
-                          "_$id": "ta_src_5p",
+                          "_$id": "ta_src_6g",
                           "_$type": "GList",
                           "name": "list_source_cells",
                           "width": 446,
@@ -2651,13 +2954,13 @@
                             "columnGap": 2
                           },
                           "_templateNode": {
-                            "_$ref": "ta_src_5q",
+                            "_$ref": "ta_src_6h",
                             "_$tmpl": "itemTemplate"
                           },
                           "_initItemNum": null,
                           "_$child": [
                             {
-                              "_$id": "ta_src_5q",
+                              "_$id": "ta_src_6h",
                               "_$prefab": "43a9e84b-705b-44df-94a9-20eb046942b9",
                               "name": "box_cell_template",
                               "active": true,
@@ -2670,7 +2973,7 @@
                       ]
                     },
                     {
-                      "_$id": "ta_src_5r",
+                      "_$id": "ta_src_6i",
                       "_$type": "GWidget",
                       "name": "sourcePagesArea",
                       "x": 9,
@@ -2680,7 +2983,7 @@
                       "mouseThrough": true,
                       "_$child": [
                         {
-                          "_$id": "ta_src_5s",
+                          "_$id": "ta_src_6j",
                           "_$type": "GWidget",
                           "name": "expLootPage1",
                           "x": 1,
@@ -2690,7 +2993,7 @@
                           "tooltips": "仓库第 1 页",
                           "_$child": [
                             {
-                              "_$id": "ta_src_5t",
+                              "_$id": "ta_src_6k",
                               "_$type": "GImage",
                               "name": "expLootPage1Skin",
                               "width": 60,
@@ -2700,7 +3003,7 @@
                               "autoSize": false
                             },
                             {
-                              "_$id": "ta_src_5u",
+                              "_$id": "ta_src_6l",
                               "_$type": "GTextField",
                               "name": "expLootPage1Text",
                               "x": 4,
@@ -2717,7 +3020,7 @@
                               "overflow": "shrink"
                             },
                             {
-                              "_$id": "ta_src_5v",
+                              "_$id": "ta_src_6m",
                               "_$type": "GImage",
                               "name": "img_page_lock_1",
                               "x": 21,
@@ -2733,7 +3036,7 @@
                           ]
                         },
                         {
-                          "_$id": "ta_src_5w",
+                          "_$id": "ta_src_6n",
                           "_$type": "GWidget",
                           "name": "expLootPage2",
                           "x": 65,
@@ -2743,7 +3046,7 @@
                           "tooltips": "仓库第 2 页",
                           "_$child": [
                             {
-                              "_$id": "ta_src_5x",
+                              "_$id": "ta_src_6o",
                               "_$type": "GImage",
                               "name": "expLootPage2Skin",
                               "width": 60,
@@ -2753,7 +3056,7 @@
                               "autoSize": false
                             },
                             {
-                              "_$id": "ta_src_5y",
+                              "_$id": "ta_src_6p",
                               "_$type": "GTextField",
                               "name": "expLootPage2Text",
                               "x": 4,
@@ -2771,7 +3074,7 @@
                               "overflow": "shrink"
                             },
                             {
-                              "_$id": "ta_src_5z",
+                              "_$id": "ta_src_6q",
                               "_$type": "GImage",
                               "name": "img_page_lock_2",
                               "x": 21,
@@ -2786,7 +3089,7 @@
                           ]
                         },
                         {
-                          "_$id": "ta_src_60",
+                          "_$id": "ta_src_6r",
                           "_$type": "GWidget",
                           "name": "expLootPage3",
                           "x": 129,
@@ -2796,7 +3099,7 @@
                           "tooltips": "仓库第 3 页",
                           "_$child": [
                             {
-                              "_$id": "ta_src_61",
+                              "_$id": "ta_src_6s",
                               "_$type": "GImage",
                               "name": "expLootPage3Skin",
                               "width": 60,
@@ -2806,7 +3109,7 @@
                               "autoSize": false
                             },
                             {
-                              "_$id": "ta_src_62",
+                              "_$id": "ta_src_6t",
                               "_$type": "GTextField",
                               "name": "expLootPage3Text",
                               "x": 4,
@@ -2824,7 +3127,7 @@
                               "overflow": "shrink"
                             },
                             {
-                              "_$id": "ta_src_63",
+                              "_$id": "ta_src_6u",
                               "_$type": "GImage",
                               "name": "img_page_lock_3",
                               "x": 21,
@@ -2839,7 +3142,7 @@
                           ]
                         },
                         {
-                          "_$id": "ta_src_64",
+                          "_$id": "ta_src_6v",
                           "_$type": "GWidget",
                           "name": "expLootPage4",
                           "x": 193,
@@ -2849,7 +3152,7 @@
                           "tooltips": "仓库第 4 页",
                           "_$child": [
                             {
-                              "_$id": "ta_src_65",
+                              "_$id": "ta_src_6w",
                               "_$type": "GImage",
                               "name": "expLootPage4Skin",
                               "width": 60,
@@ -2859,7 +3162,7 @@
                               "autoSize": false
                             },
                             {
-                              "_$id": "ta_src_66",
+                              "_$id": "ta_src_6x",
                               "_$type": "GTextField",
                               "name": "expLootPage4Text",
                               "x": 4,
@@ -2877,7 +3180,7 @@
                               "overflow": "shrink"
                             },
                             {
-                              "_$id": "ta_src_67",
+                              "_$id": "ta_src_6y",
                               "_$type": "GImage",
                               "name": "img_page_lock_4",
                               "x": 21,
@@ -2892,7 +3195,7 @@
                           ]
                         },
                         {
-                          "_$id": "ta_src_68",
+                          "_$id": "ta_src_6z",
                           "_$type": "GWidget",
                           "name": "expLootPage5",
                           "x": 257,
@@ -2902,7 +3205,7 @@
                           "tooltips": "仓库第 5 页",
                           "_$child": [
                             {
-                              "_$id": "ta_src_69",
+                              "_$id": "ta_src_70",
                               "_$type": "GImage",
                               "name": "expLootPage5Skin",
                               "width": 60,
@@ -2912,7 +3215,7 @@
                               "autoSize": false
                             },
                             {
-                              "_$id": "ta_src_6a",
+                              "_$id": "ta_src_71",
                               "_$type": "GTextField",
                               "name": "expLootPage5Text",
                               "x": 4,
@@ -2930,7 +3233,7 @@
                               "overflow": "shrink"
                             },
                             {
-                              "_$id": "ta_src_6b",
+                              "_$id": "ta_src_72",
                               "_$type": "GImage",
                               "name": "img_page_lock_5",
                               "x": 21,
@@ -2945,7 +3248,7 @@
                           ]
                         },
                         {
-                          "_$id": "ta_src_6c",
+                          "_$id": "ta_src_73",
                           "_$type": "GWidget",
                           "name": "expLootPage6",
                           "x": 321,
@@ -2955,7 +3258,7 @@
                           "tooltips": "仓库第 6 页",
                           "_$child": [
                             {
-                              "_$id": "ta_src_6d",
+                              "_$id": "ta_src_74",
                               "_$type": "GImage",
                               "name": "expLootPage6Skin",
                               "width": 60,
@@ -2965,7 +3268,7 @@
                               "autoSize": false
                             },
                             {
-                              "_$id": "ta_src_6e",
+                              "_$id": "ta_src_75",
                               "_$type": "GTextField",
                               "name": "expLootPage6Text",
                               "x": 4,
@@ -2983,7 +3286,7 @@
                               "overflow": "shrink"
                             },
                             {
-                              "_$id": "ta_src_6f",
+                              "_$id": "ta_src_76",
                               "_$type": "GImage",
                               "name": "img_page_lock_6",
                               "x": 21,
@@ -2998,7 +3301,7 @@
                           ]
                         },
                         {
-                          "_$id": "ta_src_6g",
+                          "_$id": "ta_src_77",
                           "_$type": "GWidget",
                           "name": "expLootPage7",
                           "x": 385,
@@ -3008,7 +3311,7 @@
                           "tooltips": "仓库第 7 页",
                           "_$child": [
                             {
-                              "_$id": "ta_src_6h",
+                              "_$id": "ta_src_78",
                               "_$type": "GImage",
                               "name": "expLootPage7Skin",
                               "width": 60,
@@ -3018,7 +3321,7 @@
                               "autoSize": false
                             },
                             {
-                              "_$id": "ta_src_6i",
+                              "_$id": "ta_src_79",
                               "_$type": "GTextField",
                               "name": "expLootPage7Text",
                               "x": 4,
@@ -3036,7 +3339,7 @@
                               "overflow": "shrink"
                             },
                             {
-                              "_$id": "ta_src_6j",
+                              "_$id": "ta_src_7a",
                               "_$type": "GImage",
                               "name": "img_page_lock_7",
                               "x": 21,
@@ -3053,7 +3356,7 @@
                       ]
                     },
                     {
-                      "_$id": "ta_src_6k",
+                      "_$id": "ta_src_7b",
                       "_$type": "GWidget",
                       "name": "btn_sort",
                       "x": 172,
@@ -3064,7 +3367,7 @@
                       "tooltips": "按占格、品质和编号整理当前页",
                       "_$child": [
                         {
-                          "_$id": "ta_src_6l",
+                          "_$id": "ta_src_7c",
                           "_$type": "GImage",
                           "name": "img_sort_skin",
                           "width": 120,
@@ -3074,7 +3377,7 @@
                           "autoSize": false
                         },
                         {
-                          "_$id": "ta_src_6m",
+                          "_$id": "ta_src_7d",
                           "_$type": "GTextField",
                           "name": "txt_sort",
                           "x": 60,
@@ -3095,7 +3398,7 @@
                       ]
                     },
                     {
-                      "_$id": "ta_mp_6n",
+                      "_$id": "ta_mp_7e",
                       "_$type": "GWidget",
                       "name": "marketPagesArea",
                       "x": 9,
@@ -3105,7 +3408,7 @@
                       "mouseThrough": true,
                       "_$child": [
                         {
-                          "_$id": "ta_mp_6o",
+                          "_$id": "ta_mp_7f",
                           "_$type": "GWidget",
                           "name": "btn_market_prev",
                           "x": 0,
@@ -3116,7 +3419,7 @@
                           "tooltips": "上一页",
                           "_$child": [
                             {
-                              "_$id": "ta_mp_6p",
+                              "_$id": "ta_mp_7g",
                               "_$type": "GImage",
                               "name": "img_market_prev_skin",
                               "width": 40,
@@ -3126,7 +3429,7 @@
                               "src": "ui/atlas/module/warehouse/graphite/square-normal.png"
                             },
                             {
-                              "_$id": "ta_mp_6q",
+                              "_$id": "ta_mp_7h",
                               "_$type": "GImage",
                               "name": "img_market_prev_arrow",
                               "x": 10,
@@ -3140,7 +3443,7 @@
                           ]
                         },
                         {
-                          "_$id": "ta_mp_6r",
+                          "_$id": "ta_mp_7i",
                           "_$type": "GTextField",
                           "name": "txt_market_page",
                           "x": 50,
@@ -3158,7 +3461,7 @@
                           "letterSpacing": 0
                         },
                         {
-                          "_$id": "ta_mp_6s",
+                          "_$id": "ta_mp_7j",
                           "_$type": "GWidget",
                           "name": "btn_market_next",
                           "x": 406,
@@ -3169,7 +3472,7 @@
                           "tooltips": "下一页",
                           "_$child": [
                             {
-                              "_$id": "ta_mp_6t",
+                              "_$id": "ta_mp_7k",
                               "_$type": "GImage",
                               "name": "img_market_next_skin",
                               "width": 40,
@@ -3179,7 +3482,7 @@
                               "src": "ui/atlas/module/warehouse/graphite/square-normal.png"
                             },
                             {
-                              "_$id": "ta_mp_6u",
+                              "_$id": "ta_mp_7l",
                               "_$type": "GImage",
                               "name": "img_market_next_arrow",
                               "x": 10,
@@ -3196,7 +3499,7 @@
                       "visible": false
                     },
                     {
-                      "_$id": "ta_me_6v",
+                      "_$id": "ta_me_7m",
                       "_$type": "GTextField",
                       "name": "txt_market_empty",
                       "x": 26,
@@ -3216,15 +3519,15 @@
                   ]
                 },
                 {
-                  "_$id": "ta_txt_71",
+                  "_$id": "ta_txt_7s",
                   "_$type": "GTextField",
                   "name": "txt_talisman_help",
-                  "x": 713,
+                  "x": 769,
                   "y": 546,
                   "width": 446,
                   "height": 54,
                   "_mouseState": 1,
-                  "text": "从右侧仓库 / 坊市拖入符箓存入，每张占 2×2 格，不可叠加。\n共 15 张；拖到上方符槽装配，拖回右侧放回仓库或出售。\n不占背包格、不计负重，探索结算不损失。",
+                  "text": "从右侧仓库 / 坊市拖入符箓存入，每张占 2×2 格，不可叠加。\n共 18 张；拖到上方符槽装配，拖回右侧放回仓库或出售。\n不占背包格、不计负重，探索结算不损失。",
                   "font": "Microsoft YaHei",
                   "fontSize": 12,
                   "color": "#a9b8ac",
@@ -3235,20 +3538,20 @@
                   "leading": 3
                 },
                 {
-                  "_$id": "ta_drag_77",
+                  "_$id": "ta_drag_7y",
                   "_$type": "GWidget",
                   "name": "box_drag_feedback",
-                  "width": 1184,
+                  "width": 1240,
                   "height": 640,
                   "mouseThrough": true
                 }
               ]
             },
             {
-              "_$id": "ta_fb_6w",
+              "_$id": "ta_fb_7n",
               "_$type": "GTextField",
               "name": "txt_inventory_feedback",
-              "x": 192,
+              "x": 220,
               "y": 608,
               "width": 800,
               "height": 20,
@@ -3263,7 +3566,7 @@
               "letterSpacing": 0
             },
             {
-              "_$id": "ta_close_6x",
+              "_$id": "ta_close_7o",
               "_$type": "GWidget",
               "name": "btn_close",
               "x": 16,
@@ -3274,7 +3577,7 @@
               "tooltips": "关闭符箓区域",
               "_$child": [
                 {
-                  "_$id": "ta_close_6y",
+                  "_$id": "ta_close_7p",
                   "_$type": "GImage",
                   "name": "img_btn_lobby_back_skin",
                   "width": 140,
@@ -3284,7 +3587,7 @@
                   "autoSize": false
                 },
                 {
-                  "_$id": "ta_close_6z",
+                  "_$id": "ta_close_7q",
                   "_$type": "GTextField",
                   "name": "txt_btn_lobby_back",
                   "x": 79,
@@ -3303,7 +3606,7 @@
                   "valign": "middle"
                 },
                 {
-                  "_$id": "ta_close_70",
+                  "_$id": "ta_close_7r",
                   "_$type": "GImage",
                   "name": "img_close_back",
                   "x": 26,

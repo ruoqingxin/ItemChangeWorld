@@ -214,7 +214,7 @@ test("符箓商品可指定落入符箓区域空槽，占用槽位拒绝且不�
     const before = manager.archive, to = { space: "talismanStore", storeSlot: 7 };
     manager.buyMarketGoods(offers[0].id, goods, to);
     const after = manager.archive;
-    assert.equal(after.state.talismanStore.length, 15);
+    assert.equal(after.state.talismanStore.length, 18);
     assert.equal(after.state.talismanStore[7], offers[0].itemId);
     assert.equal(after.state.wish, before.state.wish - offers[0].price);
     const item = after.state.items.find(row => row.location.space === "talismanStore" && row.templateId === offers[0].itemId);
