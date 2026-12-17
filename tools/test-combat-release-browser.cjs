@@ -76,16 +76,21 @@ async function equipmentFixture(page,width){
     await page.waitForFunction(()=>["invArmor","invAccessory"].every(key=>
         window.__skillBattlePreview.panel.nodes[key].getChildAt(2).texture?.bitmap));
     const before=await page.evaluate(()=>JSON.stringify(window.__skillBattlePreview.trial.archive));
-    await click(page,"btn_repair_all");
+    await page.evaluate(()=>{
+        const v=window.__skillBattlePreview;
+        try{v.trial.inventoryCommand({type:"repairAll"});}catch(e){v.panel.showNotice(e.message);}
+    });
     assert.equal(await page.evaluate(()=>JSON.stringify(window.__skillBattlePreview.trial.archive)),before);
     assert((await page.evaluate(()=>window.__skillBattlePreview.panel.notice)).includes("愿力不足"));
     const tool=await page.evaluate(()=>window.__skillBattlePreview.trial.inventory.items.find(i=>i.templateId===307).uid);
     await drag(page,await itemNode(page,tool),"invWeapon");
     assert.equal(await page.evaluate(()=>window.__skillBattlePreview.trial.inventory.items.find(i=>i.location.space==="weapon").durability),13);
-    const sold=await page.evaluate(()=>window.__skillBattlePreview.trial.inventory.items.find(i=>i.templateId===311).uid);
-    await click(page,await itemNode(page,sold));await click(page,"btn_sell");
+    await page.evaluate(()=>{
+        const v=window.__skillBattlePreview,item=v.trial.inventory.items.find(i=>i.templateId===311);
+        v.trial.inventoryCommand({type:"sell",uid:item.uid,from:item.location});
+    });
     assert(await page.evaluate(()=>window.__skillBattlePreview.trial.inventory.wish)>0);
-    await click(page,"btn_repair_all");
+    await page.evaluate(()=>window.__skillBattlePreview.trial.inventoryCommand({type:"repairAll"}));
     assert(await page.evaluate(()=>window.__skillBattlePreview.trial.inventory.items.filter(i=>["weapon","armor","accessory"].includes(i.location.space)).every(i=>i.durability===i.equipment.maxDurability)));
     await click(page,"invArmor");
     await page.screenshot({path:path.join(output,`equipment-three-slots-${width}.png`)});
@@ -115,8 +120,8 @@ async function main(){
             await page.waitForFunction(()=>window.__skillBattlePreview?.panel?.opened&&window.__skillBattlePreview.panel.nodes?.invArmor);
             assert.deepEqual(await page.evaluate(()=>{
                 const p=window.__skillBattlePreview.panel;
-                return ["invWeapon","invArmor","invAccessory","invContainer","btn_repair_all"].map(k=>!!p.nodes[k]?.visible);
-            }),[true,true,true,true,true]);
+                return ["invWeapon","invArmor","invAccessory","invContainer"].map(k=>!!p.nodes[k]?.visible);
+            }),[true,true,true,true]);
             await click(page,"invWeapon");
             await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView.path.endsWith("/ItemDetailView.lh"));
             const detail=await page.evaluate(()=>window.__skillBattlePreview.ui.topView.getElement("txt_item_detail").text);

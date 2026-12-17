@@ -19,10 +19,12 @@ export function realmTraits(state: ExpeditionState): string[] {
 
 export function captureRealmRun(config: ExpeditionConfig, state: ExpeditionState, nodeId: number, templateId: string, firstChallenge: boolean, seed: number): RealmRunSnapshot {
     const stats = Inventory.stats(config, state);
+    const playerSlots = Inventory.battleTalismanSlots(config, state);
     return {
         nodeId, templateId, firstChallenge, seed, hp: state.hp,
         base: { hp: stats.hp, atk: stats.a, armor: stats.armor, speed: stats.speed, spirit: 0, luck: 0 },
         traits: realmTraits(state), commands: [],
+        ...(playerSlots ? { playerSlots } : {}),
     };
 }
 
@@ -30,7 +32,10 @@ export function realmSetup(snapshot: RealmRunSnapshot): RealmSetup {
     return {
         seed: snapshot.seed,
         firstChallenge: snapshot.firstChallenge,
-        player: { base: { ...snapshot.base }, hp: snapshot.hp, traits: snapshot.traits.slice() },
+        player: {
+            base: { ...snapshot.base }, hp: snapshot.hp, traits: snapshot.traits.slice(),
+            ...(snapshot.playerSlots ? { slots: snapshot.playerSlots.map(row => row ? { ...row } : null) } : {}),
+        },
         enemy: { templateId: snapshot.templateId },
         commands: snapshot.commands.map(row => ({ ...row })),
         autoEnemy: true,

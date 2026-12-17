@@ -431,11 +431,13 @@ test("掉落引用覆盖全部新物品，草药矿材兽材按来源区分",()=
             }
         }
     }
-    assert.deepEqual([...new Set(c.variants.map(v=>v.templateId))].sort((a,b)=>a-b),c.templates.map(t=>t.id));
+    // 符箓只在坊市出售，不进入地图掉落。
+    const dropped=c.templates.filter(t=>t.kind!=="talisman");
+    assert.deepEqual([...new Set(c.variants.map(v=>v.templateId))].sort((a,b)=>a-b),dropped.map(t=>t.id));
     for(const family of ["weapon","armor","accessory","hp","mp","material","book","container"])
         assert([...seen].some(id=>c.templates.find(t=>t.id===id).kind===family),family);
     // 逐条强制对应类别及品质，验证低概率条目也有合法产出路径。
-    for(const template of c.templates){
+    for(const template of dropped){
         const config=structuredClone(c),variant=config.variants.find(v=>v.templateId===template.id);
         config.variants=[variant];
         for(const pool of config.pools)pool.qualities=Array.from({length:6},(_,i)=>i===template.quality-1?100:0);
@@ -519,5 +521,111 @@ test("128 个种子的地图预算、连通性、确定性和首领出口",()=>{
         const boss=nodes.find(n=>n.kind==="boss"),last=nodes.filter(n=>n.kind==="extract").sort((a,b)=>b.x-a.x)[0];
         assert.ok(edges.some(([x,y])=>x===boss.id&&y===last.id||y===boss.id&&x===last.id));
     }
+});
+
+test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数扣符",()=>{
+    const {tables}=require("./config-fixture.cjs");
+    const {MarketConfigUtils}=load("module/market/utils/MarketConfigUtils.js");
+    const {talismanById}=load("module/skillBattle/realm/RealmCatalog.js");
+    const goods=MarketConfigUtils.read(tables);
+    const attack=c.templates.find(t=>{
+        if(t.kind!=="talisman")return false;
+        const def=talismanById(t.icon.match(/F\d{3}/)[0]);
+        return def.direct&&!def.pay&&def.kind!=="heal";
+    });
+    const other=c.templates.find(t=>t.kind==="talisman"&&t.id!==attack.id);
+    assert.ok(attack&&other);
+    let s=start();
+    s.items.push(
+        I.createItem(c,attack.id,"rune-a",{space:"warehouse"},17),
+        I.createItem(c,attack.id,"rune-b",{space:"warehouse"},17),
+        I.createItem(c,attack.id,"rune-d",{space:"warehouse"},17),
+        I.createItem(c,attack.id,"rune-e",{space:"warehouse"},17),
+        I.createItem(c,other.id,"rune-c",{space:"warehouse"},17));
+    const at=state=>uid=>state.items.find(i=>i.uid===uid);
+    const bind=(state,uid,slot)=>{
+        const item=at(state)(uid);
+        return I.apply(c,state,{type:"bindTalisman",slot,uid:item.uid,from:item.location},1000).state;
+    };
+    s=bind(s,"rune-a",0);
+    assert.deepEqual(s.talismanSlots,[attack.id,null,null,null,null]);
+    assert.equal(at(s)("rune-a").location.space,"talisman");
+    assert.equal(I.talismanLoadout(c,s)[0].count,1);
+    assert.equal(I.battleTalismanSlots(c,s)[0].count,1);
+    assert.equal(I.battleTalismanSlots(c,start()),undefined);
+    s=bind(s,"rune-b",1);
+    s=bind(s,"rune-d",2);
+    s=bind(s,"rune-e",4);
+    assert.deepEqual(s.talismanSlots,[attack.id,null,null,null,null]);
+    assert.equal(I.talismanCount(s,attack.id),4);
+    assert.ok(["rune-b","rune-d","rune-e"].every(uid=>at(s)(uid).location.space==="talisman"));
+    assert.throws(()=>bind(s,"rune-c",0),/其他符箓/);
+    s=bind(s,"rune-c",1);
+    assert.equal(s.talismanSlots[1],other.id);
+    s=I.apply(c,s,{type:"swapTalisman",from:0,to:4},1000).state;
+    assert.equal(s.talismanSlots[4],attack.id);
+    assert.equal(s.talismanSlots[0],null);
+    assert.throws(()=>I.apply(c,s,{type:"clearTalisman",slot:4},1000),/拖出/);
+    let placed=null;
+    for(let y=0;y<8&&!placed;y++)for(let x=0;x<7&&!placed;x++){
+        const to={space:"bag",x,y,rotated:false};
+        const item=at(s)("rune-a");
+        try{placed=I.apply(c,s,{type:"move",move:{uid:item.uid,from:item.location,to}},1000).state;}catch{}
+    }
+    assert.ok(placed,"背包放不下符箓");
+    s=placed;
+    assert.equal(at(s)("rune-a").location.space,"bag");
+    assert.equal(I.talismanCount(s,attack.id),3);
+    s=bind(s,"rune-a",4);
+    assert.equal(at(s)("rune-a").location.space,"talisman");
+    assert.equal(I.talismanCount(s,attack.id),4);
+    const before=I.battleTalismanSlots(c,s);
+    assert.equal(before[4].count,4);
+    assert.equal(before[4].talismanId,attack.icon.match(/F\d{3}/)[0]);
+    const after=before.map((row,index)=>index===4?{...row,count:3}:row);
+    I.consumeTalismans(c,s,before,after);
+    assert.equal(s.items.filter(i=>i.templateId===attack.id&&i.location.space==="consumed").length,1);
+    assert.equal(s.talismanSlots[4],attack.id);
+    assert.equal(I.talismanCount(s,attack.id),3);
+    I.validate(c,s);
+
+    const saved=new Map();
+    const storage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};
+    const session=new Session(new BattleManager(),storage,()=>1000,c);
+    session.prepare(c,733);
+    const offer=goods.find(row=>row.itemId===attack.id);
+    let to=null;
+    for(let y=0;y<8&&!to;y++)for(let x=0;x<7&&!to;x++){
+        const candidate={space:"bag",x,y,rotated:false};
+        try{R.apply(c,session.archive.state,{type:"buyMarketGoods",offer,to:candidate},1000,session.archive.seed);to=candidate;}catch{}
+    }
+    assert.ok(to,"坊市符箓没有背包落点");
+    session.buyMarketGoods(offer.id,goods,to);
+    const bought=session.inventory.items.find(i=>i.templateId===attack.id&&i.location.space==="bag");
+    session.inventoryCommand({type:"bindTalisman",slot:0,uid:bought.uid,from:bought.location});
+    assert.equal(session.inventory.items.find(i=>i.uid===bought.uid).location.space,"talisman");
+    assert.equal(I.talismanCount(session.inventory,attack.id),1);
+    const reloaded=new Session(new BattleManager(),storage,()=>1000,c);
+    assert.equal(reloaded.error,"");
+    assert.deepEqual(reloaded.inventory.talismanSlots,session.inventory.talismanSlots);
+    session.inventoryCommand({type:"enter"});
+    session.mapCommand({type:"debugEnemyBlocking",enabled:false});
+    const route=(()=>{const state=session.inventory,target=state.map.nodes.find(n=>n.kind==="normal"),queue=[[state.node]],seen=new Set();
+        while(queue.length){const path=queue.shift(),node=path[path.length-1];if(node===target.id)return path;seen.add(node);
+            for(const [a,b] of state.map.edges){const next=a===node?b:b===node?a:null;if(next&&!seen.has(next))queue.push([...path,next]);}}})();
+    for(const node of route.slice(1))session.mapCommand({type:"travel",node});
+    session.mapCommand({type:"realmFight"});
+    assert.equal(session.inventory.realm.playerSlots[0].talismanId,attack.icon.match(/F\d{3}/)[0]);
+    assert.equal(session.inventory.realm.playerSlots[0].count,1);
+    assert.throws(()=>session.inventoryCommand({type:"clearTalisman",slot:0}),/战斗/);
+    session.mapCommand({type:"realmAct",action:{at:0,type:"cast",slot:0}});
+    session.mapCommand({type:"realmSettle"});
+    assert.equal(session.inventory.realm,null);
+    assert.equal(session.inventory.items.find(i=>i.uid===bought.uid).location.space,"consumed");
+    assert.equal(session.inventory.talismanSlots[0],attack.id);
+    assert.equal(I.talismanCount(session.inventory,attack.id),0);
+    const again=new Session(new BattleManager(),storage,()=>1000,c);
+    assert.equal(again.error,"");
+    assert.equal(again.inventory.items.find(i=>i.uid===bought.uid).location.space,"consumed");
 });
 console.log(`储物与地图：${groups} 组通过`);

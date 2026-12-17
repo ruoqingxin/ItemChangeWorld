@@ -14,7 +14,6 @@ export class SkillBattleInventoryView extends UIBaseView {
         WarehouseSkinUtils.configure(this.view);
         const lists = {
             safe:this.elems.getList<InventoryGridItemCtrl>("list_safe_cells"),
-            battle:this.elems.getList<InventoryGridItemCtrl>("list_battle_cells"),
             bag:this.elems.getList<InventoryGridItemCtrl>("list_bag_cells"),
             source:this.elems.getList<InventoryGridItemCtrl>("list_source_cells"),
         };

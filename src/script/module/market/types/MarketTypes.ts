@@ -12,4 +12,4 @@ export interface MarketPurchaseCount {
     count: number;
 }
 
-export type MarketCategory = "weapon" | "armor" | "accessory" | "container" | "material";
+export type MarketCategory = "weapon" | "armor" | "accessory" | "container" | "material" | "talisman";

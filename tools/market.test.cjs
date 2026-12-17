@@ -36,14 +36,14 @@ function fit(save, offer) {
         }
     throw Error("未找到背包落点：" + offer.itemId);
 }
-test("192件真实商品引用完整，零售价与限购1来自生成表", () => {
-    assert.equal(goods.length, 192);
+test("228件真实商品引用完整，零售价与限购1来自生成表", () => {
+    assert.equal(goods.length, 228);
     assert.deepEqual(goods.map(row => row.itemId), config.templates.map(row => row.id));
     assert(goods.every(row => row.price === 0 && row.limitCount === 1 && row.enabled));
 });
-test("五类货架覆盖全部商品、多格不重叠且九页武器全部可达", () => {
+test("六类货架覆盖全部商品、多格不重叠且九页武器全部可达", () => {
     const state = ExpeditionRules.start(config, 733, "expedition_1000_733"), seen = new Set();
-    for (const category of ["weapon", "armor", "accessory", "container", "material"]) {
+    for (const category of ["weapon", "armor", "accessory", "container", "material", "talisman"]) {
         const shelf = MarketRules.shelf(config, state, goods, category, 733), cells = new Set();
         assert(shelf.length);
         if (category === "weapon") assert.equal(Math.max(...shelf.map(row => row.slot.page)) + 1, 9);
@@ -56,7 +56,7 @@ test("五类货架覆盖全部商品、多格不重叠且九页武器全部可�
             }
         }
     }
-    assert.equal(seen.size, 192);
+    assert.equal(seen.size, 228);
 });
 test("拖动预览不保存，落点购买入背包且装备与预览一致，限购读档保持", () => {
     const { manager, storage, create } = session(), before = manager.archive, text = storage.getItem(ExpeditionRunManager.key);
@@ -177,7 +177,7 @@ test("买入再出售不恢复限购，未来改价不改变成交重放", () =>
     assert.throws(() => manager.buyMarketGoods(goods[0].id, goods.map(row => ({ ...row, price: 10 })), bag), /限购/);
     assert.deepEqual(create().archive, manager.archive);
 });
-test("全部192件可逐件拖入背包，满耐久、出售及限购完整重放", () => {
+test("全部228件可逐件拖入背包，满耐久、出售及限购完整重放", () => {
     const { manager } = session();
     const large = goods.find(row => row.itemId === 1211), first = fit(manager.archive, large);
     manager.buyMarketGoods(large.id, goods, first.to);
@@ -194,7 +194,7 @@ test("全部192件可逐件拖入背包，满耐久、出售及限购完整重�
         save.state = ExpeditionRules.apply(config, save.state, sell, 1000, 733).state;
         save.commands.push({ at: 1000, command: sell });
     }
-    assert.equal(save.state.marketPurchases.length, 192);
+    assert.equal(save.state.marketPurchases.length, 228);
     assert(save.state.marketPurchases.every(row => row.count === 1));
     ExpeditionRunManager.validate(save);
     const tampered = clone(save); tampered.state.marketPurchases[0].count = 2;

@@ -69,7 +69,7 @@ export class MarketRules {
     }
 
     static category(kind: string): MarketCategory {
-        return ["weapon", "armor", "accessory", "container"].includes(kind) ? kind as MarketCategory : "material";
+        return ["weapon", "armor", "accessory", "container", "talisman"].includes(kind) ? kind as MarketCategory : "material";
     }
 
     static shelf(config: InventoryConfig, state: InventoryState, goods: readonly MarketGoods[],

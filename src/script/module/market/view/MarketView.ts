@@ -23,6 +23,7 @@ const CATEGORIES = [
     { code: "accessory", name: "饰品" },
     { code: "container", name: "纳虚" },
     { code: "material", name: "材料" },
+    { code: "talisman", name: "符箓" },
 ] as const;
 
 export class MarketView extends UIBaseView {

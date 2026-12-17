@@ -1,5 +1,6 @@
 import type { InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventoryState } from "../../inventory/types/InventoryTypes";
 import type { MarketGoods } from "../../market/types/MarketTypes";
+import type { TalismanSlot } from "../../skillBattle/realm/RealmTypes";
 
 export function isBattleNode(node: { kind: string }): boolean {
     return node.kind === "normal" || node.kind === "elite" || node.kind === "boss";
@@ -48,6 +49,8 @@ export interface RealmRunSnapshot {
     base: { hp: number; atk: number; armor: number; speed: number; spirit: number; luck: number };
     traits: string[];
     commands: RealmRunCommand[];
+    /** 开战时的符匣。没有装配任何符种时不写，避免旧档重放多出字段。 */
+    playerSlots?: Array<TalismanSlot | null>;
 }
 export interface ExpeditionSource {
     node: number; entries: InventoryItem[]; opened: boolean; revealed: number; progressMs: number;

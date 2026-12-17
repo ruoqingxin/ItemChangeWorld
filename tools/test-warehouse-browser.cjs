@@ -62,7 +62,7 @@ async function presentation(page){
         };
         const errors=[];
         if(find(p.root,"sourceFiltersArea"))errors.push("顶部筛选仍存在");
-        for(const [name,skin] of [["invLeftPanel","panel-main"],["img_battle_well","panel-strip"],["invBagPanel","panel"]]){
+        for(const [name,skin] of [["invLeftPanel","panel-main"],["invBagPanel","panel"]]){
             const n=find(p.root,name);
             if(!n?.src.endsWith(`warehouse/graphite/${skin}.png`))errors.push(name+"未用定版暖炭灰底图");
         }
@@ -99,15 +99,18 @@ async function layout(page){
         const popup=bounds(p.root);
         if(Math.abs((popup.x+popup.r)/2-Laya.stage.width/2)>0.5||Math.abs((popup.y+popup.b)/2-Laya.stage.height/2)>0.5)
             result.push("弹窗居中");
-        const safe=p.nodes.box_safe_content,s=p.lists.safe.rootNode,b=p.lists.battle.rootNode;
+        const safe=p.nodes.box_safe_content,s=p.lists.safe.rootNode;
         if(Math.abs(s.x-(safe.width-s.width)/2)>0.5||Math.abs(s.y-(safe.height-s.height)/2)>0.5)result.push("归真匣双向居中");
         const lock=p.nodes.img_safe_lock;
         if(lock.visible&&(Math.abs(lock.x-(safe.width-lock.width)/2)>0.5||
             Math.abs(lock.y-(safe.height-lock.height)/2)>0.5))result.push("归真匣锁未居中");
-        if(Math.abs(b.x-(p.nodes.box_battle_content.width-b.width)/2)>0.5)result.push("斗法匣水平居中");
-        if(Math.abs(b.y-(p.nodes.box_battle_content.height-b.height)/2)>0.5)result.push("斗法匣垂直居中");
-        if(p.nodes.invBattleTitle.x+p.nodes.invBattleTitle.width>p.nodes.box_battle_content.x+b.x)
-            result.push("斗法匣标题与格子重叠");
+        const find=(n,name)=>{if(n.name===name)return n;for(let i=0;i<n.numChildren;i++){const found=find(n.getChildAt(i),name);if(found)return found;}};
+        const boxes=[];
+        const walk=n=>{if(/^box_talisman[1-5]$/.test(n.name))boxes.push(n);for(let i=0;i<n.numChildren;i++)walk(n.getChildAt(i));};
+        const talismanArea=find(p.root,"battleItemsArea");
+        if(!talismanArea)result.push("符箓匣缺失");
+        else{walk(talismanArea);boxes.sort((a,b)=>a.x-b.x);
+            if(boxes.length!==5||boxes.some((n,i)=>Math.abs(n.x-i*120)>0.5||n.width!==110))result.push("符箓匣排列");}
         const bagSlot=bounds(p.nodes.invContainer),bagFrame=bounds(p.nodes.bagArea);
         const bagGrid=bounds(p.nodes.bagItemsArea);
         if(bagSlot.r>bagFrame.x||bagSlot.b>bagFrame.b)result.push("纳虚器本体未放在独立装备区域");
@@ -116,7 +119,7 @@ async function layout(page){
             Math.abs(source.y-pages.b-20)>0.5)result.push("仓库分页未贴齐网格上方");
         const take=bounds(p.nodes.btn_take_all),store=bounds(p.nodes.btn_store_all);
         if(take.x<bagFrame.r||store.r>source.x)result.push("转移按钮未放在双侧区域之间");
-        for(const name of ["btn_sell","btn_close"]){
+        for(const name of ["btn_close"]){
             const n=bounds(p.nodes[name]);
             if(n.x<popup.x||n.r>bagFrame.x||n.y<bagSlot.b||n.b>bagFrame.b)
                 result.push(name+"未放在左下方");
@@ -150,8 +153,6 @@ async function layout(page){
     assert.deepEqual(problems,[]);
 }
 async function shapes(page,name){
-    const carried=await page.evaluate(()=>window.__skillBattlePreview.panel.gridItems.findIndex(i=>i.location.space==="battle"));
-    await drag(page,"invItem"+carried,"invCell_safe_0");
     const saved=await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1"));
     for(const [index,[w,h]]of [[2,1],[2,2],[3,2],[3,3]].entries()){
             if(index)await click(page,"btn_safe_right");
@@ -164,7 +165,7 @@ async function shapes(page,name){
                 return [p.lists.safe.arrayLen,p.nodes.img_safe_lock.visible,hit?.space||null,
                     p.nodes.btn_safe_left.mouseEnabled,p.nodes.btn_safe_right.mouseEnabled,
                     p.gridItems.some(i=>i.location.space==="safe")];
-            }),[w*h,index>0,index?null:"safe",index>0,index<3,index===0]);
+            }),[w*h,index>0,index?null:"safe",index>0,index<3,false]);
             if(index===1){
                 const source=await page.evaluate(()=>window.__skillBattlePreview.panel.visibleItems.findIndex(i=>i.templateId===309));
                 await drag(page,"invList"+source,"invCell_safe_0",{expectInvalid:true});
@@ -175,7 +176,7 @@ async function shapes(page,name){
     }
     for(let i=0;i<3;i++)await click(page,"btn_safe_left");
     assert.equal(await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1")),saved);
-    assert.equal(await page.evaluate(()=>window.__skillBattlePreview.panel.gridItems.some(i=>i.location.space==="safe")),true);
+    assert.equal(await page.evaluate(()=>window.__skillBattlePreview.panel.gridItems.some(i=>i.location.space==="safe")),false);
 }
 async function scrolling(page,name){
     const saved=await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1"));
@@ -234,9 +235,6 @@ async function bulkTransfer(page){
         before.state.items.filter(i=>i.location.space==="bag").length+count);
     for(const space of ["safe","battle","weapon","container"])
         assert.deepEqual(picked.state.items.filter(i=>i.location.space===space),before.state.items.filter(i=>i.location.space===space));
-    const noSale=await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1"));
-    await click(page,"btn_sell");
-    assert.equal(await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1")),noSale);
     await click(page,"btn_store_all");
     const stored=await page.evaluate(()=>window.__skillBattlePreview.trial.archive);
     assert.equal(stored.commands.length,picked.commands.length+1);

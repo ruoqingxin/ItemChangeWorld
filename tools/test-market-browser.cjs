@@ -7,7 +7,7 @@ const { confirmStartup } = require("./lobby-save-test-utils.cjs");
 const url = process.env.SKILL_BATTLE_URL || "http://127.0.0.1:18095";
 const out = path.resolve(__dirname, "../tmp/market/browser");
 const categories = [["weapon", "武器"], ["armor", "防具"], ["accessory", "饰品"],
-    ["container", "纳虚"], ["material", "材料"]];
+    ["container", "纳虚"], ["material", "材料"], ["talisman", "符箓"]];
 const left = ["equipmentArea", "safeItemsArea", "battleItemsArea", "bagArea", "backpackEquipmentArea",
     "invWeapon", "invArmor", "invAccessory", "invContainer", "btn_sell", "btn_close", "txt_bagWeightLimit"];
 
@@ -62,13 +62,13 @@ async function layout(page) {
             if(!button.tooltips||button.width!==40||button.height!==40)issues.push("翻页按钮样式错误");
         }
         for (const name of ["btn_category_weapon", "btn_category_armor", "btn_category_accessory",
-            "btn_category_container", "btn_category_material", "sourceItemsArea", "btn_close"]) {
+            "btn_category_container", "btn_category_material", "btn_category_talisman", "sourceItemsArea", "btn_close"]) {
             const n = view.getElement(name), a = n.localToGlobal(new Laya.Point());
             const b = n.localToGlobal(new Laya.Point(n.width, n.height));
             if (a.x < 0 || a.y < 0 || b.x > Laya.stage.width + 0.5 || b.y > Laya.stage.height + 0.5)
                 issues.push(name + "超出视口");
         }
-        for (const category of ["weapon", "armor", "accessory", "container", "material"]) {
+        for (const category of ["weapon", "armor", "accessory", "container", "material", "talisman"]) {
             const text = view.getElement("txt_category_" + category);
             text.textIns.typeset(true);
             if (text.textIns.textWidth > text.width || text.textIns.textHeight > text.height)
@@ -264,7 +264,7 @@ async function purchase(page,name) {
                     const view = window.__skillBattlePreview.view;
                     return [view.getElement("txt_market_empty").text,
                         view.getElement("img_category_" + code).src.endsWith("/page-selected.png"),
-                        ["weapon", "armor", "accessory", "container", "material"].filter(key =>
+                        ["weapon", "armor", "accessory", "container", "material", "talisman"].filter(key =>
                             view.getElement("img_category_" + key).src.endsWith("/page-selected.png")).length];
                 }, { code }), ["暂无在售" + text, true, 1]);
                 assert.equal(await page.evaluate(()=>window.__skillBattlePreview.view.getElement("txt_market_empty").visible),false);

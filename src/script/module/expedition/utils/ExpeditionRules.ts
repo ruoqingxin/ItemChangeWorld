@@ -328,6 +328,7 @@ export class ExpeditionRules {
         const snapshot = s.realm;
         if (!snapshot) throw new Error("没有进行中的战斗");
         const report = runRealmBattle(realmSetup(snapshot));
+        if (snapshot.playerSlots) Inventory.consumeTalismans(c, s, snapshot.playerSlots, report.slots);
         const survived = report.result === "kill" || report.result === "repel" || report.result === "retreat";
         s.realm = null;
         if (report.result === "death" || report.result === "mutual") {
@@ -359,6 +360,10 @@ export class ExpeditionRules {
         };
         const finish = (reason: "extract" | "abandon" | "timeout") => {
             if (s.phase !== "active" || !s.flow) throw new Error("当前未入境");
+            if (s.realm?.playerSlots) {
+                const report = runRealmBattle(realmSetup(s.realm));
+                Inventory.consumeTalismans(c, s, s.realm.playerSlots, report.slots);
+            }
             s.realm = null;
             s.flow = Build.apply(c.build,s.flow,{ type: reason },at).state;
             Inventory.settle(s,reason);

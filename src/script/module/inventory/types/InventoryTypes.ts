@@ -4,7 +4,7 @@ import type { EQuality } from "../../../config/schema";
 import type { EquipmentInstance } from "../../skillBattle/types/CombatTypes";
 import type { MarketPurchaseCount } from "../../market/types/MarketTypes";
 
-export type InventorySpace = "warehouse" | "battle" | "safe" | "bag" | "weapon" | "armor" | "accessory" | "container" |
+export type InventorySpace = "warehouse" | "battle" | "safe" | "bag" | "talisman" | "weapon" | "armor" | "accessory" | "container" |
     "source" | "consumed" | "lost";
 export interface InventoryLocation { space: InventorySpace; x?: number; y?: number; rotated?: boolean; node?: number; }
 export interface InventoryTemplate {
@@ -39,6 +39,8 @@ export interface InventoryState {
     bagColumns?: 7;
     wish: number;
     marketPurchases?: MarketPurchaseCount[];
+    /** 符箓匣五槽，记录已放入的符种。同名符箓叠加且张数不限，实体离开背包。空槽为 null。 */
+    talismanSlots?: Array<number | null>;
 }
 export interface InventoryMove { uid: string; from: InventoryLocation; to: InventoryLocation; }
 export type InventoryAction =
@@ -52,6 +54,9 @@ export type InventoryAction =
     | { type: "repair"; uid: string; from: InventoryLocation; targetUid: string }
     | { type: "repairAll" }
     | { type: "sell"; uid: string; from: InventoryLocation }
+    | { type: "bindTalisman"; slot: number; uid: string; from: InventoryLocation }
+    | { type: "clearTalisman"; slot: number }
+    | { type: "swapTalisman"; from: number; to: number }
     | { type: "equipContainer"; uid: string | null; from?: InventoryLocation; oldTo?: InventoryLocation; contents: InventoryMove[];
         warehouseTo?: InventoryWarehouseTarget }
     | { type: "use"; uid: string; from: InventoryLocation }

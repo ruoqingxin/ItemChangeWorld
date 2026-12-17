@@ -20,17 +20,8 @@ for(const [name,x,y,height] of [["invArmor",278,52,166],["invAccessory",146,108,
     for(const c of clone._$child||[])if(c.height)c.height=Math.min(c.height,height);
     area._$child.push(clone);bind(clone);
 }
-if(!find(p,"btn_repair_all")){
-    const button={_$id:"combat_repair_all",_$type:"GWidget",name:"btn_repair_all",x:146,y:8,width:242,height:32,_mouseState:2,
-        tooltips:"按品质消耗愿力，修满当前三件装备",_$child:[
-            {_$id:"combat_repair_skin",_$type:"GImage",name:"img_repair_skin",width:242,height:32,_mouseState:1,
-                src:"ui/atlas/module/warehouse/graphite/button-normal.png",autoSize:false},
-            {_$id:"combat_repair_text",_$type:"GTextField",name:"txt_repair_all",x:8,y:2,width:226,height:28,_mouseState:1,
-                text:"修理",fontSize:15,color:"#e8e6df",align:"center",valign:"middle",overflow:"shrink"},
-        ]};
-    area._$child.push(button);bind(button);bind(button._$child[1]);
-}
-find(p,"btn_sell").tooltips="出售选中仓库物品，获得愿力";
+const sell=find(p,"btn_sell");
+if(sell)sell.tooltips="出售选中仓库物品，获得愿力";
 save(file,p);
 const detailFile="assets/ui/prefab/module/inventory/ItemDetailView.lh",detail=read(detailFile);
 const panel=find(detail,"box_item_detail");panel.height=420;

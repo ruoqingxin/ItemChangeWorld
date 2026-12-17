@@ -14,7 +14,7 @@ import { ItemDetailView } from "../view/ItemDetailView";
 import { UIColors, UIGrid, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
 
 type GridName = "safe" | "battle" | "bag" | "source";
-type DropTarget = InventoryLocation & {page?: number};
+type DropTarget = InventoryLocation & {page?: number; talismanSlot?: number};
 interface HeldItem {
     uid: string; node: Laya.GWidget; point: Laya.Point; grabX: number; grabY: number; rotated: boolean;
     item: InventoryItem; external: boolean;
@@ -59,6 +59,7 @@ export class WarehouseController {
     private pressedControl: Laya.GWidget | null = null;
     private availablePages = 1;
     private floating: InventoryItemCtrl;
+    private readonly talismanBoxes: Array<{index: number; root: Laya.GWidget; view: Laya.GWidget; text: Laya.GTextField; ctrl: InventoryItemCtrl}> = [];
     private autoRotateKey = "";
     private presentedRunId = "";
     private readonly bagScrollBar: Laya.GScrollBar;
@@ -71,12 +72,12 @@ export class WarehouseController {
     ];
     private safeIndex = 0;
     constructor(view: UIBaseView, readonly inventorySession: ExpeditionRunManager,
-        private readonly lists: Record<GridName,List<InventoryGridItemCtrl>>,
+        private readonly lists: {safe: List<InventoryGridItemCtrl>; bag: List<InventoryGridItemCtrl>; source: List<InventoryGridItemCtrl>; battle?: List<InventoryGridItemCtrl>},
         private readonly externalSource?: IWarehouseExternalSource) {
         this.root = view.getElement("box_inventory_popup");
         for(const n of view.uiElement.elementMapper.elements)if(n)this.nodes[n.name]=n as Laya.GWidget;
         this.nodes.box_drag_feedback.mouseEnabled=false;
-        for(const list of Object.values(this.lists))list.setClickListener(this,this.onClickGridCell);
+        for(const list of Object.values(this.lists))if(list)list.setClickListener(this,this.onClickGridCell);
         this.drag = new InventoryDragController(this.root,{
             begin:(key,point)=>this.beginDrag(key,point),move:point=>this.moveDrag(point),
             release:()=>this.releaseDrag(),cancel:()=>this.cancelDrag(),rotate:()=>this.rotateDrag(),
@@ -130,6 +131,7 @@ export class WarehouseController {
         bag.on(Laya.UIEvent.Scroll,this,this.onBagScroll);
         this.root.on(Laya.Event.RESIZE,this,this.onResize);
         view.view.on(Laya.Event.RESIZE,this,this.onResize);
+        this.bindTalismanBoxes();
         this.config=inventorySession.config;
     }
     getNode(name: string): Laya.GWidget { return this.nodes[name]; }
@@ -164,6 +166,7 @@ export class WarehouseController {
     }
     private label(name: string,value: string): void {
         const n=this.nodes[name] as Laya.GTextField;
+        if(!n)return;
         n.text=value;n.visible=true;
     }
     private caption(node: Laya.GWidget,value: string): void {
@@ -251,7 +254,9 @@ export class WarehouseController {
         if(!this.held&&!this.drag.suppressClick()){this.closeDetail();this.refresh();}
     }
     private setupGrid(name: GridName,cols: number,count: number): void {
-        const list=this.lists[name],node=list.rootNode;
+        const list=this.lists[name];
+        if(!list)return;
+        const node=list.rootNode;
         node.layout.type=Laya.LayoutType.FlowX;node.layout.columns=cols;
         node.layout.columnGap=UIGrid.gap;node.layout.rowGap=UIGrid.gap;
         node.size(cols*UIGrid.cell-UIGrid.gap,Math.max(0,Math.ceil(count/cols)*UIGrid.cell-UIGrid.gap));
@@ -275,7 +280,8 @@ export class WarehouseController {
         this.displayState=projection?.state||null;this.overflow=projection?.overflow||[];
         const safeSpec=this.safeSpecs[this.safeIndex],capacity=this.state?Rules.bagCapacity(this.config,this.state):0;
         this.setupGrid("safe",safeSpec.cols,safeSpec.cols*safeSpec.rows);
-        this.setupGrid("battle",5,5);this.setupGrid("bag",7,capacity);this.setupGrid("source",8,56);
+        if(this.lists.battle)this.setupGrid("battle",5,5);
+        this.setupGrid("bag",7,capacity);this.setupGrid("source",8,56);
         const safe=this.nodes.box_safe_content,safeList=this.lists.safe.rootNode;
         safeList.pos((safe.width-safeList.width)/2,(safe.height-safeList.height)/2);
         safeList.alpha=this.safeIndex===0?1:0.4;
@@ -285,9 +291,11 @@ export class WarehouseController {
         this.label("invSafeTitle",safeSpec.name);
         this.enabled(this.nodes.btn_safe_left,this.safeIndex>0&&!this.held);
         this.enabled(this.nodes.btn_safe_right,this.safeIndex<this.safeSpecs.length-1&&!this.held);
-        const battle=this.nodes.box_battle_content,battleList=this.lists.battle.rootNode;
-        battleList.pos((battle.width-battleList.width)/2,(battle.height-battleList.height)/2);
-        this.label("invBattleTitle","斗法匣");
+        if(this.lists.battle&&this.nodes.box_battle_content){
+            const battle=this.nodes.box_battle_content,battleList=this.lists.battle.rootNode;
+            battleList.pos((battle.width-battleList.width)/2,(battle.height-battleList.height)/2);
+            this.label("invBattleTitle","斗法匣");
+        }
         const weight=this.state?Rules.weight(this.config,this.state):null;
         this.label("txt_bagWeightLimit",weight?`负重：${weight.current}/${weight.limit}`:"负重：0/0");
         this.nodes.img_bag_empty.visible=capacity===0;
@@ -300,6 +308,7 @@ export class WarehouseController {
         this.itemRotations.clear();
         this.renderEquipment();
         this.renderCarried();
+        this.renderTalismans();
         if(this.externalSource){
             this.visibleItems=[];
             this.externalSource.refresh();
@@ -337,11 +346,14 @@ export class WarehouseController {
     }
     private renderCarried(): void {
         const state=this.displayState;
-        this.gridItems=state?.items.filter(i=>["battle","safe","bag"].includes(i.location.space)&&
+        const spaces=this.lists.battle?["battle","safe","bag"]:["safe","bag"];
+        this.gridItems=state?.items.filter(i=>spaces.includes(i.location.space)&&
             (i.location.space!=="safe"||this.safeIndex===0))||[];
         for(const [i,item] of this.gridItems.entries()){
-            const space=item.location.space as "safe"|"battle"|"bag",grid=this.lists[space].rootNode;
+            const space=item.location.space as "safe"|"battle"|"bag",list=this.lists[space];
             const parent=space==="bag"?this.nodes.bagItemsArea:space==="safe"?this.nodes.box_safe_content:this.nodes.box_battle_content;
+            if(!list||!parent)continue;
+            const grid=list.rootNode;
             this.renderItem(item,"invItem"+i,parent,grid.x+item.location.x!*UIGrid.cell,grid.y+item.location.y!*UIGrid.cell,!!item.location.rotated);
         }
     }
@@ -385,9 +397,10 @@ export class WarehouseController {
         this.label("txt_inventory_feedback",this.inventorySession.error||this.notice||
             (this.overflow.length?`${this.overflow.length} 件物品需要先取出，再完成七列整理`:`愿力 ${this.state?.wish??0}`));
         const button=this.nodes.btn_repair_all,price=this.state?Rules.repairCost(this.state):0;
-        (this.nodes.txt_repair_all as Laya.GTextField).text=`修理 · ${price} 愿力`;
+        const repairText=this.nodes.txt_repair_all as Laya.GTextField;
+        if(repairText)repairText.text=`修理 · ${price} 愿力`;
         const state=this.state,forge=(state as InventoryState & {map?:{nodes:Array<{id:number;icon?:string}>}})?.map?.nodes.some(n=>n.id===state.node&&n.icon==="forge");
-        this.enabled(button,!!state&&state.flow?.phase!=="battle"&&(state.phase==="preparation"||!!forge)&&price>0&&!this.held);
+        if(button)this.enabled(button,!!state&&state.flow?.phase!=="battle"&&(state.phase==="preparation"||!!forge)&&price>0&&!this.held);
     }
     showNotice(text: string): void { this.notice=text;this.updateNotice(); }
     closeItemDetail(): void { this.closeDetail(); }
@@ -434,6 +447,8 @@ export class WarehouseController {
     private itemForNode(name: string): InventoryItem | undefined {
         const space={invWeapon:"weapon",invArmor:"armor",invAccessory:"accessory",invContainer:"container"}[name];
         if(space)return this.state?.items.find(i=>i.location.space===space);
+        const talisman=/^invTalismanSlot(\d+)$/.exec(name);
+        if(talisman)return this.talismanItem(Number(talisman[1]));
         return /^invList\d+$/.test(name)?this.visibleItems[Number(name.slice(7))]:
             /^invItem\d+$/.test(name)?this.gridItems[Number(name.slice(7))]:undefined;
     }
@@ -478,7 +493,9 @@ export class WarehouseController {
     position(node: Laya.GWidget): Laya.Point { return this.root.globalToLocal(node.localToGlobal(new Laya.Point())); }
     gridGeometry(space: InventorySpace) {
         const name=space==="warehouse"||space==="source"?"source":space as GridName;
-        const grid=this.lists[name].rootNode;
+        const list=this.lists[name];
+        if(!list)throw new Error("储物格子不存在");
+        const grid=list.rootNode;
         const [cols,rows]=name==="source"?[8,7]:name==="bag"?[7,Math.ceil(Rules.bagCapacity(this.config,this.displayState!)/7)]:
             name==="safe"?[this.safeSpecs[this.safeIndex].cols,this.safeSpecs[this.safeIndex].rows]:[5,1];
         return {...this.position(grid),cols,rows,size:UIGrid.cell};
@@ -486,7 +503,13 @@ export class WarehouseController {
     hitDrag(point: Laya.Point,h: Pick<HeldItem,"uid"|"rotated"|"grabX"|"grabY"> & {item?:InventoryItem}=this.held!): DropTarget | null {
         const item=h.item||Rules.item(this.state!,h.uid),t=Rules.template(this.config,item);
         const [w,height]=Rules.dimensions(t,{space:"bag",rotated:h.rotated});
+        for(const slot of this.talismanBoxes){
+            const p=this.position(slot.root);
+            if(point.x>=p.x&&point.x<p.x+slot.root.width&&point.y>=p.y&&point.y<p.y+slot.root.height)
+                return {space:"talisman",talismanSlot:slot.index};
+        }
         for(const space of ["safe","battle","bag","source"] as const){
+            if(space==="battle"&&!this.lists.battle)continue;
             if(space==="safe"&&this.safeIndex!==0)continue;
             if(space==="bag"){
                 const p=this.position(this.nodes.bagItemsArea),v=this.nodes.bagItemsArea;
@@ -507,6 +530,12 @@ export class WarehouseController {
     }
     private commandFor(h: HeldItem,to: DropTarget): InventoryCommand | null {
         const state=this.workingState(),item=Rules.item(state,h.uid),t=Rules.template(this.config,item);
+        if(to.space==="talisman"){
+            if(t.kind!=="talisman")throw new Error("符箓匣只收符箓");
+            if(to.talismanSlot===undefined)throw new Error("符槽无效");
+            if(item.location.space==="talisman"&&(state.talismanSlots??[]).findIndex(id=>id===t.id)===to.talismanSlot)return null;
+            return {type:"bindTalisman",slot:to.talismanSlot,uid:item.uid,from:item.location};
+        }
         const {space,x,y,rotated,page,node}=to;
         let action: InventoryAction;
         if(Rules.isEquipment(space)){
@@ -588,6 +617,14 @@ export class WarehouseController {
             feedback.drawRoundRect(grid.x-origin.x+to.x*UIGrid.cell+1,grid.y-origin.y+to.y*UIGrid.cell+1,
                 w*UIGrid.cell-UIGrid.gap-2,height*UIGrid.cell-UIGrid.gap-2,6,6,6,6,null,h.valid?UIColors.valid:UIColors.invalid,3);
         }
+        if(to?.space==="talisman"&&to.talismanSlot!==undefined){
+            const slot=this.talismanBoxes.find(row=>row.index===to.talismanSlot),origin=this.position(this.nodes.box_drag_feedback);
+            if(slot){
+                const p=this.position(slot.root);
+                feedback.drawRoundRect(p.x-origin.x+1,p.y-origin.y+1,slot.root.width-2,slot.root.height-2,
+                    6,6,6,6,null,h.valid?UIColors.valid:UIColors.invalid,3);
+            }
+        }
         this.notice=h.error||h.hint||"";this.updateNotice();this.refreshScroll();
     }
     private releaseDrag(): void {
@@ -623,5 +660,73 @@ export class WarehouseController {
         Laya.timer.clear(this,this.autoRotate);if(this.floating)this.floating.rootNode.visible=false;
         this.nodes.box_drag_feedback.graphics.clear();
         if(this.opened)this.refresh();
+    }
+    private findDescendant(root: Laya.Node, name: string): Laya.GWidget | null {
+        if((root as Laya.GWidget).name===name)return root as Laya.GWidget;
+        for(let i=0;i<root.numChildren;i++){
+            const found=this.findDescendant(root.getChildAt(i),name);
+            if(found)return found;
+        }
+        return null;
+    }
+    /** 行囊页用五个符槽替换原来的斗法匣格子。坊市仍走原斗法匣列表。 */
+    private bindTalismanBoxes(): void {
+        const area=this.nodes.battleItemsArea||this.findDescendant(this.root,"battleItemsArea");
+        if(!area)return;
+        for(let index=0;index<5;index++){
+            const root=this.nodes["box_talisman"+(index+1)]||this.findDescendant(area,"box_talisman"+(index+1));
+            const view=root&&this.findDescendant(root,"invTalisman");
+            const text=view&&this.findDescendant(view,"invTalismanText") as Laya.GTextField;
+            if(!root||!view||!text)continue;
+            const name=`invTalismanSlot${index}`;
+            const rename=(from: string,to: string)=>{
+                const child=this.findDescendant(view,from);
+                if(child)child.name=to;
+            };
+            rename("invTalismanBg",`${name}Bg`);
+            rename("invTalismanIcon",`${name}Icon`);
+            rename("invTalismanelection",`${name}Selection`);
+            view.name=name;
+            const ctrl=new InventoryItemCtrl();
+            ctrl.setComponents(view,0);
+            ctrl.clear();
+            text.mouseEnabled=false;
+            text.align="right";
+            text.valign="bottom";
+            text.fontSize=16;
+            text.color=UIColors.gold;
+            text.pos(view.width-42,view.height-24);
+            text.size(34,20);
+            this.nodes[name]=view;
+            this.bindItem(view);
+            this.talismanBoxes.push({index,root,view,text,ctrl});
+        }
+    }
+    private talismanItem(index: number): InventoryItem | undefined {
+        const templateId=this.state?.talismanSlots?.[index];
+        if(templateId==null||!this.state)return undefined;
+        return this.state.items.filter(item=>item.location.space==="talisman"&&item.templateId===templateId)
+            .sort((a,b)=>a.uid.localeCompare(b.uid))[0];
+    }
+    private renderTalismans(): void {
+        if(!this.talismanBoxes.length)return;
+        const loadout=this.state?Rules.talismanLoadout(this.config,this.state):[null,null,null,null,null];
+        for(const slot of this.talismanBoxes){
+            const row=loadout[slot.index];
+            const item=row?this.talismanItem(slot.index):undefined;
+            if(!row){
+                slot.ctrl.clear();
+                slot.text.visible=false;
+                slot.view.mouseEnabled=false;
+                continue;
+            }
+            const template=this.config.templates.find(entry=>entry.id===row.templateId)!;
+            slot.ctrl.update({template,width:110,height:110,rotated:false,selected:!!item&&this.selected===item.uid},0);
+            slot.view.setChildIndex(slot.text,slot.view.numChildren-1);
+            slot.text.visible=true;
+            slot.text.text=String(row.count);
+            slot.view.mouseEnabled=row.count>0;
+            slot.view.alpha=row.count>0?1:0.45;
+        }
     }
 }
