@@ -1124,6 +1124,21 @@
                               ]
                             },
                             {
+                              "_$id": "warehouse_slots_img_talisman_hint_1",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
                               "_$id": "6s1of7rm",
                               "_$type": "GWidget",
                               "name": "invTalisman",
@@ -1245,6 +1260,21 @@
                                   "autoSize": false
                                 }
                               ]
+                            },
+                            {
+                              "_$id": "warehouse_slots_img_talisman_hint_2",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
                             },
                             {
                               "_$id": "rvo24inl",
@@ -1370,6 +1400,21 @@
                               ]
                             },
                             {
+                              "_$id": "warehouse_slots_img_talisman_hint_3",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
                               "_$id": "fl4orbdk",
                               "_$type": "GWidget",
                               "name": "invTalisman",
@@ -1493,6 +1538,21 @@
                               ]
                             },
                             {
+                              "_$id": "warehouse_slots_img_talisman_hint_4",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
                               "_$id": "jejbsvef",
                               "_$type": "GWidget",
                               "name": "invTalisman",
@@ -1614,6 +1674,21 @@
                                   "autoSize": false
                                 }
                               ]
+                            },
+                            {
+                              "_$id": "warehouse_slots_img_talisman_hint_5",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
                             },
                             {
                               "_$id": "g7gc5n4d",

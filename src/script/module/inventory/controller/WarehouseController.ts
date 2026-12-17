@@ -690,6 +690,9 @@ export class WarehouseController {
             const ctrl=new InventoryItemCtrl();
             ctrl.setComponents(view,0);
             ctrl.clear();
+            // 符纸提示一直留在格子下面，放入后由符箓挡住，不随槽位隐藏。
+            const hint=this.findDescendant(root,"img_talisman_hint");
+            if(hint)hint.mouseEnabled=false;
             text.mouseEnabled=false;
             text.align="right";
             text.valign="bottom";
