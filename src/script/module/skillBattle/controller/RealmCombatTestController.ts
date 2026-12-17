@@ -285,6 +285,7 @@ export class RealmCombatTestController {
                 key: `slot${slot}`,
                 name: def?.name ?? "空符槽",
                 cost: bound?.count ?? 0,
+                code: def?.id,
                 mark: def ? def.role.slice(0, 1) : "空",
                 tag: reason ? this.shortReason(reason) : cd > 0 ? `冷 ${this.number(cd)}` : `${bound?.count ?? 0} 张`,
                 enabled: allowed.ok,

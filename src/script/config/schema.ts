@@ -101,6 +101,10 @@ export enum EItemKind {
      * 饰品
      */
     accessory = 12,
+    /**
+     * 符箓
+     */
+    talisman = 13,
 }
 
 export enum ELootFamily {

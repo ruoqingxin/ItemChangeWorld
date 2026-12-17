@@ -100,11 +100,11 @@ export class InventoryRules {
             new Set(config.templates.map(t => t.id)).size !== config.templates.length)
             throw new Error("三空间配置无效");
         for (const t of config.templates) {
-            if (!int(t.id, 101) || !t.name || !["hp","mp","mixed","shield","repair","stamina","book","material","weapon","armor","accessory","container"].includes(t.kind) ||
+            if (!int(t.id, 101) || !t.name || !["hp","mp","mixed","shield","repair","stamina","book","material","weapon","armor","accessory","container","talisman"].includes(t.kind) ||
                 !int(t.width, 1, 8) || !int(t.height, 1, 6) || t.stack !== 1 ||
                 ![t.rotate,t.battle,t.safe].every(v => typeof v === "boolean") ||
                 !int(t.bagWidth, 0, 8) || !int(t.bagHeight, 0, 6) ||
-                !/^(?:ui\/atlas\/module\/(?:inventory|equipment)\/[\w-]+|ui\/image\/naxu\/naxu-[a-z]+-q[1-6])\.png$/.test(t.icon) ||
+                !/^(?:ui\/atlas\/module\/(?:inventory|equipment)\/[\w-]+|ui\/image\/naxu\/naxu-[a-z]+-q[1-6]|ui\/texture\/skillBattle\/realm\/talisman\/F\d{3})\.png$/.test(t.icon) ||
                 (t.quality !== undefined && !int(t.quality, 1, 6)) ||
                 (["weapon","armor","accessory","container"].includes(t.kind) && (t.safe || t.battle)) ||
                 (t.battle && !["hp","mp","mixed","shield"].includes(t.kind)) ||
@@ -124,8 +124,9 @@ export class InventoryRules {
                     throw new Error("实际药品与新核配置不匹配");
             }
             if (t.kind === "weapon" && (t.width !== 2 || t.height !== 3) ||
-                t.kind === "container" && (t.width !== 2 || t.height !== 2))
-                throw new Error("武器实体须为2×3六格，纳虚器本体须为2×2四格");
+                t.kind === "container" && (t.width !== 2 || t.height !== 2) ||
+                t.kind === "talisman" && (t.width !== 2 || t.height !== 2))
+                throw new Error("武器实体须为2×3六格，纳虚器本体和符箓须为2×2四格");
         }
         if (!config.weight || !int(config.weight.base,1) || !int(config.weight.sourcePages,1,7) ||
             config.templates.some(t => !int(t.weight,1) || t.kind === "container" && !int(t.weightLimit,1)))

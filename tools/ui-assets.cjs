@@ -65,6 +65,13 @@ for (const file of files.filter(file => file.endsWith(".lh")).sort()) {
             ? "ui/atlas/module/skillBattle/" : null;
     if (dynamicDirectory) for (const image of files.filter(candidate =>
         relative(candidate).startsWith(dynamicDirectory) && candidate.endsWith(".png"))) deps.add(relative(image));
+    // 凡阶符牌运行时按符箓编号换插画，打开演武界面时要预载整套切图。
+    if (relative(file) === "ui/prefab/module/skillBattle/RealmCombatTestView.lh") {
+        for (const image of files.filter(candidate =>
+            relative(candidate).startsWith("ui/texture/skillBattle/realm/talisman/") && candidate.endsWith(".png"))) {
+            deps.add(relative(image));
+        }
+    }
     if (/module[\\/](skillBattle|gameplay|inventory|build|market)[\\/]/.test(file)) for (const image of files.filter(candidate =>
         (relative(candidate).startsWith("ui/atlas/module/inventory/") ||
             relative(candidate).startsWith("ui/atlas/module/equipment/") ||

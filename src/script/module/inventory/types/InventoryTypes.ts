@@ -8,7 +8,7 @@ export type InventorySpace = "warehouse" | "battle" | "safe" | "bag" | "weapon" 
     "source" | "consumed" | "lost";
 export interface InventoryLocation { space: InventorySpace; x?: number; y?: number; rotated?: boolean; node?: number; }
 export interface InventoryTemplate {
-    id: number; name: string; kind: "hp" | "mp" | "mixed" | "shield" | "repair" | "stamina" | "book" | "material" | "weapon" | "armor" | "accessory" | "container";
+    id: number; name: string; kind: "hp" | "mp" | "mixed" | "shield" | "repair" | "stamina" | "book" | "material" | "weapon" | "armor" | "accessory" | "container" | "talisman";
     width: number; height: number; rotate: boolean; battle: boolean; safe: boolean; stack: number;
     bagWidth: number; bagHeight: number; icon: string; quality: EQuality;
     weight: number; weightLimit: number; staminaRestore: number;

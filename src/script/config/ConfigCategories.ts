@@ -4,7 +4,7 @@ export const ITEM_KINDS = {
     [EItemKind.weapon]: "weapon", [EItemKind.hp]: "hp", [EItemKind.mp]: "mp", [EItemKind.mixed]: "mixed",
     [EItemKind.shield]: "shield", [EItemKind.repair]: "repair", [EItemKind.stamina]: "stamina",
     [EItemKind.book]: "book", [EItemKind.material]: "material", [EItemKind.container]: "container",
-    [EItemKind.armor]: "armor", [EItemKind.accessory]: "accessory",
+    [EItemKind.armor]: "armor", [EItemKind.accessory]: "accessory", [EItemKind.talisman]: "talisman",
 } as const satisfies Record<EItemKind, string>;
 export const POTION_RESOURCES = {
     [EPotionResource.hp]: "hp", [EPotionResource.mp]: "mp", [EPotionResource.mixed]: "mixed",

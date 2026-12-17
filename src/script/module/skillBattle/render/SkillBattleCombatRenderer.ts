@@ -157,6 +157,8 @@ export interface IBattleCardSkill {
     kindText: string;
     expectedDamage: number;
     cdText: string;
+    /** 符箓编号，例如 F001。有编号时符牌插画改用对应切图。 */
+    code?: string;
     /** 凡阶实时战符牌：五行、类型签、短效果、状态行、同符冷却比例（0~1）。 */
     element?: string;
     roleText?: string;
