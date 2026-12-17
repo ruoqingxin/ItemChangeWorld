@@ -26,6 +26,12 @@ function sell(manager, uid) {
 }
 function fit(save, offer) {
     const template = config.templates.find(row => row.id === offer.itemId);
+    // 符箓不再进入背包，坊市购买时直接登记到符箓区域；其余商品仍走八列背包落点。
+    if (template.kind === "talisman") {
+        const to = { space: "talismanStore" };
+        const state = ExpeditionRules.apply(config, save.state, { type: "buyMarketGoods", offer, to }, 1000, save.seed).state;
+        return { to, state };
+    }
     for (const rotated of template.rotate ? [false, true] : [false])
         for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
             const to = { space: "bag", x, y, rotated };
@@ -68,7 +74,7 @@ test("拖动预览不保存，落点购买入背包且装备与预览一致，�
     assert.deepEqual(manager.inventory, expected);
     const bought = manager.inventory.items.find(row => row.uid === preview.uid);
     assert.deepEqual(bought, { ...preview, location: bag });
-    assert.equal(manager.inventory.bagColumns, 7);
+    assert.equal(manager.inventory.bagColumns, 8);
     assert.equal(manager.inventory.wish, before.state.wish);
     assert.equal(manager.inventory.revision, before.state.revision + 1);
     assert.deepEqual(manager.inventory.items.filter(row => row.location.space === "warehouse"),
@@ -177,7 +183,7 @@ test("买入再出售不恢复限购，未来改价不改变成交重放", () =>
     assert.throws(() => manager.buyMarketGoods(goods[0].id, goods.map(row => ({ ...row, price: 10 })), bag), /限购/);
     assert.deepEqual(create().archive, manager.archive);
 });
-test("全部228件可逐件拖入背包，满耐久、出售及限购完整重放", () => {
+test("全部228件可逐件购入（符箓入符箓区域、其余入背包），满耐久、出售及限购完整重放", () => {
     const { manager } = session();
     const large = goods.find(row => row.itemId === 1211), first = fit(manager.archive, large);
     manager.buyMarketGoods(large.id, goods, first.to);
@@ -188,7 +194,8 @@ test("全部228件可逐件拖入背包，满耐久、出售及限购完整重�
         const next = fit(save, offer), command = { type: "buyMarketGoods", offer, to: next.to };
         save.state = next.state; save.commands.push({ at: 1000, command });
         const item = save.state.items.find(row => row.uid === `${save.runId}:market:${offer.id}:1`);
-        assert.equal(item.location.space, "bag");
+        const expected = config.templates.find(row => row.id === offer.itemId).kind === "talisman" ? "talismanStore" : "bag";
+        assert.equal(item.location.space, expected);
         if (item.equipment) assert.equal(item.durability, item.equipment.maxDurability);
         const sell = { type: "sellMarketItem", uid: item.uid, from: item.location };
         save.state = ExpeditionRules.apply(config, save.state, sell, 1000, 733).state;
@@ -199,5 +206,22 @@ test("全部228件可逐件拖入背包，满耐久、出售及限购完整重�
     ExpeditionRunManager.validate(save);
     const tampered = clone(save); tampered.state.marketPurchases[0].count = 2;
     assert.throws(() => ExpeditionRunManager.validate(tampered), /重放/);
+});
+test("符箓商品可指定落入符箓区域空槽，占用槽位拒绝且不扣款", () => {
+    const { manager, create } = session();
+    const offers = goods.filter(row => config.templates.find(t => t.id === row.itemId).kind === "talisman");
+    assert.ok(offers.length >= 2);
+    const before = manager.archive, to = { space: "talismanStore", storeSlot: 7 };
+    manager.buyMarketGoods(offers[0].id, goods, to);
+    const after = manager.archive;
+    assert.equal(after.state.talismanStore.length, 15);
+    assert.equal(after.state.talismanStore[7], offers[0].itemId);
+    assert.equal(after.state.wish, before.state.wish - offers[0].price);
+    const item = after.state.items.find(row => row.location.space === "talismanStore" && row.templateId === offers[0].itemId);
+    assert.ok(item, "指定槽位购买的符箓未存入符箓区域");
+    assert.deepEqual(create().archive, after);
+    const raw = JSON.stringify(after);
+    assert.throws(() => manager.buyMarketGoods(offers[1].id, goods, to), /该格已有符箓/);
+    assert.equal(JSON.stringify(manager.archive), raw);
 });
 console.log(`坊市：${checks}组背包买卖、落点、限购与存档边界通过`);

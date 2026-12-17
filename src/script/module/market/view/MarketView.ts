@@ -63,9 +63,9 @@ export class MarketView extends UIBaseView {
             this.tabs.push({ skin, text });
             this.addClickListener(button, () => this.onClickCategory(index));
         });
+        // 左侧与仓库共用同一套装备、归真匣、符槽与背包列表，不再单设斗法匣列表。
         const lists = {
             safe: this.elems.getList<InventoryGridItemCtrl>("list_safe_cells"),
-            battle: this.elems.getList<InventoryGridItemCtrl>("list_battle_cells"),
             bag: this.elems.getList<InventoryGridItemCtrl>("list_bag_cells"),
             source: this.elems.getList<InventoryGridItemCtrl>("list_source_cells"),
         };
@@ -133,8 +133,9 @@ export class MarketView extends UIBaseView {
             }
             const remaining=MarketRules.remaining(save.state,offer);
             const template=InventoryRules.template(save.config,item);
+            // 货架物品不显示价格或售罄文字，按背包物品同样式绘制；售罄仅降低透明度提示不可购买。
             ctrl.update({template,width:template.width*56-2,height:template.height*56-2,rotated:false,
-                selected:this.selected===offer.id,footer:remaining?`${offer.price}愿力`:"售罄"},0);
+                selected:this.selected===offer.id},0);
             ctrl.rootNode.pos(slot.x*56,slot.y*56);
             ctrl.rootNode.alpha=remaining?1:0.45;
         }
@@ -177,9 +178,16 @@ export class MarketView extends UIBaseView {
     }
 
     private tradeCommand(item: InventoryItem,to: InventoryLocation): Extract<ExpeditionCommand,{type:"buyMarketGoods"|"sellMarketItem"}> {
+        const session=GameplayManager.getMapTrial();
         if(item.location.space==="warehouse"){
             const offer=this.draggedOffer;
             if(!offer||offer.itemId!==item.templateId)throw new Error("商品信息已改变，请重新拖动");
+            // 符箓只进符箓区域：拖到符箓匣或符箓区域均登记为符箓区域库存，不再进背包。
+            if(session.archive&&InventoryRules.template(session.archive.config,item).kind==="talisman"){
+                if(to.space!=="talismanStore"&&to.space!=="talisman")
+                    throw new Error("符箓商品请拖入符箓匣或符箓区域，购买后存入符箓区域");
+                return {type:"buyMarketGoods",offer,to:{space:"talismanStore"}};
+            }
             if(to.space!=="bag")throw new Error("商品只能拖入当前背包购买");
             return {type:"buyMarketGoods",offer,to:{space:"bag",x:to.x,y:to.y,rotated:to.rotated}};
         }
@@ -205,7 +213,7 @@ export class MarketView extends UIBaseView {
                 current.limitCount!==shown.limitCount||current.enabled!==shown.enabled)
                 throw new Error("商品信息已更新，请重新查看后购买");
             session.buyMarketGoods(shown.id,catalog,command.to,token);
-            return "购买成功，商品已放入背包";
+            return command.to.space==="talismanStore"?"购买成功，符箓已存入符箓区域":"购买成功，商品已放入背包";
         }
         const price=InventoryRules.template(session.archive.config,item).recyclePrice;
         session.sellMarketItem(item.uid,command.from,token);

@@ -126,7 +126,7 @@ async function layout(page){
         }
         for(const [name,list]of Object.entries(p.lists)){
             for(let i=0;i<list.arrayLen;i++){
-                const n=list.rootNode.getChildAt(i),cols=name==="source"?8:name==="bag"?7:name==="battle"?5:p.safeSpecs[p.safeIndex].cols;
+                const n=list.rootNode.getChildAt(i),cols=name==="source"?8:name==="bag"?8:name==="battle"?5:p.safeSpecs[p.safeIndex].cols;
                 if(n.width!==54||n.height!==54||n.x!==i%cols*56||n.y!==Math.floor(i/cols)*56)result.push(name+"排列");
             }
         }
@@ -182,9 +182,9 @@ async function scrolling(page,name){
     const saved=await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1"));
     await page.evaluate(()=>{
         const v=window.__skillBattlePreview;window.__warehouseFixture=structuredClone(v.trial.data.save);
-        const s=v.trial.data.save.state;s.bagColumns=7;
+        const s=v.trial.data.save.state;s.bagColumns=8;
         s.items.find(i=>i.location.space==="container").templateId=1211;
-        s.items.find(i=>i.location.space==="bag").location={space:"bag",x:5,y:6,rotated:false};v.panel.refresh();
+        s.items.find(i=>i.location.space==="bag").location={space:"bag",x:5,y:5,rotated:false};v.panel.refresh();
     });
     try{
         await scrollBag(page,1);
@@ -193,7 +193,7 @@ async function scrolling(page,name){
             const point=p.root.globalToLocal(n.localToGlobal(new Laya.Point(27,27)));
             const item=p.visibleItems.find(i=>i.templateId===309),hit=p.hitDrag(point,{uid:item.uid,rotated:false,grabX:0.5,grabY:0.5});
             return [p.bagScroller.posY,p.bagScroller.contentHeight,hit.space,hit.x+0,hit.y+0];
-        }),[224,390,"bag",5,6]);
+        }),[120,334,"bag",7,5]);
         await layout(page);await page.screenshot({path:path.join(out,`${name}-scroll.png`)});
     }finally{
         await page.evaluate(()=>{const v=window.__skillBattlePreview;v.panel.bagScroller.posY=0;
@@ -304,7 +304,7 @@ async function details(page,source,name){
             assert.deepEqual(await page.evaluate(()=>{
                 const s=window.__skillBattlePreview.trial.inventory,i=s.items.find(i=>i.templateId===309);
                 return [s.bagColumns,i.location.space,i.location.x,i.location.y];
-            }),[7,"bag",1,0]);
+            }),[8,"bag",1,0]);
             let index=await page.evaluate(()=>window.__skillBattlePreview.panel.gridItems.findIndex(i=>i.templateId===309));
             const persisted=await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1"));
             await drag(page,"invItem"+index,"invCell_bag_0",{expectInvalid:true});

@@ -8,7 +8,7 @@ import { InventoryDragController } from "../ctrl/InventoryDragController";
 import { InventoryGridItemCtrl } from "../ctrl/InventoryGridItemCtrl";
 import { InventoryItemCtrl } from "../ctrl/InventoryItemCtrl";
 import type { InventoryAction, InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState } from "../types/InventoryTypes";
-import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
+import { openSkillBattleScreen, openTalismanAreaScreen } from "../../gameplay/utils/GameplayNavigation";
 import { UIManager } from "../../../games/ui/UIManager";
 import { ItemDetailView } from "../view/ItemDetailView";
 import { UIColors, UIGrid, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
@@ -132,7 +132,15 @@ export class WarehouseController {
         this.root.on(Laya.Event.RESIZE,this,this.onResize);
         view.view.on(Laya.Event.RESIZE,this,this.onResize);
         this.bindTalismanBoxes();
+        const talismanArea = this.nodes.battleItemsArea;
+        if (talismanArea) talismanArea.on(Laya.Event.CLICK, this, this.onTalismanBoxClick);
         this.config=inventorySession.config;
+    }
+    /** 点击符箓匣（含五个装配符槽与匣体）打开符箓区域；坊市入口右侧显示符箓货架。 */
+    private onTalismanBoxClick(): void {
+        if (this.held || this.drag.suppressClick()) return;
+        this.closeDetail();
+        openTalismanAreaScreen(this.externalSource ? "market" : "inventory");
     }
     getNode(name: string): Laya.GWidget { return this.nodes[name]; }
     openHubScreen(): void {
@@ -281,7 +289,7 @@ export class WarehouseController {
         const safeSpec=this.safeSpecs[this.safeIndex],capacity=this.state?Rules.bagCapacity(this.config,this.state):0;
         this.setupGrid("safe",safeSpec.cols,safeSpec.cols*safeSpec.rows);
         if(this.lists.battle)this.setupGrid("battle",5,5);
-        this.setupGrid("bag",7,capacity);this.setupGrid("source",8,56);
+        this.setupGrid("bag",Rules.BAG_COLUMNS,capacity);this.setupGrid("source",8,56);
         const safe=this.nodes.box_safe_content,safeList=this.lists.safe.rootNode;
         safeList.pos((safe.width-safeList.width)/2,(safe.height-safeList.height)/2);
         safeList.alpha=this.safeIndex===0?1:0.4;
@@ -395,7 +403,7 @@ export class WarehouseController {
     }
     private updateNotice(): void {
         this.label("txt_inventory_feedback",this.inventorySession.error||this.notice||
-            (this.overflow.length?`${this.overflow.length} 件物品需要先取出，再完成七列整理`:`愿力 ${this.state?.wish??0}`));
+            (this.overflow.length?`${this.overflow.length} 件物品需要先取出，再完成八列整理`:`愿力 ${this.state?.wish??0}`));
         const button=this.nodes.btn_repair_all,price=this.state?Rules.repairCost(this.state):0;
         const repairText=this.nodes.txt_repair_all as Laya.GTextField;
         if(repairText)repairText.text=`修理 · ${price} 愿力`;
@@ -496,13 +504,19 @@ export class WarehouseController {
         const list=this.lists[name];
         if(!list)throw new Error("储物格子不存在");
         const grid=list.rootNode;
-        const [cols,rows]=name==="source"?[8,7]:name==="bag"?[7,Math.ceil(Rules.bagCapacity(this.config,this.displayState!)/7)]:
+        const [cols,rows]=name==="source"?[Rules.WAREHOUSE_COLUMNS,Rules.WAREHOUSE_ROWS]:name==="bag"?[Rules.BAG_COLUMNS,Math.ceil(Rules.bagCapacity(this.config,this.displayState!)/Rules.BAG_COLUMNS)]:
             name==="safe"?[this.safeSpecs[this.safeIndex].cols,this.safeSpecs[this.safeIndex].rows]:[5,1];
         return {...this.position(grid),cols,rows,size:UIGrid.cell};
     }
     hitDrag(point: Laya.Point,h: Pick<HeldItem,"uid"|"rotated"|"grabX"|"grabY"> & {item?:InventoryItem}=this.held!): DropTarget | null {
         const item=h.item||Rules.item(this.state!,h.uid),t=Rules.template(this.config,item);
         const [w,height]=Rules.dimensions(t,{space:"bag",rotated:h.rotated});
+        // 坊市符箓商品拖到整个符箓匣区域内即可购买并存入符箓区域，不必精确落在符槽上。
+        if(this.externalSource&&t.kind==="talisman"){
+            const area=this.nodes.battleItemsArea;
+            if(area){const p=this.position(area);
+                if(point.x>=p.x&&point.x<p.x+area.width&&point.y>=p.y&&point.y<p.y+area.height)return {space:"talisman"};}
+        }
         for(const slot of this.talismanBoxes){
             const p=this.position(slot.root);
             if(point.x>=p.x&&point.x<p.x+slot.root.width&&point.y>=p.y&&point.y<p.y+slot.root.height)
@@ -624,6 +638,14 @@ export class WarehouseController {
                 feedback.drawRoundRect(p.x-origin.x+1,p.y-origin.y+1,slot.root.width-2,slot.root.height-2,
                     6,6,6,6,null,h.valid?UIColors.valid:UIColors.invalid,3);
             }
+        }else if(to?.space==="talisman"){
+            // 坊市符箓商品落在符箓匣任意位置都可直接购入并存入符箓区域，高亮整个符箓匣区域。
+            const area=this.nodes.battleItemsArea;
+            if(area){
+                const p=this.position(area),origin=this.position(this.nodes.box_drag_feedback);
+                feedback.drawRoundRect(p.x-origin.x+1,p.y-origin.y+1,area.width-2,area.height-2,
+                    8,8,8,8,null,h.valid?UIColors.valid:UIColors.invalid,3);
+            }
         }
         this.notice=h.error||h.hint||"";this.updateNotice();this.refreshScroll();
     }
@@ -701,7 +723,8 @@ export class WarehouseController {
             text.pos(view.width-42,view.height-24);
             text.size(34,20);
             this.nodes[name]=view;
-            this.bindItem(view);
+            // 符槽仍可拖出装配/卸下，但点击不再只弹详情，而是由符箓匣区域统一进入符箓区域。
+            this.bindSourceItem(view);
             this.talismanBoxes.push({index,root,view,text,ctrl});
         }
     }

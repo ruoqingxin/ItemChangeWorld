@@ -750,7 +750,7 @@ export class InventoryScreenController extends BuildScreenController {
         if (to.space === "safe" && !t.safe) throw new Error("归真匣禁止装备与纳虚器");
         const [w,h] = Rules.dimensions(t,to), [cols,rows] = Rules.size(config,state,to.space);
         if (to.x! < 0 || to.y! < 0 || to.x! + w > cols || to.y! + h > rows) throw new Error("尺寸不足或落点超出边界");
-        if(to.space==="bag"&&state.bagColumns===7&&
+        if(to.space==="bag"&&state.bagColumns===Rules.BAG_COLUMNS&&
             (to.y!+h-1)*cols+to.x!+w>Rules.bagCapacity(config,state))
             throw new Error("背包末行超出实际容量");
         for (const other of state.items.filter(i => i.uid !== item.uid && i.location.space === to.space)) {

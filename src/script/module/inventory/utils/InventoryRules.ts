@@ -30,7 +30,11 @@ export class InventoryRules {
     }
     static readonly WAREHOUSE_COLUMNS = 8;
     static readonly WAREHOUSE_ROWS = 7;
-    static readonly BAG_COLUMNS = 7;
+    static readonly BAG_COLUMNS = 8;
+    /** 符箓区域专用储物区：10 列 × 6 行普通格，每张符箓占 2×2 格（5 列 × 3 行共 15 张），不可叠加。 */
+    static readonly TALISMAN_STORE_SLOTS = 15;
+    static readonly TALISMAN_STORE_COLUMNS = 10;
+    static readonly TALISMAN_STORE_ROWS = 6;
     static bagCapacity(config: InventoryConfig, state: InventoryState): number {
         const container = state.items.find(i => i.location.space === "container");
         const t = container && this.template(config,container);
@@ -38,8 +42,9 @@ export class InventoryRules {
     }
     static bagProjection(config: InventoryConfig, snapshot: InventoryState): { state: InventoryState; overflow: string[] } {
         const state = Core.clone(snapshot), overflow: string[] = [];
-        if (state.bagColumns === 7) return {state,overflow};
-        state.bagColumns = 7;
+        if (state.bagColumns === this.BAG_COLUMNS) return {state,overflow};
+        state.bagColumns = this.BAG_COLUMNS;
+        const cols = this.BAG_COLUMNS;
         const capacity = this.bagCapacity(config,state), occupied = new Set<number>();
         const items = state.items.filter(i => i.location.space === "bag")
             .sort((a,b) => a.location.y! - b.location.y! || a.location.x! - b.location.x! || a.uid.localeCompare(b.uid));
@@ -48,16 +53,16 @@ export class InventoryRules {
             let found: InventoryLocation | null = null;
             for (const rotated of t.rotate && t.width !== t.height ? [preferred,!preferred] : [preferred]) {
                 const [w,h] = this.dimensions(t,{space:"bag",rotated});
-                for (let y=0;y<Math.ceil(capacity/7)&&!found;y++) for (let x=0;x+w<=7&&!found;x++) {
+                for (let y=0;y<Math.ceil(capacity/cols)&&!found;y++) for (let x=0;x+w<=cols&&!found;x++) {
                     const cells: number[] = [];
-                    for(let dy=0;dy<h;dy++) for(let dx=0;dx<w;dx++) cells.push((y+dy)*7+x+dx);
+                    for(let dy=0;dy<h;dy++) for(let dx=0;dx<w;dx++) cells.push((y+dy)*cols+x+dx);
                     if(cells.some(v=>v>=capacity||occupied.has(v)))continue;
                     cells.forEach(v=>occupied.add(v));found={space:"bag",x,y,rotated};
                 }
                 if(found)break;
             }
             // 无法重排的原物仍可取出，浏览界面不能因此丢物或改写原档。
-            item.location = found || {space:"bag",x:0,y:Math.ceil(capacity/7)+overflow.length*3,rotated:preferred};
+            item.location = found || {space:"bag",x:0,y:Math.ceil(capacity/cols)+overflow.length*3,rotated:preferred};
             if(!found)overflow.push(item.uid);
         }
         return {state,overflow};
@@ -88,7 +93,7 @@ export class InventoryRules {
         if (space === "safe") return [config.spaces.safeWidth, config.spaces.safeHeight];
         const container = state.items.find(i => i.location.space === "container");
         const t = container && this.template(config, container);
-        return t ? state.bagColumns === 7 ? [7,Math.ceil(t.bagWidth*t.bagHeight/7)] :
+        return t ? state.bagColumns === this.BAG_COLUMNS ? [this.BAG_COLUMNS,Math.ceil(t.bagWidth*t.bagHeight/this.BAG_COLUMNS)] :
             [t.bagWidth, t.bagHeight] : [0, 0];
     }
     static validateConfig(config: InventoryConfig): void {
@@ -320,8 +325,8 @@ export class InventoryRules {
         const rows = state.items.filter(i => i.location.space === "bag" && i.uid !== uid)
             .sort((a,b) => a.location.y! - b.location.y! || a.location.x! - b.location.x! || a.uid.localeCompare(b.uid));
         const t = next && this.template(config,next), capacity = t ? t.bagWidth*t.bagHeight : 0;
-        const width = t ? state.bagColumns === 7 ? 7 : t.bagWidth : 0;
-        const height = t ? state.bagColumns === 7 ? Math.ceil(capacity/7) : t.bagHeight : 0;
+        const width = t ? state.bagColumns === this.BAG_COLUMNS ? this.BAG_COLUMNS : t.bagWidth : 0;
+        const height = t ? state.bagColumns === this.BAG_COLUMNS ? Math.ceil(capacity/this.BAG_COLUMNS) : t.bagHeight : 0;
         const inside = (x: number,y: number,w: number,h: number) => x+w<=width && y+h<=height &&
             (!state.bagColumns || (y+h-1)*width+x+w<=capacity);
         const limit = config.weight!.base + (t?.weightLimit || 0);
@@ -379,7 +384,7 @@ export class InventoryRules {
         return item;
     }
     private static destination(state: InventoryState, to: InventoryLocation): void {
-        if (["weapon","armor","accessory","container","consumed","lost","talisman"].includes(to.space)) throw new Error("目标必须是合法储物位置");
+        if (["weapon","armor","accessory","container","consumed","lost","talisman","talismanStore"].includes(to.space)) throw new Error("目标必须是合法储物位置");
         this.accessible(state, to);
     }
     private static movable(state: InventoryState): void {
@@ -459,6 +464,55 @@ export class InventoryRules {
         if (!state.talismanSlots) return;
         state.talismanSlots = state.talismanSlots.map(id => id === templateId ? null : id);
     }
+    /** 返回可写的符箓区域槽位副本，旧档没有该字段时按空槽处理。 */
+    static talismanStoreSlots(state: InventoryState): Array<number | null> {
+        const slots = state.talismanStore ?? Array.from({ length: this.TALISMAN_STORE_SLOTS }, () => null);
+        if (!Array.isArray(slots) || slots.length !== this.TALISMAN_STORE_SLOTS) throw new Error("符箓区域槽位无效");
+        return slots.slice();
+    }
+    /** 某张符箓应落入的槽位：不可叠加，固定取第一个空槽；区域满（15 张）时返回 -1。界面高亮与规则共用。 */
+    static talismanStoreTarget(state: InventoryState, _templateId?: number): number {
+        const slots = this.talismanStoreSlots(state);
+        return slots.findIndex(id => id == null);
+    }
+    /** 存入符箓区域：指定空槽时落入该槽，否则取第一个空槽；满 15 张时拒绝。 */
+    private static storeTalisman(state: InventoryState, item: InventoryItem, templateId: number, wanted?: number): void {
+        const slots = this.talismanStoreSlots(state);
+        let index = wanted;
+        if (index !== undefined) {
+            if (!Number.isInteger(index) || index < 0 || index >= this.TALISMAN_STORE_SLOTS)
+                throw new Error("符箓区域槽位无效");
+            if (slots[index] != null) throw new Error("该格已有符箓，请拖到空格或与区域内符箓换位");
+        } else {
+            index = slots.findIndex(id => id == null);
+            if (index < 0) throw new Error("符箓区域已满（最多 15 张），请先取出不用的符箓");
+        }
+        slots[index] = templateId;
+        state.talismanStore = slots;
+        item.location = { space: "talismanStore" };
+    }
+    /**
+     * 某张符箓离开符箓区域时释放它实际占用的 2×2 格槽位。
+     * 槽位与区域内同种实体按 UID 排序一一对应；传入 uid 时释放该实体对应的槽位，缺省退化为最后一个同种槽位。
+     */
+    static releaseTalismanStore(state: InventoryState, templateId: number, uid?: string): void {
+        if (!state.talismanStore) return;
+        const slots = state.talismanStore.slice();
+        const indexes: number[] = [];
+        slots.forEach((id, index) => { if (id === templateId) indexes.push(index); });
+        if (!indexes.length) return;
+        const remaining = state.items
+            .filter(item => item.location.space === "talismanStore" && item.templateId === templateId)
+            .map(item => item.uid).sort();
+        let ordinal = indexes.length - 1;
+        if (uid) {
+            const all = remaining.includes(uid) ? remaining.slice() : remaining.concat(uid).sort();
+            const rank = all.indexOf(uid);
+            if (rank >= 0) ordinal = Math.min(rank, indexes.length - 1);
+        }
+        slots[indexes[Math.max(0, ordinal)]] = null;
+        state.talismanStore = slots;
+    }
     static carry(config: InventoryConfig, state: InventoryState): BattleCarry {
         const weapon = state.items.find(i => i.location.space === "weapon");
         const pouch: BattleCarry["pouch"] = [null,null,null,null,null];
@@ -477,7 +531,8 @@ export class InventoryRules {
         for (const item of state.items) {
             if(item.equipment)item.equipment.kills=0;
             const space = item.location.space;
-            if (["warehouse","consumed","lost"].includes(space)) continue;
+            // 符箓区域是专门的长期符箓储物，不随本局撤离或失败移动、损失。
+            if (["warehouse","consumed","lost","talismanStore"].includes(space)) continue;
             if (space !== "source" && (result === "extract" || space === "safe")) {
                 item.location = { space: "warehouse" }; state.returned.push(item.uid);
             } else { item.location = { space: "lost" }; state.lost.push(item.uid); }
@@ -490,7 +545,7 @@ export class InventoryRules {
             if(!["move","moveBatch","arrangeWarehouse","equipEquipment","equipContainer"].includes(command.action?.type))
                 throw new Error("背包重排只能与物品整理一并提交");
             const projection=this.bagProjection(config,snapshot);
-            if(projection.overflow.length)throw new Error("七列背包空间不足，请先取出待整理物品");
+            if(projection.overflow.length)throw new Error("八列背包空间不足，请先取出待整理物品");
             return this.apply(config,projection.state,command.action,at);
         }
         if(command?.type === "moveBatch") {
@@ -521,14 +576,25 @@ export class InventoryRules {
         switch (command.type) {
             case "move": {
                 this.movable(state);
-                const { uid, from, to } = command.move, item = this.source(state,uid,from);
+                const { uid, from, to } = command.move, item = this.source(state,uid,from), t = this.template(config,item);
                 if (["weapon","armor","accessory","container"].includes(from.space))
                     throw new Error("装备本体须通过换装事务移动");
+                if (to?.space === "talismanStore") {
+                    if (t.kind !== "talisman") throw new Error("符箓区域只收符箓");
+                    if (from.space === "talismanStore") throw new Error("符箓已在符箓区域中");
+                    if (warehouseTo || Object.keys(to).some(key => key !== "space" && key !== "storeSlot"))
+                        throw new Error("符箓区域不保留格坐标");
+                    this.storeTalisman(state, item, t.id, to.storeSlot);
+                    if (from.space === "talisman") this.releaseTalisman(state, t.id);
+                    break;
+                }
                 this.destination(state,to);
+                if (to.space === "bag" && t.kind === "talisman") throw new Error("符箓不能放入背包，请存入符箓区域");
                 if (warehouseTo && to.space !== "warehouse") throw new Error("仓库落点只能用于入库");
                 if (to.space === "source") this.sourceTarget(state,item,to);
                 else item.location = Core.clone(to);
                 if (from.space === "talisman") this.releaseTalisman(state, item.templateId);
+                if (from.space === "talismanStore") this.releaseTalismanStore(state, t.id, uid);
                 warehouseUid = uid;
                 break;
             }
@@ -647,7 +713,8 @@ export class InventoryRules {
                 const item = this.source(state, command.uid, command.from);
                 const template = this.template(config, item);
                 if (template.kind !== "talisman") throw new Error("符箓匣只收符箓");
-                if (!["bag", "warehouse", "source", "talisman"].includes(item.location.space)) throw new Error("只能从背包或仓库放入符箓");
+                const origin = item.location.space;
+                if (!["bag", "warehouse", "source", "talisman", "talismanStore"].includes(origin)) throw new Error("只能从背包、符箓区域或仓库放入符箓");
                 talismanById(this.talismanCode(template));
                 const slots = this.copyTalismanSlots(state);
                 const existing = slots.findIndex(id => id === template.id);
@@ -674,6 +741,7 @@ export class InventoryRules {
                 } else slots[slot] = template.id;
                 item.location = { space: "talisman" };
                 state.talismanSlots = slots;
+                if (origin === "talismanStore") this.releaseTalismanStore(state, template.id, command.uid);
                 break;
             }
             case "clearTalisman": {
@@ -698,6 +766,22 @@ export class InventoryRules {
                 slots[command.from] = slots[command.to];
                 slots[command.to] = current;
                 state.talismanSlots = slots;
+                break;
+            }
+            case "swapTalismanStore": {
+                this.movable(state);
+                for (const index of [command.from, command.to]) {
+                    if (!Number.isInteger(index) || index < 0 || index >= this.TALISMAN_STORE_SLOTS)
+                        throw new Error("符箓区域槽位无效");
+                }
+                if (command.from === command.to) throw new Error("符箓位置没有变化");
+                const slots = this.talismanStoreSlots(state);
+                if (slots[command.from] == null) throw new Error("该符箓格是空的");
+                // 自由换位：目标为空时移过去，已有符箓时两者互换；同种符箓的占用数量不变，实体不受影响。
+                const current = slots[command.from];
+                slots[command.from] = slots[command.to];
+                slots[command.to] = current;
+                state.talismanStore = slots;
                 break;
             }
             case "use": {
@@ -744,7 +828,7 @@ export class InventoryRules {
         return { state, battle };
     }
     static validate(config: InventoryConfig, state: InventoryState): void {
-        if(state.bagColumns !== undefined && state.bagColumns !== 7)throw new Error("背包列数无效");
+        if(state.bagColumns !== undefined && state.bagColumns !== this.BAG_COLUMNS)throw new Error("背包列数无效");
         if (!state.items.length || new Set(state.items.map(i => i.uid)).size !== state.items.length ||
             !Number.isSafeInteger(state.revision) || state.revision < 0) throw new Error("物品 UID 或修订无效");
         if (state.warehouseLayout !== undefined) {
@@ -757,7 +841,7 @@ export class InventoryRules {
         const equipped: string[] = [], grids: { [key: string]: Set<string> } = {};
         for (const item of state.items) {
             const t = this.template(config,item), l = item.location;
-            if (!l || !["warehouse","battle","safe","bag","talisman","weapon","armor","accessory","container","source","consumed","lost"].includes(l.space))
+            if (!l || !["warehouse","battle","safe","bag","talisman","talismanStore","weapon","armor","accessory","container","source","consumed","lost"].includes(l.space))
                 throw new Error("物品归属无效");
             if (this.isEquipment(t.kind) ? !Number.isInteger(item.durability) || item.durability! < 0 ||
                 item.durability! > t.weaponDurability : item.durability !== null)
@@ -780,6 +864,10 @@ export class InventoryRules {
                 if (t.kind !== "talisman") throw new Error("符箓匣只收符箓");
                 if (Object.keys(l).some(k => k !== "space")) throw new Error("符箓匣不保留格坐标");
                 if (!(state.talismanSlots ?? []).includes(item.templateId)) throw new Error("符箓没有放入符槽");
+            } else if (l.space === "talismanStore") {
+                if (t.kind !== "talisman") throw new Error("符箓区域只收符箓");
+                if (Object.keys(l).some(k => k !== "space")) throw new Error("符箓区域不保留格坐标");
+                if (!(state.talismanStore ?? []).includes(item.templateId)) throw new Error("符箓没有登记在符箓区域");
             } else if (["battle","safe","bag"].includes(l.space)) {
                 if (l.space === "battle" && !t.battle) throw new Error("斗法匣只收获准战斗药品");
                 if (l.space === "safe" && !t.safe) throw new Error("归真匣禁止装备与纳虚器");
@@ -788,7 +876,7 @@ export class InventoryRules {
                     throw new Error("物品坐标或旋转无效");
                 const [w,h] = this.dimensions(t,l), [width,height] = this.size(config,state,l.space);
                 if (l.x! + w > width || l.y! + h > height) throw new Error("尺寸不足或落点超出边界");
-                if(l.space === "bag" && state.bagColumns === 7 &&
+                if(l.space === "bag" && state.bagColumns === this.BAG_COLUMNS &&
                     (l.y!+h-1)*width+l.x!+w>this.bagCapacity(config,state))
                     throw new Error("背包末行未开放格子不可放入");
                 const grid = grids[l.space] ||= new Set();
@@ -821,6 +909,25 @@ export class InventoryRules {
                 if (!template || template.kind !== "talisman") throw new Error("符匣装配无效");
                 talismanById(this.talismanCode(template));
             }
+        }
+        if (state.talismanStore !== undefined) {
+            const slots = state.talismanStore;
+            if (!Array.isArray(slots) || slots.length !== this.TALISMAN_STORE_SLOTS) throw new Error("符箓区域槽位无效");
+            const counts = new Map<number, number>();
+            for (const id of slots) {
+                if (id == null) continue;
+                if (!Number.isSafeInteger(id)) throw new Error("符箓区域槽位无效");
+                const template = config.templates.find(row => row.id === id);
+                if (!template || template.kind !== "talisman") throw new Error("符箓区域槽位无效");
+                talismanById(this.talismanCode(template));
+                counts.set(id, (counts.get(id) || 0) + 1);
+            }
+            // 不可叠加：每个槽位对应一张实体符箓，槽位数量必须与区域内实体数量一致。
+            const stored = new Map<number, number>();
+            for (const item of state.items) if (item.location.space === "talismanStore")
+                stored.set(item.templateId, (stored.get(item.templateId) || 0) + 1);
+            for (const [id, count] of counts) if (stored.get(id) !== count) throw new Error("符箓区域槽位无效");
+            for (const [id, count] of stored) if (counts.get(id) !== count) throw new Error("符箓区域槽位无效");
         }
         if(!Number.isSafeInteger(state.wish)||state.wish<0)throw new Error("愿力余额无效");
         if (state.marketPurchases !== undefined && (!Array.isArray(state.marketPurchases) ||

@@ -16,6 +16,8 @@ import { LobbySettingsView } from "../../lobby/view/LobbySettingsView";
 import { LobbySaveView } from "../../lobby/view/LobbySaveView";
 import type { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 import { MarketView } from "../../market/view/MarketView";
+import { TalismanAreaView } from "../../inventory/view/TalismanAreaView";
+import type { TalismanAreaContext } from "../../inventory/controller/TalismanAreaController";
 import { RealmCombatTestView } from "../../skillBattle/view/RealmCombatTestView";
 import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
 
@@ -29,7 +31,7 @@ export function closeSkillBattleScreens(): void {
     for (const view of [SkillBattleStartView, SkillBattleCombatView, SkillBattleMapView,
         SkillBattleSettlementView, SkillBattleInventoryView, SkillBattleBuildView,
         SkillBattleConfirmView, SkillBattleReportView, SkillBattleBuildInfoView,
-        LobbyView, LobbySettingsView, LobbySaveView, MarketView, RealmCombatTestView]) ui.closeForm<UIBaseView>(view);
+        LobbyView, LobbySettingsView, LobbySaveView, MarketView, TalismanAreaView, RealmCombatTestView]) ui.closeForm<UIBaseView>(view);
 }
 
 export function openGameEntry(): void {
@@ -67,9 +69,21 @@ export function openMarketScreen(): void {
 }
 
 export function closeMarketScreen(): void {
+    UIManager.ins().closeForm(TalismanAreaView);
     UIManager.ins().closeForm(MarketView);
     currentSkillBattleView = UIManager.ins().getForm(LobbyView);
     if (!currentSkillBattleView?.isOpened) openLobbyScreen();
+}
+
+/** 点击仓库/坊市的符箓匣打开符箓区域弹窗；右侧来源随入口区分，关闭后回到原界面。 */
+export function openTalismanAreaScreen(context: TalismanAreaContext = "inventory"): void {
+    const ui = UIManager.ins();
+    if (ui.getForm(TalismanAreaView)?.isOpenedOrOpening) return;
+    ui.openForm(TalismanAreaView, context);
+}
+
+export function closeTalismanAreaScreen(): void {
+    UIManager.ins().closeForm(TalismanAreaView);
 }
 
 export function openLobbyScreen(): void {

@@ -8,8 +8,9 @@ const url = process.env.SKILL_BATTLE_URL || "http://127.0.0.1:18095";
 const out = path.resolve(__dirname, "../tmp/market/browser");
 const categories = [["weapon", "武器"], ["armor", "防具"], ["accessory", "饰品"],
     ["container", "纳虚"], ["material", "材料"], ["talisman", "符箓"]];
+// 左侧区域与仓库共用同一版式；btn_sell 为坊市独有按钮，不参与跨界面几何比较。
 const left = ["equipmentArea", "safeItemsArea", "battleItemsArea", "bagArea", "backpackEquipmentArea",
-    "invWeapon", "invArmor", "invAccessory", "invContainer", "btn_sell", "btn_close", "txt_bagWeightLimit"];
+    "invWeapon", "invArmor", "invAccessory", "invContainer", "txt_bagWeightLimit"];
 
 async function point(page, key) {
     return page.evaluate(key => {
@@ -56,6 +57,12 @@ async function layout(page) {
         if (tabs.x !== grid.x || tabs.width !== grid.width || pages.width !== grid.width) issues.push("右侧未对齐");
         const source = window.__skillBattlePreview.panel;
         if (source.visibleItems.length || source.lists.source.arrayLen !== 56) issues.push("货架混入仓库物品");
+        for(const ctrl of view.items.values()){
+            if(!ctrl.rootNode.visible)continue;
+            const caption=ctrl.rootNode.getChildByName("caption");
+            if(caption?.visible||caption?.text)issues.push("货架物品不应显示价格");
+            if(ctrl.rootNode.getChildByName("background")?.width!==ctrl.rootNode.width)issues.push("货架物品尺寸应与背包一致");
+        }
         if (source.nodes.invSourceTitle.text !== "坊市") issues.push("标题错误");
         for(const name of ["btn_market_prev","btn_market_next"]){
             const button=view.getElement(name);
@@ -222,7 +229,10 @@ async function purchase(page,name) {
     await page.reload();await confirmStartup(page);
     assert.deepEqual(await page.evaluate(()=>window.__skillBattlePreview.trial.archive),sold);
     await click(page,"btn_market");await waitView(page,"MarketView");
-    assert.equal(await page.evaluate(()=>window.__skillBattlePreview.view.items.get(1).rootNode.getChildByName("caption").text),"售罄");
+    assert.deepEqual(await page.evaluate(()=>{
+        const node=window.__skillBattlePreview.view.items.get(1).rootNode,caption=node.getChildByName("caption");
+        return [caption.visible,caption.text,node.alpha];
+    }),[false,"",0.45]);
     await click(page,"btn_close");await click(page,"btn_warehouse");await waitView(page,"SkillBattleInventoryView");
     assert(!await page.evaluate(uid=>window.__skillBattlePreview.panel.visibleItems.some(row=>row.uid===uid),item.uid));
     await click(page,"btn_close");
@@ -246,6 +256,7 @@ async function purchase(page,name) {
             await click(page, "btn_warehouse");
             await waitView(page, "SkillBattleInventoryView");
             const originalLeft = await geometry(page, left);
+            const originalClose = (await geometry(page, ["btn_close"]))[0];
             const originalRight = await geometry(page, ["sourceItemsArea", "sourcePagesArea"]);
             await click(page, "btn_close");
             const saved = await page.evaluate(() => localStorage.getItem("nowchange.expedition.v1"));
@@ -253,10 +264,24 @@ async function purchase(page,name) {
             await waitView(page, "MarketView");
             await page.waitForFunction(() => window.__skillBattlePreview.panel?.opened);
             await layout(page);
-            assert.deepEqual(await geometry(page, left), originalLeft, "红框区域保持原有位置和尺寸");
+            // 坊市弹窗比仓库高 16 像素放下出售/关闭双按钮并整体居中，左侧相对布局不变，整体上移 8 像素。
+            const marketLeft = await geometry(page, left);
+            marketLeft.forEach((node, index) => assert.deepEqual(node, {
+                ...originalLeft[index], y: originalLeft[index].y - 8,
+            }, "坊市左侧应与仓库同版式"));
+            const [popup] = await geometry(page, ["box_inventory_popup"]);
+            const [weightBar] = await geometry(page, ["txt_bagWeightLimit"]);
+            const [sell, close] = await geometry(page, ["btn_sell", "btn_close"]);
+            assert.equal(sell.x, originalClose.x, "出售按钮应与仓库关闭按钮同列");
+            assert.equal(close.x, originalClose.x);
+            assert.deepEqual([sell.width, sell.height, close.width, close.height, close.y - sell.y],
+                [originalClose.width, originalClose.height, originalClose.width, originalClose.height, 38], "出售与关闭按钮应同宽同列排布");
+            assert.ok(sell.y >= weightBar.y + weightBar.height && close.y + close.height <= popup.y + popup.height + 0.5,
+                "双按钮应在左下角负重条下方且不超出面板");
             const marketRight = await geometry(page, ["sourceItemsArea", "sourcePagesArea"]);
+            // 坊市右侧为分类页签让出 50 像素，弹窗整体上移 8 像素，净下移 42 像素。
             marketRight.forEach((node, index) => assert.deepEqual(node, {
-                ...originalRight[index], y: originalRight[index].y + 50,
+                ...originalRight[index], y: originalRight[index].y + 42,
             }));
             for (const [code, text] of categories) {
                 await click(page, "btn_category_" + code);

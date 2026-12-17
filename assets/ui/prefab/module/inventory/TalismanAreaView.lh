@@ -1,0 +1,3324 @@
+{
+  "_$ver": 1,
+  "_$id": "page_TalismanAreaView",
+  "_$type": "GWidget",
+  "name": "TalismanAreaView",
+  "width": 1280,
+  "height": 720,
+  "_$comp": [
+    {
+      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
+      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
+      "adapter": {
+        "_$ref": "ta_adapter_7a"
+      },
+      "elements": [
+        {
+          "_$ref": "ta_adapter_7a"
+        },
+        {
+          "_$ref": "ta_img_78"
+        },
+        {
+          "_$ref": "ta_popup_79"
+        },
+        {
+          "_$ref": "ta_root_72"
+        },
+        {
+          "_$ref": "ta_left_1"
+        },
+        {
+          "_$ref": "ta_txt_73"
+        },
+        {
+          "_$ref": "ta_txt_74"
+        },
+        {
+          "_$ref": "ta_equip_2"
+        },
+        {
+          "_$ref": "ta_equip_4"
+        },
+        {
+          "_$ref": "ta_equip_5"
+        },
+        {
+          "_$ref": "ta_equip_h"
+        },
+        {
+          "_$ref": "ta_equip_t"
+        },
+        {
+          "_$ref": "ta_equip_15"
+        },
+        {
+          "_$ref": "ta_equip_1h"
+        },
+        {
+          "_$ref": "ta_txt_75"
+        },
+        {
+          "_$ref": "ta_txt_76"
+        },
+        {
+          "_$ref": "ta_storeArea_5k"
+        },
+        {
+          "_$ref": "ta_store_3h"
+        },
+        {
+          "_$ref": "ta_store_3m"
+        },
+        {
+          "_$ref": "ta_store_3r"
+        },
+        {
+          "_$ref": "ta_store_3w"
+        },
+        {
+          "_$ref": "ta_store_41"
+        },
+        {
+          "_$ref": "ta_store_46"
+        },
+        {
+          "_$ref": "ta_store_4b"
+        },
+        {
+          "_$ref": "ta_store_4g"
+        },
+        {
+          "_$ref": "ta_store_4l"
+        },
+        {
+          "_$ref": "ta_store_4q"
+        },
+        {
+          "_$ref": "ta_store_4v"
+        },
+        {
+          "_$ref": "ta_store_50"
+        },
+        {
+          "_$ref": "ta_store_55"
+        },
+        {
+          "_$ref": "ta_store_5a"
+        },
+        {
+          "_$ref": "ta_store_5f"
+        },
+        {
+          "_$ref": "ta_src_5l"
+        },
+        {
+          "_$ref": "ta_src_5n"
+        },
+        {
+          "_$ref": "ta_src_5o"
+        },
+        {
+          "_$ref": "ta_src_5p"
+        },
+        {
+          "_$ref": "ta_src_5r"
+        },
+        {
+          "_$ref": "ta_src_5s"
+        },
+        {
+          "_$ref": "ta_src_5t"
+        },
+        {
+          "_$ref": "ta_src_5u"
+        },
+        {
+          "_$ref": "ta_src_5v"
+        },
+        {
+          "_$ref": "ta_src_5w"
+        },
+        {
+          "_$ref": "ta_src_5x"
+        },
+        {
+          "_$ref": "ta_src_5y"
+        },
+        {
+          "_$ref": "ta_src_5z"
+        },
+        {
+          "_$ref": "ta_src_60"
+        },
+        {
+          "_$ref": "ta_src_61"
+        },
+        {
+          "_$ref": "ta_src_62"
+        },
+        {
+          "_$ref": "ta_src_63"
+        },
+        {
+          "_$ref": "ta_src_64"
+        },
+        {
+          "_$ref": "ta_src_65"
+        },
+        {
+          "_$ref": "ta_src_66"
+        },
+        {
+          "_$ref": "ta_src_67"
+        },
+        {
+          "_$ref": "ta_src_68"
+        },
+        {
+          "_$ref": "ta_src_69"
+        },
+        {
+          "_$ref": "ta_src_6a"
+        },
+        {
+          "_$ref": "ta_src_6b"
+        },
+        {
+          "_$ref": "ta_src_6c"
+        },
+        {
+          "_$ref": "ta_src_6d"
+        },
+        {
+          "_$ref": "ta_src_6e"
+        },
+        {
+          "_$ref": "ta_src_6f"
+        },
+        {
+          "_$ref": "ta_src_6g"
+        },
+        {
+          "_$ref": "ta_src_6h"
+        },
+        {
+          "_$ref": "ta_src_6i"
+        },
+        {
+          "_$ref": "ta_src_6j"
+        },
+        {
+          "_$ref": "ta_src_6k"
+        },
+        {
+          "_$ref": "ta_src_6l"
+        },
+        {
+          "_$ref": "ta_mp_6n"
+        },
+        {
+          "_$ref": "ta_mp_6o"
+        },
+        {
+          "_$ref": "ta_mp_6r"
+        },
+        {
+          "_$ref": "ta_mp_6s"
+        },
+        {
+          "_$ref": "ta_me_6v"
+        },
+        {
+          "_$ref": "ta_txt_71"
+        },
+        {
+          "_$ref": "ta_drag_77"
+        },
+        {
+          "_$ref": "ta_fb_6w"
+        },
+        {
+          "_$ref": "ta_close_6x"
+        }
+      ],
+      "prefabs": null,
+      "mapperType": 2
+    }
+  ],
+  "_$child": [
+    {
+      "_$id": "ta_adapter_7a",
+      "_$type": "GWidget",
+      "name": "adapter",
+      "width": 1280,
+      "height": 720,
+      "mouseThrough": true,
+      "relations": [
+        {
+          "_$type": "Relation",
+          "target": {
+            "_$ref": "page_TalismanAreaView"
+          },
+          "data": [
+            1,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "_$child": [
+        {
+          "_$id": "ta_img_78",
+          "_$type": "GImage",
+          "name": "img_dim",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "_mouseState": 1,
+          "src": "ui/atlas/module/warehouse/graphite/dim.png",
+          "autoSize": false,
+          "mouseEnabled": false
+        },
+        {
+          "_$id": "ta_popup_79",
+          "_$type": "GWidget",
+          "name": "box_inventory_popup",
+          "x": 48,
+          "y": 40,
+          "width": 1184,
+          "height": 640,
+          "_$child": [
+            {
+              "_$id": "ta_root_72",
+              "_$type": "GWidget",
+              "name": "inventoryRoot",
+              "width": 1184,
+              "height": 640,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "ta_left_1",
+                  "_$type": "GImage",
+                  "name": "invLeftPanel",
+                  "width": 672,
+                  "height": 628,
+                  "_mouseState": 1,
+                  "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
+                  "autoSize": false,
+                  "x": 16,
+                  "y": 5
+                },
+                {
+                  "_$id": "ta_txt_73",
+                  "_$type": "GTextField",
+                  "name": "txt_talisman_title",
+                  "x": 36,
+                  "y": 8,
+                  "width": 240,
+                  "height": 30,
+                  "_mouseState": 1,
+                  "text": "符箓区域",
+                  "font": "KaiTi",
+                  "fontSize": 24,
+                  "color": "#e4dccd",
+                  "align": "left",
+                  "valign": "middle",
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "ta_txt_74",
+                  "_$type": "GTextField",
+                  "name": "txt_equip_title",
+                  "x": 43,
+                  "y": 40,
+                  "width": 320,
+                  "height": 24,
+                  "_mouseState": 1,
+                  "text": "符箓匣 · 装配槽（5）",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 17,
+                  "color": "#a5d8b9",
+                  "align": "left",
+                  "valign": "middle",
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "ta_equip_2",
+                  "_$type": "GWidget",
+                  "name": "battleItemsArea",
+                  "x": 43,
+                  "y": 66,
+                  "width": 620,
+                  "height": 124,
+                  "mouseThrough": true,
+                  "_$child": [
+                    {
+                      "_$id": "ta_equip_3",
+                      "_$type": "GImage",
+                      "name": "invRightPanel",
+                      "y": -1,
+                      "width": 617,
+                      "height": 140,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                      "autoSize": false
+                    },
+                    {
+                      "_$id": "ta_equip_4",
+                      "_$type": "GBox",
+                      "name": "box_talisman",
+                      "x": 14,
+                      "y": 14,
+                      "width": 595,
+                      "height": 110,
+                      "layout": {
+                        "type": 3,
+                        "columnGap": 10
+                      },
+                      "_$child": [
+                        {
+                          "_$id": "ta_equip_5",
+                          "_$type": "GWidget",
+                          "name": "box_talisman1",
+                          "width": 110,
+                          "height": 110,
+                          "_$child": [
+                            {
+                              "_$id": "ta_equip_6",
+                              "_$type": "GWidget",
+                              "name": "box_talisman_cells",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 1,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_7",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_0",
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_8",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_1",
+                                  "x": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_9",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_2",
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_a",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_3",
+                                  "x": 56,
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                }
+                              ]
+                            },
+                            {
+                              "_$id": "ta_equip_b",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_equip_c",
+                              "_$type": "GWidget",
+                              "name": "invTalisman",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 2,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_d",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanBg",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/item-frame.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_e",
+                                  "_$type": "GTextField",
+                                  "name": "invTalismanText",
+                                  "x": 8,
+                                  "y": 4,
+                                  "width": 94,
+                                  "height": 102,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "text": "",
+                                  "font": "KaiTi",
+                                  "fontSize": 18,
+                                  "color": "#e4dccd",
+                                  "overflow": "shrink"
+                                },
+                                {
+                                  "_$id": "ta_equip_f",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanIcon",
+                                  "x": 6,
+                                  "y": 6,
+                                  "width": 98,
+                                  "height": 98,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/gold-sword.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_g",
+                                  "_$type": "GWidget",
+                                  "name": "invTalismanelection",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_equip_h",
+                          "_$type": "GWidget",
+                          "name": "box_talisman2",
+                          "x": 120,
+                          "width": 110,
+                          "height": 110,
+                          "_$child": [
+                            {
+                              "_$id": "ta_equip_i",
+                              "_$type": "GWidget",
+                              "name": "box_talisman_cells",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 1,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_j",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_0",
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_k",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_1",
+                                  "x": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_l",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_2",
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_m",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_3",
+                                  "x": 56,
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                }
+                              ]
+                            },
+                            {
+                              "_$id": "ta_equip_n",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_equip_o",
+                              "_$type": "GWidget",
+                              "name": "invTalisman",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 2,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_p",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanBg",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/item-frame.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_q",
+                                  "_$type": "GTextField",
+                                  "name": "invTalismanText",
+                                  "x": 8,
+                                  "y": 4,
+                                  "width": 94,
+                                  "height": 102,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "text": "",
+                                  "font": "KaiTi",
+                                  "fontSize": 18,
+                                  "color": "#e4dccd",
+                                  "overflow": "shrink"
+                                },
+                                {
+                                  "_$id": "ta_equip_r",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanIcon",
+                                  "x": 6,
+                                  "y": 6,
+                                  "width": 98,
+                                  "height": 98,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/gold-sword.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_s",
+                                  "_$type": "GWidget",
+                                  "name": "invTalismanelection",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_equip_t",
+                          "_$type": "GWidget",
+                          "name": "box_talisman3",
+                          "x": 240,
+                          "width": 110,
+                          "height": 110,
+                          "_$child": [
+                            {
+                              "_$id": "ta_equip_u",
+                              "_$type": "GWidget",
+                              "name": "box_talisman_cells",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 1,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_v",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_0",
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_w",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_1",
+                                  "x": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_x",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_2",
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_y",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_3",
+                                  "x": 56,
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                }
+                              ]
+                            },
+                            {
+                              "_$id": "ta_equip_z",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_equip_10",
+                              "_$type": "GWidget",
+                              "name": "invTalisman",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 2,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_11",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanBg",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/item-frame.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_12",
+                                  "_$type": "GTextField",
+                                  "name": "invTalismanText",
+                                  "x": 8,
+                                  "y": 4,
+                                  "width": 94,
+                                  "height": 102,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "text": "",
+                                  "font": "KaiTi",
+                                  "fontSize": 18,
+                                  "color": "#e4dccd",
+                                  "overflow": "shrink"
+                                },
+                                {
+                                  "_$id": "ta_equip_13",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanIcon",
+                                  "x": 6,
+                                  "y": 6,
+                                  "width": 98,
+                                  "height": 98,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/gold-sword.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_14",
+                                  "_$type": "GWidget",
+                                  "name": "invTalismanelection",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_equip_15",
+                          "_$type": "GWidget",
+                          "name": "box_talisman4",
+                          "x": 360,
+                          "width": 110,
+                          "height": 110,
+                          "_$child": [
+                            {
+                              "_$id": "ta_equip_16",
+                              "_$type": "GWidget",
+                              "name": "box_talisman_cells",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 1,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_17",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_0",
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_18",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_1",
+                                  "x": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_19",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_2",
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1a",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_3",
+                                  "x": 56,
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                }
+                              ]
+                            },
+                            {
+                              "_$id": "ta_equip_1b",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_equip_1c",
+                              "_$type": "GWidget",
+                              "name": "invTalisman",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 2,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_1d",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanBg",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/item-frame.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1e",
+                                  "_$type": "GTextField",
+                                  "name": "invTalismanText",
+                                  "x": 8,
+                                  "y": 4,
+                                  "width": 94,
+                                  "height": 102,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "text": "",
+                                  "font": "KaiTi",
+                                  "fontSize": 18,
+                                  "color": "#e4dccd",
+                                  "overflow": "shrink"
+                                },
+                                {
+                                  "_$id": "ta_equip_1f",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanIcon",
+                                  "x": 6,
+                                  "y": 6,
+                                  "width": 98,
+                                  "height": 98,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/gold-sword.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1g",
+                                  "_$type": "GWidget",
+                                  "name": "invTalismanelection",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_equip_1h",
+                          "_$type": "GWidget",
+                          "name": "box_talisman5",
+                          "x": 480,
+                          "width": 110,
+                          "height": 110,
+                          "_$child": [
+                            {
+                              "_$id": "ta_equip_1i",
+                              "_$type": "GWidget",
+                              "name": "box_talisman_cells",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 1,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_1j",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_0",
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1k",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_1",
+                                  "x": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1l",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_2",
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1m",
+                                  "_$type": "GImage",
+                                  "name": "img_container_cell_3",
+                                  "x": 56,
+                                  "y": 56,
+                                  "width": 54,
+                                  "height": 54,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                                  "autoSize": false
+                                }
+                              ]
+                            },
+                            {
+                              "_$id": "ta_equip_1n",
+                              "_$type": "GImage",
+                              "name": "img_talisman_hint",
+                              "x": 30,
+                              "y": 21,
+                              "width": 42,
+                              "height": 56,
+                              "scaleX": 1.2,
+                              "scaleY": 1.2,
+                              "alpha": 0.25,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/hint-talisman.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_equip_1o",
+                              "_$type": "GWidget",
+                              "name": "invTalisman",
+                              "width": 110,
+                              "height": 110,
+                              "_mouseState": 2,
+                              "_$child": [
+                                {
+                                  "_$id": "ta_equip_1p",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanBg",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/item-frame.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1q",
+                                  "_$type": "GTextField",
+                                  "name": "invTalismanText",
+                                  "x": 8,
+                                  "y": 4,
+                                  "width": 94,
+                                  "height": 102,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "text": "",
+                                  "font": "KaiTi",
+                                  "fontSize": 18,
+                                  "color": "#e4dccd",
+                                  "overflow": "shrink"
+                                },
+                                {
+                                  "_$id": "ta_equip_1r",
+                                  "_$type": "GImage",
+                                  "name": "invTalismanIcon",
+                                  "x": 6,
+                                  "y": 6,
+                                  "width": 98,
+                                  "height": 98,
+                                  "visible": false,
+                                  "_mouseState": 1,
+                                  "src": "ui/atlas/module/inventory/gold-sword.png",
+                                  "autoSize": false
+                                },
+                                {
+                                  "_$id": "ta_equip_1s",
+                                  "_$type": "GWidget",
+                                  "name": "invTalismanelection",
+                                  "width": 110,
+                                  "height": 110,
+                                  "visible": false,
+                                  "_mouseState": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "_$id": "ta_txt_75",
+                  "_$type": "GTextField",
+                  "name": "txt_store_title",
+                  "x": 43,
+                  "y": 214,
+                  "width": 140,
+                  "height": 28,
+                  "_mouseState": 1,
+                  "text": "符箓区域",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 19,
+                  "color": "#a5d8b9",
+                  "align": "left",
+                  "valign": "middle",
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "ta_txt_76",
+                  "_$type": "GTextField",
+                  "name": "txt_store_hint",
+                  "x": 190,
+                  "y": 218,
+                  "width": 450,
+                  "height": 22,
+                  "_mouseState": 1,
+                  "text": "10 × 6 格 · 每张符箓占 2×2 格，不可叠加（共 15 张）",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a9b8ac",
+                  "align": "left",
+                  "valign": "middle",
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "ta_storeArea_5k",
+                  "_$type": "GWidget",
+                  "name": "talismanStoreArea",
+                  "x": 44,
+                  "y": 248,
+                  "width": 558,
+                  "height": 334,
+                  "mouseThrough": true,
+                  "_$child": [
+                    {
+                      "_$id": "ta_img_1t",
+                      "_$type": "GImage",
+                      "name": "storeCell1",
+                      "x": 0,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_1u",
+                      "_$type": "GImage",
+                      "name": "storeCell2",
+                      "x": 56,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_1v",
+                      "_$type": "GImage",
+                      "name": "storeCell3",
+                      "x": 112,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_1w",
+                      "_$type": "GImage",
+                      "name": "storeCell4",
+                      "x": 168,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_1x",
+                      "_$type": "GImage",
+                      "name": "storeCell5",
+                      "x": 224,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_1y",
+                      "_$type": "GImage",
+                      "name": "storeCell6",
+                      "x": 280,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_1z",
+                      "_$type": "GImage",
+                      "name": "storeCell7",
+                      "x": 336,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_20",
+                      "_$type": "GImage",
+                      "name": "storeCell8",
+                      "x": 392,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_21",
+                      "_$type": "GImage",
+                      "name": "storeCell9",
+                      "x": 448,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_22",
+                      "_$type": "GImage",
+                      "name": "storeCell10",
+                      "x": 504,
+                      "y": 0,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_23",
+                      "_$type": "GImage",
+                      "name": "storeCell11",
+                      "x": 0,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_24",
+                      "_$type": "GImage",
+                      "name": "storeCell12",
+                      "x": 56,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_25",
+                      "_$type": "GImage",
+                      "name": "storeCell13",
+                      "x": 112,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_26",
+                      "_$type": "GImage",
+                      "name": "storeCell14",
+                      "x": 168,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_27",
+                      "_$type": "GImage",
+                      "name": "storeCell15",
+                      "x": 224,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_28",
+                      "_$type": "GImage",
+                      "name": "storeCell16",
+                      "x": 280,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_29",
+                      "_$type": "GImage",
+                      "name": "storeCell17",
+                      "x": 336,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2a",
+                      "_$type": "GImage",
+                      "name": "storeCell18",
+                      "x": 392,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2b",
+                      "_$type": "GImage",
+                      "name": "storeCell19",
+                      "x": 448,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2c",
+                      "_$type": "GImage",
+                      "name": "storeCell20",
+                      "x": 504,
+                      "y": 56,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2d",
+                      "_$type": "GImage",
+                      "name": "storeCell21",
+                      "x": 0,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2e",
+                      "_$type": "GImage",
+                      "name": "storeCell22",
+                      "x": 56,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2f",
+                      "_$type": "GImage",
+                      "name": "storeCell23",
+                      "x": 112,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2g",
+                      "_$type": "GImage",
+                      "name": "storeCell24",
+                      "x": 168,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2h",
+                      "_$type": "GImage",
+                      "name": "storeCell25",
+                      "x": 224,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2i",
+                      "_$type": "GImage",
+                      "name": "storeCell26",
+                      "x": 280,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2j",
+                      "_$type": "GImage",
+                      "name": "storeCell27",
+                      "x": 336,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2k",
+                      "_$type": "GImage",
+                      "name": "storeCell28",
+                      "x": 392,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2l",
+                      "_$type": "GImage",
+                      "name": "storeCell29",
+                      "x": 448,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2m",
+                      "_$type": "GImage",
+                      "name": "storeCell30",
+                      "x": 504,
+                      "y": 112,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2n",
+                      "_$type": "GImage",
+                      "name": "storeCell31",
+                      "x": 0,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2o",
+                      "_$type": "GImage",
+                      "name": "storeCell32",
+                      "x": 56,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2p",
+                      "_$type": "GImage",
+                      "name": "storeCell33",
+                      "x": 112,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2q",
+                      "_$type": "GImage",
+                      "name": "storeCell34",
+                      "x": 168,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2r",
+                      "_$type": "GImage",
+                      "name": "storeCell35",
+                      "x": 224,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2s",
+                      "_$type": "GImage",
+                      "name": "storeCell36",
+                      "x": 280,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2t",
+                      "_$type": "GImage",
+                      "name": "storeCell37",
+                      "x": 336,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2u",
+                      "_$type": "GImage",
+                      "name": "storeCell38",
+                      "x": 392,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2v",
+                      "_$type": "GImage",
+                      "name": "storeCell39",
+                      "x": 448,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2w",
+                      "_$type": "GImage",
+                      "name": "storeCell40",
+                      "x": 504,
+                      "y": 168,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2x",
+                      "_$type": "GImage",
+                      "name": "storeCell41",
+                      "x": 0,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2y",
+                      "_$type": "GImage",
+                      "name": "storeCell42",
+                      "x": 56,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_2z",
+                      "_$type": "GImage",
+                      "name": "storeCell43",
+                      "x": 112,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_30",
+                      "_$type": "GImage",
+                      "name": "storeCell44",
+                      "x": 168,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_31",
+                      "_$type": "GImage",
+                      "name": "storeCell45",
+                      "x": 224,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_32",
+                      "_$type": "GImage",
+                      "name": "storeCell46",
+                      "x": 280,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_33",
+                      "_$type": "GImage",
+                      "name": "storeCell47",
+                      "x": 336,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_34",
+                      "_$type": "GImage",
+                      "name": "storeCell48",
+                      "x": 392,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_35",
+                      "_$type": "GImage",
+                      "name": "storeCell49",
+                      "x": 448,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_36",
+                      "_$type": "GImage",
+                      "name": "storeCell50",
+                      "x": 504,
+                      "y": 224,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_37",
+                      "_$type": "GImage",
+                      "name": "storeCell51",
+                      "x": 0,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_38",
+                      "_$type": "GImage",
+                      "name": "storeCell52",
+                      "x": 56,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_39",
+                      "_$type": "GImage",
+                      "name": "storeCell53",
+                      "x": 112,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3a",
+                      "_$type": "GImage",
+                      "name": "storeCell54",
+                      "x": 168,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3b",
+                      "_$type": "GImage",
+                      "name": "storeCell55",
+                      "x": 224,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3c",
+                      "_$type": "GImage",
+                      "name": "storeCell56",
+                      "x": 280,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3d",
+                      "_$type": "GImage",
+                      "name": "storeCell57",
+                      "x": 336,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3e",
+                      "_$type": "GImage",
+                      "name": "storeCell58",
+                      "x": 392,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3f",
+                      "_$type": "GImage",
+                      "name": "storeCell59",
+                      "x": 448,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_img_3g",
+                      "_$type": "GImage",
+                      "name": "storeCell60",
+                      "x": 504,
+                      "y": 280,
+                      "width": 54,
+                      "height": 54,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/cell.png",
+                      "autoSize": false,
+                      "mouseEnabled": false
+                    },
+                    {
+                      "_$id": "ta_store_3h",
+                      "_$type": "GWidget",
+                      "name": "storeSlot1",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_3i",
+                          "_$type": "GImage",
+                          "name": "storeSlot1Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_3k",
+                          "_$type": "GImage",
+                          "name": "storeSlot1Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_3l",
+                          "_$type": "GWidget",
+                          "name": "storeSlot1Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 0,
+                      "y": 0,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_3m",
+                      "_$type": "GWidget",
+                      "name": "storeSlot2",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_3n",
+                          "_$type": "GImage",
+                          "name": "storeSlot2Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_3p",
+                          "_$type": "GImage",
+                          "name": "storeSlot2Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_3q",
+                          "_$type": "GWidget",
+                          "name": "storeSlot2Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 112,
+                      "y": 0,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_3r",
+                      "_$type": "GWidget",
+                      "name": "storeSlot3",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_3s",
+                          "_$type": "GImage",
+                          "name": "storeSlot3Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_3u",
+                          "_$type": "GImage",
+                          "name": "storeSlot3Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_3v",
+                          "_$type": "GWidget",
+                          "name": "storeSlot3Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 224,
+                      "y": 0,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_3w",
+                      "_$type": "GWidget",
+                      "name": "storeSlot4",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_3x",
+                          "_$type": "GImage",
+                          "name": "storeSlot4Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_3z",
+                          "_$type": "GImage",
+                          "name": "storeSlot4Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_40",
+                          "_$type": "GWidget",
+                          "name": "storeSlot4Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 336,
+                      "y": 0,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_41",
+                      "_$type": "GWidget",
+                      "name": "storeSlot5",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_42",
+                          "_$type": "GImage",
+                          "name": "storeSlot5Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_44",
+                          "_$type": "GImage",
+                          "name": "storeSlot5Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_45",
+                          "_$type": "GWidget",
+                          "name": "storeSlot5Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 448,
+                      "y": 0,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_46",
+                      "_$type": "GWidget",
+                      "name": "storeSlot6",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_47",
+                          "_$type": "GImage",
+                          "name": "storeSlot6Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_49",
+                          "_$type": "GImage",
+                          "name": "storeSlot6Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4a",
+                          "_$type": "GWidget",
+                          "name": "storeSlot6Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 0,
+                      "y": 112,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_4b",
+                      "_$type": "GWidget",
+                      "name": "storeSlot7",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_4c",
+                          "_$type": "GImage",
+                          "name": "storeSlot7Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4e",
+                          "_$type": "GImage",
+                          "name": "storeSlot7Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4f",
+                          "_$type": "GWidget",
+                          "name": "storeSlot7Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 112,
+                      "y": 112,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_4g",
+                      "_$type": "GWidget",
+                      "name": "storeSlot8",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_4h",
+                          "_$type": "GImage",
+                          "name": "storeSlot8Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4j",
+                          "_$type": "GImage",
+                          "name": "storeSlot8Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4k",
+                          "_$type": "GWidget",
+                          "name": "storeSlot8Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 224,
+                      "y": 112,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_4l",
+                      "_$type": "GWidget",
+                      "name": "storeSlot9",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_4m",
+                          "_$type": "GImage",
+                          "name": "storeSlot9Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4o",
+                          "_$type": "GImage",
+                          "name": "storeSlot9Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4p",
+                          "_$type": "GWidget",
+                          "name": "storeSlot9Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 336,
+                      "y": 112,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_4q",
+                      "_$type": "GWidget",
+                      "name": "storeSlot10",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_4r",
+                          "_$type": "GImage",
+                          "name": "storeSlot10Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4t",
+                          "_$type": "GImage",
+                          "name": "storeSlot10Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4u",
+                          "_$type": "GWidget",
+                          "name": "storeSlot10Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 448,
+                      "y": 112,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_4v",
+                      "_$type": "GWidget",
+                      "name": "storeSlot11",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_4w",
+                          "_$type": "GImage",
+                          "name": "storeSlot11Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4y",
+                          "_$type": "GImage",
+                          "name": "storeSlot11Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_4z",
+                          "_$type": "GWidget",
+                          "name": "storeSlot11Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 0,
+                      "y": 224,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_50",
+                      "_$type": "GWidget",
+                      "name": "storeSlot12",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_51",
+                          "_$type": "GImage",
+                          "name": "storeSlot12Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_53",
+                          "_$type": "GImage",
+                          "name": "storeSlot12Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_54",
+                          "_$type": "GWidget",
+                          "name": "storeSlot12Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 112,
+                      "y": 224,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_55",
+                      "_$type": "GWidget",
+                      "name": "storeSlot13",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_56",
+                          "_$type": "GImage",
+                          "name": "storeSlot13Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_58",
+                          "_$type": "GImage",
+                          "name": "storeSlot13Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_59",
+                          "_$type": "GWidget",
+                          "name": "storeSlot13Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 224,
+                      "y": 224,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_5a",
+                      "_$type": "GWidget",
+                      "name": "storeSlot14",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_5b",
+                          "_$type": "GImage",
+                          "name": "storeSlot14Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_5d",
+                          "_$type": "GImage",
+                          "name": "storeSlot14Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_5e",
+                          "_$type": "GWidget",
+                          "name": "storeSlot14Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 336,
+                      "y": 224,
+                      "mouseEnabled": true
+                    },
+                    {
+                      "_$id": "ta_store_5f",
+                      "_$type": "GWidget",
+                      "name": "storeSlot15",
+                      "width": 110,
+                      "height": 110,
+                      "_mouseState": 2,
+                      "_$child": [
+                        {
+                          "_$id": "ta_store_5g",
+                          "_$type": "GImage",
+                          "name": "storeSlot15Bg",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/item-frame.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_5i",
+                          "_$type": "GImage",
+                          "name": "storeSlot15Icon",
+                          "x": 0,
+                          "y": 0,
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/inventory/gold-sword.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_store_5j",
+                          "_$type": "GWidget",
+                          "name": "storeSlot15Selection",
+                          "width": 110,
+                          "height": 110,
+                          "visible": false,
+                          "_mouseState": 1
+                        }
+                      ],
+                      "x": 448,
+                      "y": 224,
+                      "mouseEnabled": true
+                    }
+                  ]
+                },
+                {
+                  "_$id": "ta_src_5l",
+                  "_$type": "GWidget",
+                  "name": "sourceArea",
+                  "x": 704,
+                  "y": 5,
+                  "width": 464,
+                  "height": 628,
+                  "mouseThrough": true,
+                  "_$child": [
+                    {
+                      "_$id": "ta_src_5m",
+                      "_$type": "GImage",
+                      "name": "invRightPanel",
+                      "width": 464,
+                      "height": 628,
+                      "_mouseState": 1,
+                      "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
+                      "autoSize": false
+                    },
+                    {
+                      "_$id": "ta_src_5n",
+                      "_$type": "GTextField",
+                      "name": "invSourceTitle",
+                      "x": 16,
+                      "y": 8,
+                      "width": 112,
+                      "height": 32,
+                      "_mouseState": 1,
+                      "text": "仓库",
+                      "font": "KaiTi",
+                      "fontSize": 24,
+                      "color": "#e4dccd",
+                      "valign": "middle"
+                    },
+                    {
+                      "_$id": "ta_src_5o",
+                      "_$type": "GWidget",
+                      "name": "sourceItemsArea",
+                      "x": 9,
+                      "y": 111,
+                      "width": 446,
+                      "height": 390,
+                      "mouseThrough": true,
+                      "_$child": [
+                        {
+                          "_$id": "ta_src_5p",
+                          "_$type": "GList",
+                          "name": "list_source_cells",
+                          "width": 446,
+                          "height": 390,
+                          "mouseThrough": true,
+                          "layout": {
+                            "type": 3,
+                            "columns": 8,
+                            "rowGap": 2,
+                            "columnGap": 2
+                          },
+                          "_templateNode": {
+                            "_$ref": "ta_src_5q",
+                            "_$tmpl": "itemTemplate"
+                          },
+                          "_initItemNum": null,
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_5q",
+                              "_$prefab": "43a9e84b-705b-44df-94a9-20eb046942b9",
+                              "name": "box_cell_template",
+                              "active": true,
+                              "x": 0,
+                              "y": 0,
+                              "visible": true
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "_$id": "ta_src_5r",
+                      "_$type": "GWidget",
+                      "name": "sourcePagesArea",
+                      "x": 9,
+                      "y": 51,
+                      "width": 446,
+                      "height": 40,
+                      "mouseThrough": true,
+                      "_$child": [
+                        {
+                          "_$id": "ta_src_5s",
+                          "_$type": "GWidget",
+                          "name": "expLootPage1",
+                          "x": 1,
+                          "width": 60,
+                          "height": 40,
+                          "_mouseState": 2,
+                          "tooltips": "仓库第 1 页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_5t",
+                              "_$type": "GImage",
+                              "name": "expLootPage1Skin",
+                              "width": 60,
+                              "height": 40,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_src_5u",
+                              "_$type": "GTextField",
+                              "name": "expLootPage1Text",
+                              "x": 4,
+                              "y": 5,
+                              "width": 52,
+                              "height": 32,
+                              "_mouseState": 1,
+                              "text": "1",
+                              "font": "Microsoft YaHei",
+                              "fontSize": 17,
+                              "color": "#e4dccd",
+                              "align": "center",
+                              "valign": "middle",
+                              "overflow": "shrink"
+                            },
+                            {
+                              "_$id": "ta_src_5v",
+                              "_$type": "GImage",
+                              "name": "img_page_lock_1",
+                              "x": 21,
+                              "y": 10,
+                              "width": 18,
+                              "height": 20,
+                              "visible": false,
+                              "alpha": 0.55,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/lock.png",
+                              "autoSize": false
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_src_5w",
+                          "_$type": "GWidget",
+                          "name": "expLootPage2",
+                          "x": 65,
+                          "width": 60,
+                          "height": 40,
+                          "_mouseState": 2,
+                          "tooltips": "仓库第 2 页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_5x",
+                              "_$type": "GImage",
+                              "name": "expLootPage2Skin",
+                              "width": 60,
+                              "height": 40,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_src_5y",
+                              "_$type": "GTextField",
+                              "name": "expLootPage2Text",
+                              "x": 4,
+                              "y": 5,
+                              "width": 52,
+                              "height": 32,
+                              "visible": false,
+                              "_mouseState": 1,
+                              "text": "2",
+                              "font": "Microsoft YaHei",
+                              "fontSize": 17,
+                              "color": "#e4dccd",
+                              "align": "center",
+                              "valign": "middle",
+                              "overflow": "shrink"
+                            },
+                            {
+                              "_$id": "ta_src_5z",
+                              "_$type": "GImage",
+                              "name": "img_page_lock_2",
+                              "x": 21,
+                              "y": 10,
+                              "width": 18,
+                              "height": 20,
+                              "alpha": 0.55,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/lock.png",
+                              "autoSize": false
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_src_60",
+                          "_$type": "GWidget",
+                          "name": "expLootPage3",
+                          "x": 129,
+                          "width": 60,
+                          "height": 40,
+                          "_mouseState": 2,
+                          "tooltips": "仓库第 3 页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_61",
+                              "_$type": "GImage",
+                              "name": "expLootPage3Skin",
+                              "width": 60,
+                              "height": 40,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_src_62",
+                              "_$type": "GTextField",
+                              "name": "expLootPage3Text",
+                              "x": 4,
+                              "y": 5,
+                              "width": 52,
+                              "height": 32,
+                              "visible": false,
+                              "_mouseState": 1,
+                              "text": "3",
+                              "font": "Microsoft YaHei",
+                              "fontSize": 17,
+                              "color": "#e4dccd",
+                              "align": "center",
+                              "valign": "middle",
+                              "overflow": "shrink"
+                            },
+                            {
+                              "_$id": "ta_src_63",
+                              "_$type": "GImage",
+                              "name": "img_page_lock_3",
+                              "x": 21,
+                              "y": 10,
+                              "width": 18,
+                              "height": 20,
+                              "alpha": 0.55,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/lock.png",
+                              "autoSize": false
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_src_64",
+                          "_$type": "GWidget",
+                          "name": "expLootPage4",
+                          "x": 193,
+                          "width": 60,
+                          "height": 40,
+                          "_mouseState": 2,
+                          "tooltips": "仓库第 4 页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_65",
+                              "_$type": "GImage",
+                              "name": "expLootPage4Skin",
+                              "width": 60,
+                              "height": 40,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_src_66",
+                              "_$type": "GTextField",
+                              "name": "expLootPage4Text",
+                              "x": 4,
+                              "y": 5,
+                              "width": 52,
+                              "height": 32,
+                              "visible": false,
+                              "_mouseState": 1,
+                              "text": "4",
+                              "font": "Microsoft YaHei",
+                              "fontSize": 17,
+                              "color": "#e4dccd",
+                              "align": "center",
+                              "valign": "middle",
+                              "overflow": "shrink"
+                            },
+                            {
+                              "_$id": "ta_src_67",
+                              "_$type": "GImage",
+                              "name": "img_page_lock_4",
+                              "x": 21,
+                              "y": 10,
+                              "width": 18,
+                              "height": 20,
+                              "alpha": 0.55,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/lock.png",
+                              "autoSize": false
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_src_68",
+                          "_$type": "GWidget",
+                          "name": "expLootPage5",
+                          "x": 257,
+                          "width": 60,
+                          "height": 40,
+                          "_mouseState": 2,
+                          "tooltips": "仓库第 5 页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_69",
+                              "_$type": "GImage",
+                              "name": "expLootPage5Skin",
+                              "width": 60,
+                              "height": 40,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_src_6a",
+                              "_$type": "GTextField",
+                              "name": "expLootPage5Text",
+                              "x": 4,
+                              "y": 5,
+                              "width": 52,
+                              "height": 32,
+                              "visible": false,
+                              "_mouseState": 1,
+                              "text": "5",
+                              "font": "Microsoft YaHei",
+                              "fontSize": 17,
+                              "color": "#e4dccd",
+                              "align": "center",
+                              "valign": "middle",
+                              "overflow": "shrink"
+                            },
+                            {
+                              "_$id": "ta_src_6b",
+                              "_$type": "GImage",
+                              "name": "img_page_lock_5",
+                              "x": 21,
+                              "y": 10,
+                              "width": 18,
+                              "height": 20,
+                              "alpha": 0.55,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/lock.png",
+                              "autoSize": false
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_src_6c",
+                          "_$type": "GWidget",
+                          "name": "expLootPage6",
+                          "x": 321,
+                          "width": 60,
+                          "height": 40,
+                          "_mouseState": 2,
+                          "tooltips": "仓库第 6 页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_6d",
+                              "_$type": "GImage",
+                              "name": "expLootPage6Skin",
+                              "width": 60,
+                              "height": 40,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_src_6e",
+                              "_$type": "GTextField",
+                              "name": "expLootPage6Text",
+                              "x": 4,
+                              "y": 5,
+                              "width": 52,
+                              "height": 32,
+                              "visible": false,
+                              "_mouseState": 1,
+                              "text": "6",
+                              "font": "Microsoft YaHei",
+                              "fontSize": 17,
+                              "color": "#e4dccd",
+                              "align": "center",
+                              "valign": "middle",
+                              "overflow": "shrink"
+                            },
+                            {
+                              "_$id": "ta_src_6f",
+                              "_$type": "GImage",
+                              "name": "img_page_lock_6",
+                              "x": 21,
+                              "y": 10,
+                              "width": 18,
+                              "height": 20,
+                              "alpha": 0.55,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/lock.png",
+                              "autoSize": false
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_src_6g",
+                          "_$type": "GWidget",
+                          "name": "expLootPage7",
+                          "x": 385,
+                          "width": 60,
+                          "height": 40,
+                          "_mouseState": 2,
+                          "tooltips": "仓库第 7 页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_src_6h",
+                              "_$type": "GImage",
+                              "name": "expLootPage7Skin",
+                              "width": 60,
+                              "height": 40,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/page-locked.png",
+                              "autoSize": false
+                            },
+                            {
+                              "_$id": "ta_src_6i",
+                              "_$type": "GTextField",
+                              "name": "expLootPage7Text",
+                              "x": 4,
+                              "y": 5,
+                              "width": 52,
+                              "height": 32,
+                              "visible": false,
+                              "_mouseState": 1,
+                              "text": "7",
+                              "font": "Microsoft YaHei",
+                              "fontSize": 17,
+                              "color": "#e4dccd",
+                              "align": "center",
+                              "valign": "middle",
+                              "overflow": "shrink"
+                            },
+                            {
+                              "_$id": "ta_src_6j",
+                              "_$type": "GImage",
+                              "name": "img_page_lock_7",
+                              "x": 21,
+                              "y": 10,
+                              "width": 18,
+                              "height": 20,
+                              "alpha": 0.55,
+                              "_mouseState": 1,
+                              "src": "ui/atlas/module/warehouse/graphite/lock.png",
+                              "autoSize": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "_$id": "ta_src_6k",
+                      "_$type": "GWidget",
+                      "name": "btn_sort",
+                      "x": 172,
+                      "y": 506,
+                      "width": 120,
+                      "height": 34,
+                      "_mouseState": 2,
+                      "tooltips": "按占格、品质和编号整理当前页",
+                      "_$child": [
+                        {
+                          "_$id": "ta_src_6l",
+                          "_$type": "GImage",
+                          "name": "img_sort_skin",
+                          "width": 120,
+                          "height": 34,
+                          "_mouseState": 1,
+                          "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+                          "autoSize": false
+                        },
+                        {
+                          "_$id": "ta_src_6m",
+                          "_$type": "GTextField",
+                          "name": "txt_sort",
+                          "x": 60,
+                          "y": 17,
+                          "width": 52,
+                          "height": 30,
+                          "anchorX": 0.5,
+                          "anchorY": 0.5,
+                          "_mouseState": 1,
+                          "text": "整理",
+                          "font": "KaiTi",
+                          "fontSize": 24,
+                          "color": "#e4dccd",
+                          "fitContent": 1,
+                          "align": "center",
+                          "valign": "middle"
+                        }
+                      ]
+                    },
+                    {
+                      "_$id": "ta_mp_6n",
+                      "_$type": "GWidget",
+                      "name": "marketPagesArea",
+                      "x": 9,
+                      "y": 51,
+                      "width": 446,
+                      "height": 40,
+                      "mouseThrough": true,
+                      "_$child": [
+                        {
+                          "_$id": "ta_mp_6o",
+                          "_$type": "GWidget",
+                          "name": "btn_market_prev",
+                          "x": 0,
+                          "y": 0,
+                          "width": 40,
+                          "height": 40,
+                          "mouseEnabled": true,
+                          "tooltips": "上一页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_mp_6p",
+                              "_$type": "GImage",
+                              "name": "img_market_prev_skin",
+                              "width": 40,
+                              "height": 40,
+                              "mouseEnabled": false,
+                              "autoSize": false,
+                              "src": "ui/atlas/module/warehouse/graphite/square-normal.png"
+                            },
+                            {
+                              "_$id": "ta_mp_6q",
+                              "_$type": "GImage",
+                              "name": "img_market_prev_arrow",
+                              "x": 10,
+                              "y": 10,
+                              "width": 20,
+                              "height": 20,
+                              "mouseEnabled": false,
+                              "autoSize": false,
+                              "src": "ui/atlas/module/warehouse/graphite/arrow-left.png"
+                            }
+                          ]
+                        },
+                        {
+                          "_$id": "ta_mp_6r",
+                          "_$type": "GTextField",
+                          "name": "txt_market_page",
+                          "x": 50,
+                          "y": 0,
+                          "width": 346,
+                          "height": 40,
+                          "font": "Microsoft YaHei",
+                          "fontSize": 17,
+                          "text": "1 / 1",
+                          "color": "#e4dccd",
+                          "align": "center",
+                          "valign": "middle",
+                          "overflow": "shrink",
+                          "mouseEnabled": false,
+                          "letterSpacing": 0
+                        },
+                        {
+                          "_$id": "ta_mp_6s",
+                          "_$type": "GWidget",
+                          "name": "btn_market_next",
+                          "x": 406,
+                          "y": 0,
+                          "width": 40,
+                          "height": 40,
+                          "mouseEnabled": true,
+                          "tooltips": "下一页",
+                          "_$child": [
+                            {
+                              "_$id": "ta_mp_6t",
+                              "_$type": "GImage",
+                              "name": "img_market_next_skin",
+                              "width": 40,
+                              "height": 40,
+                              "mouseEnabled": false,
+                              "autoSize": false,
+                              "src": "ui/atlas/module/warehouse/graphite/square-normal.png"
+                            },
+                            {
+                              "_$id": "ta_mp_6u",
+                              "_$type": "GImage",
+                              "name": "img_market_next_arrow",
+                              "x": 10,
+                              "y": 10,
+                              "width": 20,
+                              "height": 20,
+                              "mouseEnabled": false,
+                              "autoSize": false,
+                              "src": "ui/atlas/module/warehouse/graphite/arrow-right.png"
+                            }
+                          ]
+                        }
+                      ],
+                      "visible": false
+                    },
+                    {
+                      "_$id": "ta_me_6v",
+                      "_$type": "GTextField",
+                      "name": "txt_market_empty",
+                      "x": 26,
+                      "y": 328,
+                      "width": 412,
+                      "height": 44,
+                      "mouseEnabled": false,
+                      "text": "暂无在售武器",
+                      "font": "KaiTi",
+                      "fontSize": 24,
+                      "color": "#e4dccd",
+                      "align": "center",
+                      "valign": "middle",
+                      "letterSpacing": 0,
+                      "visible": false
+                    }
+                  ]
+                },
+                {
+                  "_$id": "ta_txt_71",
+                  "_$type": "GTextField",
+                  "name": "txt_talisman_help",
+                  "x": 713,
+                  "y": 546,
+                  "width": 446,
+                  "height": 54,
+                  "_mouseState": 1,
+                  "text": "从右侧仓库 / 坊市拖入符箓存入，每张占 2×2 格，不可叠加。\n共 15 张；拖到上方符槽装配，拖回右侧放回仓库或出售。\n不占背包格、不计负重，探索结算不损失。",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 12,
+                  "color": "#a9b8ac",
+                  "align": "center",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "mouseEnabled": false,
+                  "leading": 3
+                },
+                {
+                  "_$id": "ta_drag_77",
+                  "_$type": "GWidget",
+                  "name": "box_drag_feedback",
+                  "width": 1184,
+                  "height": 640,
+                  "mouseThrough": true
+                }
+              ]
+            },
+            {
+              "_$id": "ta_fb_6w",
+              "_$type": "GTextField",
+              "name": "txt_inventory_feedback",
+              "x": 192,
+              "y": 608,
+              "width": 800,
+              "height": 20,
+              "_mouseState": 1,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 12,
+              "color": "#e4dccd",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink",
+              "letterSpacing": 0
+            },
+            {
+              "_$id": "ta_close_6x",
+              "_$type": "GWidget",
+              "name": "btn_close",
+              "x": 16,
+              "y": 599,
+              "width": 140,
+              "height": 34,
+              "_mouseState": 2,
+              "tooltips": "关闭符箓区域",
+              "_$child": [
+                {
+                  "_$id": "ta_close_6y",
+                  "_$type": "GImage",
+                  "name": "img_btn_lobby_back_skin",
+                  "width": 140,
+                  "height": 34,
+                  "_mouseState": 1,
+                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "ta_close_6z",
+                  "_$type": "GTextField",
+                  "name": "txt_btn_lobby_back",
+                  "x": 79,
+                  "y": 17,
+                  "width": 52,
+                  "height": 30,
+                  "anchorX": 0.5,
+                  "anchorY": 0.5,
+                  "_mouseState": 1,
+                  "text": "关闭",
+                  "font": "KaiTi",
+                  "fontSize": 24,
+                  "color": "#e4dccd",
+                  "fitContent": 1,
+                  "align": "center",
+                  "valign": "middle"
+                },
+                {
+                  "_$id": "ta_close_70",
+                  "_$type": "GImage",
+                  "name": "img_close_back",
+                  "x": 26,
+                  "y": 7,
+                  "width": 20,
+                  "height": 20,
+                  "_mouseState": 1,
+                  "src": "ui/atlas/module/warehouse/graphite/close.png",
+                  "autoSize": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

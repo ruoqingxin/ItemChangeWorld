@@ -9,6 +9,7 @@
     "test:browser:save": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-lobby-save-browser.cjs",
     "test:browser:warehouse": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-warehouse-browser.cjs",
     "test:browser:market": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-market-browser.cjs",
+    "test:browser:talisman": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-talisman-browser.cjs",
     "test:browser:map": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-map-card-browser.cjs",
     "test:browser:realm": "powershell -ExecutionPolicy Bypass -File tools/run-browser-test.ps1 -Script test-realm-combat-test-browser.cjs"
   },

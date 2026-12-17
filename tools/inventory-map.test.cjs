@@ -217,7 +217,7 @@ test("归真匣四种规格的边界、碰撞、禁入与存档重放",()=>{
         assert.throws(()=>I.validateConfig(config),/三空间配置无效/);
     }
 });
-test("七列背包保留六档总容量，末行禁放与原档重放",()=>{
+test("八列背包保留六档总容量，末行禁放与原档重放",()=>{
     for(const id of [1201,1203,1205,1207,1209,1211]){
         const config=structuredClone(c);
         config.fixtures.find(f=>f.templateId===1201).templateId=id;
@@ -228,33 +228,33 @@ test("七列背包保留六档总容量，末行禁放与原档重放",()=>{
         const projection=I.bagProjection(config,session.inventory),capacity=I.bagCapacity(config,session.inventory);
         assert.equal(projection.overflow.length,0);assert.equal(saved.get(Session.key),raw);
         assert.deepEqual(session.archive,original);
-        assert.deepEqual(I.size(config,projection.state,"bag"),[7,Math.ceil(capacity/7)]);
+        assert.deepEqual(I.size(config,projection.state,"bag"),[8,Math.ceil(capacity/8)]);
         const item=projection.state.items.find(i=>i.templateId===309);
-        const to={space:"bag",x:(capacity-1)%7,y:Math.floor((capacity-1)/7),rotated:false};
+        const to={space:"bag",x:(capacity-1)%8,y:Math.floor((capacity-1)/8),rotated:false};
         const command={type:"reflowBag",action:{type:"move",move:{uid:item.uid,from:item.location,to}}};
         session.inventoryCommand(command);
         assert.equal(I.bagCapacity(config,session.inventory),capacity);
         assert.deepEqual(I.item(session.inventory,item.uid).location,to);
-        assert.equal(session.inventory.bagColumns,7);
-        session=restore();assert.equal(session.error,"");assert.deepEqual(session.inventory.bagColumns,7);
+        assert.equal(session.inventory.bagColumns,8);
+        session=restore();assert.equal(session.error,"");assert.deepEqual(session.inventory.bagColumns,8);
         assert.deepEqual(session.archive.commands.at(-1).command,command);
         const before=session.archive;
-        if(capacity%7)assert.throws(()=>I.apply(config,session.inventory,{type:"move",move:{
-            uid:item.uid,from:to,to:{space:"bag",x:capacity%7,y:Math.floor(capacity/7),rotated:false}}},1000),/末行/);
+        if(capacity%8)assert.throws(()=>I.apply(config,session.inventory,{type:"move",move:{
+            uid:item.uid,from:to,to:{space:"bag",x:capacity%8,y:Math.floor(capacity/8),rotated:false}}},1000),/末行/);
         assert.throws(()=>I.apply(config,session.inventory,{type:"reflowBag",action:{type:"enter"}},1000),/整理一并提交/);
         assert.deepEqual(session.archive,before);
     }
 });
-test("七列多格碰撞、旋转、换包与无法重排时保留原物",()=>{
+test("八列多格碰撞、旋转、换包与无法重排时保留原物",()=>{
     let s=start();
     const item=s.items.find(i=>i.templateId===309);
     const p=I.bagProjection(c,s);
     const mixed={uid:"wide",templateId:906,durability:null,location:{space:"warehouse"}};
     p.state.items.push(mixed);
     let arranged=I.apply(c,p.state,{type:"move",move:{uid:item.uid,from:item.location,
-        to:{space:"bag",x:6,y:0,rotated:false}}},1000).state;
+        to:{space:"bag",x:7,y:0,rotated:false}}},1000).state;
     assert.throws(()=>I.apply(c,arranged,{type:"move",move:{uid:mixed.uid,from:mixed.location,
-        to:{space:"bag",x:6,y:0,rotated:true}}},1000),/边界/);
+        to:{space:"bag",x:7,y:0,rotated:true}}},1000),/边界/);
     arranged=I.apply(c,arranged,{type:"move",move:{uid:mixed.uid,from:mixed.location,
         to:{space:"bag",x:2,y:1,rotated:true}}},1000).state;
     assert.deepEqual(I.dimensions(I.template(c,mixed),I.item(arranged,mixed.uid).location),[2,1]);
@@ -274,7 +274,7 @@ test("七列多格碰撞、旋转、换包与无法重排时保留原物",()=>{
     s=I.apply(c,s,{type:"move",move:{uid:overflow.uid,from:overflow.location,to:{space:"warehouse"}}},1000).state;
     assert.equal(I.bagProjection(c,s).overflow.length,0);assert.equal(s.items.length,before.items.length);
 });
-test("七列整理和移动同笔保存，写失败、碰撞与过期均不发布",()=>{
+test("八列整理和移动同笔保存，写失败、碰撞与过期均不发布",()=>{
     const saved=new Map();let fail=false;
     const storage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>{
         if(fail)throw new Error("模拟写失败");saved.set(k,v);
@@ -294,7 +294,7 @@ test("七列整理和移动同笔保存，写失败、碰撞与过期均不发�
         to:{space:"bag",x:0,y:0,rotated:false}}}},token),/相交/);
     assert.deepEqual(session.archive,before);assert.equal(saved.get(Session.key),raw);
     session.inventoryCommand(command,token);
-    assert.equal(session.inventory.bagColumns,7);
+    assert.equal(session.inventory.bagColumns,8);
     assert.equal(session.inventory.revision,before.state.revision+1);
     assert.equal(session.archive.commands.length,before.commands.length+1);
     const committed=session.archive,committedRaw=saved.get(Session.key);
@@ -566,45 +566,124 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     assert.equal(s.talismanSlots[4],attack.id);
     assert.equal(s.talismanSlots[0],null);
     assert.throws(()=>I.apply(c,s,{type:"clearTalisman",slot:4},1000),/拖出/);
-    let placed=null;
-    for(let y=0;y<8&&!placed;y++)for(let x=0;x<7&&!placed;x++){
-        const to={space:"bag",x,y,rotated:false};
-        const item=at(s)("rune-a");
-        try{placed=I.apply(c,s,{type:"move",move:{uid:item.uid,from:item.location,to}},1000).state;}catch{}
-    }
-    assert.ok(placed,"背包放不下符箓");
-    s=placed;
-    assert.equal(at(s)("rune-a").location.space,"bag");
-    assert.equal(I.talismanCount(s,attack.id),3);
-    s=bind(s,"rune-a",4);
-    assert.equal(at(s)("rune-a").location.space,"talisman");
-    assert.equal(I.talismanCount(s,attack.id),4);
-    const before=I.battleTalismanSlots(c,s);
-    assert.equal(before[4].count,4);
+    // 符箓不再进入背包：拖到背包任意格子都会被拒绝。
+    const leaving=at(s)("rune-a");
+    assert.throws(()=>I.apply(c,s,{type:"move",move:{uid:leaving.uid,from:leaving.location,
+        to:{space:"bag",x:0,y:0,rotated:false}}},1000),/符箓不能放入背包/);
+    // 拖入符箓区域：10×6 普通格中每张符箓占 2×2 格，不可叠加，共 15 张；实体计入区域库存。
+    let stored=I.apply(c,s,{type:"move",move:{uid:leaving.uid,from:leaving.location,
+        to:{space:"talismanStore"}}},1000).state;
+    assert.equal(at(stored)("rune-a").location.space,"talismanStore");
+    assert.equal(I.talismanCount(stored,attack.id),3);
+    assert.equal(stored.talismanStore.length,15);
+    assert.equal(stored.talismanStore[0],attack.id);
+    // 不可叠加：同种符箓不再合并到已有槽位，应指向下一个空槽。
+    assert.equal(I.talismanStoreTarget(stored,attack.id),1);
+    assert.throws(()=>I.apply(c,stored,{type:"move",move:{uid:"rune-b",from:at(stored)("rune-b").location,
+        to:{space:"talismanStore",x:0,y:0,rotated:false}}},1000),/符箓区域不保留格坐标/);
+    assert.throws(()=>I.validate(c,{...stored,talismanStore:stored.talismanStore.slice(0,14)}),/符箓区域/);
+    stored=I.apply(c,stored,{type:"move",move:{uid:"rune-c",from:at(stored)("rune-c").location,
+        to:{space:"talismanStore"}}},1000).state;
+    assert.deepEqual(stored.talismanStore.filter(Boolean),[attack.id,other.id]);
+    stored=I.apply(c,stored,{type:"move",move:{uid:"rune-e",from:at(stored)("rune-e").location,
+        to:{space:"talismanStore"}}},1000).state;
+    assert.equal(at(stored)("rune-e").location.space,"talismanStore");
+    // 第二张同种符箓占用新的 2×2 槽位，而不是叠加到第一张。
+    assert.deepEqual(stored.talismanStore.filter(Boolean),[attack.id,other.id,attack.id]);
+    assert.equal(I.talismanStoreTarget(stored,attack.id),3);
+    // 区域内自由换位：拖到空槽是移动，拖到已有符箓的槽位是互换；实体不变且槽位数量仍与实体一致。
+    const moved=I.apply(c,stored,{type:"swapTalismanStore",from:0,to:5},1000).state;
+    assert.equal(moved.revision,stored.revision+1);
+    assert.deepEqual(moved.talismanStore.slice(0,6),[null,other.id,attack.id,null,null,attack.id]);
+    assert.equal(moved.talismanStore.length,15);
+    assert.equal(at(moved)("rune-e").location.space,"talismanStore");
+    assert.equal(I.talismanCount(moved,attack.id),2);
+    I.validate(c,moved);
+    const exchanged=I.apply(c,moved,{type:"swapTalismanStore",from:5,to:1},1000).state;
+    assert.deepEqual(exchanged.talismanStore.slice(0,6),[null,attack.id,attack.id,null,null,other.id]);
+    assert.equal(at(exchanged)("rune-e").location.space,"talismanStore");
+    I.validate(c,exchanged);
+    assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:4,to:0},1000),/该符箓格是空的/);
+    assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:0,to:0},1000),/符箓位置没有变化/);
+    assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:0,to:15},1000),/符箓区域槽位无效/);
+    assert.throws(()=>I.apply(c,stored,{type:"swapTalismanStore",from:-1,to:3},1000),/符箓区域槽位无效/);
+    // 指定空槽存放：落入指定槽位；指定槽位已被占用时拒绝且不改动。
+    let targeted=start();
+    targeted.items.push(I.createItem(c,attack.id,"rune-target",{space:"warehouse"},17));
+    targeted=I.apply(c,targeted,{type:"move",move:{uid:"rune-target",from:{space:"warehouse"},
+        to:{space:"talismanStore",storeSlot:9}}},1000).state;
+    assert.equal(targeted.talismanStore[9],attack.id);
+    assert.equal(at(targeted)("rune-target").location.space,"talismanStore");
+    I.validate(c,targeted);
+    const blocked=JSON.parse(JSON.stringify(targeted));
+    blocked.items.push(I.createItem(c,attack.id,"rune-blocked",{space:"warehouse"},17));
+    assert.throws(()=>I.apply(c,blocked,{type:"move",move:{uid:"rune-blocked",from:{space:"warehouse"},
+        to:{space:"talismanStore",storeSlot:9}}},1000),/该格已有符箓/);
+    assert.equal(blocked.talismanStore[9],attack.id);
+    assert.equal(blocked.items.find(i=>i.uid==="rune-blocked").location.space,"warehouse");
+    // 每种符箓的槽位数量必须与区域内实体数量一致。
+    assert.throws(()=>I.validate(c,{...stored,talismanStore:stored.talismanStore.map((id,index)=>index===2?null:id)}),/符箓区域/);
+    // 某张符箓离开区域时释放它实际占用的槽位，其他同种符箓保留；放回仓库则恢复占格。
+    const cleared=I.apply(c,stored,{type:"move",move:{uid:"rune-c",from:at(stored)("rune-c").location,
+        to:{space:"warehouse"}}},1000).state;
+    assert.deepEqual(cleared.talismanStore.slice(0,3),[attack.id,null,attack.id]);
+    assert.equal(at(cleared)("rune-c").location.space,"warehouse");
+    // 装配走一张同种符箓只释放该张对应的槽位，其余同种符箓仍在区域内。
+    const bindBack=I.apply(c,stored,{type:"bindTalisman",slot:4,uid:"rune-e",from:at(stored)("rune-e").location},1000).state;
+    assert.equal(at(bindBack)("rune-e").location.space,"talisman");
+    assert.equal(bindBack.talismanSlots[4],attack.id);
+    assert.deepEqual(bindBack.talismanStore.slice(0,3),[attack.id,other.id,null]);
+    assert.deepEqual(bindBack.talismanStore.filter(Boolean),[attack.id,other.id]);
+    // 区域库存不计负重，也不随结算撤离或失败损失。
+    assert.equal(I.weight(c,{...stored,items:stored.items.filter(i=>i.location.space==="talismanStore")}).current,0);
+    I.validate(c,stored);
+    const failed=JSON.parse(JSON.stringify(stored));
+    I.settle(failed,"defeat");
+    assert.equal(failed.items.find(i=>i.uid==="rune-a").location.space,"talismanStore");
+    assert.equal(failed.items.find(i=>i.uid==="rune-e").location.space,"talismanStore");
+    assert.ok(I.talismanStoreSlots(failed).includes(other.id));
+    // 战斗仍按符槽内张数扣符，扣完保留槽位绑定；符箓区域内的库存不受影响。
+    const battleState=JSON.parse(JSON.stringify(bindBack));
+    const before=I.battleTalismanSlots(c,battleState);
+    assert.equal(before[4].count,3);
     assert.equal(before[4].talismanId,attack.icon.match(/F\d{3}/)[0]);
-    const after=before.map((row,index)=>index===4?{...row,count:3}:row);
-    I.consumeTalismans(c,s,before,after);
-    assert.equal(s.items.filter(i=>i.templateId===attack.id&&i.location.space==="consumed").length,1);
-    assert.equal(s.talismanSlots[4],attack.id);
-    assert.equal(I.talismanCount(s,attack.id),3);
-    I.validate(c,s);
+    const after=before.map((row,index)=>index===4?{...row,count:2}:row);
+    I.consumeTalismans(c,battleState,before,after);
+    assert.equal(battleState.items.filter(i=>i.templateId===attack.id&&i.location.space==="consumed").length,1);
+    assert.equal(battleState.talismanSlots[4],attack.id);
+    assert.equal(I.talismanCount(battleState,attack.id),2);
+    I.validate(c,battleState);
+    // 区域容量固定 15 张（10×6 格中每张占 2×2）：第 16 张被拒绝，满时不合并到已有槽位。
+    let full=start();
+    const extras=Array.from({length:16},(_,i)=>I.createItem(c,attack.id,"rune-fill"+String(i).padStart(2,"0"),{space:"warehouse"},17));
+    full.items.push(...extras);
+    for(let i=0;i<15;i++) full=I.apply(c,full,{type:"move",move:{uid:extras[i].uid,from:at(full)(extras[i].uid).location,
+        to:{space:"talismanStore"}}},1000).state;
+    assert.equal(full.talismanStore.length,15);
+    assert.ok(full.talismanStore.every(id=>id===attack.id));
+    assert.equal(I.talismanStoreTarget(full,attack.id),-1);
+    assert.throws(()=>I.apply(c,full,{type:"move",move:{uid:extras[15].uid,from:at(full)(extras[15].uid).location,
+        to:{space:"talismanStore"}}},1000),/符箓区域已满（最多 15 张）/);
+    assert.equal(at(full)(extras[15].uid).location.space,"warehouse");
+    I.validate(c,full);
 
     const saved=new Map();
     const storage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};
     const session=new Session(new BattleManager(),storage,()=>1000,c);
     session.prepare(c,733);
     const offer=goods.find(row=>row.itemId===attack.id);
-    let to=null;
-    for(let y=0;y<8&&!to;y++)for(let x=0;x<7&&!to;x++){
-        const candidate={space:"bag",x,y,rotated:false};
-        try{R.apply(c,session.archive.state,{type:"buyMarketGoods",offer,to:candidate},1000,session.archive.seed);to=candidate;}catch{}
-    }
-    assert.ok(to,"坊市符箓没有背包落点");
-    session.buyMarketGoods(offer.id,goods,to);
-    const bought=session.inventory.items.find(i=>i.templateId===attack.id&&i.location.space==="bag");
-    session.inventoryCommand({type:"bindTalisman",slot:0,uid:bought.uid,from:bought.location});
+    assert.ok(offer,"坊市配置缺少符箓商品");
+    assert.throws(()=>session.buyMarketGoods(offer.id,goods,{space:"bag",x:0,y:0,rotated:false}),/符箓商品请拖入符箓匣/);
+    assert.throws(()=>session.buyMarketGoods(offer.id,goods,{space:"talismanStore",x:0,y:0}),/符箓区域不保留格坐标|符箓商品/);
+    session.buyMarketGoods(offer.id,goods,{space:"talismanStore"});
+    const bought=session.inventory.items.find(i=>i.templateId===attack.id&&i.location.space==="talismanStore");
+    assert.ok(bought,"购买符箓后未存入符箓区域");
+    const storeSlot=session.inventory.talismanStore.indexOf(attack.id);
+    assert.ok(storeSlot>=0);
+    session.inventoryCommand({type:"bindTalisman",slot:0,uid:bought.uid,from:{space:"talismanStore"}});
     assert.equal(session.inventory.items.find(i=>i.uid===bought.uid).location.space,"talisman");
     assert.equal(I.talismanCount(session.inventory,attack.id),1);
+    assert.equal(session.inventory.talismanStore[storeSlot],null,"最后一张离开区域时应释放槽位");
     const reloaded=new Session(new BattleManager(),storage,()=>1000,c);
     assert.equal(reloaded.error,"");
     assert.deepEqual(reloaded.inventory.talismanSlots,session.inventory.talismanSlots);
@@ -627,5 +706,26 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     const again=new Session(new BattleManager(),storage,()=>1000,c);
     assert.equal(again.error,"");
     assert.equal(again.inventory.items.find(i=>i.uid===bought.uid).location.space,"consumed");
+});
+test("旧24槽符箓区域存档读取时按当前15槽规则重放转换",()=>{
+    const {tables}=require("./config-fixture.cjs");
+    const {MarketConfigUtils}=load("module/market/utils/MarketConfigUtils.js");
+    const goods=MarketConfigUtils.read(tables);
+    const tal=c.templates.find(t=>t.kind==="talisman"),offer=goods.find(row=>row.itemId===tal.id);
+    assert.ok(tal&&offer);
+    const saved=new Map();
+    const storage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};
+    const first=new Session(new BattleManager(),storage,()=>1000,c);
+    first.prepare(c,733);
+    first.buyMarketGoods(offer.id,goods,{space:"talismanStore"});
+    const legacy=JSON.parse(saved.get(Session.key));
+    assert.equal(legacy.state.talismanStore.length,15);
+    legacy.state.talismanStore=[tal.id,...Array.from({length:23},()=>null)];
+    saved.set(Session.key,JSON.stringify(legacy));
+    const loaded=new Session(new BattleManager(),storage,()=>1000,c);
+    assert.equal(loaded.error,"");
+    assert.equal(loaded.inventory.talismanStore.length,15);
+    assert.deepEqual(loaded.inventory.talismanStore.slice(0,2),[tal.id,null]);
+    assert.equal(loaded.inventory.marketPurchases.find(row=>row.goodsId===offer.id).count,1);
 });
 console.log(`储物与地图：${groups} 组通过`);
