@@ -18,7 +18,7 @@ import {
     talismanById,
     traitById,
 } from "../realm/RealmCatalog";
-import { PROG_SCALE, round2 } from "../realm/RealmTypes";
+import { PROG_SCALE } from "../realm/RealmTypes";
 import type { RealmEvent, TalismanDef } from "../realm/RealmTypes";
 import { realmLaunch } from "../realm/RealmLaunch";
 import { realmSetup } from "../realm/RealmRun";
@@ -213,7 +213,7 @@ export class RealmCombatTestController {
 
     private showReport(): void {
         const events = this.state.events.slice(-3).reverse().map(event => {
-            const time = `${(event.step / 100).toFixed(2)}秒`;
+            const time = `${this.number(event.step / 100)}秒`;
             if (event.heal > 0) return `${time} ${event.sourceId} 回复${this.number(event.heal)}`;
             if (event.life > 0) return `${time} ${event.sourceId} 伤害${this.number(event.life)}`;
             return `${time} ${event.sourceId}${event.note ? ` ${event.note}` : ""}`;
@@ -263,10 +263,10 @@ export class RealmCombatTestController {
             }
             if (life > 0 || shield > 0) {
                 if (heal > 0) note = note ? `${note}  +${this.number(heal)}` : `回复 +${this.number(heal)}`;
-                this.cards.playImpact(side, 0, round2(life), round2(shield), magic, note);
+                this.cards.playImpact(side, 0, life, shield, magic, note);
                 shown = true;
             } else if (heal > 0) {
-                this.cards.playRecover(side, round2(heal));
+                this.cards.playRecover(side, heal);
                 shown = true;
             }
         }
@@ -279,7 +279,7 @@ export class RealmCombatTestController {
         const enemy = state.enemy;
         const playerStats = currentStats(state, player);
         const ended = !!state.result;
-        const playerShield = round2(player.shields.reduce((sum, row) => sum + row.amount, 0));
+        const playerShield = player.shields.reduce((sum, row) => sum + row.amount, 0);
         const publicCdAll = publicCdLeft(player);
         const skills: IBattleCardSkill[] = player.slots.map((bound, slot) => {
             const def = bound ? talismanById(bound.talismanId) : null;
@@ -313,21 +313,21 @@ export class RealmCombatTestController {
                 cost: bound?.count ?? 0,
                 code: def?.id,
                 mark: def ? def.role.slice(0, 1) : "空",
-                tag: reason ? this.shortReason(reason) : cd > 0 ? `冷 ${this.number(cd)}` : `${bound?.count ?? 0} 张`,
+                tag: reason ? this.shortReason(reason) : cd > 0 ? `冷 ${this.cooldown(cd)}` : `${bound?.count ?? 0} 张`,
                 enabled: allowed.ok,
                 disabledReason: reason,
                 description: def ? this.describeTalisman(def) : "此槽未绑定符箓",
                 kindText: def
-                    ? `库存 ${bound.count} · 公共冷却 ${this.number(publicCd)} · 同种冷却 ${this.number(sameCd)}`
+                    ? `库存 ${bound.count} · 公共冷却 ${this.cooldown(publicCd)} · 同种冷却 ${this.cooldown(sameCd)}`
                     : "未绑定",
                 expectedDamage: def?.amount ?? 0,
-                cdText: cd > 0 ? `${this.second(cd)}秒` : "",
+                cdText: cd > 0 ? `${this.cooldown(cd)}秒` : "",
                 element: def?.element ?? "",
                 roleText: def?.role ?? "",
                 effectText: def ? this.shortEffect(def) : "",
                 stateText,
                 coolRatio,
-                coolValue: sameCd > 0 ? this.second(sameCd) : "",
+                coolValue: sameCd > 0 ? this.cooldown(sameCd) : "",
             };
         });
         const selected = skills[this.selectedSlot] ?? skills[0];
@@ -337,9 +337,9 @@ export class RealmCombatTestController {
         const enemyCard: IBattleCardEnemy = {
             index: 0,
             name: enemy.name,
-            hp: round2(enemy.hp),
-            maxHp: round2(enemy.maxHp),
-            shield: round2(enemyShield),
+            hp: enemy.hp,
+            maxHp: enemy.maxHp,
+            shield: enemyShield,
             intentLabel: enemy.charge ? "蓄力" : "自动",
             intentValue: 0,
             intentExtra: enemy.charge
@@ -353,9 +353,9 @@ export class RealmCombatTestController {
             predictedDamage: 0,
             predictedNote: "",
             nextText: this.nextAttackText(enemy, enemyStats),
-            atk: round2(enemyStats.atk),
-            armor: round2(enemyStats.armor),
-            speed: round2(enemyStats.speed),
+            atk: enemyStats.atk,
+            armor: enemyStats.armor,
+            speed: enemyStats.speed,
             progress: Math.min(1, Math.max(0, enemy.progress / PROG_SCALE)),
         };
         const options = this.options();
@@ -366,16 +366,16 @@ export class RealmCombatTestController {
             time: this.timeText(),
             player: {
                 name: "散修",
-                hp: round2(player.hp),
-                maxHp: round2(player.maxHp),
-                mp: round2(playerStats.spirit),
+                hp: player.hp,
+                maxHp: player.maxHp,
+                mp: playerStats.spirit,
                 maxMp: SPIRIT_RING_MAX,
-                armor: round2(playerStats.armor),
+                armor: playerStats.armor,
                 statuses: playerStatus ? [playerStatus] : [],
                 nextText: this.nextAttackText(player, playerStats),
                 resourceText: `灵性 ${this.number(playerStats.spirit)} · 攻 ${this.number(playerStats.atk)} · 甲 ${this.number(playerStats.armor)}`,
-                atk: round2(playerStats.atk),
-                speed: round2(playerStats.speed),
+                atk: playerStats.atk,
+                speed: playerStats.speed,
                 shield: playerShield,
                 progress: Math.min(1, Math.max(0, player.progress / PROG_SCALE)),
             },
@@ -396,10 +396,10 @@ export class RealmCombatTestController {
             enemyTurn: false,
             publicCdRatio: publicCdLeft(player) / 1.5,
             publicCdText: publicCdLeft(player) > 0
-                ? `共用冷却 ${this.second(publicCdLeft(player))}秒`
+                ? `共用冷却 ${this.cooldown(publicCdLeft(player))}秒`
                 : "共用冷却 就绪",
             publicCdValue: publicCdLeft(player) > 0
-                ? `${this.second(publicCdLeft(player))} 秒`
+                ? `${this.cooldown(publicCdLeft(player))} 秒`
                 : "就绪",
         };
     }
@@ -462,9 +462,10 @@ export class RealmCombatTestController {
     }
 
     private timeText(): string {
-        const seconds = this.state.stepIndex / 100;
-        const minutes = Math.floor(seconds / 60);
-        return `${String(minutes).padStart(2, "0")}:${(seconds % 60).toFixed(2).padStart(5, "0")}`;
+        const total = Math.max(0, Math.round(this.state.stepIndex / 100));
+        const minutes = Math.floor(total / 60);
+        const seconds = total % 60;
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
     }
 
     /** 顶栏下一击。撤退和蓄力会停掉普攻进度，这时不把剩余时间伪装成继续倒数。 */
@@ -501,7 +502,7 @@ export class RealmCombatTestController {
 
     private statusLabel(row: { name: string; value: number; untilStep: number; group: string }): string {
         const left = Math.max(0, row.untilStep - this.state.stepIndex) / 100;
-        const time = left > 0 && left < 180 ? ` ${this.second(left)}秒` : "";
+        const time = left > 0 && left < 180 ? ` ${this.number(left)}秒` : "";
         if (row.group === "poison" || row.group === "burn" || row.group === "hot") {
             const tick = row.value ? ` ${this.number(row.value)}` : "";
             return `${row.name}${tick}${time}`;
@@ -689,7 +690,18 @@ export class RealmCombatTestController {
         }
     }
 
+    /** 撤退、蓄力和下一击保留一位小数。 */
     private second(value: number): string {
+        return this.tenth(value);
+    }
+
+    /** 冷却保留一位小数，方便看清共用冷却和同符冷却还剩多少。 */
+    private cooldown(value: number): string {
+        return this.tenth(value);
+    }
+
+    /** 四舍五入到一位小数；正好是整数时不补 0。 */
+    private tenth(value: number): string {
         const rounded = Math.round(value * 10) / 10;
         return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
     }
@@ -704,8 +716,8 @@ export class RealmCombatTestController {
         return "不可";
     }
 
+    /** 界面数字只显示整数。四舍五入发生在显示前，不改战斗结算。 */
     private number(value: number): string {
-        const rounded = round2(value);
-        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+        return String(Math.round(value));
     }
 }

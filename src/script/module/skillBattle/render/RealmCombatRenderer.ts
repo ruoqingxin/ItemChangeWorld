@@ -545,9 +545,9 @@ export class RealmCombatRenderer {
         if (node) node.text = value;
     }
 
+    /** 气血、属性和飘字都显示整数，四舍五入，不改结算。 */
     private amount(value: number): string {
-        const rounded = Math.round(value * 100) / 100;
-        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+        return String(Math.round(value));
     }
 
     private node(name: string): Laya.Sprite | null {
