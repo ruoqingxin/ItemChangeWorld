@@ -530,7 +530,7 @@ test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数�
     const goods=MarketConfigUtils.read(tables);
     const attack=c.templates.find(t=>{
         if(t.kind!=="talisman")return false;
-        const def=talismanById(t.icon.match(/F\d{3}/)[0]);
+        const code=t.icon.match(/[FLX]\d{3}/); if(!code) return false; const def=talismanById(code[0]);
         return def.direct&&!def.pay&&def.kind!=="heal";
     });
     const other=c.templates.find(t=>t.kind==="talisman"&&t.id!==attack.id);

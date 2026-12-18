@@ -27,7 +27,10 @@ test("真实配置包、六属性及五技能位",()=>{
     assert.equal(c.fixtures.find(f=>f.id===1).templateId,110);
     const itemIds=tables.item.getDataList().map(row=>row.id);
     assert.deepEqual(itemIds,[...itemIds].sort((a,b)=>a-b));
-    assert.equal(c.templates.length,258);
+    assert.equal(c.templates.length,282);
+    assert.equal(tables.item.get(1901).quality,1);
+    assert.equal(tables.item.get(1937).quality,2);
+    assert.equal(tables.item.get(1967).quality,3);
 });
 test("六药单格单份与正确药效",()=>{
     for(let i=0;i<6;i++){const t=c.templates.find(t=>t.id===301+i);assert.equal(t.width*t.height,1);assert.equal(t.stack,1);}
