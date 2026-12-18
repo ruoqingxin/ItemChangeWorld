@@ -20,6 +20,10 @@ import { TalismanAreaView } from "../../inventory/view/TalismanAreaView";
 import type { TalismanAreaContext } from "../../inventory/controller/TalismanAreaController";
 import { RealmCombatTestView } from "../../skillBattle/view/RealmCombatTestView";
 import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
+import { RealmEntryView } from "../../expedition/view/RealmEntryView";
+import { RealmMapSelectView } from "../../expedition/view/RealmMapSelectView";
+import { RealmBattleResultView } from "../../expedition/view/RealmBattleResultView";
+import { RealmRunResultView } from "../../expedition/view/RealmRunResultView";
 
 export type SkillBattleScreen = SkillBattlePage;
 export let currentSkillBattleView: UIBaseView;
@@ -31,7 +35,8 @@ export function closeSkillBattleScreens(): void {
     for (const view of [SkillBattleStartView, SkillBattleCombatView, SkillBattleMapView,
         SkillBattleSettlementView, SkillBattleInventoryView, SkillBattleBuildView,
         SkillBattleConfirmView, SkillBattleReportView, SkillBattleBuildInfoView,
-        LobbyView, LobbySettingsView, LobbySaveView, MarketView, TalismanAreaView, RealmCombatTestView]) ui.closeForm<UIBaseView>(view);
+        LobbyView, LobbySettingsView, LobbySaveView, MarketView, TalismanAreaView, RealmCombatTestView,
+        RealmEntryView, RealmMapSelectView, RealmBattleResultView, RealmRunResultView]) ui.closeForm<UIBaseView>(view);
 }
 
 export function openGameEntry(): void {
@@ -47,6 +52,37 @@ export function openRealmCombatTestScreen(kind: "drill" | "run" = "drill"): void
     currentSkillBattleView = UIManager.ins().openForm(RealmCombatTestView);
 }
 realmLaunch.open = openRealmCombatTestScreen;
+
+export function openRealmEntry(): void {
+    closeSkillBattleScreens();
+    currentSkillBattleView = UIManager.ins().openForm(RealmEntryView);
+}
+
+export function openRealmMapSelect(): void {
+    closeSkillBattleScreens();
+    currentSkillBattleView = UIManager.ins().openForm(RealmMapSelectView);
+}
+
+export function openRealmBattleResult(): void {
+    closeSkillBattleScreens();
+    currentSkillBattleView = UIManager.ins().openForm(RealmBattleResultView);
+}
+
+export function openRealmRunResult(): void {
+    closeSkillBattleScreens();
+    currentSkillBattleView = UIManager.ins().openForm(RealmRunResultView);
+}
+
+/** 大厅的秘境入口。进行中的探索继续原流程，结束的探索先看结算。 */
+export function openRealmGate(): void {
+    const trial = GameplayManager.getMapTrial();
+    const state = trial.inventory;
+    if (trial.error || !state || state.phase === "preparation") {
+        openRealmEntry();
+        return;
+    }
+    openSkillBattleScreen(state.phase === "ended" ? "settlement" : "map");
+}
 
 export function closeInventoryScreen(): void {
     const previous = inventoryReturnView;
@@ -137,9 +173,9 @@ export function openSkillBattleScreen(screen: SkillBattleScreen): void {
         return;
     }
     closeSkillBattleScreens();
-    if (screen === "start") currentSkillBattleView = ui.openForm(SkillBattleStartView);
+    if (screen === "start") currentSkillBattleView = ui.openForm(RealmEntryView);
     else if (screen === "battle") currentSkillBattleView = ui.openForm(SkillBattleCombatView);
     else if (screen === "map") currentSkillBattleView = ui.openForm(SkillBattleMapView);
     else if (screen === "build") currentSkillBattleView = ui.openForm(SkillBattleBuildView);
-    else currentSkillBattleView = ui.openForm(SkillBattleSettlementView);
+    else currentSkillBattleView = ui.openForm(RealmRunResultView);
 }

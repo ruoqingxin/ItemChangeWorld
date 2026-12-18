@@ -1,0 +1,87 @@
+{
+  "_$ver": 1,
+  "_$id": "lfnfkm0w",
+  "_$type": "GWidget",
+  "name": "UIMessageTipView",
+  "width": 1280,
+  "height": 720,
+  "_$comp": [
+    {
+      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
+      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
+      "adapter": null,
+      "elements": [
+        {
+          "_$ref": "nu9big9p"
+        },
+        {
+          "_$ref": "bss0fti4"
+        }
+      ],
+      "prefabs": null,
+      "mapperType": 0
+    }
+  ],
+  "_$child": [
+    {
+      "_$id": "bss0fti4",
+      "_$type": "GImage",
+      "name": "img_bg",
+      "x": 640,
+      "y": 360,
+      "width": 280,
+      "height": 67,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "relations": [
+        {
+          "_$type": "Relation",
+          "target": {
+            "_$ref": "lfnfkm0w"
+          },
+          "data": [
+            6,
+            0,
+            13,
+            0
+          ]
+        }
+      ],
+      "src": "res://2a2fb28a-e821-4e9e-8ea7-307bf9a9aad1",
+      "autoSize": false,
+      "_$child": [
+        {
+          "_$id": "nu9big9p",
+          "_$type": "GTextField",
+          "name": "txt_content",
+          "x": 140,
+          "y": 31,
+          "width": 678,
+          "height": 80,
+          "anchorX": 0.5,
+          "anchorY": 0.5,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "bss0fti4"
+              },
+              "data": [
+                6,
+                0
+              ]
+            }
+          ],
+          "text": "",
+          "fontSize": 30,
+          "color": "#ffffff",
+          "html": true,
+          "align": "center",
+          "valign": "middle",
+          "overflow": "shrink",
+          "maxWidth": 600
+        }
+      ]
+    }
+  ]
+}

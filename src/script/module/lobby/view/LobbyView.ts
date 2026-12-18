@@ -1,7 +1,7 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { UIManager } from "../../../games/ui/UIManager";
-import { openMarketScreen, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
+import { openMarketScreen, openRealmGate, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { LobbySettingsView } from "./LobbySettingsView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 
@@ -103,7 +103,7 @@ export class LobbyView extends UIBaseView {
         }
     }
 
-    private onClickRealm(): void { this.openPreparation("start"); }
+    private onClickRealm(): void { this.openRealm(); }
     private onClickMarket(): void {
         try { openMarketScreen(); }
         catch (error) { this.showNotice((error as Error).message); }
@@ -113,10 +113,10 @@ export class LobbyView extends UIBaseView {
         catch (error) { this.showNotice((error as Error).message); }
     }
 
-    private openPreparation(screen: "start" | "inventory"): void {
+    private openRealm(): void {
         if (this.opening) return;
         this.opening = true;
-        try { openSkillBattleScreen(screen); }
+        try { openRealmGate(); }
         catch (error) {
             this.opening = false;
             this.showNotice((error as Error).message);

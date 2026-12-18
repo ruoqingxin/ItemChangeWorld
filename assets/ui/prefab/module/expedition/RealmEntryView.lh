@@ -1,0 +1,426 @@
+{
+  "_$ver": 1,
+  "_$id": "RealmEntryView_root",
+  "_$type": "GWidget",
+  "name": "RealmEntryView",
+  "width": 1280,
+  "height": 720,
+  "_$child": [
+    {
+      "_$id": "RealmEntryView_bg",
+      "_$type": "GImage",
+      "name": "screenBackground",
+      "width": 1280,
+      "height": 720,
+      "src": "ui/texture/common/hub_background.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    },
+    {
+      "_$id": "RealmEntryView_adapter",
+      "_$type": "GWidget",
+      "name": "adapter",
+      "width": 1280,
+      "height": 720,
+      "mouseThrough": true,
+      "_$child": [
+        {
+          "_$id": "RealmEntryView_panel",
+          "_$type": "GWidget",
+          "name": "box_panel",
+          "x": 140,
+          "y": 48,
+          "width": 1000,
+          "height": 624,
+          "mouseThrough": false,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "RealmEntryView_adapter"
+              },
+              "data": [
+                6,
+                0,
+                13,
+                0
+              ]
+            }
+          ],
+          "_$child": [
+            {
+              "_$id": "RealmEntryView_panel_img",
+              "_$type": "GImage",
+              "name": "img_panel",
+              "width": 1000,
+              "height": 624,
+              "src": "ui/texture/inventory/warehouse-body.png",
+              "autoSize": false,
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_kicker",
+              "_$type": "GTextField",
+              "name": "txt_kicker",
+              "x": 48,
+              "y": 36,
+              "width": 904,
+              "height": 24,
+              "text": "末法寻仙",
+              "font": "Microsoft YaHei",
+              "fontSize": 16,
+              "color": "#a99d8c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_title",
+              "_$type": "GTextField",
+              "name": "txt_title",
+              "x": 48,
+              "y": 64,
+              "width": 904,
+              "height": 52,
+              "text": "进入秘境",
+              "font": "KaiTi",
+              "fontSize": 36,
+              "color": "#f0e2c4",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_left_title",
+              "_$type": "GTextField",
+              "name": "txt_left_title",
+              "x": 48,
+              "y": 140,
+              "width": 430,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#c99d6c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_left",
+              "_$type": "GTextField",
+              "name": "txt_left",
+              "x": 48,
+              "y": 176,
+              "width": 430,
+              "height": 300,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 20,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_right_title",
+              "_$type": "GTextField",
+              "name": "txt_right_title",
+              "x": 522,
+              "y": 140,
+              "width": 430,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#c99d6c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_right",
+              "_$type": "GTextField",
+              "name": "txt_right",
+              "x": 522,
+              "y": 176,
+              "width": 430,
+              "height": 160,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 20,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_extra_title",
+              "_$type": "GTextField",
+              "name": "txt_extra_title",
+              "x": 522,
+              "y": 348,
+              "width": 430,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#c99d6c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_extra",
+              "_$type": "GTextField",
+              "name": "txt_extra",
+              "x": 522,
+              "y": 384,
+              "width": 430,
+              "height": 92,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 20,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_error",
+              "_$type": "GTextField",
+              "name": "txt_error",
+              "x": 48,
+              "y": 492,
+              "width": 904,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 16,
+              "color": "#e3907a",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmEntryView_secondary",
+              "_$type": "GWidget",
+              "name": "btn_secondary",
+              "x": 48,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_secondary_img",
+                  "_$type": "GImage",
+                  "name": "btn_secondary_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "RealmEntryView_secondary_text",
+                  "_$type": "GTextField",
+                  "name": "txt_secondary",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "返回",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_back",
+              "_$type": "GWidget",
+              "name": "btn_back",
+              "x": 268,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_back_img",
+                  "_$type": "GImage",
+                  "name": "btn_back_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "RealmEntryView_back_text",
+                  "_$type": "GTextField",
+                  "name": "txt_back",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "返回大厅",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_primary",
+              "_$type": "GWidget",
+              "name": "btn_primary",
+              "x": 752,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_primary_img",
+                  "_$type": "GImage",
+                  "name": "btn_primary_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "RealmEntryView_primary_text",
+                  "_$type": "GTextField",
+                  "name": "txt_primary",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "确认",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_$comp": [
+    {
+      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
+      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
+      "adapter": {
+        "_$ref": "RealmEntryView_adapter"
+      },
+      "mapperType": 2,
+      "elements": [
+        {
+          "_$ref": "RealmEntryView_bg"
+        },
+        {
+          "_$ref": "RealmEntryView_adapter"
+        },
+        {
+          "_$ref": "RealmEntryView_panel"
+        },
+        {
+          "_$ref": "RealmEntryView_panel_img"
+        },
+        {
+          "_$ref": "RealmEntryView_kicker"
+        },
+        {
+          "_$ref": "RealmEntryView_title"
+        },
+        {
+          "_$ref": "RealmEntryView_left_title"
+        },
+        {
+          "_$ref": "RealmEntryView_left"
+        },
+        {
+          "_$ref": "RealmEntryView_right_title"
+        },
+        {
+          "_$ref": "RealmEntryView_right"
+        },
+        {
+          "_$ref": "RealmEntryView_extra_title"
+        },
+        {
+          "_$ref": "RealmEntryView_extra"
+        },
+        {
+          "_$ref": "RealmEntryView_error"
+        },
+        {
+          "_$ref": "RealmEntryView_primary"
+        },
+        {
+          "_$ref": "RealmEntryView_primary_text"
+        },
+        {
+          "_$ref": "RealmEntryView_secondary"
+        },
+        {
+          "_$ref": "RealmEntryView_secondary_text"
+        },
+        {
+          "_$ref": "RealmEntryView_back"
+        },
+        {
+          "_$ref": "RealmEntryView_back_text"
+        }
+      ]
+    }
+  ]
+}

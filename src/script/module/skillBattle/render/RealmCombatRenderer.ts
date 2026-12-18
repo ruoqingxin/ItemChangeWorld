@@ -117,16 +117,6 @@ export class RealmCombatRenderer {
         this.commandKeys = model.options.map(option => option.key);
         this.text("txt_autoTitle", "自动普攻");
         this.text("txt_notice", model.notice);
-        const notice = this.field("txt_notice");
-        if (notice) {
-            // 战后说明比普通提示长，放开两行，避免结算被缩成看不清的一行。
-            const long = model.notice.length > 42;
-            notice.visible = !!model.notice;
-            notice.height = long ? 36 : 20;
-            notice.valign = long ? "top" : "middle";
-            notice.wordWrap = long;
-            notice.textIns.wordWrap = long;
-        }
 
         this.paintPlate("player", model.player, true);
         const enemy = model.enemies[0];

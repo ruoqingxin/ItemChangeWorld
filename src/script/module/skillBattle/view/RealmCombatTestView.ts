@@ -1,9 +1,8 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { RealmCombatTestController } from "../controller/RealmCombatTestController";
-import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
+import { openRealmBattleResult } from "../../gameplay/utils/GameplayNavigation";
 import { findNodeByName } from "../render/SkillBattleCombatRenderer";
-import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 
 /** 凡阶实时战斗独立演武页，不进入探索或存档流程。 */
 export class RealmCombatTestView extends UIBaseView {
@@ -25,8 +24,7 @@ export class RealmCombatTestView extends UIBaseView {
     protected onConstruct(): void {
         this.panel = new RealmCombatTestController(this);
         this.panel.onFinished = () => {
-            const ended = GameplayManager.getMapTrial().inventory?.phase === "ended";
-            openSkillBattleScreen(ended ? "settlement" : "map");
+            if (this.panel.runMode) openRealmBattleResult();
         };
     }
 

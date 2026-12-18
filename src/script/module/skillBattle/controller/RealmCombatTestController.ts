@@ -23,6 +23,7 @@ import type { RealmEvent, TalismanDef } from "../realm/RealmTypes";
 import { realmLaunch } from "../realm/RealmLaunch";
 import { realmSetup } from "../realm/RealmRun";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
+import { realmBattleBrief } from "../../expedition/utils/RealmFlow";
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
 import { RealmCombatRenderer } from "../render/RealmCombatRenderer";
 import type {
@@ -58,6 +59,8 @@ export class RealmCombatTestController {
     runMode = false;
     private runSettled = false;
     private settleAttempted = false;
+    /** 秘境战斗已经交出本场结算，避免每帧重复打开。 */
+    private runPresented = false;
     onFinished: (() => void) | null = null;
 
     constructor(view: UIBaseView) {
@@ -76,6 +79,8 @@ export class RealmCombatTestController {
         this.runMode = realmLaunch.kind === "run";
         realmLaunch.kind = "drill";
         this.runSettled = false;
+        this.settleAttempted = false;
+        this.runPresented = false;
         this.startBattle();
         Laya.timer.loop(50, this, this.onFrame);
     }
@@ -134,6 +139,61 @@ export class RealmCombatTestController {
         return true;
     }
 
+    /**
+     * 秘境战斗结束后写入本场简报并打开结算页。
+     * 自动只交一次；手动返回可以在结算失败后重试。独立演武不进入这条结算。
+     */
+    private presentRunResult(manual = false): void {
+        if (!this.runMode || (this.runPresented && !manual)) return;
+        if (manual) this.settleAttempted = false;
+        if (!this.settleRun()) return;
+        if (!this.runPresented) this.rememberBattle();
+        this.runPresented = true;
+        this.onFinished?.();
+    }
+
+    /** 本场胜负、剩余生命和节点掉落。只留在内存里，给结算页读取。 */
+    private rememberBattle(): void {
+        const result = this.state.result;
+        if (!result) return;
+        const trial = GameplayManager.getMapTrial();
+        const state = trial.inventory;
+        const ended = state?.phase === "ended";
+        let loot = "无";
+        let next = "返回地图继续探索。";
+        if (result === "death" || result === "mutual") {
+            loot = "本场没有可搜索的掉落。";
+            next = "探索已经结束。装备和随身物品按失败处理，归真匣里的物品会留下。";
+        } else if (result === "repel" || result === "retreat" || result === "timeout") {
+            loot = result === "timeout" ? "这场没有分出胜负。" : "敌人还在原地。";
+            next = "回到地图后可以再次挑战。";
+        } else {
+            const names = this.lootNames();
+            loot = names || "敌人已清除，这里没有掉落。";
+            next = names ? "回到地图后，在这里搜索掉落。" : "敌人已清除，可以继续探索。";
+        }
+        realmBattleBrief.current = {
+            outcome: `本场${RESULT_TEXT[result]}`,
+            enemyName: this.state.enemy.name,
+            hpText: `${this.number(this.state.player.hp)} / ${this.number(this.state.player.maxHp)}`,
+            lootText: loot,
+            nextText: next,
+            runEnded: !!ended,
+        };
+    }
+
+    private lootNames(): string {
+        const trial = GameplayManager.getMapTrial();
+        const state = trial.inventory;
+        if (!state || trial.error) return "";
+        const box = state.map.sources.find(row => row.node === state.node);
+        const names = box?.entries.slice(0, 12).map(item => Inventory.template(trial.config, item).name) ?? [];
+        if (!names.length) return "";
+        const rest = box!.entries.length - names.length;
+        return names.join("、") + (rest > 0 ? `
+还有 ${rest} 件` : "");
+    }
+
     /** 说明这场胜负、剩余生命和节点掉落。掉落留在原地，回地图后才搜索。 */
     private runResultText(): string {
         const result = this.state.result;
@@ -155,7 +215,7 @@ export class RealmCombatTestController {
     private onFrame(): void {
         if (!this.opened) return;
         if (this.state.result) {
-            if (this.runMode) this.settleRun();
+            if (this.runMode) this.presentRunResult();
             return;
         }
         const firstEvent = this.state.events.length;
@@ -185,11 +245,7 @@ export class RealmCombatTestController {
             return;
         }
         if (key === "back") {
-            if (this.runMode) {
-                this.settleAttempted = false;
-                if (!this.settleRun()) return;
-            }
-            this.onFinished?.();
+            this.presentRunResult(true);
             return;
         }
         if (this.runMode) {
@@ -436,8 +492,7 @@ export class RealmCombatTestController {
     private options(): IBattleCardOption[] {
         if (this.runMode) {
             if (this.state.result) {
-                const ended = GameplayManager.getMapTrial().inventory?.phase === "ended";
-                return [{ key: "back", label: ended ? "查看探索结算" : "返回地图", selected: false }];
+                return [{ key: "back", label: "查看本场结算", selected: false }];
             }
             const retreating = this.state.player.retreatLeft >= 0;
             return [

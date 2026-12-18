@@ -1,0 +1,426 @@
+{
+  "_$ver": 1,
+  "_$id": "RealmBattleResultView_root",
+  "_$type": "GWidget",
+  "name": "RealmBattleResultView",
+  "width": 1280,
+  "height": 720,
+  "_$child": [
+    {
+      "_$id": "RealmBattleResultView_bg",
+      "_$type": "GImage",
+      "name": "screenBackground",
+      "width": 1280,
+      "height": 720,
+      "src": "ui/texture/common/hub_background.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    },
+    {
+      "_$id": "RealmBattleResultView_adapter",
+      "_$type": "GWidget",
+      "name": "adapter",
+      "width": 1280,
+      "height": 720,
+      "mouseThrough": true,
+      "_$child": [
+        {
+          "_$id": "RealmBattleResultView_panel",
+          "_$type": "GWidget",
+          "name": "box_panel",
+          "x": 140,
+          "y": 48,
+          "width": 1000,
+          "height": 624,
+          "mouseThrough": false,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "RealmBattleResultView_adapter"
+              },
+              "data": [
+                6,
+                0,
+                13,
+                0
+              ]
+            }
+          ],
+          "_$child": [
+            {
+              "_$id": "RealmBattleResultView_panel_img",
+              "_$type": "GImage",
+              "name": "img_panel",
+              "width": 1000,
+              "height": 624,
+              "src": "ui/texture/inventory/warehouse-body.png",
+              "autoSize": false,
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_kicker",
+              "_$type": "GTextField",
+              "name": "txt_kicker",
+              "x": 48,
+              "y": 36,
+              "width": 904,
+              "height": 24,
+              "text": "末法寻仙",
+              "font": "Microsoft YaHei",
+              "fontSize": 16,
+              "color": "#a99d8c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_title",
+              "_$type": "GTextField",
+              "name": "txt_title",
+              "x": 48,
+              "y": 64,
+              "width": 904,
+              "height": 52,
+              "text": "本场结算",
+              "font": "KaiTi",
+              "fontSize": 36,
+              "color": "#f0e2c4",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_left_title",
+              "_$type": "GTextField",
+              "name": "txt_left_title",
+              "x": 48,
+              "y": 140,
+              "width": 430,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#c99d6c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_left",
+              "_$type": "GTextField",
+              "name": "txt_left",
+              "x": 48,
+              "y": 176,
+              "width": 430,
+              "height": 300,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 20,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_right_title",
+              "_$type": "GTextField",
+              "name": "txt_right_title",
+              "x": 522,
+              "y": 140,
+              "width": 430,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#c99d6c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_right",
+              "_$type": "GTextField",
+              "name": "txt_right",
+              "x": 522,
+              "y": 176,
+              "width": 430,
+              "height": 160,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 20,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_extra_title",
+              "_$type": "GTextField",
+              "name": "txt_extra_title",
+              "x": 522,
+              "y": 348,
+              "width": 430,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#c99d6c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_extra",
+              "_$type": "GTextField",
+              "name": "txt_extra",
+              "x": 522,
+              "y": 384,
+              "width": 430,
+              "height": 92,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 20,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_error",
+              "_$type": "GTextField",
+              "name": "txt_error",
+              "x": 48,
+              "y": 492,
+              "width": 904,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 16,
+              "color": "#e3907a",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "RealmBattleResultView_secondary",
+              "_$type": "GWidget",
+              "name": "btn_secondary",
+              "x": 48,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmBattleResultView_secondary_img",
+                  "_$type": "GImage",
+                  "name": "btn_secondary_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "RealmBattleResultView_secondary_text",
+                  "_$type": "GTextField",
+                  "name": "txt_secondary",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "返回",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmBattleResultView_back",
+              "_$type": "GWidget",
+              "name": "btn_back",
+              "x": 268,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmBattleResultView_back_img",
+                  "_$type": "GImage",
+                  "name": "btn_back_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "RealmBattleResultView_back_text",
+                  "_$type": "GTextField",
+                  "name": "txt_back",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "返回大厅",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmBattleResultView_primary",
+              "_$type": "GWidget",
+              "name": "btn_primary",
+              "x": 752,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmBattleResultView_primary_img",
+                  "_$type": "GImage",
+                  "name": "btn_primary_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "RealmBattleResultView_primary_text",
+                  "_$type": "GTextField",
+                  "name": "txt_primary",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "确认",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_$comp": [
+    {
+      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
+      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
+      "adapter": {
+        "_$ref": "RealmBattleResultView_adapter"
+      },
+      "mapperType": 2,
+      "elements": [
+        {
+          "_$ref": "RealmBattleResultView_bg"
+        },
+        {
+          "_$ref": "RealmBattleResultView_adapter"
+        },
+        {
+          "_$ref": "RealmBattleResultView_panel"
+        },
+        {
+          "_$ref": "RealmBattleResultView_panel_img"
+        },
+        {
+          "_$ref": "RealmBattleResultView_kicker"
+        },
+        {
+          "_$ref": "RealmBattleResultView_title"
+        },
+        {
+          "_$ref": "RealmBattleResultView_left_title"
+        },
+        {
+          "_$ref": "RealmBattleResultView_left"
+        },
+        {
+          "_$ref": "RealmBattleResultView_right_title"
+        },
+        {
+          "_$ref": "RealmBattleResultView_right"
+        },
+        {
+          "_$ref": "RealmBattleResultView_extra_title"
+        },
+        {
+          "_$ref": "RealmBattleResultView_extra"
+        },
+        {
+          "_$ref": "RealmBattleResultView_error"
+        },
+        {
+          "_$ref": "RealmBattleResultView_primary"
+        },
+        {
+          "_$ref": "RealmBattleResultView_primary_text"
+        },
+        {
+          "_$ref": "RealmBattleResultView_secondary"
+        },
+        {
+          "_$ref": "RealmBattleResultView_secondary_text"
+        },
+        {
+          "_$ref": "RealmBattleResultView_back"
+        },
+        {
+          "_$ref": "RealmBattleResultView_back_text"
+        }
+      ]
+    }
+  ]
+}
