@@ -111,7 +111,7 @@ export class InventoryRules {
                 !int(t.width, 1, 8) || !int(t.height, 1, 6) || t.stack !== 1 ||
                 ![t.rotate,t.battle,t.safe].every(v => typeof v === "boolean") ||
                 !int(t.bagWidth, 0, 8) || !int(t.bagHeight, 0, 6) ||
-                !/^(?:ui\/atlas\/module\/(?:inventory|equipment)\/[\w-]+|ui\/image\/naxu\/naxu-[a-z]+-q[1-6]|ui\/texture\/skillBattle\/realm\/talisman\/[FLX]\d{3})\.png$/.test(t.icon) ||
+                !/^(?:ui\/atlas\/module\/(?:inventory|equipment)\/[\w-]+|ui\/image\/naxu\/naxu-[a-z]+-q[1-6]|ui\/texture\/skillBattle\/realm\/talisman\/[FLXDTS]\d{3})\.png$/.test(t.icon) ||
                 (t.quality !== undefined && !int(t.quality, 1, 6)) ||
                 (["weapon","armor","accessory","container"].includes(t.kind) && (t.safe || t.battle)) ||
                 (t.battle && !["hp","mp","mixed","shield"].includes(t.kind)) ||
@@ -396,7 +396,7 @@ export class InventoryRules {
     }
     /** 图标文件名即战斗符种，例如 F019、L001。 */
     static talismanCode(template: InventoryTemplate): string {
-        const code = /talisman\/([FLX]\d{3})\.png$/.exec(template.icon)?.[1];
+        const code = /talisman\/([FLXDTS]\d{3})\.png$/.exec(template.icon)?.[1];
         if (template.kind !== "talisman" || !code) throw new Error("符箓没有战斗编号");
         return code;
     }

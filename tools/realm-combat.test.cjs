@@ -19,13 +19,16 @@ function lifeOf(report, source) {
 }
 
 test("主表数量、特性池和六套样本面板", () => {
-    assert.equal(catalog.TALISMANS.length, 90);
+    assert.equal(catalog.TALISMANS.length, 138);
     assert.equal(catalog.GEAR.length, 24);
     assert.equal(catalog.TRAITS.length, 24);
     assert.equal(catalog.ENEMIES.length, 18);
-    assert.equal(new Set(catalog.TALISMANS.map(row => row.id)).size, 90);
+    assert.equal(new Set(catalog.TALISMANS.map(row => row.id)).size, 138);
     const direct = catalog.TALISMANS.filter(row => row.direct);
-    assert.equal(direct.length, 36);
+    assert.equal(direct.length, 50);
+    assert.equal(catalog.TALISMANS.filter(row => row.id.startsWith("D")).length, 18);
+    assert.equal(catalog.TALISMANS.filter(row => row.id.startsWith("T")).length, 18);
+    assert.equal(catalog.TALISMANS.filter(row => row.id.startsWith("S")).length, 12);
     assert.ok(direct.every(row => row.role === "攻伐" && !["F008", "F021"].includes(row.id)));
     for (const gear of catalog.GEAR) {
         assert.equal(new Set(gear.traits).size, 4);
