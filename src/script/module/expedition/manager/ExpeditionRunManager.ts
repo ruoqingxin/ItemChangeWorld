@@ -14,6 +14,8 @@ import { MarketRules } from "../../market/utils/MarketRules";
 export class ExpeditionRunManager {
     static readonly key = "nowchange.expedition.v1";
     private readonly data = new ExpeditionRunData();
+    /** 整备页是否停在选图。只影响当前界面，不写入存档。 */
+    mapPickOpen = false;
     get error(): string { return this.data.error; }
     constructor(readonly manager: SkillBattleManager, private readonly storage: GameStorage,
         private readonly clock: () => number = () => Date.now(), private readonly currentConfig?: ExpeditionConfig,

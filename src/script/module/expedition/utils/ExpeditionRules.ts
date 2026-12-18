@@ -345,12 +345,38 @@ export class ExpeditionRules {
             this.makeSource(c, s, seed);
         }
     }
+    /** 确认探索结算后回到整备。带回仓库的物品、愿力和符箓留下，损失与未带走的来源清掉。 */
+    private static reprepare(c: ExpeditionConfig, s: ExpeditionState): void {
+        if (s.phase !== "ended" || s.realm) throw new Error("本局尚未结算");
+        s.items = s.items.filter(item => !["lost", "consumed", "source"].includes(item.location.space));
+        s.returned = [];
+        s.lost = [];
+        s.consumed = [];
+        s.result = null;
+        s.phase = "preparation";
+        s.flow = null;
+        s.realm = null;
+        s.enteredAt = null;
+        s.deadlineAt = null;
+        s.node = 1;
+        s.revealed = [];
+        s.interactionSource = null;
+        s.sourceLayouts = [];
+        s.stamina = c.rules.staminaMax;
+        s.map = {
+            version: c.mapVersion, generatorVersion: 4, nodes: [], edges: [],
+            present: [], visible: [], cleared: [], used: [], sources: [], warnings: [], warning: null,
+        };
+        const stats = Inventory.stats(c, s);
+        s.hp = stats.hp;
+        s.mp = stats.mp;
+    }
     static apply(c: ExpeditionConfig, snapshot: ExpeditionState,
         command: ExpeditionCommand, at: number, seed: number): { state: ExpeditionState } {
         let s = Core.clone(snapshot);
-        if (!command || s.phase === "ended") throw new Error("本局已结算");
+        if (!command || (s.phase === "ended" && command.type !== "reprepare")) throw new Error("本局已结算");
         if (!Number.isSafeInteger(at) || at < 0) throw new Error("操作时间无效");
-        if (s.deadlineAt !== null && (command.type === "timeout" ? at < s.deadlineAt : at >= s.deadlineAt))
+        if (command.type !== "reprepare" && s.deadlineAt !== null && (command.type === "timeout" ? at < s.deadlineAt : at >= s.deadlineAt))
             throw new Error("已到截止，须先结算超时");
         if (s.realm && !["realmAct", "realmSettle", "abandon", "timeout", "warnings"].includes(command.type))
             throw new Error("请先完成当前战斗");
@@ -477,6 +503,9 @@ export class ExpeditionRules {
                 if (this.node(c,s.node,s).kind !== "extract") throw new Error("须到撤离点确认");
                 finish("extract"); break;
             case "abandon": case "timeout": finish(command.type); break;
+            case "reprepare":
+                this.reprepare(c, s);
+                break;
             case "build": {
                 if (command.command.type === "action" || command.command.type === "battle")
                     throw new Error("回合制战斗已移除");

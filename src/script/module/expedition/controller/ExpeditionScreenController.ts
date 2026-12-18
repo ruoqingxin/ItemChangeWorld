@@ -220,6 +220,29 @@ export class ExpeditionScreenController extends InventoryScreenController {
             }); return;
         }
         if (["invNodePrev", "invNodeNext"].includes(key)) return;
+        if (key === "invPrimary" && this.expedition.inventory?.phase === "preparation") {
+            this.run(() => this.confirmMapOrEnter());
+            return;
+        }
+        if (key === "invPrimary" && this.screen === "settlement" && this.expedition.inventory?.phase === "ended") {
+            this.run(() => {
+                this.expedition.mapCommand({ type: "reprepare" });
+                this.navigate("start");
+            });
+            return;
+        }
+        if (key === "invToggle" && this.expedition.mapPickOpen &&
+            this.expedition.inventory?.phase === "preparation" && this.pageRole === "start") {
+            this.run(() => { this.expedition.mapPickOpen = false; });
+            return;
+        }
+        if (key === "invToggle" && this.screen === "settlement" && this.expedition.inventory?.phase === "ended") {
+            this.run(() => {
+                this.expedition.mapCommand({ type: "reprepare" });
+                this.onExitToLobby?.();
+            });
+            return;
+        }
         if (key === "invToggle") {
             this.run(() => { this.expedition.pauseSearch(); this.navigate(this.expedition.inventory?.phase==="preparation"?"inventory":"map"); }); return;
         }
@@ -307,6 +330,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     protected renderStart(): void {
         const s = this.expedition.inventory;
+        if (s?.phase !== "preparation") this.expedition.mapPickOpen = false;
         this.mapOpen = this.pageRole === "map";
         if (s?.phase === "active" && this.pageRole === "map") {
             this.renderMap(); return;
@@ -321,9 +345,10 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 s?.phase === "active" ? "末法寻仙 · 秘境行囊" : "末法寻仙 · 仓库", 26, UIColors.gold);
             this.label("invSourceTitle", s?.phase === "active" ? "来源仓库" : "仓库", 20, UIColors.gold);
             if (!s) this.label("invClock", "行前整备", 22);
-            this.control("invPrimary", !s || s.phase === "ended" ? "开始整备" : s.phase === "preparation" ? "入境" :
+            this.control("invPrimary", !s || s.phase === "ended" ? "开始整备" : s.phase === "preparation" ? "选择地图" :
                 s.flow?.pending ? "领取借法" : "地图", !this.expedition.error);
             if(s?.phase==="preparation")this.button("invToggle","装备与行囊",630,16,174,46);
+            if (s?.phase === "preparation" && this.pageRole === "start") this.renderMapPick();
             for (const key of ["invNodePrev", "invNodeNext"]) this.nodes[key].visible = false;
             if (s?.phase === "active") {
                 this.button("invToggle", "地图", 630, 16, 128, 46);
@@ -375,10 +400,43 @@ export class ExpeditionScreenController extends InventoryScreenController {
     }
     protected renderSettlement(): void {
         super.renderSettlement();
-        if (this.expedition.inventory?.phase === "ended" && this.nodes.inventoryRoot?.visible) {
-            this.label("invTitle", "末法寻仙 · 本局结算", 26, UIColors.gold);
-            this.label("invClock", "本局结束", 22);
+        const s = this.expedition.inventory;
+        if (s?.phase === "ended" && this.nodes.inventoryRoot?.visible) {
+            const reason = { extract: "撤离成功", defeat: "探索失败", abandon: "主动放弃", timeout: "时间耗尽" }[s.result!] || "本局结束";
+            this.label("invTitle", `末法寻仙 · ${reason}`, 26, UIColors.gold);
+            this.label("invClock", "探索结算", 22);
+            const kept = s.result === "extract" ? "随身和归真匣里的物品已进仓库，没搜走的来源留下了。" :
+                "装备和随身物品已经损失，归真匣里的物品已进仓库。";
+            this.label("invDetail", `${reason}\n带回 ${s.returned.length} 件，损失 ${s.lost.length} 件，已消耗 ${s.consumed.length} 件。\n${kept}`, 18);
+            this.control("invPrimary", "带回并整备", !this.expedition.error);
+            this.button("invToggle", "返回大厅", 630, 16, 174, 46);
         }
+    }
+    /** 整备先选当前这张正式地图，确认后才入境并开始计时。 */
+    private confirmMapOrEnter(): void {
+        if (!this.expedition.mapPickOpen || this.pageRole !== "start") {
+            this.expedition.mapPickOpen = true;
+            if (this.pageRole !== "start") this.navigate("start");
+            return;
+        }
+        this.expedition.inventoryCommand({ type: "enter" });
+        this.expedition.mapPickOpen = false;
+        this.mapOpen = false;
+        this.navigate(this.expedition.flow?.pending ? "build" : "map");
+    }
+    private renderMapPick(): void {
+        const rules = this.expedition.config.rules;
+        const minutes = Math.round(rules.limitMs / 60000);
+        this.label("invTitle", this.expedition.mapPickOpen ? "末法寻仙 · 选择地图" : "末法寻仙 · 进入秘境", 26, UIColors.gold);
+        this.label("invClock", "尚未计时", 22);
+        if (!this.expedition.mapPickOpen) {
+            this.control("invPrimary", "选择地图", !this.expedition.error);
+            return;
+        }
+        this.label("invSourceTitle", "末法秘境", 20, UIColors.gold);
+        this.label("invDetail", `末法秘境\n时限 ${minutes} 分钟，体力 ${rules.staminaMax}。\n移动消耗 ${rules.moveCost}，普通战 ${rules.normalCost}，精英战 ${rules.eliteCost}，首领战 ${rules.bossCost}。\n确认后生成路线并进入节点地图，此时才开始计时。`, 18);
+        this.control("invPrimary", "进入此地", !this.expedition.error);
+        this.button("invToggle", "返回整备", 630, 16, 174, 46);
     }
     protected sourcePageCount(count: number): number {
         return this.expedition.inventory?.phase === "active" ? Math.max(7, count) : count;

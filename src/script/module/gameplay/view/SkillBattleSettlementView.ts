@@ -3,7 +3,7 @@ import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 
-import { openSkillBattleScreen } from "../utils/GameplayNavigation";
+import { openLobbyHome, openSkillBattleScreen } from "../utils/GameplayNavigation";
 
 
 export class SkillBattleSettlementView extends UIBaseView {
@@ -13,6 +13,7 @@ export class SkillBattleSettlementView extends UIBaseView {
 
     protected onConstruct(): void {
         this.panel = GameplayScreenControllerFactory.createPanel(this, "settlement", screen => openSkillBattleScreen(screen));
+        this.panel.onExitToLobby = openLobbyHome;
     }
 
     onOpen(): void {

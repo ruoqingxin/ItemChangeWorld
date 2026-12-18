@@ -68,7 +68,8 @@ export type ExpeditionCommand = InventoryCommand |
     { type: "debugEnemyBlocking"; enabled: boolean } |
     { type: "travel"; node: number } | { type: "borrow" | "insight" | "recover" } |
     { type: "search"; deltaMs: number } | { type: "warnings" | "openSource" | "interactSource" } |
-    { type: "realmFight" } | { type: "realmAct"; action: RealmRunCommand } | { type: "realmSettle" };
+    { type: "realmFight" } | { type: "realmAct"; action: RealmRunCommand } | { type: "realmSettle" } |
+    { type: "reprepare" };
 export interface ExpeditionSave {
     version: 5; runId: string; createdAt: number; seed: number; config: ExpeditionConfig;
     commands: Array<{ at: number; command: ExpeditionCommand }>; state: ExpeditionState;

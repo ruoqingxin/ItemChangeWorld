@@ -100,6 +100,17 @@ export function openLobbyScreen(): void {
     currentSkillBattleView = UIManager.ins().openForm(LobbyView);
 }
 
+/** 探索已经结束后回大厅。进行中的局仍按原入口恢复，不把未结束的探索丢在大厅。 */
+export function openLobbyHome(): void {
+    const trial = GameplayManager.getActive();
+    if (trial.error || trial.inventory?.phase === "active") {
+        openLobbyScreen();
+        return;
+    }
+    closeSkillBattleScreens();
+    currentSkillBattleView = UIManager.ins().openForm(LobbyView);
+}
+
 export function openSkillBattleScreen(screen: SkillBattleScreen): void {
     const state = GameplayManager.getMapTrial().inventory;
     if (state?.phase !== "ended" && state?.realm) {

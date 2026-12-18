@@ -21,6 +21,8 @@ export class BattleScreenController {
     readonly labels: { [key: string]: Laya.GTextField } = {};
     protected notice = "";
     protected opened = false;
+    /** 探索结算页返回大厅。其他页面不使用。 */
+    onExitToLobby: (() => void) | null = null;
     protected busy = false;
     protected resetConfirm = false;
     protected overlay: "log" | "build" | null = null;
