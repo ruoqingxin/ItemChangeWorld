@@ -235,16 +235,42 @@ export class RealmCombatTestController {
         if (!this.state) return;
         const card = this.makeModel();
         this.cards.render(card);
-        const impact = [...events].reverse().find(row => row.life > 0);
-        if (impact) {
-            const shield = round2(impact.shield);
-            const def = TALISMANS.find(row => row.id === impact.sourceId);
-            const note = def ? `${def.name} · ${def.role}` : "";
-            this.cards.playImpact(impact.to === "player" ? "player" : "enemy", 0,
-                round2(impact.life), shield, impact.sourceId.startsWith("F"), note);
-        } else if (events.some(row => row.sourceId === "符匣切换")) {
+        if (!this.presentEvents(events) && events.some(row => row.sourceId === "符匣切换")) {
             this.cards.playRoundBreath();
         }
+    }
+
+    /** 同一帧里同一侧的伤害和治疗各收成一次飘字，避免连击只留下最后一下。 */
+    private presentEvents(events: RealmEvent[]): boolean {
+        let shown = false;
+        for (const side of ["player", "enemy"] as const) {
+            let life = 0;
+            let shield = 0;
+            let heal = 0;
+            let magic = false;
+            let note = "";
+            for (const row of events) {
+                if (row.to !== side) continue;
+                if (row.life > 0 || row.shield > 0) {
+                    life += row.life;
+                    shield += row.shield;
+                    if (row.note === "spell" || row.note === "dot" || row.sourceId.startsWith("F")) magic = true;
+                    const def = TALISMANS.find(item => item.id === row.sourceId);
+                    if (def) note = `${def.name} · ${def.role}`;
+                    else if (row.sourceId && row.sourceId !== "普攻") note = row.sourceId;
+                }
+                if (row.heal > 0) heal += row.heal;
+            }
+            if (life > 0 || shield > 0) {
+                if (heal > 0) note = note ? `${note}  +${this.number(heal)}` : `回复 +${this.number(heal)}`;
+                this.cards.playImpact(side, 0, round2(life), round2(shield), magic, note);
+                shown = true;
+            } else if (heal > 0) {
+                this.cards.playRecover(side, round2(heal));
+                shown = true;
+            }
+        }
+        return shown;
     }
 
     private makeModel(): IBattleCardModel {
@@ -333,7 +359,7 @@ export class RealmCombatTestController {
             progress: Math.min(1, Math.max(0, enemy.progress / PROG_SCALE)),
         };
         const options = this.options();
-        const playerStatus = this.statusText(player);
+        const playerStatus = this.threatText(enemy, enemyStats, player, playerStats) || this.statusText(player);
         return {
             round: 0,
             metaLabel: this.runMode ? `实时 · ${this.state.enemy.name}` : `实时 · ${SAMPLES[this.sampleIndex].name}`,
@@ -444,6 +470,7 @@ export class RealmCombatTestController {
     /** 顶栏下一击。撤退和蓄力会停掉普攻进度，这时不把剩余时间伪装成继续倒数。 */
     private nextAttackText(unit: CombatUnit, stats: { speed: number }): string {
         if (unit.hp <= 0) return "已倒下";
+        if (unit.retreatLeft >= 0) return `撤退 ${this.second(unit.retreatLeft / 100)}秒`;
         if (unit.charge) {
             const left = Math.max(0, unit.charge.untilStep - this.state.stepIndex) / 100;
             return `蓄力 ${this.second(left)}秒`;
@@ -456,16 +483,159 @@ export class RealmCombatTestController {
         return `下一击 ${this.second(steps / 100)}秒`;
     }
 
-    /** 顶栏附加状态短语：保留增益/减益、蓄力与首领专属资源；护盾和撤退另有位置。 */
+    /** 顶栏附加状态：剩余时间、蓄力打断进度和首领资源。装备特性已经体现在攻甲速里，不再重复。 */
     private statusText(unit: CombatUnit): string {
-        const rows = unit.statuses.slice(0, 3).map(row => {
-            const value = row.value ? ` ${row.value > 0 ? "+" : ""}${this.number(row.value)}` : "";
-            return `${row.name}${value}`;
-        });
-        if (unit.charge) rows.push("蓄力中");
-        if (unit.templateId === "B001" && unit.rage > 0) rows.push(`怒意 ${this.number(unit.rage / 100)}`);
-        if (unit.templateId === "B002" && unit.vitality > 0) rows.push(`生机 ${this.number(unit.vitality)}`);
+        const rows: string[] = [];
+        if (unit.charge) rows.push(this.chargeText(unit));
+        for (const row of unit.statuses) {
+            if (row.group === "trait" || rows.length >= 3) continue;
+            rows.push(this.statusLabel(row));
+        }
+        if (rows.length < 3 && unit.templateId === "B001" && unit.rage > 0) rows.push(`怒 ${this.number(unit.rage / 100)}`);
+        if (rows.length < 3 && unit.templateId === "B002" && (unit.vitality > 0 || unit.charge)) {
+            rows.push(`生机 ${this.number(unit.vitality)}`);
+        }
+        if (rows.length < 3 && unit.sets) rows.push(`符匣 ${unit.setIndex + 1}/3`);
         return rows.join(" · ");
+    }
+
+    private statusLabel(row: { name: string; value: number; untilStep: number; group: string }): string {
+        const left = Math.max(0, row.untilStep - this.state.stepIndex) / 100;
+        const time = left > 0 && left < 180 ? ` ${this.second(left)}秒` : "";
+        if (row.group === "poison" || row.group === "burn" || row.group === "hot") {
+            const tick = row.value ? ` ${this.number(row.value)}` : "";
+            return `${row.name}${tick}${time}`;
+        }
+        const value = row.value ? ` ${row.value > 0 ? "+" : ""}${this.number(row.value)}` : "";
+        return `${row.name}${value}${time}`;
+    }
+
+    /** 蓄力要能看懂在蓄什么、还要打掉多少才能打断。 */
+    private chargeText(unit: CombatUnit): string {
+        const charge = unit.charge;
+        if (!charge) return "";
+        const left = Math.max(0, charge.untilStep - this.state.stepIndex) / 100;
+        const name = charge.kind === "heavy" ? (unit.phase >= 3 ? "震地" : "震怒")
+            : charge.kind === "regen" ? "回生"
+                : charge.kind === "spring" ? "逢春"
+                    : charge.kind === "fox" ? "妖火"
+                        : "蓄力";
+        const text = `${name} ${this.second(left)}秒`;
+        if (charge.threshold == null) return text;
+        return `${text} ${this.number(charge.damageTaken)}/${this.number(charge.threshold)}`;
+    }
+
+    /**
+     * 即将打到玩家身上的一下。蓄力、延迟术和 0.8 秒内的普攻给出名称、时间和大约掉血。
+     * 只读当前盾、甲和岩甲，不结算、不消耗。
+     */
+    private threatText(
+        enemy: CombatUnit,
+        enemyStats: { atk: number; armor: number; speed: number },
+        player: CombatUnit,
+        playerStats: { armor: number },
+    ): string {
+        const queued = new Map<number, Array<{ sourceId: string; raw: number; pierce: number; kind: string; direct: boolean; shred?: number; segment?: number }>>();
+        for (const hit of this.state.hits) {
+            if (hit.to !== "player" || hit.from === hit.to || hit.step <= this.state.stepIndex) continue;
+            const list = queued.get(hit.step) ?? [];
+            list.push(hit);
+            queued.set(hit.step, list);
+        }
+        let bestStep = Number.POSITIVE_INFINITY;
+        let bestName = "";
+        let bestLife = 0;
+        let telegraph = false;
+        for (const [step, hits] of queued) {
+            if (step >= bestStep) continue;
+            bestStep = step;
+            hits.sort((a, b) => (a.segment ?? 0) - (b.segment ?? 0));
+            bestName = this.hitName(hits[0].sourceId);
+            bestLife = this.previewLife(player, playerStats.armor, hits);
+            telegraph = true;
+        }
+        const basicDelay = this.basicDelay(enemy, enemyStats.speed);
+        const queuedDelay = telegraph ? (bestStep - this.state.stepIndex) / 100 : Number.POSITIVE_INFINITY;
+        const queuedSoon = telegraph && queuedDelay <= 5;
+        if (basicDelay != null && basicDelay <= 0.8 && basicDelay < queuedDelay) {
+            const blow = this.previewBasic(enemy, player, enemyStats);
+            bestName = blow.name;
+            bestLife = this.previewLife(player, playerStats.armor, [blow]);
+            return this.threatLabel(bestName, basicDelay, bestLife);
+        }
+        if (!queuedSoon) return "";
+        return this.threatLabel(bestName, queuedDelay, bestLife);
+    }
+
+    private threatLabel(name: string, delay: number, life: number): string {
+        const when = delay <= 0 ? "即将" : `${this.second(delay)}秒`;
+        const hurt = life > 0 ? `约 ${this.number(life)}` : "被挡下";
+        return `预警 ${name} ${when} ${hurt}`;
+    }
+
+    private hitName(sourceId: string): string {
+        return TALISMANS.find(row => row.id === sourceId)?.name ?? (sourceId || "来袭");
+    }
+
+    /** 下一记普攻还要多久。停手、撤退和蓄力期间没有普攻预警。 */
+    private basicDelay(unit: CombatUnit, speed: number): number | null {
+        if (unit.hp <= 0 || unit.attackPaused || unit.retreatLeft >= 0) return null;
+        if (unit.charge?.pauseAttack && this.state.stepIndex <= unit.charge.untilStep) return null;
+        const add = Math.round((10 + speed) * 2);
+        if (add <= 0) return null;
+        const remain = Math.max(0, PROG_SCALE - unit.progress);
+        const steps = remain === 0 ? 0 : Math.ceil(remain / add);
+        return steps / 100;
+    }
+
+    /** 按正式普攻公式预览下一击的原伤，不消耗锐锋、余烬，也不揭晓特性。 */
+    private previewBasic(attacker: CombatUnit, defender: CombatUnit, stats: { atk: number; armor: number }): {
+        sourceId: string; raw: number; pierce: number; kind: string; direct: boolean; name: string;
+    } {
+        const nth = attacker.basicCount + 1;
+        if (attacker.templateId === "B001" && nth % 4 === 0) {
+            return { sourceId: "碎岩拳", name: "碎岩拳", raw: stats.atk * 1.6, pierce: 0, kind: "attack", direct: true };
+        }
+        let raw = stats.atk;
+        let pierce = 0;
+        let pct = 0;
+        if (attacker.edgeArmed && this.state.stepIndex <= attacker.edgeUntil) raw += 28;
+        if (attacker.emberArmed && this.state.stepIndex <= attacker.emberUntil) raw += 10;
+        if (attacker.traits.includes("DT06")) raw += stats.armor * 0.15;
+        const atkRatio = attacker.maxHp > 0 ? attacker.hp / attacker.maxHp : 1;
+        const defRatio = defender.maxHp > 0 ? defender.hp / defender.maxHp : 1;
+        if (attacker.traits.includes("WT02") && atkRatio <= 0.4) pct += 0.25;
+        if (attacker.traits.includes("WT03") && nth % 4 === 0) pct += 0.4;
+        if (attacker.traits.includes("WT05") && defRatio <= 0.3) pct += 0.3;
+        if (attacker.traits.includes("WT06") && defender.statuses.some(row => row.group === "poison" || row.group === "burn")) pct += 0.18;
+        if (attacker.templateId === "E001" && nth % 4 === 0) raw += 12;
+        if (attacker.traits.includes("WT07")) pierce = 0.2;
+        return { sourceId: "普攻", name: "普攻", raw: raw * (1 + pct), pierce, kind: "attack", direct: true };
+    }
+
+    /** 按护甲、岩甲和当前护盾估算这批伤害会扣多少生命。不改盾层和岩甲。 */
+    private previewLife(defender: CombatUnit, armor: number, hits: Array<{ raw: number; pierce: number; kind: string; direct: boolean; shred?: number }>): number {
+        let shield = defender.shields.reduce((sum, row) => sum + Math.max(0, row.amount), 0);
+        let hp = Math.max(0, defender.hp);
+        let rock = !!(defender.rock && this.state.stepIndex <= defender.rock.untilStep);
+        let lost = 0;
+        for (const hit of hits) {
+            const shred = Math.max(0, hit.shred ?? 0);
+            if (shred > 0) shield = Math.max(0, shield - Math.min(shred, shield));
+            const effective = Math.max(0, armor * (1 - (hit.pierce || 0)));
+            let damage = hit.raw * 50 / (50 + effective);
+            if (hit.kind !== "dot" && hit.direct && rock && defender.rock) {
+                damage -= Math.min(damage * defender.rock.ratio, defender.rock.cap);
+                rock = false;
+            }
+            damage = Math.max(0, damage);
+            const blocked = Math.min(shield, damage);
+            shield -= blocked;
+            const life = Math.min(hp, damage - blocked);
+            hp -= life;
+            lost += life;
+        }
+        return lost;
     }
 
     /** 符牌短效果，压缩到符牌右侧一行内。 */

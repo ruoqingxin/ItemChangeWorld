@@ -66,6 +66,11 @@ export class RealmCombatRenderer {
     private model: IBattleCardModel | null = null;
     private hitUntil = { player: 0, enemy: 0 };
     private breathUntil = 0;
+    /** 上一帧气血比例。下降时残影停在旧宽度再收到新血量，回血或换人则直接对齐。 */
+    private readonly hpTrack: Record<"player" | "enemy", { name: string; ratio: number }> = {
+        player: { name: "", ratio: -1 },
+        enemy: { name: "", ratio: -1 },
+    };
 
     constructor(view: UIBaseView, callbacks: IBattleCardCallbacks) {
         this.view = view;
@@ -150,8 +155,14 @@ export class RealmCombatRenderer {
             this.paintPortraitState();
             return;
         }
-        const shieldText = shield > 0 ? `  盾 ${this.amount(shield)}` : "";
-        label.text = `−${this.amount(amount)}${shieldText}`;
+        const parts: string[] = [];
+        if (amount > 0) parts.push(`−${this.amount(amount)}`);
+        if (shield > 0) parts.push(`盾 −${this.amount(shield)}`);
+        if (!parts.length) {
+            this.paintPortraitState();
+            return;
+        }
+        label.text = parts.join("  ");
         label.color = "#f7eddd";
         label.visible = true;
         label.alpha = 1;
@@ -173,6 +184,27 @@ export class RealmCombatRenderer {
         this.paintPortraitState();
     }
 
+    /** 治疗飘字。用暖骨色加号，不用鲜绿，和伤害的减号分开。 */
+    playRecover(side: "player" | "enemy", amount: number): void {
+        if (amount <= 0) return;
+        const label = this.field(side === "player" ? "txt_floatPlayer" : "txt_floatEnemy");
+        const sub = this.field(side === "player" ? "txt_floatPlayerNote" : "txt_floatEnemyNote");
+        const origin = FLOAT[side];
+        if (!label) return;
+        if (sub) {
+            Laya.Tween.clearAll(sub);
+            sub.visible = false;
+        }
+        label.text = `+${this.amount(amount)}`;
+        label.color = "#f0d7b0";
+        label.visible = true;
+        label.alpha = 1;
+        label.pos(origin.x, origin.y);
+        Laya.Tween.clearAll(label);
+        Laya.Tween.to(label, { y: origin.y - 32, alpha: 0 }, 560, null,
+            Laya.Handler.create(this, () => { label.visible = false; }));
+    }
+
     /** 敌方切换符匣时，立绘轻闪一次。 */
     playRoundBreath(): void {
         this.breathUntil = Date.now() + 220;
@@ -181,7 +213,7 @@ export class RealmCombatRenderer {
 
     dispose(): void {
         for (const name of ["txt_floatPlayer", "txt_floatEnemy", "txt_floatPlayerNote", "txt_floatEnemyNote",
-            "img_player", "img_enemy"]) {
+            "img_player", "img_enemy", "img_playerHpGhost", "img_enemyHpGhost"]) {
             const node = this.node(name);
             if (node) Laya.Tween.clearAll(node);
         }
@@ -198,7 +230,7 @@ export class RealmCombatRenderer {
         this.text(`txt_${p}HpMax`, `/ ${this.amount(unit.maxHp)}`);
         this.paintNext(p, unit.nextText);
 
-        // 气血条：我方左起、敌方右起；骨白残影条始终整宽垫底。
+        // 气血条：我方左起、敌方右起。残影只在掉血时露出旧宽度。
         const ratio = unit.maxHp > 0 ? Math.min(1, Math.max(0, unit.hp / unit.maxHp)) : 0;
         const width = Math.max(0, Math.round(HP_FILL_MAX * ratio));
         const fill = this.image(`img_${p}HpFill`);
@@ -207,6 +239,7 @@ export class RealmCombatRenderer {
             fill.x = isPlayer ? HP_PLAYER_X : HP_ENEMY_RIGHT - Math.max(1, width);
             fill.visible = width > 0;
         }
+        this.paintGhost(p, unit.name, ratio, isPlayer);
         if (!isPlayer) {
             const edge = this.image("img_enemyHpEdge");
             if (edge) {
@@ -239,7 +272,46 @@ export class RealmCombatRenderer {
         if (statusNode) {
             statusNode.text = status;
             statusNode.visible = !!status;
+            statusNode.color = status.startsWith("预警") ? "#f0c7a4" : "#d5a06c";
         }
+    }
+
+    /** 骨白残影：掉血从旧宽度收到当前血量，治疗和换目标直接跟上，避免假受击。 */
+    private paintGhost(side: "player" | "enemy", name: string, ratio: number, isPlayer: boolean): void {
+        const ghost = this.image(side === "player" ? "img_playerHpGhost" : "img_enemyHpGhost");
+        if (!ghost) return;
+        const track = this.hpTrack[side];
+        if (track.name !== name) {
+            track.name = name;
+            track.ratio = -1;
+        }
+        const previous = track.ratio;
+        track.ratio = ratio;
+        if (previous < 0 || ratio >= previous - 0.002) {
+            if (previous < 0 || ratio > previous + 0.002) {
+                Laya.Tween.clearAll(ghost);
+                ghost.alpha = 1;
+                this.placeGhost(ghost, ratio, isPlayer);
+            }
+            return;
+        }
+        Laya.Tween.clearAll(ghost);
+        const shown = Math.max(previous, ghost.width / HP_FILL_MAX);
+        ghost.alpha = 1;
+        this.placeGhost(ghost, shown, isPlayer);
+        const targetWidth = Math.max(1, Math.round(HP_FILL_MAX * ratio));
+        const targetX = isPlayer ? HP_PLAYER_X : HP_ENEMY_RIGHT - targetWidth;
+        Laya.Tween.to(ghost, { width: targetWidth, x: targetX, alpha: 0.4 }, 300, null,
+            Laya.Handler.create(this, () => {
+                if (this.hpTrack[side].ratio <= 0) ghost.visible = false;
+            }));
+    }
+
+    private placeGhost(ghost: Laya.GImage, ratio: number, isPlayer: boolean): void {
+        const width = Math.max(1, Math.round(HP_FILL_MAX * Math.min(1, Math.max(0, ratio))));
+        ghost.visible = ratio > 0;
+        ghost.width = width;
+        ghost.x = isPlayer ? HP_PLAYER_X : HP_ENEMY_RIGHT - width;
     }
 
     private paintNext(prefix: "player" | "enemy", nextText: string | undefined): void {
@@ -254,6 +326,9 @@ export class RealmCombatRenderer {
         } else if (raw.startsWith("蓄力")) {
             label = "蓄力";
             value = raw.replace(/^蓄力\s*/, "");
+        } else if (raw.startsWith("撤退")) {
+            label = "撤退";
+            value = raw.replace(/^撤退\s*/, "") || "—";
         } else if (raw.startsWith("普攻暂停")) {
             label = "普攻";
             value = "暂停";
@@ -266,6 +341,12 @@ export class RealmCombatRenderer {
         }
         this.text(`txt_${prefix}NextLabel`, label);
         this.text(`txt_${prefix}Next`, value);
+        const seconds = value.endsWith("秒") ? Number.parseFloat(value) : Number.NaN;
+        const urgent = Number.isFinite(seconds) && seconds <= 0.6;
+        const color = label === "撤退" || urgent
+            ? (prefix === "player" ? "#f6d7b4" : "#f6c7b8")
+            : (prefix === "player" ? "#e2b184" : "#dfa092");
+        this.color(`txt_${prefix}Next`, color);
     }
 
     private release(name: string): void {
