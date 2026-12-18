@@ -92,7 +92,7 @@ def main() -> None:
     if market.cell(market.max_row, 2).value == 282:
         template = market.max_row
         for offset, (_prefix, _number, name, _quality, _combat) in enumerate(ROWS):
-            market.append([None, GOODS_FIRST + offset, ITEM_FIRST + offset, name, 0, 1, 1])
+            market.append([None, GOODS_FIRST + offset, ITEM_FIRST + offset, name, 0, 10, 1])
             paint(market, market.max_row, template)
         market_book.save(DATAS / "坊市配置表.xlsx")
     elif market.cell(market.max_row, 2).value != GOODS_FIRST + len(ROWS) - 1:

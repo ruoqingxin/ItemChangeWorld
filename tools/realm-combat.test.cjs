@@ -688,4 +688,433 @@ test("玄阶目录与设计稿边界", () => {
     assert.equal(shell.events.find(event => event.sourceId === "X007" && event.note === "治疗").heal, 35);
     assert.equal(shell.player.cocoon, null);
 });
+/* ---------- 地 / 天 / 仙 三阶符箓 ---------- */
+
+const hi = {
+    player: { base: { hp: 500, atk: 18, armor: 0, speed: 0, spirit: 0 }, hp: 500, freezeAttack: true },
+    enemy: { templateId: "M001", base: { hp: 2000, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 2000, freezeAttack: true },
+    autoEnemy: false,
+};
+const P = over => ({ ...hi.player, ...over });
+const E = over => ({ ...hi.enemy, ...over });
+const shieldSum = unit => unit.shields.reduce((sum, row) => sum + row.amount, 0);
+const spellHits = (state, id) => state.events.filter(event => event.sourceId === id && event.note === "spell");
+
+test("地阶符箓 A：铸锋、合璧、解甲、拔毒、催荣、盘根、玄武、易潮、封霜", () => {
+    const forged = runUntil({ ...hi, player: P({ hp: 260, shield: 140, slots: slots(["D001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(forged.enemy.hp, 2000 - 147);
+    assert.equal(shieldSum(forged.player), 140);
+    const capped = runUntil({ ...hi, player: P({ hp: 260, shield: 400, slots: slots(["D001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(capped.enemy.hp, 2000 - 168);
+    assert.equal(shieldSum(capped.player), 400);
+
+    const merge = runUntil({ ...hi, player: P({ slots: slots(["D002", "L001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 5.6);
+    assert.deepEqual(spellHits(merge, "D002").map(event => event.raw), [45, 45]);
+    assert.deepEqual(spellHits(merge, "L001").map(event => event.raw), [43, 13, 13, 13, 13]);
+
+    const unplate = runUntil({ ...hi, player: P({ slots: slots(["D003"]) }), enemy: E({ slots: slots(["F028"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.6);
+    assert.equal(unplate.enemy.hp, 2000 - 105);
+    assert.ok(!unplate.enemy.statuses.some(row => row.name === "石肤符"));
+    assert.equal(unplate.enemy.statuses.find(row => row.sourceId === "D003" && row.group === "debuff").value, -22);
+
+    const detox = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["F008", "D004"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.5);
+    assert.equal(detox.player.hp, 260 + 95 + 22);
+    const flourish = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["F010", "D005"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.5);
+    assert.equal(flourish.player.hp, 260 + 8 + 90 + 24);
+
+    const rooted = runUntil({ ...hi, player: P({ hp: 480, slots: slots(["D006", "F009"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.5);
+    assert.equal(rooted.player.hp, 500);
+    assert.equal(shieldSum(rooted.player), 105);
+    assert.equal(rooted.player.hi.overhealShield.left, 45);
+
+    const turtle = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["D007"]) }), commands: [{ at: 0, type: "cast", slot: 0 }],
+        scheduled: [{ step: 50, sourceId: "重击", from: "enemy", to: "player", raw: 90, kind: "spell", direct: true }, { step: 60, sourceId: "重击", from: "enemy", to: "player", raw: 70, kind: "spell", direct: true }],
+    }, 0.7);
+    assert.equal(turtle.player.hp, 240);
+    assert.equal(turtle.player.hi.xuanwu, undefined);
+
+    const tide = runUntil({ ...hi, player: P({ freezeAttack: false, slots: slots(["D008"]) }), enemy: E({ progress: 0.8 }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0);
+    assert.equal(tide.enemy.progress, 0);
+    assert.equal(tide.player.progress, 3200);
+    assert.ok(tide.events.some(event => event.sourceId === "普攻" && event.from === "player" && event.step === 0));
+
+    const frost = runUntil({ ...hi, player: P({ hp: 260, shield: 80, slots: slots(["D009"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0);
+    assert.equal(frost.player.shields.find(row => row.sourceId === "snapshot").frozenUntil, 600);
+    assert.equal(frost.player.shields.find(row => row.sourceId === "D009").amount, 95);
+    const sealed = runUntil({ ...hi, player: P({ hp: 260, shield: 80, slots: slots(["D009"]) }), enemy: E({ slots: slots(["L029"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, side: "enemy", type: "cast", slot: 0 }] }, 1.5);
+    assert.equal(sealed.player.shields.find(row => row.sourceId === "snapshot").amount, 80);
+    assert.equal(sealed.player.shields.find(row => row.sourceId === "D009").amount, 55);
+});
+
+test("地阶符箓 B：劫火、焚契、借阳、叠嶂、移山、陷地、嫁祸、窃法、颠倒", () => {
+    const kindle = runUntil({ ...hi, player: P({ slots: slots(["F021", "D010"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.5);
+    assert.deepEqual(spellHits(kindle, "D010").map(event => event.raw), [90, 48]);
+    assert.equal(kindle.enemy.hp, 2000 - 12 - 90 - 48);
+
+    const contract = runUntil({ ...hi, player: P({ slots: slots(["F028", "D011"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.6);
+    assert.equal(spellHits(contract, "D011")[0].raw, 122);
+
+    const sunlight = runUntil({ ...hi, player: P({ progress: 0.5, slots: slots(["D012"]) }), enemy: E({ base: { hp: 2000, atk: 0, armor: 30, speed: 0, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(sunlight.enemy.hp, 2000 - 83);
+    assert.equal(sunlight.player.progress, 4000);
+
+    const ridge1 = runUntil({ ...hi, player: P({ slots: slots(["D013"], 3) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0);
+    const ridge2 = runUntil({ ...hi, player: P({ slots: slots(["D013"], 3) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.5);
+    const ridge3 = runUntil({ ...hi, player: P({ slots: slots(["D013"], 3) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }, { at: 3, type: "cast", slot: 0 }] }, 3);
+    assert.deepEqual([shieldSum(ridge1.player), shieldSum(ridge2.player), shieldSum(ridge3.player)], [100, 240, 380]);
+
+    const mountain = runUntil({ ...hi, player: P({ freezeAttack: false, base: { hp: 500, atk: 18, armor: 12, speed: 0, spirit: 0 }, slots: slots(["D014"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0);
+    assert.equal(currentStats(mountain, mountain.player).atk, 44);
+    assert.equal(currentStats(mountain, mountain.player).armor, 12);
+    assert.equal(mountain.enemy.hp, 2000 - 44);
+
+    const sink = runUntil({ ...hi, player: P({ slots: slots(["D015"]) }), enemy: E({ shield: 150, slots: slots(["F027"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.9, side: "enemy", type: "cast", slot: 0 }] }, 1.9);
+    assert.equal(sink.enemy.hp, 2000 - 35);
+    assert.equal(sink.enemy.shields.length, 1);
+    assert.equal(sink.enemy.shields[0].amount, 22);
+
+    const shift = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["D016"]) }), enemy: E({ slots: slots(["F008"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.5);
+    assert.equal(shift.player.hp, 251);
+    assert.equal(shift.enemy.hp, 1920);
+    assert.ok(!shift.player.statuses.some(row => row.group === "poison" || row.group === "burn"));
+    const moved = shift.enemy.statuses.find(row => row.group === "poison");
+    assert.equal(moved.transferred, true);
+    assert.equal(moved.ticksLeft, 5);
+    assert.equal(moved.tickRaw, 9);
+
+    const steal = runUntil({ ...hi, player: P({ slots: slots(["D017"]) }), enemy: E({ slots: slots(["F033"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.5);
+    assert.equal(currentStats(steal, steal.player).atk, 27);
+    assert.ok(!steal.enemy.statuses.some(row => row.group === "buff"));
+    assert.equal(steal.player.statuses.find(row => row.stat === "atk" && row.group === "buff").untilStep, 1000);
+    const spirit = runUntil({ ...hi, player: P({ slots: slots(["D017"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0);
+    assert.equal(currentStats(spirit, spirit.player).spirit, 15);
+
+    const invert = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["D018"]) }), enemy: E({ slots: slots(["F029"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.5);
+    assert.equal(invert.player.hp, 345);
+    assert.equal(currentStats(invert, invert.player).atk, 27);
+    assert.ok(invert.player.statuses.every(row => row.group !== "debuff"));
+    const plain = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["D018"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0);
+    assert.equal(shieldSum(plain.player), 60);
+});
+
+test("天阶符箓 A：万剑、白虎、兵冢、长生、蛊王、建木、沧溟、寒狱、天河", () => {
+    const swords = runUntil({ ...hi, player: P({ base: { hp: 500, atk: 250, armor: 0, speed: 0, spirit: 0 }, slots: slots(["T001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.deepEqual(spellHits(swords, "T001").map(event => event.raw), [225, 200, 200]);
+    assert.equal(swords.events.find(event => event.sourceId === "T001" && event.note === "attack").raw, 250);
+    assert.equal(swords.enemy.hp, 2000 - 875);
+
+    const tiger = runUntil({ ...hi, player: P({ slots: slots(["T002"]) }), enemy: E({ shield: 200, base: { hp: 2000, atk: 0, armor: 30, speed: 0, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(tiger.enemy.hp, 2000 - 525);
+    assert.equal(shieldSum(tiger.enemy), 200);
+
+    const armory = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T003"]) }), enemy: E({ freezeAttack: false, base: { hp: 2000, atk: 10, armor: 0, speed: 10, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 2.6);
+    assert.equal(armory.player.hp, 260);
+    assert.equal(armory.enemy.hp, 2000 - 225 - 175);
+    const deflected = armory.events.find(event => event.sourceId === "普攻" && event.from === "enemy" && event.to === "enemy");
+    assert.equal(deflected.life, 175);
+
+    const longlife = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T004"], 2) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 1.6);
+    assert.equal(longlife.player.maxHp, 800);
+    assert.equal(longlife.player.hp, 710);
+    assert.equal(castAllowed(longlife, "player", 0).reason, "同名改写已生效");
+    const kept = runRealmBattle({
+        ...hi, player: P({ hp: 260, slots: slots(["T004"]) }),
+        enemy: { templateId: "M001", base: { hp: 10, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 10, freezeAttack: true },
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+        scheduled: [{ step: 100, sourceId: "收尾", from: "player", to: "enemy", raw: 100, kind: "spell", direct: true }],
+    });
+    assert.equal(kept.result, "kill");
+    assert.equal(kept.playerHp, 500);
+    assert.equal(kept.netLoss, -0.48);
+
+    const gu = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T005"]) }), enemy: E({ slots: slots(["F009"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.0, side: "enemy", type: "cast", slot: 0 }] }, 1.0);
+    assert.equal(gu.enemy.hp, 2000 - 225 - 50 - 35);
+    assert.equal(gu.player.hp, 295);
+    assert.ok(gu.events.some(event => event.sourceId === "F009" && event.note === "被蛊王夺药"));
+
+    const tree = runUntil({ ...hi, player: P({ hp: 500, slots: slots(["T004", "T006"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.6);
+    assert.equal(tree.player.hp, 800);
+    assert.equal(tree.player.maxHp, 800);
+    assert.equal(currentStats(tree, tree.player).atk, 36);
+    assert.equal(tree.player.hi.jianmu, 18);
+    assert.equal(tree.enemy.hp, 2000 - 36);
+
+    const whale = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T007"]) }), enemy: E({ slots: slots(["F001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.0, side: "enemy", type: "cast", slot: 0 }] }, 1.0);
+    assert.equal(whale.player.hp, 260);
+    assert.equal(shieldSum(whale.player), 275);
+    assert.equal(whale.enemy.hp, 2000 - 175);
+    assert.equal(whale.events.some(event => event.sourceId === "F001" && event.note === "spell"), false);
+    const rebound = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T007"]) }), enemy: E({ freezeAttack: false, base: { hp: 2000, atk: 10, armor: 0, speed: 10, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 2.2);
+    assert.equal(rebound.player.hp, 260);
+    assert.equal(rebound.enemy.hp, 2000 - 175);
+    assert.ok(rebound.events.some(event => event.sourceId === "T007" && event.note === "收招·普攻"));
+
+    // 寒狱：时钟冻结两步，公共间隔、进度与毒都不走
+    const chilled = createRealmBattle({ ...hi, player: P({ hp: 260, slots: slots(["T008"]) }), enemy: E({ slots: slots(["F008"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 0, side: "enemy", type: "cast", slot: 0 }] });
+    stepRealmBattle(chilled);
+    assert.equal(chilled.stepIndex, 0);
+    assert.equal(chilled.freeze.left, 2);
+    assert.equal(castAllowed(chilled, "player", 0).reason, "时停中");
+    assert.equal(chilled.player.publicCd, 150);
+    stepRealmBattle(chilled);
+    assert.equal(chilled.stepIndex, 0);
+    assert.equal(chilled.freeze.left, 1);
+    assert.equal(chilled.player.hp, 260);
+    stepRealmBattle(chilled);
+    assert.equal(chilled.freeze, undefined);
+    assert.equal(chilled.stepIndex, 1);
+    assert.equal(chilled.player.hp, 260);
+    assert.equal(chilled.player.publicCd, 150);
+    assert.equal(chilled.enemy.hp, 2000 - 225 - 118 - 118);
+    const choices = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T008", "D006", "D007"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 0, type: "cast", slot: 1 }, { at: 0, type: "cast", slot: 2 }] }, 0.02);
+    assert.equal(shieldSum(choices.player), 90);
+    assert.equal(choices.player.hi.xuanwu.left, 120);
+    assert.deepEqual(choices.player.slots.slice(0, 3).map(row => row.count), [0, 0, 0]);
+    assert.equal(choices.enemy.hp, 2000 - 225);
+    const skipped = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T008", "D006"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 0, type: "cast", slot: -1 }, { at: 0, type: "cast", slot: -1 }] }, 0.02);
+    assert.equal(skipped.enemy.hp, 2000 - 225);
+    assert.equal(skipped.player.slots[1].count, 1);
+    assert.equal(skipped.player.shields.length, 0);
+
+    const river = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["T009"]) }), enemy: E({ shield: 100, slots: slots(["F008", "F028", "F033"]) }),
+        commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, side: "enemy", type: "cast", slot: 1 }, { at: 3, side: "enemy", type: "cast", slot: 2 }, { at: 4.5, type: "cast", slot: 0 }],
+    }, 4.6);
+    assert.equal(river.player.hp, 499);
+    assert.ok(!river.player.statuses.some(row => row.group === "poison" || row.group === "burn"));
+    assert.ok(!river.enemy.statuses.some(row => row.stat === "atk"));
+    assert.ok(river.enemy.statuses.some(row => row.name === "石肤符" && row.stat === "armor"));
+    assert.equal(river.enemy.shields.length, 0);
+    assert.equal(round2(river.enemy.hp), 1965.38);
+});
+
+test("天阶符箓 B：焚天、朱雀、燎原、不周、地脉、镇狱、天机、禁法、七星", () => {
+    const burnHeaven = runUntil({ ...hi, player: P({ slots: slots(["T010"]) }), enemy: E({ shield: 100, slots: slots(["L013"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.5);
+    assert.equal(burnHeaven.enemy.hp, 2000 - 450);
+    assert.equal(shieldSum(burnHeaven.enemy), 0);
+    assert.equal(burnHeaven.enemy.flatGuard, null);
+
+    const phoenix = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T011"]) }), commands: [{ at: 0, type: "cast", slot: 0 }], scheduled: [{ step: 50, sourceId: "重击", from: "enemy", to: "player", raw: 600, kind: "spell", direct: true }] }, 0.6);
+    assert.equal(phoenix.player.hp, 300);
+    assert.equal(phoenix.player.hi.vermilion, false);
+    assert.equal(phoenix.enemy.hp, 2000 - 200);
+    assert.ok(phoenix.events.some(event => event.sourceId === "T011" && event.note === "朱雀涅槃"));
+
+    const prairie = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["F008", "T012"]) }), enemy: E({ slots: slots(["L015"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }, { at: 2.0, side: "enemy", type: "cast", slot: 0 }] }, 2.0);
+    assert.equal(prairie.enemy.hp, 2000 - 9 - 275 - 480);
+    const backlash = prairie.events.filter(event => event.sourceId === "T012" && event.note === "仙法扣血");
+    assert.equal(backlash.length, 4);
+    assert.ok(backlash.every(event => event.raw === 120));
+
+    const ward = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["T013"]) }), commands: [{ at: 0, type: "cast", slot: 0 }],
+        scheduled: [
+            { step: 50, sourceId: "A", from: "enemy", to: "player", raw: 260, kind: "spell", direct: true, castIndex: 1 },
+            { step: 60, sourceId: "A", from: "enemy", to: "player", raw: 40, kind: "spell", direct: true, castIndex: 1 },
+            { step: 70, sourceId: "B", from: "enemy", to: "player", raw: 30, kind: "spell", direct: true, castIndex: 2 },
+            { step: 80, sourceId: "B", from: "enemy", to: "player", raw: 30, kind: "spell", direct: true, castIndex: 2 },
+            { step: 90, sourceId: "C", from: "enemy", to: "player", raw: 30, kind: "spell", direct: true, castIndex: 3 },
+            { step: 100, sourceId: "D", from: "enemy", to: "player", raw: 30, kind: "spell", direct: true, castIndex: 4 },
+        ],
+    }, 1.1);
+    assert.equal(ward.player.hp, 100);
+
+    const vein = runUntil({ ...hi, player: P({ slots: slots(["T014"]) }), enemy: E({ base: { hp: 2000, atk: 0, armor: 28, speed: 0, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(vein.enemy.hp, 2000 - 384);
+    assert.equal(currentStats(vein, vein.enemy).armor, 0);
+    assert.equal(currentStats(vein, vein.player).armor, 28);
+    const thin = runUntil({ ...hi, player: P({ slots: slots(["T014"]) }), enemy: E({ base: { hp: 2000, atk: 0, armor: 10, speed: 0, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(thin.enemy.hp, 2000 - 330);
+    assert.equal(currentStats(thin, thin.player).armor, 15);
+
+    const prison = runUntil({ ...hi, player: P({ slots: slots(["T015"]) }), enemy: E({ slots: slots(["F001", "F028"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, side: "enemy", type: "cast", slot: 0 }, { at: 1.6, side: "enemy", type: "cast", slot: 1 }] }, 1.7);
+    assert.equal(prison.enemy.hi.sealed, "F001");
+    assert.ok(prison.events.some(event => event.sourceId === "F001" && event.note === "招式已被镇狱封禁"));
+    assert.ok(prison.enemy.statuses.some(row => row.name === "石肤符"));
+    const muted = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T015"]) }), enemy: E({ freezeAttack: false, base: { hp: 2000, atk: 10, armor: 0, speed: 10, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 4.2);
+    assert.equal(muted.events.filter(event => event.note === "attack" && event.from === "enemy").length, 0);
+    assert.equal(muted.enemy.hi.noBasic, 0);
+    const resumed = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T015"]) }), enemy: E({ freezeAttack: false, base: { hp: 2000, atk: 10, armor: 0, speed: 10, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 6.2);
+    assert.equal(resumed.events.filter(event => event.note === "attack" && event.from === "enemy").length, 1);
+
+    const rescue = runUntil({ ...hi, player: P({ hp: 200, slots: slots(["T016"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(rescue.player.hp, 255);
+    assert.equal(shieldSum(rescue.player), 310);
+    assert.equal(rescue.player.hi.xuanwu.left, 120);
+    const breach = runUntil({ ...hi, player: P({ slots: slots(["T016"]) }), enemy: E({ base: { hp: 2000, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 1000 }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 2.6);
+    assert.equal(shieldSum(breach.player), 250);
+    assert.equal(breach.enemy.hp, 1000 - 88 - 168);
+
+    const seize = runUntil({ ...hi, player: P({ slots: slots(["T017", "F001"]) }), enemy: E({ slots: slots(["F001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 2 }] }, 1.6);
+    assert.equal(seize.player.slots[2].talismanId, "F001");
+    assert.equal(seize.player.slots[2].count, 0);
+    assert.equal(seize.enemy.slots[0].count, 0);
+    assert.equal(seize.enemy.hp, 2000 - 250 - 35);
+    const noArt = runUntil({ ...hi, player: P({ slots: slots(["T017"]) }), enemy: E({ slots: slots(["F033"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.5);
+    assert.equal(noArt.enemy.hp, 2000 - 250 - 175);
+    assert.ok(!noArt.enemy.statuses.some(row => row.group === "buff"));
+
+    const balance = runUntil({ ...hi, player: P({ hp: 500, slots: slots(["T018"]) }), enemy: E({ base: { hp: 2000, atk: 0, armor: 30, speed: 0, spirit: 0 } }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(round2(balance.enemy.hp), 1765.63);
+    assert.equal(balance.player.shields.find(row => row.sourceId === "T018").amount, 140);
+    const shielded = runUntil({ ...hi, player: P({ hp: 500, slots: slots(["T018"]) }), enemy: E({ shield: 200 }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(shielded.enemy.hp, 2000 - 175);
+    assert.equal(shielded.player.shields.find(row => row.sourceId === "T018").amount, 200);
+    const mending = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["T018"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(mending.player.hp, 500);
+    assert.equal(mending.enemy.hp, 2000 - 135);
+});
+
+test("仙阶符箓与公共规则：斩仙、开天、还魂、道果、溯光、移劫、劫尽、金乌、社稷、封禅、化身、归墟", () => {
+    const doomed = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S001"]) }), enemy: E({ base: { hp: 2000, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 500 }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.1);
+    assert.equal(doomed.enemy.hp, 0);
+    assert.equal(doomed.result, "kill");
+    assert.equal(doomed.events.some(event => event.sourceId === "S001" && event.note === "仙法扣血"), false);
+    const marked = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.1);
+    assert.equal(marked.enemy.hp, 1750);
+    assert.deepEqual(marked.enemy.hi.mark, { until: 400, threshold: 500 });
+    const slashed = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }], scheduled: [{ step: 100, sourceId: "追打", from: "player", to: "enemy", raw: 1300, kind: "spell", direct: true }] }, 1.1);
+    assert.equal(slashed.enemy.hp, 0);
+    assert.equal(slashed.result, "kill");
+    assert.ok(slashed.events.some(event => event.sourceId === "S001" && event.note === "斩决"));
+    const bossSlash = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S001"]) }), enemy: { templateId: "B002", hp: 240, freezeAttack: true, base: { hp: 700, atk: 0, armor: 0, speed: 0, spirit: 0 } }, commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.ok(bossSlash.events.some(event => event.sourceId === "S001" && event.note === "斩决·转阶段"));
+    assert.equal(bossSlash.enemy.hp, 210);
+
+    const split = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S002"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.1);
+    assert.equal(split.enemy.maxHp, 1400);
+    assert.equal(split.enemy.hp, 1400);
+    assert.equal(split.events.filter(event => event.sourceId === "S002" && event.note === "仙法扣血").length, 1);
+
+    const revive = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S003"]) }), commands: [{ at: 0, type: "cast", slot: 0 }], scheduled: [{ step: 50, sourceId: "致命", from: "enemy", to: "player", raw: 600, kind: "spell", direct: true }] }, 1.0);
+    assert.equal(revive.result, "");
+    assert.equal(revive.player.hp, 500);
+    assert.equal(revive.player.slots[0].count, 0);
+    assert.equal(revive.player.hi.sxUsed, true);
+    assert.equal(revive.player.shields.find(row => row.sourceId === "S003").amount, 250);
+    assert.equal(revive.enemy.hp, 2000 - 18);
+    const spent = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S005", "S003"]) }), commands: [{ at: 0, type: "cast", slot: 0 }], scheduled: [{ step: 100, sourceId: "致命", from: "enemy", to: "player", raw: 900, kind: "spell", direct: true }] }, 1.1);
+    assert.equal(spent.result, "death");
+    assert.equal(spent.player.slots[1].count, 1);
+    const onceOnly = runUntil({ ...hi, player: P({ slots: slots(["S005", "S004"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 1.6);
+    assert.equal(castAllowed(onceOnly, "player", 1).reason, "本场已发动过仙阶");
+
+    const fruits = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["S004"]) }), commands: [{ at: 0, type: "cast", slot: 0 }],
+        scheduled: [50, 60, 70].map((step, index) => ({ step, sourceId: "致命", from: "enemy", to: "player", raw: 600, kind: "spell", direct: true, castIndex: index + 1 })),
+    }, 1.0);
+    assert.equal(fruits.player.hi.fruit, 0);
+    assert.equal(fruits.player.hp, 250);
+    assert.equal(fruits.enemy.hp, 2000 - 375);
+    assert.equal(fruits.events.filter(event => event.sourceId === "S004" && event.note === "道果碎").length, 3);
+    const sameAction = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["S004"]) }), commands: [{ at: 0, type: "cast", slot: 0 }],
+        scheduled: [50, 60].map(step => ({ step, sourceId: "连击", from: "enemy", to: "player", raw: 600, kind: "spell", direct: true, castIndex: 7 })),
+    }, 1.0);
+    assert.equal(sameAction.player.hi.fruit, 2);
+    assert.equal(sameAction.result, "death");
+    const both = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["T011", "S004"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }],
+        scheduled: [200, 250, 260, 270].map((step, index) => ({ step, sourceId: "致命", from: "enemy", to: "player", raw: 900, kind: "spell", direct: true, castIndex: 11 + index })),
+    }, 2.8);
+    assert.equal(both.result, "");
+    assert.equal(both.player.hi.fruit, 0);
+    assert.equal(both.player.hi.vermilion, false);
+    assert.equal(both.player.hp, 300);
+    assert.equal(both.enemy.hp, 2000 - 375 - 200);
+    assert.ok(both.events.some(event => event.sourceId === "T011" && event.note === "朱雀涅槃"));
+
+    const rewind = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["S005"], 2) }), commands: [{ at: 1.5, type: "cast", slot: 0 }],
+        scheduled: [{ step: 100, sourceId: "重击", from: "enemy", to: "player", raw: 200, kind: "spell", direct: true }],
+    }, 1.6);
+    assert.equal(rewind.player.hp, 260);
+    assert.equal(rewind.player.shields.find(row => row.sourceId === "S005").amount, 300);
+    assert.equal(rewind.enemy.hp, 2000 - 18);
+
+    const transfer = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["S006"], 2) }), commands: [{ at: 2.5, type: "cast", slot: 0 }],
+        scheduled: [{ step: 100, sourceId: "重击", from: "enemy", to: "player", raw: 160, kind: "spell", direct: true }, { step: 200, sourceId: "重击", from: "enemy", to: "player", raw: 50, kind: "spell", direct: true }],
+    }, 2.6);
+    assert.equal(transfer.player.hp, 50 + 410);
+    assert.equal(transfer.enemy.hp, 2000 - 485);
+
+    const incense = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S007"]) }), enemy: E({ slots: slots(["F009"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.0, side: "enemy", type: "cast", slot: 0 }] }, 4.2);
+    // 治疗 35 后缺口为 2000 - 1710 = 290，再扣 290 后剩 1420。
+    assert.equal(incense.enemy.hp, 2000 - 325 + 35 - 290);
+    assert.equal(incense.events.filter(event => event.sourceId === "S007" && event.note === "仙法扣血").length, 2);
+
+    const crow = runUntil({
+        ...hi, player: P({ hp: 500, slots: [slot("S008"), slot("F001", 3), slot("L001"), slot("D001"), slot("T004")] }),
+        commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }, { at: 3.0, type: "cast", slot: 2 }, { at: 4.5, type: "cast", slot: 3 }, { at: 6.0, type: "cast", slot: 4 }],
+    }, 6.2);
+    assert.equal(crow.player.hi.crow, 2);
+    assert.equal(crow.player.slots[1].count, 2);
+    assert.equal(spellHits(crow, "F001").length, 2);
+    assert.equal(spellHits(crow, "D001").length, 2);
+    assert.equal(spellHits(crow, "L001").length, 8);
+    assert.equal(crow.events.filter(event => event.sourceId === "S008" && event.note === "金乌复制").length, 3);
+    assert.ok(!crow.events.some(event => event.sourceId === "T004" && event.note === "金乌复制"));
+
+    const altar = runUntil({
+        ...hi, player: P({ hp: 260, slots: slots(["S009"]) }), commands: [{ at: 0, type: "cast", slot: 0 }],
+        scheduled: [
+            { step: 100, sourceId: "重击", from: "enemy", to: "player", raw: 100, kind: "spell", direct: true },
+            { step: 150, sourceId: "毒", from: "enemy", to: "player", raw: 40, kind: "dot" },
+            { step: 200, sourceId: "重击", from: "enemy", to: "player", raw: 300, kind: "spell", direct: true },
+        ],
+    }, 6.1);
+    assert.equal(altar.player.hp, 260);
+    assert.equal(altar.enemy.hp, 2000 - 715);
+    assert.ok(altar.events.some(event => event.sourceId === "S009" && event.note === "仙法扣血" && event.raw === 715));
+    assert.equal(altar.player.hi.altar, undefined);
+
+    const fengSetup = { ...hi, player: P({ hp: 500, slots: slots(["S010", "T010", "T014"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 3.0, type: "cast", slot: 1 }, { at: 6.0, type: "cast", slot: 2 }] };
+    const fengMid = runUntil(fengSetup, 3.05);
+    assert.equal(fengMid.player.hi.sealT, 300);
+    assert.equal(fengMid.player.hi.seals, 2);
+    const feng = runUntil(fengSetup, 6.2);
+    assert.equal(feng.result, "kill");
+    assert.equal(feng.enemy.hp, 0);
+    assert.ok(feng.events.some(event => event.sourceId === "S010" && event.note === "三印归零"));
+    const cadence = runUntil({ ...hi, player: P({ hp: 500, slots: slots(["S010", "T010"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 2.6);
+    assert.equal(cadence.player.hi.seals, 2);
+    assert.equal(cadence.player.hi.sealLast, 200);
+    const mutedSeal = runUntil({ ...hi, player: P({ hp: 500, slots: slots(["S010", "T008"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 2.0);
+    assert.equal(mutedSeal.player.hi.seals, 1);
+    assert.equal(mutedSeal.player.hi.sealProgress, 0);
+    assert.equal(mutedSeal.enemy.hp, 2000 - 225 - 118 - 118);
+
+    const avatar = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S011", "F001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 1.6);
+    assert.equal(avatar.player.hp, 500);
+    assert.equal(avatar.player.hi.avatar.saved.hp, 260);
+    assert.deepEqual(avatar.player.hi.avatar.virtual, ["D012", "D007", "D010"]);
+    assert.equal(castAllowed(avatar, "player", 1).reason, "化身在场，本体符匣封存");
+    const virtual = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S011", "F001"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 5 }, { at: 3.0, type: "cast", slot: 5 }, { at: 3.0, type: "cast", slot: 6 }, { at: 4.5, type: "cast", slot: 7 }] }, 4.6);
+    assert.deepEqual(virtual.player.hi.avatar.used, [true, true, true]);
+    assert.equal(virtual.enemy.hp, 2000 - 18 - 83 - 90);
+    assert.equal(virtual.player.slots[1].count, 1);
+    assert.equal(shieldSum(virtual.player), 0);
+    assert.equal(virtual.player.hi.xuanwu.left, 120);
+    const returned = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S011"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 8.1);
+    assert.equal(returned.player.hp, 260);
+    assert.equal(returned.player.hi.avatar, undefined);
+    const shattered = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S011"]) }), commands: [{ at: 0, type: "cast", slot: 0 }], scheduled: [{ step: 100, sourceId: "巨力", from: "enemy", to: "player", raw: 900, kind: "spell", direct: true }] }, 1.2);
+    assert.equal(shattered.player.hp, 260);
+    assert.equal(shattered.player.hi.avatar, undefined);
+    assert.ok(shattered.events.some(event => event.sourceId === "S011" && event.note === "化身归体·碎"));
+
+    const leave = runUntil({ ...hi, player: P({ hp: 260, slots: slots(["S012"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.1);
+    assert.equal(leave.result, "retreat");
+    assert.equal(leave.voidUsed, true);
+    assert.equal(leave.challenges.returnVoid, true);
+    assert.equal(leave.player.slots[0].count, 0);
+    const leaveReport = runRealmBattle({ ...hi, player: P({ hp: 260, slots: slots(["S012"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] });
+    assert.equal(leaveReport.result, "retreat");
+    assert.equal(leaveReport.lootTalismans, 0);
+    assert.equal(leaveReport.chargeReturnMove, true);
+    const blocked = createRealmBattle({ ...hi, player: P({ hp: 260, slots: slots(["S012"]) }), enemy: { templateId: "B001", freezeAttack: true } });
+    assert.equal(castAllowed(blocked, "player", 0).reason, "封锁区域无法归墟");
+});
 console.log(`实时战斗内核：${passed} 项通过`);

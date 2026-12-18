@@ -18,6 +18,11 @@ interface StatusInst {
     cleansable: boolean;
     created: number;
     sourceId: string;
+    owner?: Side;
+    copiedMax?: number;
+    prairie?: boolean;
+    /** 嫁祸转嫁过来的毒火，不会被再次转嫁。 */
+    transferred?: boolean;
 }
 
 interface ShieldInst {
@@ -27,6 +32,8 @@ interface ShieldInst {
     created: number;
     sourceId: string;
     tag: string;
+    frozenUntil?: number;
+    ridgeUsed?: boolean;
 }
 
 interface ChargeInst {
@@ -59,6 +66,15 @@ interface HitInst {
     life: number;
     shield: number;
     reduced: number;
+    ignoreShield?: boolean;
+    executed?: boolean;
+    sevenStar?: boolean;
+    /** 金乌复制出来的那一份。 */
+    echo?: boolean;
+    /** 复制、虚符、时停等来源，不计入封禅法印。 */
+    muteSeal?: boolean;
+    /** 兵冢改目标后的敌方本体普攻：目标就是出手者自己。 */
+    redirected?: boolean;
 }
 
 interface PlannedCast {
@@ -71,6 +87,60 @@ interface PlannedCast {
     slot: number;
     /** 本张攻伐符成功释放时记下的令旗增伤，没有则为 0。 */
     banner: number;
+    mergeBonus?: number;
+    echo?: boolean;
+    virtualId?: string;
+    blocked?: boolean;
+    muteSeal?: boolean;
+}
+
+interface HighState {
+    entryMax: number;
+    sxUsed: boolean;
+    merge?: { until: number; ids: string[] };
+    overhealShield?: { until: number; left: number };
+    xuanwu?: { until: number; left: number };
+    shieldHalfUntil?: number;
+    jianmu?: number;
+    earthArmor?: number;
+    earthOnce?: boolean;
+    guMark?: { by: Side; cap: number };
+    cangming?: boolean;
+    vermilion?: boolean;
+    vermilionUsed?: boolean;
+    redirect?: { minRaw: number; maxRaw: number };
+    buzhu?: { charges: number; cap: number; actionId?: string; used: number };
+    sealed?: string;
+    noBasic?: number;
+    fruit?: number;
+    fruitActions?: string[];
+    mark?: { until: number; threshold: number };
+    lifeLog?: Array<{ step: number; amount: number }>;
+    altar?: { until: number; amount: number };
+    seals?: number;
+    sealProgress?: number;
+    sealLast?: number;
+    sealT?: number;
+    sealAction?: string;
+    sealGranted?: string;
+    crow?: number;
+    avatar?: { until: number; saved: AvatarSaved; virtual: string[]; used: boolean[] };
+    suppress?: number;
+}
+
+interface AvatarSaved {
+    hp: number;
+    statuses: StatusInst[];
+    shields: ShieldInst[];
+    progress: number;
+}
+
+interface HiScript { step: number; kind: string; side: Side; amount?: number; data?: Record<string, number>; }
+
+interface HistSnap { step: number; hp: number; shields: ShieldInst[]; statuses: StatusInst[]; }
+
+function blankHigh(): HighState {
+    return { entryMax: 0, sxUsed: false };
 }
 
 interface BasicOrder { side: Side; nth: number; created: number; }
@@ -154,6 +224,7 @@ export interface CombatUnit {
     gear: GearInstance[];
     burnBloodUsed: number;
     offensiveTimes: number[];
+    hi: HighState;
 }
 
 interface Snap { stats: Stats; hp: number; ratio: number; }
@@ -189,6 +260,21 @@ export interface RealmState {
     scripts: Array<{ step: number; kind: "verdict"; from: Side; to: Side; source: string; normal: number; finish: number; shred: number; ratio: number; castIndex: number }>;
     /** 反戈成功后打回的一击。不走直接攻击，因此不会再触发反戈。 */
     counters: Array<{ from: Side; to: Side; raw: number; source: string }>;
+    hiScripts: HiScript[];
+    history: Record<Side, HistSnap[]>;
+    voidUsed: boolean;
+    /** 寒狱的时间冻结：时钟停在当前 stepIndex，逐步选完剩余单方行动。 */
+    freeze?: { side: Side; left: number; ids: Array<string | null> };
+    /** 大于 0 时一切有效战果都不计入封禅法印。 */
+    muteSeal: number;
+    /** 当前正在结算的根动作编号。 */
+    actionKey?: string;
+    /** 封禅印局开始时的敌方阶段，用于检测转阶段结束印局。 */
+    sealPhase?: number;
+    sealIndex?: number;
+    /** 敌方上一次观测到的阶段与套数，用于转阶段时清掉剑痕、劫香和移劫记录。 */
+    lastPhase: number;
+    lastSet: number;
 }
 
 export interface RealmReport {
@@ -268,6 +354,8 @@ export function currentStats(state: RealmState, unit: CombatUnit): Stats {
     if (has(unit, "AT07") && unit.maxHp > 0 && unit.hp / unit.maxHp <= 0.4) { trait.spirit = (trait.spirit ?? 0) + 6; reveal(unit, "AT07"); }
     if (has(unit, "AT08") && state.stepIndex <= 800) { trait.spirit = (trait.spirit ?? 0) + 5; reveal(unit, "AT08"); }
     if (unit.rockBonus && unit.shields.some(row => row.tag === "kaijia" && row.amount > 0)) trait.armor = (trait.armor ?? 0) + 15;
+    if (unit.hi.jianmu) trait.atk = (trait.atk ?? 0) + unit.hi.jianmu;
+    if (unit.hi.earthArmor) trait.armor = (trait.armor ?? 0) + unit.hi.earthArmor;
     const ward = unit.dynamicArmor;
     if (ward && state.stepIndex <= ward.until && unit.maxHp > 0) {
         const missing = Math.max(0, Math.min(1, 1 - unit.hp / unit.maxHp));
@@ -300,7 +388,7 @@ function blankUnit(side: Side, name: string): CombatUnit {
         cangfeng: 0, cangfengReady: false, jieyongUsed: false, lastCastStep: 0, acted: false, overheal: 0, minHp: NAKED.hp,
         xiMing: false, phase: 1, phaseBase: null, rage: 0, vitality: 0, charge: null, exhaustStart: -1, exhaustUntil: -1,
         dipaiUntil: -1, rockBonus: false, flags: {}, regenReady: 0, thornReady: 0, nextSkill: {}, wear: 0, gear: [],
-        burnBloodUsed: 0, offensiveTimes: [],
+        burnBloodUsed: 0, offensiveTimes: [], hi: blankHigh(),
     };
 }
 
@@ -345,6 +433,7 @@ function buildUnit(side: Side, setup: UnitSetup | undefined, fallbackName: strin
     unit.hp = Math.min(unit.maxHp, setup?.hp ?? unit.maxHp);
     unit.startHp = unit.hp;
     unit.minHp = unit.hp;
+    unit.hi.entryMax = unit.maxHp;
     unit.progress = Math.round((setup?.progress ?? 0) * PROG_SCALE);
     unit.attackPaused = !!setup?.freezeAttack;
     unit.diefeng = setup?.diefeng ?? 0;
@@ -361,15 +450,18 @@ export function createRealmBattle(setup: RealmSetup): RealmState {
     const enemy = buildUnit("enemy", enemySetup, enemySetup.templateId, seed ^ 0x9e3779b9);
     const state: RealmState = {
         version: REALM_VERSION, strategy: setup.strategy ?? STRATEGY_VERSION, seed, firstChallenge: setup.firstChallenge !== false, stepIndex: 0, phase: 0, seq: 1, uid: 1,
-        result: "", player, enemy, events: [], commands: setup.commands ?? [], hits: (setup.scheduled ?? []).map(hit => normalizeScheduled(hit)),
+        result: "", player, enemy, events: [], commands: (setup.commands ?? []).map(row => ({ ...row })), hits: (setup.scheduled ?? []).map(hit => normalizeScheduled(hit)),
         basics: [], casts: [], autoEnemy: setup.autoEnemy !== false, autoPlayer: !!setup.autoPlayer,
         yangyuanReady: setup.yangyuanReady !== false, snap: { player: { stats: player.resident, hp: player.hp, ratio: 1 }, enemy: { stats: enemy.resident, hp: enemy.hp, ratio: 1 } },
         challenges: {}, enemyGear: cloneGear(enemy.gear), enemySlots: cloneSlots(enemy.slots),
         pending: [], pulses: [],
-        scripts: [], counters: [],
+        scripts: [], counters: [], hiScripts: [], history: { player: [], enemy: [] }, voidUsed: false, muteSeal: 0,
+        lastPhase: enemy.phase, lastSet: enemy.setIndex,
     };
     if (!enemySetup.phase) opening(state);
     else preset(state, enemySetup.phase);
+    state.lastPhase = enemy.phase;
+    state.lastSet = enemy.setIndex;
     return state;
 }
 
@@ -391,10 +483,15 @@ function log(state: RealmState, partial: Partial<RealmEvent>): void {
     });
 }
 
-function addShield(state: RealmState | null, unit: CombatUnit, amount: number, until: number | null, source: string, tag: string): void {
-    if (amount <= 0) return;
+function addShield(state: RealmState | null, unit: CombatUnit, amount: number, until: number | null, source: string, tag: string): ShieldInst | null {
+    if (amount <= 0) return null;
+    const halved = !!state && unit.hi.shieldHalfUntil != null && state.stepIndex <= unit.hi.shieldHalfUntil && tag === "talisman";
+    const value = halved ? Math.floor(amount / 2) : amount;
+    if (value <= 0) return null;
     const uid = state ? state.uid++ : unit.shields.length + 1;
-    unit.shields.push({ uid, amount, untilStep: until, created: state ? state.stepIndex : 0, sourceId: source, tag });
+    const row: ShieldInst = { uid, amount: value, untilStep: until, created: state ? state.stepIndex : 0, sourceId: source, tag };
+    unit.shields.push(row);
+    return row;
 }
 
 function opening(state: RealmState): void {
@@ -450,6 +547,7 @@ export function stepRealmBattle(state: RealmState): void {
 }
 
 function tick(state: RealmState): void {
+    if (state.freeze && state.freeze.left > 0) { frozenTick(state); recordHistory(state); return; }
     state.phase = 1; advance(state);
     state.phase = 2; receive(state);
     state.phase = 3; applyCasts(state);
@@ -460,7 +558,49 @@ function tick(state: RealmState): void {
     state.phase = 8; follow(state);
     state.phase = 9; expire(state);
     state.phase = 10; conclude(state);
-    if (!state.result) state.stepIndex += 1;
+    recordHistory(state);
+    // 寒狱时停：本步已推进过正常时间，冻结步留在同一个 stepIndex 上逐步结算，不重复推进。
+    if (!state.result && !(state.freeze && state.freeze.left > 0)) state.stepIndex += 1;
+}
+
+/** 寒狱的时间冻结：时钟不动，只结算一步单方行动（实物符或带 20%H 的本体普攻）。 */
+function frozenTick(state: RealmState): void {
+    const freeze = state.freeze;
+    if (!freeze) return;
+    const unit = unitOf(state, freeze.side);
+    state.phase = 3;
+    const command = freeze.side === "player"
+        ? state.commands.find(row => !row.used && row.type === "cast" && toStep(row.at) <= state.stepIndex)
+        : undefined;
+    if (command) command.used = true;
+    const slot = command?.slot;
+    const skip = !!command && slot === -1;
+    state.muteSeal += 1;
+    let used = false;
+    if (unit.hp > 0 && !skip && slot != null && freezeAllowed(state, freeze.side, slot).ok) {
+        const bound = unit.slots[slot]!;
+        bound.count -= 1;
+        bound.revealed = true;
+        instantCastByDef(state, unit, bound.talismanId, slot);
+        used = true;
+    }
+    if (unit.hp > 0 && !skip && !used) {
+        const raw = currentStats(state, unit).atk + hPct(unit, 20);
+        const hit = blankHit(state.stepIndex, "T008", freeze.side, other(freeze.side), raw, "attack", 1);
+        hit.basic = true; hit.direct = true; hit.castIndex = state.seq++;
+        hit.muteSeal = true;
+        queueHit(state, hit);
+    }
+    state.phase = 6; mitigate(state);
+    state.phase = 7; commit(state);
+    state.pending = [];
+    state.muteSeal = Math.max(0, state.muteSeal - 1);
+    state.phase = 10; conclude(state);
+    freeze.left -= 1;
+    if (freeze.left <= 0) {
+        state.freeze = undefined;
+        if (!state.result) state.stepIndex += 1;
+    }
 }
 
 function unitOf(state: RealmState, side: Side): CombatUnit { return side === "player" ? state.player : state.enemy; }
@@ -557,11 +697,14 @@ function blankHit(step: number, source: string, from: Side, to: Side, raw: numbe
 
 function receive(state: RealmState): void {
     for (const unit of [state.player, state.enemy]) considerFlee(state, unit);
-    const due = state.commands.filter(command => toStep(command.at) === state.stepIndex);
+    const due = state.commands.filter(command => !command.used && toStep(command.at) === state.stepIndex);
     for (const command of due) {
         const side = command.side ?? "player";
         const unit = unitOf(state, side);
-        if (unit.hp <= 0) continue;
+        if (unit.hp <= 0) { command.used = true; continue; }
+        // 寒狱施放当刻同排的后续施符指令，留给接下来的两个冻结步选择。
+        if (command.type === "cast" && unit.acted && state.casts.some(cast => cast.side === side && cast.def.kind === "coldPrison")) continue;
+        command.used = true;
         if (command.type === "retreat") beginRetreat(state, unit);
         else if (command.type === "cancelRetreat") cancelRetreat(state, unit);
         else tryCast(state, unit, command.slot ?? 0);
@@ -591,15 +734,35 @@ function considerFlee(state: RealmState, unit: CombatUnit): void {
     if (unit.hp / unit.maxHp <= 0.2 && foe.hp / foe.maxHp > 0.3 && !healLeft) beginRetreat(state, unit);
 }
 
+function slotBind(unit: CombatUnit, slot: number): TalismanSlot | null {
+    if (slot >= 5 && slot <= 7 && unit.hi.avatar) {
+        const code = unit.hi.avatar.virtual[slot - 5];
+        if (code && !unit.hi.avatar.used[slot - 5]) return { talismanId: code, count: 1, core: true, revealed: true };
+        return null;
+    }
+    return unit.slots[slot];
+}
+
 export function castAllowed(state: RealmState, side: Side, slot: number): { ok: boolean; reason: string } {
     const unit = unitOf(state, side);
-    const bound = unit.slots[slot];
     if (unit.hp <= 0) return { ok: false, reason: "已经无法行动" };
+    if (state.freeze && state.freeze.left > 0) return { ok: false, reason: "时停中" };
+    const bound = slotBind(unit, slot);
     if (!bound) return { ok: false, reason: "此槽未绑定符箓" };
     if (bound.count <= 0) return { ok: false, reason: "库存不足" };
     if (unit.acted) return { ok: false, reason: "本步已施符" };
     if (unit.publicCd > 0 || (unit.skillCd[bound.talismanId] ?? 0) > 0) return { ok: false, reason: "冷却未结束" };
+    if (unit.hi.sealed === bound.talismanId) return { ok: false, reason: "招式已被镇狱封禁" };
     const def = talismanById(bound.talismanId);
+    if (def.id === "S003") return { ok: false, reason: "阵亡后才能发动" };
+    if (unit.hi.avatar && slot < 5) return { ok: false, reason: "化身在场，本体符匣封存" };
+    if (def.id === "T004" && unit.maxHp > unit.hi.entryMax) return { ok: false, reason: "同名改写已生效" };
+    if (def.id[0] === "S" && unit.hi.sxUsed) return { ok: false, reason: "本场已发动过仙阶" };
+    if (def.id === "S012" && state.voidUsed) return { ok: false, reason: "本次探索已归墟" };
+    if (def.id === "S012" && unitOf(state, other(side)).rank === "boss") return { ok: false, reason: "封锁区域无法归墟" };
+    if (def.id === "S011" && unit.hi.avatar) return { ok: false, reason: "化身仍在场" };
+    if (def.id === "T011" && unit.hi.vermilionUsed) return { ok: false, reason: "本场已立过命契" };
+    if ((def.id === "D004" || def.id === "D005") && unit.hp >= unit.maxHp) return { ok: false, reason: "满血不能使用即时治疗" };
     if (unit.retreatLeft >= 0 && (def.role === "攻伐" || def.id === "F035")) return { ok: false, reason: "撤退中不能使用该符" };
     if ((def.pay ?? 0) > 0 && unit.hp <= (def.pay ?? 0)) return { ok: false, reason: "生命不足以支付" };
     if (def.kind === "heal" && !def.delay && unit.hp >= unit.maxHp) return { ok: false, reason: "满血不能使用即时治疗" };
@@ -624,21 +787,43 @@ export function castAllowed(state: RealmState, side: Side, slot: number): { ok: 
 
 function tryCast(state: RealmState, unit: CombatUnit, slot: number): boolean {
     const check = castAllowed(state, unit.side, slot);
-    const bound = unit.slots[slot];
+    const bound = slotBind(unit, slot);
     if (!check.ok || !bound) {
         log(state, { from: unit.side, sourceId: bound?.talismanId ?? "空槽", note: check.reason || "施放失败" });
         return false;
     }
     const def = talismanById(bound.talismanId);
     const stats = currentStats(state, unit);
+    const gm = unit.hi.guMark;
+    if (gm && isPrimaryHeal(def)) {
+        unit.hi.guMark = undefined;
+        const rawHeal = estimateHealBase(unit, def, stats);
+        const amount = Math.min(rawHeal, gm.cap);
+        if (slot >= 5 && slot <= 7 && unit.hi.avatar) unit.hi.avatar.used[slot - 5] = true;
+        else bound.count -= 1;
+        bound.revealed = true;
+        unit.publicCd = 150;
+        if (!isHighTier(def.id)) unit.skillCd[def.id] = 600;
+        unit.acted = true;
+        log(state, { from: unit.side, sourceId: def.id, note: "被蛊王夺药", hp: unit.hp });
+        if (amount > 0) {
+            const thief = unitOf(state, gm.by);
+            immortalDamage(state, unit, amount, "T005", thief);
+            heal(state, thief, amount, "T005", true);
+        }
+        return true;
+    }
     unit.castCount += 1;
     const cast: PlannedCast = { side: unit.side, def, spirit: stats.spirit, bonus: 0, castIndex: unit.castCount, pay: def.pay ?? 0, slot, banner: 0 };
     cast.bonus = bonusFor(state, unit, cast);
     if (cast.pay > 0) unit.hp -= cast.pay;
-    bound.count -= 1;
+    if (slot >= 5 && slot <= 7 && unit.hi.avatar) unit.hi.avatar.used[slot - 5] = true;
+    else bound.count -= 1;
     bound.revealed = true;
+    if (def.id[0] === "S") unit.hi.sxUsed = true;
     unit.publicCd = 150;
-    unit.skillCd[def.id] = 600;
+    // 地、天、仙三阶只受 1 秒公共间隔约束，不设同符冷却。
+    if (!isHighTier(def.id)) unit.skillCd[def.id] = 600;
     unit.acted = true;
     if (def.role === "攻伐") {
         unit.offensiveTimes.push(state.stepIndex);
@@ -764,12 +949,12 @@ function applySpiritCast(state: RealmState, cast: PlannedCast): void {
         armControl(foe, state.stepIndex, state.stepIndex, state.stepIndex + 300);
     }
     if (def.kind === "purify") {
-        unit.statuses = unit.statuses.filter(row => !((row.group === "poison" || row.group === "burn") && row.cleansable));
-        removeBest(unit, "debuff");
+        cleansePoisonBurn(state, unit);
+        removeBestDebuff(state, unit);
     }
     if (def.kind === "seal") {
         for (let count = def.ticks ?? 2; count > 0; count -= 1) removeBest(foe, "buff");
-        absorb(foe, def.shred ?? 40, false);
+        absorb(foe, def.shred ?? 40, false, true);
     }
     if (def.kind === "convertShield") {
         const use = Math.min(def.amount ?? 70, shieldTotal(unit));
@@ -778,7 +963,7 @@ function applySpiritCast(state: RealmState, cast: PlannedCast): void {
     }
     if (def.kind === "lowHeal") {
         const low = unit.maxHp > 0 && unit.hp / unit.maxHp <= (def.ratio ?? 0.3);
-        heal(state, unit, scale(cast, low ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), def.id);
+        heal(state, unit, scale(cast, low ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), def.id, true);
     }
     if (def.kind === "batchShield") {
         for (const hit of def.hits ?? []) {
@@ -848,6 +1033,19 @@ function guardDamage(state: RealmState, defender: CombatUnit, hit: HitInst, dama
     }
     damage = applyParry(state, defender, hit, damage);
     damage = applyStake(state, defender, hit, damage);
+    const xw = defender.hi.xuanwu;
+    if (xw && state.stepIndex <= xw.until && xw.left > 0 && damage > 0) {
+        const use = Math.min(damage, xw.left);
+        damage -= use;
+        xw.left -= use;
+        hit.reduced += use;
+        if (damage > 0) {
+            const cut = Math.min(damage * 0.5, 30);
+            damage -= cut;
+            hit.reduced += cut;
+            defender.hi.xuanwu = undefined;
+        } else if (xw.left <= 1e-9) defender.hi.xuanwu = undefined;
+    }
     return Math.max(0, damage);
 }
 
@@ -856,14 +1054,30 @@ function applyCasts(state: RealmState): void {
     settleScripts(state);
     const ordered = [...state.casts].sort((a, b) => (a.side === b.side ? a.slot - b.slot : a.side === "player" ? -1 : 1));
     for (const cast of ordered) {
+        if (cast.echo || cast.virtualId) continue;
+        const foe = unitOf(state, other(cast.side));
+        if (foe.hi.cangming && cast.def.role === "攻伐" && cast.def.direct) {
+            cast.blocked = true;
+            foe.hi.cangming = undefined;
+            const raw = estimateCastRaw(state, cast);
+            const tide = Math.max(hPct(foe, 35), Math.min(hPct(foe, 100), floorStable(raw)));
+            const hit = blankHit(state.stepIndex, "T007", foe.side, cast.side, tide, "spell", 1);
+            hit.direct = true;
+            hit.castIndex = state.seq++;
+            queueHit(state, hit);
+            log(state, { from: foe.side, sourceId: "T007", note: "收招", raw: tide, hp: foe.hp });
+        }
+    }
+    const live = ordered.filter(cast => !cast.blocked);
+    for (const cast of live) {
         const unit = unitOf(state, cast.side);
         const foe = unitOf(state, other(cast.side));
         const def = cast.def;
-        if (def.kind === "cleansePoison") unit.statuses = unit.statuses.filter(row => !(row.group === "poison" && row.cleansable));
-        if (def.kind === "dispelDebuff") removeBest(unit, "debuff");
+        if (def.kind === "cleansePoison") unit.statuses = unit.statuses.filter(row => { if (row.group === "poison" && row.cleansable) { prairieBacklash(state, unit, row); return false; } return true; });
+        if (def.kind === "dispelDebuff") removeBestDebuff(state, unit);
         if (def.kind === "dispelBuff") removeBest(foe, "buff");
     }
-    for (const cast of ordered) {
+    for (const cast of live) {
         const unit = unitOf(state, cast.side);
         const def = cast.def;
         if (def.kind === "edge") armEdge(unit, state.stepIndex + Math.round((def.duration ?? 6) * 100), def.amount ?? 28);
@@ -871,7 +1085,7 @@ function applyCasts(state: RealmState): void {
         if (has(unit, "AT02")) { refreshTrait(state, unit, "合律", "speed", 2, state.stepIndex + 300); reveal(unit, "AT02"); }
         if (def.kind === "stat" || def.kind === "payStat") putStat(state, unitOf(state, def.amount != null && def.amount < 0 ? other(cast.side) : cast.side), def);
     }
-    for (const cast of ordered) {
+    for (const cast of live) {
         const unit = unitOf(state, cast.side);
         const def = cast.def;
         if (def.kind === "shield") {
@@ -886,7 +1100,7 @@ function applyCasts(state: RealmState): void {
         }
         if (def.kind === "rock") unit.rock = { untilStep: state.stepIndex + Math.round((def.duration ?? 5) * 100), ratio: def.ratio ?? 0.7, cap: def.cap ?? 65 };
     }
-    for (const cast of ordered) {
+    for (const cast of live) {
         const unit = unitOf(state, cast.side);
         const def = cast.def;
         if (def.kind === "progress") {
@@ -897,9 +1111,22 @@ function applyCasts(state: RealmState): void {
             }
         }
         cast.banner = takeBanner(state, cast);
-        applySpiritCast(state, cast);
-        scheduleOffense(state, cast);
-        applyMystic(state, cast);
+        const high = isHighTier(def.id);
+        if (unit.hi.merge && state.stepIndex <= unit.hi.merge.until && unit.hi.merge.ids.includes(def.id)) {
+            cast.mergeBonus = 30;
+            unit.hi.merge = undefined;
+        }
+        state.actionKey = `c${cast.castIndex}:${cast.side}`;
+        if (high) {
+            resolveHighCast(state, cast);
+            echoCrow(state, cast);
+        } else {
+            applySpiritCast(state, cast);
+            scheduleOffense(state, cast);
+            applyMystic(state, cast);
+            echoCrow(state, cast);
+        }
+        state.actionKey = undefined;
     }
     grantDueShields(state);
     for (const unit of [state.player, state.enemy]) if (unit.templateId === "B002" && unit.phase === 2) maybeThorn(state, unit);
@@ -917,7 +1144,11 @@ function scheduleOffense(state: RealmState, cast: PlannedCast): void {
     const to = other(from);
     const power = (amount: number) => scale(cast, amount) * (1 + (cast.banner || 0));
     const make = (raw: number, delay: number, segment: number, extra: Partial<HitInst> = {}) => {
-        queueHit(state, { ...blankHit(state.stepIndex + Math.round(delay * 100), def.id, from, to, raw, "spell", segment), castIndex: cast.castIndex, direct: def.direct, ...extra });
+        const merged = raw + (segment === 1 ? (cast.mergeBonus || 0) : 0);
+        const hit: HitInst = { ...blankHit(state.stepIndex + Math.round(delay * 100), def.id, from, to, merged, "spell", segment), castIndex: cast.castIndex, direct: def.direct, ...extra };
+        if (cast.muteSeal || cast.echo) hit.muteSeal = true;
+        if (cast.echo) hit.echo = true;
+        queueHit(state, hit);
     };
     if (def.kind === "hit" || def.kind === "payHit") make(power(def.amount ?? 0), def.delay ?? 0, 1, { pierce: def.pierce ?? 0 });
     if (def.kind === "multi") (def.hits ?? []).forEach((hit, index) => make(power(hit.amount), hit.delay, index + 1));
@@ -967,7 +1198,7 @@ function scheduleOffense(state: RealmState, cast: PlannedCast): void {
     if (def.kind === "shred") make(power(def.amount ?? 0), 0, 1, { shred: def.shred ?? 0 });
     if (def.kind === "poison" || def.kind === "burn") applyDot(state, unitOf(state, to), def.name, def.kind, power(def.amount ?? 0), def.ticks ?? 1, true, def.id);
     if (def.kind === "heal" && def.delay) state.hits.push(blankHit(state.stepIndex + Math.round(def.delay * 100), def.id, from, from, scale(cast, def.amount ?? 0), "dot")); 
-    if (def.kind === "heal" && !def.delay) heal(state, unitOf(state, from), scale(cast, def.amount ?? 0), def.id);
+    if (def.kind === "heal" && !def.delay) heal(state, unitOf(state, from), scale(cast, def.amount ?? 0), def.id, true);
     if (def.kind === "hot") applyDot(state, unitOf(state, from), def.name, "hot", scale(cast, def.amount ?? 0), def.ticks ?? 1, false, def.id);
 }
 
@@ -1013,6 +1244,8 @@ function spellHit(state: RealmState, cast: PlannedCast, raw: number, delay: numb
     const hit = blankHit(state.stepIndex + Math.round(delay * 100), cast.def.id, cast.side, other(cast.side), raw, "spell", segment);
     hit.castIndex = cast.castIndex;
     hit.direct = cast.def.direct;
+    if (cast.muteSeal || cast.echo) hit.muteSeal = true;
+    if (cast.echo) hit.echo = true;
     queueHit(state, Object.assign(hit, extra));
 }
 
@@ -1123,7 +1356,7 @@ function applyMystic(state: RealmState, cast: PlannedCast): void {
         debuff(`${def.name}·降速`, def.stat ?? "speed", def.cap ?? 4, def.duration ?? 8);
     }
     if (def.kind === "tide") {
-        heal(state, unit, mysticPower(cast, def.amount ?? 55), def.id);
+        heal(state, unit, mysticPower(cast, def.amount ?? 55), def.id, true);
         addShield(state, unit, mysticPower(cast, def.alt ?? 60), until(def.duration ?? 6), def.id, "talisman");
     }
     if (def.kind === "clepsydra") {
@@ -1135,8 +1368,8 @@ function applyMystic(state: RealmState, cast: PlannedCast): void {
         }
     }
     if (def.kind === "wash") {
-        for (let count = def.ticks ?? 2; count > 0; count -= 1) removeBest(unit, "debuff");
-        heal(state, unit, mysticPower(cast, def.amount ?? 80), def.id);
+        for (let count = def.ticks ?? 2; count > 0; count -= 1) removeBestDebuff(state, unit);
+        heal(state, unit, mysticPower(cast, def.amount ?? 80), def.id, true);
     }
     if (def.kind === "brand") {
         spellHit(state, cast, mysticPower(cast, def.amount ?? 46), 0, 1, { direct: true });
@@ -1193,7 +1426,7 @@ function applyMystic(state: RealmState, cast: PlannedCast): void {
         pushProgress(state, unit, def.shred ?? 0.75);
     }
     if (def.kind === "ward") {
-        unit.statuses = unit.statuses.filter(row => !((row.group === "poison" || row.group === "burn") && row.cleansable));
+        cleansePoisonBurn(state, unit);
         addShield(state, unit, mysticPower(cast, def.amount ?? 80), until(def.duration ?? 8), def.id, "talisman");
     }
 }
@@ -1246,16 +1479,25 @@ function removeBest(unit: CombatUnit, group: "buff" | "debuff"): void {
     unit.statuses = unit.statuses.filter(item => item !== row);
 }
 
-function heal(state: RealmState, unit: CombatUnit, amount: number, source: string): number {
+function heal(state: RealmState, unit: CombatUnit, amount: number, source: string, sealGain = false): number {
     const missing = Math.max(0, unit.maxHp - unit.hp);
     const actual = Math.min(missing, Math.max(0, amount));
     unit.hp += actual;
-    unit.overheal += Math.max(0, amount - actual);
+    const overflow = Math.max(0, amount - actual);
+    unit.overheal += overflow;
     unit.minHp = Math.min(unit.minHp, unit.hp);
     if (actual > 0 && state.enemy.templateId === "B002" && unit.side === "player" && !state.enemy.flags.final) {
         state.enemy.vitality = Math.min(100, state.enemy.vitality + actual * 0.3);
     }
+    const guard = unit.hi.overhealShield;
+    if (overflow > 0 && guard && state.stepIndex <= guard.until && guard.left > 0 && !source.includes("归元")) {
+        const grant = Math.min(overflow, guard.left);
+        guard.left -= grant;
+        addShield(state, unit, grant, state.stepIndex + 600, "盘根", "talisman");
+        log(state, { from: unit.side, to: unit.side, sourceId: "盘根", raw: grant, note: "溢疗转盾" });
+    }
     log(state, { from: unit.side, to: unit.side, sourceId: source, heal: actual, raw: amount, hp: unit.hp, note: "治疗" });
+    if (sealGain && actual > 0) addSealGain(state, unit, actual, state.actionKey ?? `heal:${source}:${state.stepIndex}`);
     return actual;
 }
 
@@ -1282,9 +1524,39 @@ function collect(state: RealmState): void {
     const ready = state.basics.splice(0, state.basics.length);
     for (const basic of ready) {
         const attacker = unitOf(state, basic.side);
-        const defender = unitOf(state, other(basic.side));
+        let defender = unitOf(state, other(basic.side));
         if (attacker.hp <= 0) continue;
-        state.hits.push(buildBasic(state, attacker, defender, basic));
+        if (attacker.hi.noBasic && attacker.hi.noBasic > 0) { attacker.hi.noBasic -= 1; continue; }
+        let hit = buildBasic(state, attacker, defender, basic);
+        // 冲突优先级：兵冢改目标先于沧溟收招。
+        const redirect = attacker.hi.redirect;
+        if (redirect) {
+            attacker.hi.redirect = undefined;
+            hit.raw = Math.max(redirect.minRaw, Math.min(redirect.maxRaw, hit.raw));
+            hit.to = attacker.side;
+            hit.redirected = true;
+            defender = attacker;
+        } else if (defender.hi.cangming && attacker.side !== defender.side) {
+            defender.hi.cangming = undefined;
+            const tide = Math.max(hPct(defender, 35), Math.min(hPct(defender, 100), floorStable(hit.raw)));
+            const counter = blankHit(state.stepIndex, "T007", defender.side, attacker.side, tide, "spell", 1);
+            counter.direct = true; counter.castIndex = state.seq++;
+            queueHit(state, counter);
+            log(state, { from: defender.side, sourceId: "T007", note: "收招·普攻", raw: tide, hp: defender.hp });
+            continue;
+        }
+        state.hits.push(hit);
+        const crow = attacker.hi.crow;
+        if (crow && crow > 0 && !redirect) {
+            attacker.hi.crow = crow - 1;
+            if (attacker.hi.crow <= 0) attacker.hi.crow = undefined;
+            // 复制与自然普攻共用同一根动作编号，但不计入法印。
+            const copy = buildBasic(state, attacker, defender, { side: basic.side, nth: basic.nth, created: basic.created });
+            copy.sourceId = "金乌复制";
+            copy.echo = true;
+            copy.muteSeal = true;
+            state.hits.push(copy);
+        }
         const bee = attacker.bee;
         if (bee && state.stepIndex <= bee.until && bee.charges > 0) {
             bee.charges -= 1;
@@ -1353,8 +1625,8 @@ function buildBasic(state: RealmState, attacker: CombatUnit, defender: CombatUni
 }
 
 function mitigate(state: RealmState): void {
-    const due = state.hits.filter(hit => hit.step === state.stepIndex && hit.from !== hit.to);
-    state.hits = state.hits.filter(hit => hit.step !== state.stepIndex || hit.from === hit.to);
+    const due = state.hits.filter(hit => hit.step === state.stepIndex && (hit.from !== hit.to || hit.redirected));
+    state.hits = state.hits.filter(hit => hit.step !== state.stepIndex || (hit.from === hit.to && !hit.redirected));
     due.sort((a, b) => (a.kind === b.kind ? a.created - b.created || a.segment - b.segment : (a.kind === "spell" ? 0 : a.kind === "attack" ? 1 : 2) - (b.kind === "spell" ? 0 : b.kind === "attack" ? 1 : 2)));
     const budget: Record<Side, number> = { player: Math.max(0, state.player.hp), enemy: Math.max(0, state.enemy.hp) };
     for (const hit of due) {
@@ -1371,7 +1643,7 @@ function mitigate(state: RealmState): void {
         const armor = state.snap[hit.to].stats.armor * (1 - pierce);
         let damage = hit.kind === "dot" ? hit.raw : hit.raw * 50 / (50 + Math.max(0, armor));
         if (hit.shred > 0) {
-            const shredded = absorb(defender, Math.min(hit.shred, shieldTotal(defender)));
+            const shredded = shredShields(state, defender, Math.min(hit.shred, shieldTotal(defender)));
             hit.shield += shredded;
         }
         if (hit.direct && hit.kind !== "dot" && defender.rock && state.stepIndex <= defender.rock.untilStep) {
@@ -1385,7 +1657,17 @@ function mitigate(state: RealmState): void {
         const reducedByArmor = Math.max(0, hit.raw - (hit.kind === "dot" ? afterArmor : hit.raw * 50 / (50 + Math.max(0, armor))));
         hit.reduced += reducedByArmor;
         const rest = Math.max(0, (hit.kind === "dot" ? afterArmor : damage));
-        const taken = absorb(defender, rest);
+        const altar = defender.hi.altar;
+        if (altar && state.stepIndex <= altar.until && hit.from === other(defender.side)) {
+            altar.amount += rest;
+            hit.reduced += rest;
+            hit.shield = 0;
+            hit.life = 0;
+            log(state, { from: hit.from, to: hit.to, sourceId: hit.sourceId, castIndex: hit.castIndex, segment: hit.segment, raw: hit.raw, reduced: hit.reduced, shield: 0, life: 0, hp: defender.hp, note: "山河代受" });
+            state.hits.push({ ...hit, step: -1 });
+            continue;
+        }
+        const taken = hit.ignoreShield ? 0 : absorb(defender, rest);
         hit.shield += taken;
         const life = Math.min(budget[hit.to], Math.max(0, rest - taken));
         budget[hit.to] -= life;
@@ -1398,9 +1680,9 @@ function mitigate(state: RealmState): void {
 
 function shieldTotal(unit: CombatUnit): number { return unit.shields.reduce((sum, row) => sum + Math.max(0, row.amount), 0); }
 
-function absorb(unit: CombatUnit, amount: number, breakShield = true): number {
+function absorb(unit: CombatUnit, amount: number, breakShield = true, skipFrozen = false): number {
     let left = Math.max(0, amount);
-    const layers = unit.shields.filter(row => row.amount > 0).sort((a, b) => {
+    const layers = unit.shields.filter(row => row.amount > 0 && !(skipFrozen && row.frozenUntil != null)).sort((a, b) => {
         const ap = a.untilStep == null ? Number.POSITIVE_INFINITY : a.untilStep;
         const bp = b.untilStep == null ? Number.POSITIVE_INFINITY : b.untilStep;
         return ap === bp ? a.created - b.created : ap - bp;
@@ -1426,10 +1708,10 @@ function commit(state: RealmState): void {
     const due = state.pending;
     for (const hit of due) {
         const defender = unitOf(state, hit.to);
-        defender.hp = Math.max(0, defender.hp - hit.life);
-        defender.minHp = Math.min(defender.minHp, defender.hp);
-        if (defender.charge && hit.life > 0) defender.charge.damageTaken += hit.life;
         const attacker = unitOf(state, hit.from);
+        const applied = applyHitLife(state, hit, defender, attacker);
+        hit.life = applied;
+        defender.minHp = Math.min(defender.minHp, defender.hp);
         if (hit.basic && attacker.templateId === "B002" && hit.life > 0 && !attacker.flags.final) {
             attacker.vitality = Math.min(100, attacker.vitality + 5);
         }
@@ -1545,6 +1827,16 @@ function follow(state: RealmState): void {
         bossThresholds(state, state.enemy);
         eliteThresholds(state, state.enemy);
     }
+    // 转阶段（含首领换套）清掉阶段限定的剑痕、劫香与移劫记录。
+    if (state.enemy.phase !== state.lastPhase || state.enemy.setIndex !== state.lastSet) {
+        state.lastPhase = state.enemy.phase;
+        state.lastSet = state.enemy.setIndex;
+        state.enemy.hi.mark = undefined;
+        state.enemy.hi.lifeLog = [];
+        state.hiScripts = state.hiScripts.filter(row => !(row.kind === "calamity" && row.side !== state.enemy.side));
+    }
+    checkSeals(state);
+    settleHiScripts(state);
     state.pending = [];
 }
 
@@ -1717,6 +2009,13 @@ function conclude(state: RealmState): void {
 }
 
 function report(state: RealmState): RealmReport {
+    // 长生的临时上限只在本场有效，战后恢复原上限并截断超额生命。
+    for (const unit of [state.player, state.enemy]) {
+        if (unit.maxHp > unit.hi.entryMax) {
+            unit.maxHp = unit.hi.entryMax;
+            unit.hp = Math.min(unit.hp, unit.maxHp);
+        }
+    }
     const survived = state.result === "kill" || state.result === "repel" || state.result === "retreat";
     const gear = survived ? applyWear(state.player.gear, state.enemy.wear) : cloneGear(state.player.gear);
     const loot = countTalismans(state.enemy);
@@ -1766,6 +2065,933 @@ function basicDps(state: RealmState, attacker: CombatUnit, defender: CombatUnit)
     const a = currentStats(state, attacker);
     const d = currentStats(state, defender);
     return a.atk * (10 + a.speed) / 40 * 50 / (50 + d.armor);
+}
+
+
+/* ================= 地 / 天 / 仙 三阶战斗机制 ================= */
+
+const MERGE_IDS = ["L001", "F020", "L016", "L022"];
+
+function isHighTier(id: string): boolean {
+    return id.length === 4 && (id[0] === "D" || id[0] === "T" || id[0] === "S");
+}
+function hPct(unit: CombatUnit, pct: number): number {
+    return Math.floor((unit.hi.entryMax || unit.maxHp) * pct / 100 + 1e-9);
+}
+function dpow(cast: PlannedCast, base: number): number {
+    return floorStable(scale(cast, base) * (1 + (cast.banner || 0)));
+}
+function highHit(state: RealmState, cast: PlannedCast, raw: number, opts: Partial<HitInst> = {}, delay = 0, segment = 1): void {
+    const hit = blankHit(state.stepIndex + Math.round(delay * 100), cast.def.id, cast.side, other(cast.side), Math.max(0, raw), "spell", segment);
+    hit.castIndex = cast.castIndex;
+    hit.direct = true;
+    if (cast.echo) hit.echo = true;
+    if (cast.muteSeal || cast.echo) hit.muteSeal = true;
+    Object.assign(hit, opts);
+    queueHit(state, hit);
+}
+function applyHiDot(state: RealmState, target: CombatUnit, name: string, group: "poison" | "burn" | "hot", raw: number, ticks: number, delaySteps: number, source: string, owner: Side, prairie = false): StatusInst {
+    applyDot(state, target, name, group, raw, ticks, group !== "hot", source, delaySteps);
+    const row = target.statuses[target.statuses.length - 1];
+    row.owner = owner;
+    if (prairie) row.prairie = true;
+    return row;
+}
+function isPrimaryHeal(def: TalismanDef): boolean {
+    return ["heal", "hot", "lowHeal", "leech", "bloom", "wither", "wash", "tide", "toxinHeal", "springHeal",
+        "longevity", "jianmu", "heavenRiver", "vermilion", "daoFruit", "traceLight", "shiftCalamity", "calamityEnd"].includes(def.kind);
+}
+
+function recordHistory(state: RealmState): void {
+    const now = state.stepIndex;
+    for (const unit of [state.player, state.enemy]) {
+        const list = state.history[unit.side];
+        list.push({
+            step: now, hp: unit.hp,
+            shields: unit.shields.map(row => ({ ...row })),
+            statuses: unit.statuses.map(row => ({ ...row })),
+        });
+        while (list.length > 0 && list[0].step < now - 650) list.shift();
+    }
+}
+
+function bossNextThreshold(target: CombatUnit): number | null {
+    if (target.rank !== "boss") return null;
+    const list = target.templateId === "B001" ? [0.7, 0.3] : [0.65, 0.3];
+    const ratio = target.maxHp > 0 ? target.hp / target.maxHp : 0;
+    for (const th of list) if (ratio > th + 1e-9) return th;
+    return null;
+}
+function executeTarget(state: RealmState, target: CombatUnit, source: string): void {
+    const th = bossNextThreshold(target);
+    target.hi.mark = undefined;
+    target.hi.lifeLog = [];
+    state.hiScripts = state.hiScripts.filter(row => !(row.kind === "calamity" && row.side !== target.side));
+    if (th != null) {
+        target.hp = Math.min(target.hp, Math.max(1, Math.floor(target.maxHp * th)));
+        log(state, { from: target.side, to: target.side, sourceId: source, life: 0, hp: target.hp, note: "斩决·转阶段" });
+    } else {
+        target.minHp = Math.min(target.minHp, 0);
+        target.hp = 0;
+        log(state, { from: target.side, to: target.side, sourceId: source, life: 0, hp: 0, note: "斩决" });
+    }
+}
+
+function addSealGain(state: RealmState, unit: CombatUnit, amount: number, actionKey: string): void {
+    if (amount <= 0 || unit.hi.seals == null || unit.hi.seals >= 3) return;
+    if (state.muteSeal > 0 || (state.freeze && state.freeze.left > 0)) return;
+    if (unit.hi.sealGranted === actionKey) return;
+    const T = unit.hi.sealT || 0;
+    if (T <= 0) return;
+    if (unit.hi.sealProgress == null) unit.hi.sealProgress = 0;
+    unit.hi.sealProgress = Math.min(T, unit.hi.sealProgress + amount);
+    if (unit.hi.sealProgress + 1e-9 >= T && state.stepIndex - (unit.hi.sealLast ?? -9999) >= 200) {
+        unit.hi.seals += 1;
+        unit.hi.sealProgress = 0;
+        unit.hi.sealLast = state.stepIndex;
+        unit.hi.sealGranted = actionKey;
+        log(state, { from: unit.side, to: unit.side, sourceId: "S010", note: "得印", raw: unit.hi.seals, hp: unit.hp });
+    }
+}
+
+function endSealGame(state: RealmState): void {
+    for (const unit of [state.player, state.enemy]) {
+        unit.hi.seals = undefined;
+        unit.hi.sealProgress = undefined;
+        unit.hi.sealLast = undefined;
+        unit.hi.sealT = undefined;
+        unit.hi.sealGranted = undefined;
+    }
+    state.sealPhase = undefined;
+    state.sealIndex = undefined;
+}
+
+function trySoul(state: RealmState, target: CombatUnit): boolean {
+    if (target.hi.sxUsed) return false;
+    const slot = target.slots.find(row => row && row.talismanId === "S003" && row.count > 0);
+    if (!slot) return false;
+    slot.count -= 1;
+    slot.revealed = true;
+    target.hi.sxUsed = true;
+    target.hp = target.maxHp;
+    target.statuses = target.statuses.filter(row => row.group === "trait");
+    target.shields = [];
+    state.basics = state.basics.filter(row => row.side !== target.side);
+    state.casts = state.casts.filter(row => row.side !== target.side);
+    addShield(state, target, hPct(target, 50), state.stepIndex + 800, "S003", "talisman");
+    target.progress = 0;
+    target.minHp = Math.max(target.minHp, target.hp);
+    state.basics.push({ side: target.side, nth: target.basicCount + 1, created: state.seq++ });
+    log(state, { from: target.side, to: target.side, sourceId: "S003", note: "还魂", hp: target.hp });
+    return true;
+}
+
+function restoreAvatarBody(state: RealmState, unit: CombatUnit, died: boolean): void {
+    const avatar = unit.hi.avatar;
+    if (!avatar) return;
+    unit.hi.avatar = undefined;
+    unit.hp = avatar.saved.hp;
+    unit.statuses = avatar.saved.statuses.filter(row => row.untilStep > state.stepIndex);
+    unit.shields = avatar.saved.shields.filter(row => row.amount > 0 && (row.untilStep == null || row.untilStep > state.stepIndex));
+    unit.progress = avatar.saved.progress;
+    unit.minHp = Math.min(unit.minHp, unit.hp);
+    log(state, { from: unit.side, to: unit.side, sourceId: "S011", note: died ? "化身归体·碎" : "化身归体", hp: unit.hp });
+}
+
+interface LoseOpts {
+    immortal?: boolean;
+    direct?: boolean;
+    source: string;
+    attacker?: CombatUnit;
+    executed?: boolean;
+    actionKey?: string;
+    noAltar?: boolean;
+}
+
+/** 生命扣除统一入口：山河代受、不周限损、斩决、道果、朱雀、还魂都在这里结算。返回实际扣血。 */
+function loseLife(state: RealmState, target: CombatUnit, amount: number, opts: LoseOpts): number {
+    if (amount <= 0 || target.hp <= 0) return 0;
+    const now = state.stepIndex;
+    const attacker = opts.attacker && opts.attacker.hp > 0 ? opts.attacker : undefined;
+    if (target.hi.altar && now <= target.hi.altar.until && !opts.noAltar && attacker && attacker.side !== target.side) {
+        target.hi.altar.amount += amount;
+        log(state, { from: target.side, to: target.side, sourceId: opts.source, raw: amount, note: "山河代受" });
+        return 0;
+    }
+    let loss = amount;
+    const bz = target.hi.buzhu;
+    if (bz && opts.direct && !opts.immortal) {
+        const action = opts.actionKey || opts.source;
+        if (bz.actionId === action) {
+            const room = Math.max(0, bz.cap - bz.used);
+            loss = Math.min(loss, room);
+            bz.used += loss;
+        } else if (bz.charges > 0) {
+            bz.charges -= 1;
+            bz.actionId = action;
+            bz.used = 0;
+            loss = Math.min(loss, bz.cap);
+            bz.used += loss;
+        }
+    }
+    const action = opts.actionKey || opts.source;
+    if (!opts.executed && loss > 0 && target.hp - loss <= 0) {
+        const fruits = target.hi.fruit || 0;
+        if (fruits > 0 && !(target.hi.fruitActions || []).includes(action)) {
+            target.hi.fruit = fruits - 1;
+            if (!target.hi.fruitActions) target.hi.fruitActions = [];
+            target.hi.fruitActions.push(action);
+            target.hp = Math.floor(target.maxHp * 0.5);
+            target.minHp = Math.min(target.minHp, target.hp);
+            log(state, { from: target.side, to: target.side, sourceId: "S004", raw: 0, note: "道果碎", hp: target.hp });
+            if (attacker) immortalDamage(state, attacker, hPct(target, 25), "S004", target, "fruit:" + action);
+            return 0;
+        }
+        if (target.hi.vermilion) {
+            target.hi.vermilion = false;
+            target.hp = Math.floor(target.maxHp * 0.6);
+            target.minHp = Math.min(target.minHp, target.hp);
+            target.statuses = target.statuses.filter(row => row.group !== "poison" && row.group !== "burn");
+            log(state, { from: target.side, to: target.side, sourceId: "T011", raw: 0, note: "朱雀涅槃", hp: target.hp });
+            if (attacker) immortalDamage(state, attacker, hPct(target, 40), "T011", target, "vermilion:" + action);
+            return 0;
+        }
+    }
+    if (loss > 0) {
+        target.hp = Math.max(0, target.hp - loss);
+        target.minHp = Math.min(target.minHp, target.hp);
+        if (attacker && attacker.side !== target.side && loss > 0) {
+            if (!target.hi.lifeLog) target.hi.lifeLog = [];
+            target.hi.lifeLog.push({ step: now, amount: loss });
+        }
+        if (target.hp <= 0) {
+            if (opts.executed) executeTarget(state, target, opts.source);
+            else if (target.hi.avatar) { target.hp = 1; restoreAvatarBody(state, target, true); }
+            else trySoul(state, target);
+        }
+    }
+    if (target.hp > 0 && opts.direct && target.hi.mark && now <= target.hi.mark.until && target.hp <= target.hi.mark.threshold + 1e-9) {
+        target.hi.mark = undefined;
+        executeTarget(state, target, "S001");
+    }
+    return loss;
+}
+
+function immortalDamage(state: RealmState, target: CombatUnit, amount: number, source: string, attacker?: CombatUnit, actionKey?: string): number {
+    if (target.hp <= 0 || amount <= 0) return 0;
+    const used = loseLife(state, target, Math.floor(amount + 1e-9), {
+        immortal: true, direct: false, source, attacker, actionKey,
+    });
+    log(state, { from: attacker?.side ?? "", to: target.side, sourceId: source, raw: amount, life: used, hp: target.hp, note: "仙法扣血" });
+    return used;
+}
+
+function applyHitLife(state: RealmState, hit: HitInst, defender: CombatUnit, attacker: CombatUnit): number {
+    if (hit.life <= 0) return 0;
+    if (attacker && attacker.hi.suppress && state.stepIndex <= attacker.hi.suppress) {
+        attacker.hi.suppress = undefined;
+        hit.raw = Math.floor(hit.raw * 0.7);
+    }
+    const actionKey = hit.castIndex ? `c${hit.castIndex}:${hit.from}` : `b${hit.created}:${hit.from}`;
+    const loss = loseLife(state, defender, hit.life, {
+        direct: hit.direct && hit.kind !== "dot", source: hit.sourceId, attacker, actionKey, executed: !!hit.executed,
+    });
+    if (defender.charge && loss > 0) defender.charge.damageTaken += loss;
+    if (hit.sevenStar && attacker && attacker.hp > 0) {
+        const gain = Math.min(hPct(attacker, 75), Math.max(0, Math.floor(hit.raw - loss)));
+        if (gain > 0) addShield(state, attacker, gain, state.stepIndex + 800, "T018", "talisman");
+    }
+    if (attacker && attacker.side !== defender.side && hit.kind !== "dot" && (hit.shield > 0 || loss > 0) && !hit.sourceId.startsWith("反") && !hit.muteSeal) {
+        addSealGain(state, attacker, hit.shield + loss, actionKey);
+    }
+    return loss;
+}
+
+function checkSeals(state: RealmState): void {
+    if (state.sealPhase == null) return;
+    // 自然死亡或转阶段先发生，印局立即结束。
+    if (state.player.hp <= 0 || state.enemy.hp <= 0) { endSealGame(state); return; }
+    if (state.enemy.phase !== state.sealPhase || state.enemy.setIndex !== state.sealIndex) {
+        log(state, { from: "player", to: "enemy", sourceId: "S010", note: "印局结束" });
+        endSealGame(state);
+        return;
+    }
+    for (const unit of [state.player, state.enemy]) {
+        if (unit.hi.seals == null) continue;
+        const T = unit.hi.sealT || 0;
+        if (unit.hi.seals < 3 && T > 0 && (unit.hi.sealProgress ?? 0) + 1e-9 >= T && state.stepIndex - (unit.hi.sealLast ?? -9999) >= 200) {
+            unit.hi.seals += 1;
+            unit.hi.sealProgress = 0;
+            unit.hi.sealLast = state.stepIndex;
+            unit.hi.sealGranted = `tick:${state.stepIndex}`;
+            log(state, { from: unit.side, to: unit.side, sourceId: "S010", note: "得印", raw: unit.hi.seals, hp: unit.hp });
+        }
+        if (unit.hi.seals >= 3) {
+            const foe = unitOf(state, other(unit.side));
+            endSealGame(state);
+            log(state, { from: unit.side, to: foe.side, sourceId: "S010", note: "三印归零" });
+            if (foe.hp > 0) loseLife(state, foe, foe.hp, { source: "S010", attacker: unit, actionKey: `seal:${state.stepIndex}` });
+            return;
+        }
+    }
+}
+
+function shredShields(state: RealmState, unit: CombatUnit, amount: number): number {
+    let left = Math.max(0, amount);
+    const layers = unit.shields.filter(row => row.amount > 0 && !(row.frozenUntil != null && state.stepIndex <= row.frozenUntil))
+        .sort((a, b) => {
+            const ap = a.untilStep == null ? Number.POSITIVE_INFINITY : a.untilStep;
+            const bp = b.untilStep == null ? Number.POSITIVE_INFINITY : b.untilStep;
+            return ap === bp ? a.created - b.created : ap - bp;
+        });
+    let removed = 0;
+    for (const layer of layers) {
+        if (left <= 0) break;
+        const use = Math.min(layer.amount, left);
+        layer.amount -= use;
+        left -= use;
+        removed += use;
+    }
+    return removed;
+}
+
+function prairieBacklash(state: RealmState, cleanser: CombatUnit, row: StatusInst): void {
+    if (!row.prairie) return;
+    const remaining = Math.floor((row.tickRaw ?? 0) * (row.ticksLeft ?? 0));
+    row.ticksLeft = 0;
+    if (remaining > 0 && cleanser.hp > 0) {
+        const caster = unitOf(state, other(cleanser.side));
+        immortalDamage(state, cleanser, remaining, "T012", caster);
+    }
+}
+function cleansePoisonBurn(state: RealmState, unit: CombatUnit): void {
+    unit.statuses = unit.statuses.filter(row => {
+        const bad = (row.group === "poison" || row.group === "burn") && row.cleansable;
+        if (bad) prairieBacklash(state, unit, row);
+        return !bad;
+    });
+}
+function removeBestDebuff(state: RealmState, unit: CombatUnit): void {
+    const row = bestStatus(unit, "debuff");
+    if (!row) return;
+    prairieBacklash(state, unit, row);
+    unit.statuses = unit.statuses.filter(item => item !== row);
+}
+function cleanseNegatives(state: RealmState, unit: CombatUnit): void {
+    unit.statuses = unit.statuses.filter(row => {
+        const bad = (row.group === "debuff" || ((row.group === "poison" || row.group === "burn") && row.cleansable)) && row.cleansable !== false;
+        if (bad) prairieBacklash(state, unit, row);
+        return !bad;
+    });
+}
+function clearEnemyBuffs(foe: CombatUnit): void {
+    // 天河只驱散攻击向普通正面（属性增益、限次强化、待发反击），防御向护甲增益保留。
+    foe.statuses = foe.statuses.filter(row => !(row.group === "buff" && row.dispellable && row.stat !== "armor"));
+    foe.hone = null;
+    foe.parry = null;
+}
+
+function settleHiScripts(state: RealmState): void {
+    const due = state.hiScripts.filter(row => row.step <= state.stepIndex);
+    state.hiScripts = state.hiScripts.filter(row => row.step > state.stepIndex);
+    for (const row of due) {
+        const unit = unitOf(state, row.side);
+        const foe = unitOf(state, other(row.side));
+        if (row.kind === "calamity") {
+            if (unit.hp > 0 && foe.hp > 0) {
+                const missing = Math.max(0, foe.maxHp - foe.hp);
+                const dmg = Math.min(missing, hPct(unit, 150));
+                immortalDamage(state, foe, dmg, "S007", unit);
+            }
+        } else if (row.kind === "altarEnd") {
+            const altar = unit.hi.altar;
+            if (altar) {
+                unit.hi.altar = undefined;
+                if (unit.hp > 0 && foe.hp > 0) {
+                    const dmg = hPct(unit, 55) + Math.min(Math.floor(altar.amount), hPct(unit, 100));
+                    immortalDamage(state, foe, dmg, "S009", unit);
+                }
+            }
+        } else if (row.kind === "avatarEnd") {
+            restoreAvatarBody(state, unit, false);
+        }
+    }
+}
+
+function estimateCastRaw(state: RealmState, cast: PlannedCast): number {
+    const def = cast.def;
+    const H = unitOf(state, cast.side).hi.entryMax;
+    const S = (amount: number) => Math.max(0, scale(cast, amount) * (1 + (cast.banner || 0)));
+    const P = (pct: number) => Math.floor(H * pct / 100);
+    if (def.kind === "multi") return (def.hits ?? []).reduce((sum, hit) => sum + S(hit.amount), 0);
+    if (def.kind === "wheel") return S(def.amount ?? 0) * 2;
+    if (def.kind === "poison" || def.kind === "burn") return 0;
+    if (def.kind === "hit" || def.kind === "payHit" || def.kind === "shred" || def.kind === "shieldHit" || def.kind === "progressHit"
+        || def.kind === "burnHit" || def.kind === "bloodHit" || def.kind === "armorHit" || def.kind === "buffHit" || def.kind === "speedHit" || def.kind === "execute") {
+        return S(def.amount ?? 0);
+    }
+    if (def.kind === "forgeBlade") return S(92);
+    if (def.kind === "twinMerge") return S(90);
+    if (def.kind === "unplate") return S(80);
+    if (def.kind === "kindleBurn") return S(90);
+    if (def.kind === "burnContract") return S(92);
+    if (def.kind === "sinkEarth") return S(85);
+    if (def.kind === "misfortune") return S(80);
+    if (def.kind === "stealArt") return S(85);
+    if (def.kind === "sunStrike") return currentStats(state, unitOf(state, cast.side)).atk + 65;
+    if (def.kind === "myriadSwords") return P(45) + currentStats(state, unitOf(state, cast.side)).atk * 3;
+    if (def.kind === "whiteTiger") return P(65) + Math.min(P(40), shieldTotal(unitOf(state, other(cast.side))));
+    if (def.kind === "armory") return P(45);
+    if (def.kind === "guKing") return P(45);
+    if (def.kind === "jianmu") return currentStats(state, unitOf(state, cast.side)).atk;
+    if (def.kind === "heavenRiver") return P(35);
+    if (def.kind === "burnHeaven") return P(70);
+    if (def.kind === "prairieFire") return P(55);
+    if (def.kind === "earthVein") return P(60);
+    if (def.kind === "prisonSeal") return P(55);
+    if (def.kind === "forbidArt") return P(50);
+    if (def.kind === "sevenStars") return P(75);
+    if (def.kind === "immortalSlash") return P(50);
+    if (def.kind === "shiftCalamity") return P(55);
+    if (def.kind === "calamityEnd") return P(65);
+    if (def.kind === "goldenCrow") return P(70);
+    return def.amount ? S(def.amount) : 0;
+}
+
+function replayCast(state: RealmState, cast: PlannedCast): void {
+    const unit = unitOf(state, cast.side);
+    const foe = unitOf(state, other(cast.side));
+    const def = cast.def;
+    if (def.kind === "cleansePoison") cleansePoisonBurn(state, unit);
+    if (def.kind === "dispelDebuff") removeBestDebuff(state, unit);
+    if (def.kind === "dispelBuff") removeBest(foe, "buff");
+    if (def.kind === "edge") armEdge(unit, state.stepIndex + Math.round((def.duration ?? 6) * 100), def.amount ?? 28);
+    if (def.kind === "stat" || def.kind === "payStat") putStat(state, unitOf(state, def.amount != null && def.amount < 0 ? other(cast.side) : cast.side), def);
+    if (def.kind === "shield") {
+        addShield(state, unit, scale(cast, def.amount ?? 0), state.stepIndex + Math.round((def.duration ?? 6) * 100), def.id, "talisman");
+    }
+    if (def.kind === "rock") unit.rock = { untilStep: state.stepIndex + Math.round((def.duration ?? 5) * 100), ratio: def.ratio ?? 0.7, cap: def.cap ?? 65 };
+    if (def.kind === "progress") {
+        unit.progress += Math.round((def.amount ?? 0) * PROG_SCALE);
+        if (unit.progress >= PROG_SCALE) {
+            unit.progress -= PROG_SCALE;
+            state.basics.push({ side: unit.side, nth: unit.basicCount + 1, created: state.seq++ });
+        }
+    }
+    applySpiritCast(state, cast);
+    scheduleOffense(state, cast);
+    applyMystic(state, cast);
+}
+
+/** 天机、化身、寒狱即时施放的来源：不耗公共间隔，不产生封禅法印，不能嵌套金乌复制。 */
+function instantCastByDef(state: RealmState, unit: CombatUnit, id: string, slot = -1): boolean {
+    const def = talismanById(id);
+    const stats = currentStats(state, unit);
+    unit.castCount += 1;
+    const cast: PlannedCast = { side: unit.side, def, spirit: stats.spirit, bonus: 0, castIndex: unit.castCount, pay: def.pay ?? 0, slot, banner: 0, muteSeal: true };
+    cast.bonus = bonusFor(state, unit, cast);
+    if (cast.pay > 0) unit.hp -= cast.pay;
+    cast.banner = takeBanner(state, cast);
+    const previous = state.actionKey;
+    state.actionKey = `c${cast.castIndex}:${cast.side}`;
+    state.muteSeal += 1;
+    if (isHighTier(id)) resolveHighCast(state, cast);
+    else replayCast(state, cast);
+    state.muteSeal = Math.max(0, state.muteSeal - 1);
+    state.actionKey = previous;
+    return true;
+}
+
+function echoCrow(state: RealmState, cast: PlannedCast): void {
+    if (cast.echo) return;
+    const unit = unitOf(state, cast.side);
+    const foe = unitOf(state, other(cast.side));
+    const id = cast.def.id;
+    if (!/^[FLXD]\d{3}$/.test(id)) return;
+    const charges = unit.hi.crow;
+    if (!charges || charges <= 0) return;
+    // 原目标失效时本次复制取消并保留额度。
+    if (foe.hp <= 0) return;
+    unit.hi.crow = charges - 1;
+    if (unit.hi.crow <= 0) unit.hi.crow = undefined;
+    const copy: PlannedCast = { ...cast, echo: true, mergeBonus: undefined, slot: -1, muteSeal: true };
+    log(state, { from: unit.side, sourceId: "S008", note: "金乌复制", raw: unit.hi.crow ?? 0, hp: unit.hp });
+    const previous = state.actionKey;
+    state.actionKey = `c${cast.castIndex}:${cast.side}`;
+    state.muteSeal += 1;
+    if ((id === "D004" || id === "D005") && unit.hp >= unit.maxHp) {
+        // 目标仍有效但没有合法施放条件：改打 30%H 直伤。
+        highHit(state, copy, hPct(unit, 30));
+    } else if (isHighTier(id)) {
+        resolveHighCast(state, copy);
+    } else {
+        replayCast(state, copy);
+    }
+    state.muteSeal = Math.max(0, state.muteSeal - 1);
+    state.actionKey = previous;
+}
+
+/** 蛊王夺药按对手符文的原始治疗量结算（含天阶及以上的比例治疗）。 */
+function estimateHealBase(unit: CombatUnit, def: TalismanDef, stats: Stats): number {
+    const S = (amount: number) => Math.max(0, Math.floor(amount * (1 + 0.02 * stats.spirit) + 1e-9));
+    if (def.kind === "heavenRiver") return hPct(unit, 55);
+    if (def.kind === "jianmu") return hPct(unit, 55);
+    if (def.kind === "longevity") return hPct(unit, 30);
+    if (def.kind === "vermilion") return hPct(unit, 40);
+    if (def.kind === "daoFruit") return Math.max(0, unit.maxHp - unit.hp);
+    if (def.kind === "springHeal") return S(90) + 45;
+    if (def.kind === "toxinHeal") return S(95) + 35;
+    if (def.kind === "traceLight") return hPct(unit, 60);
+    if (def.kind === "shiftCalamity") return hPct(unit, 40);
+    if (def.kind === "calamityEnd") return 0;
+    if (def.kind === "sevenStars") return hPct(unit, 75);
+    if (def.kind === "tide") return S(def.amount ?? 55);
+    if (def.kind === "lowHeal") return S(def.alt ?? def.amount ?? 0);
+    if (def.kind === "hot" || def.kind === "bloom" || def.kind === "wither" || def.kind === "leech") return S((def.amount ?? 0) + (def.alt ?? 0) * Math.max(0, (def.ticks ?? 1) - 1));
+    return S(def.amount ?? 0);
+}
+
+/** 寒狱冻结期间每步可用的动作：施放时已在符匣的凡至地阶实物符，或放弃本步（slot = -1）走默认普攻。 */
+export function freezeAllowed(state: RealmState, side: Side, slot: number): { ok: boolean; reason: string } {
+    const freeze = state.freeze;
+    if (!freeze || freeze.left <= 0) return { ok: false, reason: "未处于时停" };
+    const unit = unitOf(state, side);
+    if (freeze.side !== side) return { ok: false, reason: "时停中" };
+    if (unit.hp <= 0) return { ok: false, reason: "已经无法行动" };
+    if (slot === -1) return { ok: true, reason: "" };
+    const bound = slot >= 0 && slot < 5 ? unit.slots[slot] : null;
+    if (!bound) return { ok: false, reason: "时停中只能使用符匣里的实物符" };
+    if (bound.talismanId !== freeze.ids[slot]) return { ok: false, reason: "只能使用施放时已在符匣的符" };
+    if (bound.count <= 0) return { ok: false, reason: "库存不足" };
+    if (!/^[FLXD]\d{3}$/.test(bound.talismanId)) return { ok: false, reason: "时停中只能使用凡至地阶实物符" };
+    if ((bound.talismanId === "D004" || bound.talismanId === "D005") && unit.hp >= unit.maxHp) return { ok: false, reason: "满血不能使用即时治疗" };
+    return { ok: true, reason: "" };
+}
+
+function resolveHighCast(state: RealmState, cast: PlannedCast): void {
+    const unit = unitOf(state, cast.side);
+    const foe = unitOf(state, other(cast.side));
+    const def = cast.def;
+    const now = state.stepIndex;
+    const H = hPct(unit, 100);
+    /* ---------- 地阶 ---------- */
+    if (def.kind === "forgeBlade") {
+        const shield = shieldTotal(unit);
+        const cap = 40 + 2 * Math.floor(currentStats(state, unit).atk);
+        const extra = Math.min(cap, Math.floor(Math.min(shield, 80) * 0.5 + Math.max(0, shield - 80) * 0.25 + 1e-9));
+        highHit(state, cast, dpow(cast, 92) + extra);
+    }
+    if (def.kind === "twinMerge") {
+        highHit(state, cast, dpow(cast, 45), {}, 0, 1);
+        highHit(state, cast, dpow(cast, 45), {}, 0, 2);
+        unit.hi.merge = { until: now + 600, ids: MERGE_IDS };
+    }
+    if (def.kind === "unplate") {
+        const buffs = foe.statuses.filter(row => row.group === "buff" && row.dispellable && row.stat === "armor");
+        foe.statuses = foe.statuses.filter(row => !buffs.includes(row));
+        refreshCombatStat(state, foe, `${def.name}·削甲`, "debuff", "armor", -22, now + 1000, def.id);
+        highHit(state, cast, dpow(cast, 80) + (buffs.length > 0 ? 25 : 0));
+    }
+    if (def.kind === "toxinHeal") {
+        heal(state, unit, dpow(cast, 95), def.id, true);
+        let remain = 0;
+        for (const row of foe.statuses) {
+            if (row.group === "poison" && (row.owner == null || row.owner === cast.side)) remain += (row.tickRaw ?? 0) * (row.ticksLeft ?? 0);
+        }
+        const bonus = Math.min(35, Math.floor(remain * 0.5 + 1e-9));
+        if (bonus > 0) heal(state, unit, bonus, def.id, true);
+    }
+    if (def.kind === "springHeal") {
+        heal(state, unit, dpow(cast, 90), def.id, true);
+        const horizon = now + 300;
+        let copy = 0;
+        for (const row of unit.statuses) {
+            if (row.group !== "hot" || (row.ticksLeft ?? 0) <= 0) continue;
+            const total = row.ticksLeft ?? 0;
+            const next = row.nextTick ?? now + 100;
+            const floorStep = row.copiedMax != null ? row.copiedMax + 100 : next;
+            let found = false;
+            for (let k = 0; k < total; k += 1) {
+                const step = next + k * 100;
+                if (step >= floorStep && step <= horizon) { copy += row.tickRaw ?? 0; found = true; }
+            }
+            if (found) row.copiedMax = Math.max(row.copiedMax ?? 0, horizon);
+        }
+        const bonus = Math.min(45, Math.floor(copy + 1e-9));
+        if (bonus > 0) heal(state, unit, bonus, def.id, true);
+    }
+    if (def.kind === "rootBarrier") {
+        addShield(state, unit, dpow(cast, 90), now + 800, def.id, "talisman");
+        unit.hi.overhealShield = { until: now + 600, left: 60 };
+    }
+    if (def.kind === "xuanwuWard") {
+        unit.hi.xuanwu = { until: now + 800, left: dpow(cast, 120) };
+    }
+    if (def.kind === "tideShift") {
+        const back = Math.min(foe.progress, Math.round(0.8 * PROG_SCALE));
+        foe.progress -= back;
+        if (back > 0 && !controlLocked(foe, now)) armControl(foe, now, now, now + 300);
+        const actual = back / PROG_SCALE * 100;
+        pushProgress(state, unit, (100 + actual / 2) / 100);
+    }
+    if (def.kind === "frostSeal") {
+        const old = unit.shields.filter(row => row.amount > 0 && !(row.frozenUntil != null && row.frozenUntil > now)).sort((a, b) =>
+            (a.untilStep == null ? Number.POSITIVE_INFINITY : a.untilStep) - (b.untilStep == null ? Number.POSITIVE_INFINITY : b.untilStep) || a.created - b.created)[0];
+        if (old) old.frozenUntil = now + 600;
+        addShield(state, unit, dpow(cast, 95), now + 800, def.id, "talisman");
+    }
+    if (def.kind === "kindleBurn") {
+        highHit(state, cast, dpow(cast, 90));
+        let budget = 30;
+        let extracted = 0;
+        const burns = foe.statuses.filter(row => row.group === "burn" && (row.owner == null || row.owner === cast.side))
+            .sort((a, b) => (a.nextTick ?? 0) - (b.nextTick ?? 0));
+        for (const row of burns) {
+            const raw = row.tickRaw ?? 0;
+            while (raw > 0 && budget + 1e-9 >= raw && (row.ticksLeft ?? 0) > 0) {
+                budget -= raw;
+                extracted += raw;
+                row.ticksLeft = (row.ticksLeft ?? 1) - 1;
+                row.nextTick = (row.nextTick ?? 0) + 100;
+            }
+            if ((row.ticksLeft ?? 0) <= 0) row.untilStep = now;
+        }
+        if (extracted > 0) highHit(state, cast, Math.floor(extracted * 2 + 1e-9), {}, 0, 2);
+    }
+    if (def.kind === "burnContract") {
+        let remain = 0;
+        for (const row of unit.statuses) if (row.group === "buff" && row.dispellable && row.stat) remain = Math.max(remain, row.untilStep - now);
+        const bonus = Math.min(30, Math.max(0, Math.floor(remain / 100 + 1e-9)) * 5);
+        highHit(state, cast, dpow(cast, 92) + bonus);
+    }
+    if (def.kind === "sunStrike") {
+        const raw = currentStats(state, unit).atk + 65;
+        const hit = blankHit(now, def.id, cast.side, other(cast.side), raw, "attack", 1);
+        hit.basic = true; hit.direct = true; hit.pierce = 1; hit.castIndex = cast.castIndex;
+        queueHit(state, hit);
+    }
+    if (def.kind === "ridgeGuard") {
+        const until = now + 800;
+        const old = unit.shields.filter(row => row.amount > 0);
+        for (const row of old) row.untilStep = Math.max(row.untilStep == null ? until : row.untilStep, until);
+        const total = old.filter(row => !row.ridgeUsed).reduce((sum, row) => sum + row.amount, 0);
+        for (const row of old) row.ridgeUsed = true;
+        const extra = Math.min(40, Math.floor(total * 0.4 + 1e-9));
+        addShield(state, unit, dpow(cast, 100), until, def.id, "talisman");
+        if (extra > 0) addShield(state, unit, extra, until, def.id, "talisman");
+    }
+    if (def.kind === "moveMountain") {
+        const armor = Math.max(0, currentStats(state, unit).armor);
+        const bonus = 20 + Math.min(10, Math.floor(armor / 2 + 1e-9));
+        refreshCombatStat(state, unit, def.name, "buff", "atk", bonus, now + 1000, def.id);
+        pushProgress(state, unit, 1.0);
+    }
+    if (def.kind === "sinkEarth") {
+        shredShields(state, foe, 100);
+        highHit(state, cast, dpow(cast, 85));
+        foe.hi.shieldHalfUntil = now + 400;
+    }
+    if (def.kind === "misfortune") {
+        highHit(state, cast, dpow(cast, 80));
+        const rows = unit.statuses.filter(row => (row.group === "poison" || row.group === "burn") && row.cleansable && !row.transferred);
+        let budget = 60;
+        for (const row of rows) {
+            const raw = row.tickRaw ?? 0;
+            const left = row.ticksLeft ?? 0;
+            const ticks = raw > 0 ? Math.min(left, Math.floor((budget + 1e-9) / raw)) : 0;
+            if (ticks > 0) {
+                const delay = Math.max(100, (row.nextTick ?? now + 100) - now);
+                const moved = applyHiDot(state, foe, row.name, row.group === "poison" ? "poison" : "burn", raw, ticks, delay, def.id, cast.side);
+                moved.transferred = true;
+                budget -= ticks * raw;
+            }
+        }
+        unit.statuses = unit.statuses.filter(row => !rows.includes(row));
+    }
+    if (def.kind === "stealArt") {
+        highHit(state, cast, dpow(cast, 85));
+        const buffs = foe.statuses.filter(row => row.group === "buff" && row.dispellable && row.stat)
+            .sort((a, b) => (b.untilStep - now) - (a.untilStep - now) || a.created - b.created);
+        const pick = buffs[0];
+        if (pick) {
+            foe.statuses = foe.statuses.filter(row => row !== pick);
+            const remain = Math.max(600, Math.min(1000, pick.untilStep - now));
+            unit.statuses.push({ ...pick, owner: cast.side, untilStep: now + remain, created: state.seq++, sourceId: def.id, dispellable: true, cleansable: false });
+        } else {
+            refreshCombatStat(state, unit, "窃法·灵性", "buff", "spirit", 15, now + 800, def.id);
+        }
+    }
+    if (def.kind === "invert") {
+        const debuffs = unit.statuses.filter(row => row.group === "debuff" && row.cleansable);
+        let pick: StatusInst | undefined;
+        for (const row of debuffs) if (!pick || Math.abs(row.value) > Math.abs(pick.value)) pick = row;
+        unit.statuses = unit.statuses.filter(row => !debuffs.includes(row));
+        heal(state, unit, dpow(cast, 85), def.id, true);
+        if (pick) refreshCombatStat(state, unit, "颠倒", "buff", pick.stat ?? "atk", Math.abs(pick.value), now + 800, def.id);
+        else addShield(state, unit, dpow(cast, 60), now + 600, def.id, "talisman");
+    }
+    /* ---------- 天阶 ---------- */
+    if (def.kind === "myriadSwords") {
+        highHit(state, cast, hPct(unit, 45), {}, 0, 1);
+        const rawBasic = currentStats(state, unit).atk;
+        const basicHit = blankHit(now, def.id, cast.side, other(cast.side), rawBasic, "attack", 2);
+        basicHit.basic = true; basicHit.direct = true; basicHit.castIndex = cast.castIndex;
+        queueHit(state, basicHit);
+        const copyRaw = Math.max(hPct(unit, 20), Math.min(hPct(unit, 40), rawBasic));
+        highHit(state, cast, copyRaw, {}, 0, 3);
+        highHit(state, cast, copyRaw, {}, 0, 4);
+    }
+    if (def.kind === "whiteTiger") {
+        highHit(state, cast, hPct(unit, 65), { pierce: 1, ignoreShield: true }, 0, 1);
+        const extra = Math.min(hPct(unit, 40), Math.floor(shieldTotal(foe)));
+        if (extra > 0) highHit(state, cast, extra, { pierce: 1, ignoreShield: true }, 0, 2);
+    }
+    if (def.kind === "armory") {
+        highHit(state, cast, hPct(unit, 45));
+        foe.hi.redirect = { minRaw: hPct(unit, 35), maxRaw: hPct(unit, 90) };
+    }
+    if (def.kind === "longevity") {
+        const gain = hPct(unit, 60);
+        unit.maxHp += gain;
+        unit.hp = Math.min(unit.maxHp, unit.hp + gain);
+        heal(state, unit, hPct(unit, 30), def.id, true);
+    }
+    if (def.kind === "guKing") {
+        highHit(state, cast, hPct(unit, 45));
+        applyHiDot(state, foe, def.name, "poison", Math.floor(hPct(unit, 40) / 4 + 1e-9), 4, 100, def.id, cast.side);
+        foe.hi.guMark = { by: cast.side, cap: hPct(unit, 45) };
+    }
+    if (def.kind === "jianmu") {
+        heal(state, unit, hPct(unit, 55), def.id, true);
+        const atkBefore = currentStats(state, unit).atk;
+        const bonus = Math.floor(Math.min(unit.hp * 0.10, atkBefore, H * 0.25) + 1e-9);
+        unit.hi.jianmu = bonus;
+        const raw = currentStats(state, unit).atk;
+        const hit = blankHit(now, def.id, cast.side, other(cast.side), raw, "attack", 1);
+        hit.basic = true; hit.direct = true; hit.castIndex = cast.castIndex;
+        queueHit(state, hit);
+    }
+    if (def.kind === "cangming") {
+        addShield(state, unit, hPct(unit, 55), now + 800, def.id, "talisman");
+        unit.hi.cangming = true;
+    }
+    if (def.kind === "coldPrison") {
+        highHit(state, cast, hPct(unit, 45));
+        // 立刻进入两次单方行动：战斗时钟停在当前步，逐个冻结步结算。
+        state.freeze = { side: cast.side, left: 2, ids: unit.slots.map(row => row ? row.talismanId : null) };
+        log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "时停", hp: unit.hp });
+    }
+    if (def.kind === "heavenRiver") {
+        heal(state, unit, hPct(unit, 55), def.id, true);
+        highHit(state, cast, hPct(unit, 35));
+        cleanseNegatives(state, unit);
+        clearEnemyBuffs(foe);
+    }
+    if (def.kind === "burnHeaven") {
+        let cats = 0;
+        if (foe.shields.some(row => row.amount > 0)) { cats += 1; foe.shields = []; }
+        if (foe.hi.xuanwu || foe.hi.buzhu || foe.flatGuard || foe.overGuard) { cats += 1; foe.hi.xuanwu = undefined; foe.hi.buzhu = undefined; foe.flatGuard = null; foe.overGuard = null; }
+        if (foe.rock || foe.parry || foe.stake) { cats += 1; foe.rock = null; foe.parry = null; foe.stake = null; }
+        if (foe.hi.vermilion) { cats += 1; foe.hi.vermilion = false; }
+        highHit(state, cast, hPct(unit, 70) + Math.min(4, cats) * hPct(unit, 10));
+    }
+    if (def.kind === "vermilion") {
+        heal(state, unit, hPct(unit, 40), def.id, true);
+        unit.hi.vermilionUsed = true;
+        unit.hi.vermilion = true;
+    }
+    if (def.kind === "prairieFire") {
+        highHit(state, cast, hPct(unit, 55));
+        const kinds = new Set<string>();
+        for (const row of foe.statuses) {
+            if (row.group === "poison" || row.group === "burn") kinds.add(row.group);
+            else if (row.group === "debuff" && row.cleansable) kinds.add("d:" + (row.stat ?? row.name));
+        }
+        const count = Math.min(6, kinds.size + 3);
+        for (let i = 0; i < count; i += 1) applyHiDot(state, foe, def.name, "burn", hPct(unit, 12), 2, 100, def.id, cast.side, true);
+    }
+    if (def.kind === "buzhou") {
+        addShield(state, unit, hPct(unit, 40), now + 800, def.id, "talisman");
+        unit.hi.buzhu = { charges: 3, cap: hPct(unit, 10), used: 0 };
+    }
+    if (def.kind === "earthVein") {
+        if (foe.hi.earthOnce) {
+            highHit(state, cast, hPct(unit, 60));
+        } else {
+            const armor = Math.max(0, currentStats(state, foe).armor);
+            const steal = Math.min(30, Math.floor(armor + 1e-9));
+            if (steal > 0) foe.resident.armor = Math.max(0, foe.resident.armor - steal);
+            unit.hi.earthArmor = Math.max(15, steal);
+            foe.hi.earthOnce = true;
+            highHit(state, cast, hPct(unit, 60) + steal * 3, { pierce: 1 });
+        }
+    }
+    if (def.kind === "prisonSeal") {
+        highHit(state, cast, hPct(unit, 55));
+        addShield(state, unit, hPct(unit, 30), now + 800, def.id, "talisman");
+        const cands = foe.slots.map((slot, index) => ({ slot, index }))
+            .filter(row => row.slot && row.slot.count > 0 && /^[FLXD]\d{3}$/.test(row.slot.talismanId) && row.slot.talismanId !== foe.hi.sealed)
+            .sort((a, b) => b.slot!.count - a.slot!.count);
+        if (cands.length > 0) {
+            foe.hi.sealed = cands[0].slot!.talismanId;
+            if (foe.charge) foe.charge = null;
+            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `封禁${foe.hi.sealed}`, hp: foe.hp });
+        } else if (foe.charge) {
+            foe.charge = null;
+            foe.hi.suppress = now + 500;
+            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "镇压核心招", hp: foe.hp });
+        } else {
+            foe.hi.noBasic = 2;
+        }
+    }
+    if (def.kind === "heavenSecret") {
+        addShield(state, unit, hPct(unit, 50), now + 800, def.id, "talisman");
+        const selfRatio = unit.maxHp > 0 ? unit.hp / unit.maxHp : 1;
+        const foeRatio = foe.maxHp > 0 ? foe.hp / foe.maxHp : 1;
+        const ids = selfRatio <= 0.5 ? ["X010", "D007"] : foeRatio <= 0.6 ? ["X001", "D001"] : ["D014", "D012"];
+        for (const id of ids) instantCastByDef(state, unit, id);
+        log(state, { from: unit.side, sourceId: def.id, note: ids[0] === "X010" ? "救命" : ids[0] === "X001" ? "破阵" : "抢攻", hp: unit.hp });
+    }
+    if (def.kind === "forbidArt") {
+        highHit(state, cast, hPct(unit, 50));
+        const index = foe.slots.findIndex(row => row && row.count > 0 && /^[FLXD]\d{3}$/.test(row.talismanId));
+        const empty = unit.slots.findIndex(row => !row);
+        if (index >= 0 && empty >= 0) {
+            const stolen = foe.slots[index]!.talismanId;
+            foe.slots[index]!.count -= 1;
+            unit.slots[empty] = { talismanId: stolen, count: 1, core: true, revealed: true };
+            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `截获${stolen}`, hp: foe.hp });
+        } else {
+            highHit(state, cast, hPct(unit, 35), {}, 0, 2);
+            clearEnemyBuffs(foe);
+        }
+    }
+    if (def.kind === "sevenStars") {
+        const missing = unit.maxHp - unit.hp;
+        if (missing >= unit.maxHp * 0.3) {
+            const amount = hPct(unit, 75);
+            const actual = heal(state, unit, amount, def.id, true);
+            const overflow = Math.max(0, amount - actual);
+            if (overflow > 0) highHit(state, cast, Math.min(overflow, amount), { pierce: 1 });
+            log(state, { from: unit.side, sourceId: def.id, note: "天权", hp: unit.hp });
+        } else {
+            highHit(state, cast, hPct(unit, 75), { sevenStar: true });
+            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "天枢", hp: foe.hp });
+        }
+    }
+    /* ---------- 仙阶 ---------- */
+    if (def.kind === "immortalSlash") {
+        const line = Math.floor(Math.min(0.35 * foe.maxHp, H) + 1e-9);
+        if (foe.hp <= line) {
+            executeTarget(state, foe, def.id);
+        } else {
+            immortalDamage(state, foe, hPct(unit, 50), def.id, unit);
+            if (foe.hp > 0) foe.hi.mark = { until: now + 400, threshold: line };
+        }
+    }
+    if (def.kind === "openHeaven") {
+        const cut = Math.min(Math.floor(foe.maxHp * 0.4 + 1e-9), hPct(unit, 120));
+        const actual = Math.min(Math.max(0, foe.maxHp - 1), cut);
+        if (actual > 0) {
+            foe.maxHp -= actual;
+            immortalDamage(state, foe, actual, def.id, unit);
+            if (foe.hp > foe.maxHp) foe.hp = foe.maxHp;
+        }
+    }
+    if (def.kind === "daoFruit") {
+        unit.hp = unit.maxHp;
+        unit.minHp = Math.max(unit.minHp, unit.hp);
+        unit.hi.fruit = 3;
+        unit.hi.fruitActions = [];
+        log(state, { from: unit.side, to: unit.side, sourceId: def.id, note: "道果", heal: unit.maxHp, hp: unit.hp });
+    }
+    if (def.kind === "traceLight") {
+        const snaps = state.history[cast.side].filter(row => row.step >= now - 500 && row.step <= now);
+        const current: HistSnap = { step: now, hp: unit.hp, shields: unit.shields.map(row => ({ ...row })), statuses: unit.statuses.map(row => ({ ...row })) };
+        let best: HistSnap | null = null;
+        let bestScore = -1;
+        for (const snap of [...snaps, current]) {
+            const score = snap.hp + snap.shields.reduce((sum, row) => sum + Math.max(0, row.amount), 0);
+            if (score > bestScore + 1e-9 || (Math.abs(score - bestScore) <= 1e-9 && snap.step >= (best?.step ?? -1))) { best = snap; bestScore = score; }
+        }
+        if (best) {
+            unit.hp = Math.min(best.hp, unit.maxHp);
+            unit.shields = best.shields
+                .filter(row => row.amount > 1e-9 && (row.untilStep == null || row.untilStep > best!.step))
+                .map(row => ({ ...row, untilStep: row.untilStep == null ? null : now + Math.max(100, row.untilStep - best!.step) }));
+            unit.statuses = best.statuses
+                .filter(row => row.group !== "debuff" && !((row.group === "poison" || row.group === "burn") && row.cleansable))
+                .map(row => {
+                    const copy: StatusInst = { ...row };
+                    copy.untilStep = now + Math.max(0, row.untilStep - best!.step);
+                    if (row.nextTick != null) copy.nextTick = now + Math.max(100, row.nextTick - best!.step);
+                    return copy;
+                });
+            addShield(state, unit, hPct(unit, 60), now + 800, def.id, "talisman");
+            state.basics.push({ side: unit.side, nth: unit.basicCount + 1, created: state.seq++ });
+            log(state, { from: unit.side, to: unit.side, sourceId: def.id, note: "溯光", hp: unit.hp });
+        }
+    }
+    if (def.kind === "shiftCalamity") {
+        const logRows = (unit.hi.lifeLog || []).filter(row => row.step >= now - 400);
+        unit.hi.lifeLog = logRows;
+        const L = Math.min(Math.floor(logRows.reduce((sum, row) => sum + row.amount, 0) + 1e-9), H);
+        heal(state, unit, L + hPct(unit, 40), def.id, true);
+        immortalDamage(state, foe, L + hPct(unit, 55), def.id, unit);
+    }
+    if (def.kind === "calamityEnd") {
+        immortalDamage(state, foe, hPct(unit, 65), def.id, unit);
+        state.hiScripts.push({ step: now + 400, kind: "calamity", side: cast.side });
+    }
+    if (def.kind === "goldenCrow") {
+        highHit(state, cast, hPct(unit, 35), {}, 0, 1);
+        highHit(state, cast, hPct(unit, 35), {}, 0, 2);
+        unit.hi.crow = 5;
+    }
+    if (def.kind === "stateAltar") {
+        unit.hi.altar = { until: now + 600, amount: 0 };
+        state.hiScripts.push({ step: now + 600, kind: "altarEnd", side: cast.side });
+    }
+    if (def.kind === "fengshan") {
+        addShield(state, unit, hPct(unit, 60), now + 800, def.id, "talisman");
+        unit.hi.seals = 1;
+        unit.hi.sealProgress = 0;
+        unit.hi.sealLast = now;
+        unit.hi.sealGranted = undefined;
+        unit.hi.sealT = Math.max(hPct(unit, 30), Math.floor(foe.maxHp * 0.15 + 1e-9));
+        foe.hi.seals = 0;
+        foe.hi.sealProgress = 0;
+        foe.hi.sealLast = now;
+        foe.hi.sealGranted = undefined;
+        foe.hi.sealT = Math.max(hPct(foe, 30), Math.floor(unit.maxHp * 0.15 + 1e-9));
+        state.sealPhase = foe.phase;
+        state.sealIndex = foe.setIndex;
+        log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "封禅·印局", raw: unit.hi.sealT, hp: unit.hp });
+    }
+    if (def.kind === "avatar") {
+        unit.hi.avatar = {
+            until: now + 800,
+            saved: { hp: unit.hp, statuses: unit.statuses.map(row => ({ ...row })), shields: unit.shields.map(row => ({ ...row })), progress: unit.progress },
+            virtual: ["D012", "D007", "D010"], used: [false, false, false],
+        };
+        unit.hp = Math.max(1, unit.hi.entryMax);
+        unit.statuses = [];
+        unit.shields = [];
+        unit.progress = 0;
+        state.hiScripts.push({ step: now + 800, kind: "avatarEnd", side: cast.side });
+        const raw = currentStats(state, unit).atk;
+        const hit = blankHit(now, def.id, cast.side, other(cast.side), raw, "attack", 1);
+        hit.basic = true; hit.direct = true; hit.castIndex = cast.castIndex;
+        queueHit(state, hit);
+        log(state, { from: unit.side, to: unit.side, sourceId: def.id, note: "化身", hp: unit.hp });
+    }
+    if (def.kind === "returnVoid") {
+        state.voidUsed = true;
+        state.challenges.returnVoid = true;
+        unit.retreatDone = true;
+        unit.retreatLeft = -1;
+        log(state, { from: unit.side, to: unit.side, sourceId: def.id, note: "归墟", hp: unit.hp });
+    }
 }
 
 export function publicCdLeft(unit: CombatUnit): number { return unit.publicCd / 100; }

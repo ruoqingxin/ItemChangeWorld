@@ -359,13 +359,23 @@ export class InventoryScreenController extends BuildScreenController {
     private icon(n: Laya.GWidget, src: string, width: number, height: number, x = 6, y = 6, rotated = false): void {
         const image = this.part(n.name, "Icon") as Laya.GImage;
         image.src = src; image.visible = true;
+        this.layoutIcon(image, src, width, height, x, y, rotated);
+        image.off(Laya.Event.LOADED, this, this.iconLoaded);
+        image.on(Laya.Event.LOADED, this, this.iconLoaded, [image, src, width, height, x, y, rotated]);
+    }
+    private iconLoaded(image: Laya.GImage, src: string, width: number, height: number, x: number, y: number, rotated: boolean): void {
+        if (image.src !== src) return;
+        this.layoutIcon(image, src, width, height, x, y, rotated);
+    }
+    private layoutIcon(image: Laya.GImage, src: string, width: number, height: number, x: number, y: number, rotated: boolean): void {
         const texture = Laya.loader.getRes(src) as Laya.Texture;
-        const tw = texture?.width || width, th = texture?.height || height;
-        const ratio = Math.min(width / (rotated ? th : tw),height / (rotated ? tw : th));
+        if (!texture?.width || !texture.height) { image.size(0, 0); return; }
+        const tw = texture.width, th = texture.height;
+        const ratio = Math.min(width / (rotated ? th : tw), height / (rotated ? tw : th));
         const w = tw * ratio, h = th * ratio;
         image.rotation = rotated ? 90 : 0;
         image.pos(x + (width - (rotated ? h : w)) / 2 + (rotated ? h : 0),
-            y + (height - (rotated ? w : h)) / 2); image.size(w,h);
+            y + (height - (rotated ? w : h)) / 2); image.size(w, h);
     }
     private quality(t: InventoryTemplate): EQuality {
         return Number.isInteger(t.quality) && t.quality >= EQuality.normal && t.quality <= EQuality.legendary ?

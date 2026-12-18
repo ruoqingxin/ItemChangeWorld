@@ -119,6 +119,16 @@ async function talismanLayout(page) {
                 if (slot.root.getChildByName(`storeSlot${slot.index + 1}${suffix}`)) out.push(`符箓槽残留${suffix} ${slot.index}`);
             }
         }
+        const checkIcon = (icon, label) => {
+            if (!icon?.visible || !icon.texture?.width || icon.width <= 0 || icon.height <= 0) return;
+            // 图标须按纹理原始宽高比缩放，不能在异步加载前被占位尺寸拉伸成正方形。
+            if (Math.abs(icon.width / icon.height - icon.texture.width / icon.texture.height) > 0.01)
+                out.push(label + "图标比例失真");
+        };
+        for (const slot of p.storeSlots) checkIcon(slot.ctrl.icon, "符箓区域槽位" + slot.index);
+        for (const slot of p.talismanBoxes) checkIcon(slot.ctrl.icon, "装配符槽" + slot.index);
+        if (p.context === "market") for (const ctrl of p.marketItems.values())
+            if (ctrl.rootNode.visible) checkIcon(ctrl.icon, "坊市商品" + ctrl.rootNode.name);
         if (p.talismanBoxes.length !== 5) out.push("装配符槽不是 5 个");
         for (const slot of p.talismanBoxes) {
             const box = bounds(slot.root), area = bounds(p.nodes.battleItemsArea);
@@ -432,7 +442,8 @@ async function slotView(page) {
         assert.ok(afterMain.state.talismanStore.includes(mainOffer.itemId));
         const mainBought = afterMain.state.items.filter(i => i.location.space === "talismanStore" && i.templateId === mainOffer.itemId);
         assert.equal(mainBought.length, beforeMain.state.items.filter(i => i.location.space === "talismanStore" && i.templateId === mainOffer.itemId).length + 1);
-        assert.equal(afterMain.state.marketPurchases.find(r => r.goodsId === mainOffer.id).count, 1);
+        const beforeMainCount = beforeMain.state.marketPurchases?.find(r => r.goodsId === mainOffer.id)?.count || 0;
+        assert.equal(afterMain.state.marketPurchases.find(r => r.goodsId === mainOffer.id).count, beforeMainCount + 1);
         const marketSaved = await page.evaluate(() => window.__skillBattlePreview.trial.archive);
         await page.reload(); await confirmStartup(page);
         assert.deepEqual(await page.evaluate(() => window.__skillBattlePreview.trial.archive), marketSaved);

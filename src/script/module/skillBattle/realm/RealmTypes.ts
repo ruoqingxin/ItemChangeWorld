@@ -105,6 +105,8 @@ export interface RealmCommand {
     side?: Side;
     type: "cast" | "retreat" | "cancelRetreat";
     slot?: number;
+    /** 内核内部标记：这条指令已经结算过。存档回放时总是重新从 false 开始。 */
+    used?: boolean;
 }
 
 export interface ScheduledHit {

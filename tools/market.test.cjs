@@ -42,10 +42,12 @@ function fit(save, offer) {
         }
     throw Error("未找到背包落点：" + offer.itemId);
 }
-test("330件真实商品引用完整，零售价与限购1来自生成表", () => {
+test("330件真实商品引用完整，零售价与限购来自生成表（符箓10、其余1）", () => {
     assert.equal(goods.length, 330);
     assert.deepEqual(goods.map(row => row.itemId), config.templates.map(row => row.id));
-    assert(goods.every(row => row.price === 0 && row.limitCount === 1 && row.enabled));
+    const talismanIds = new Set(config.templates.filter(row => row.kind === "talisman").map(row => row.id));
+    assert.equal(goods.filter(row => talismanIds.has(row.itemId)).length, 138);
+    assert(goods.every(row => row.price === 0 && row.limitCount === (talismanIds.has(row.itemId) ? 10 : 1) && row.enabled));
 });
 test("六类货架覆盖全部商品、多格不重叠且九页武器全部可达", () => {
     const state = ExpeditionRules.start(config, 733, "expedition_1000_733"), seen = new Set();
@@ -223,5 +225,23 @@ test("符箓商品可指定落入符箓区域空槽，占用槽位拒绝且不�
     const raw = JSON.stringify(after);
     assert.throws(() => manager.buyMarketGoods(offers[1].id, goods, to), /该格已有符箓/);
     assert.equal(JSON.stringify(manager.archive), raw);
+});
+test("符箓商品每件限购10张，买满后第11张拒绝且不扣存档", () => {
+    const { manager, create } = session();
+    const offer = goods.find(row => config.templates.find(t => t.id === row.itemId)?.kind === "talisman");
+    assert.equal(offer.limitCount, 10);
+    assert.equal(MarketRules.remaining(manager.inventory, offer), 10);
+    for (let i = 1; i <= 10; i++) {
+        manager.buyMarketGoods(offer.id, goods, { space: "talismanStore" });
+        assert.equal(MarketRules.remaining(manager.inventory, offer), 10 - i);
+        const item = manager.inventory.items.find(row => row.uid === `${manager.inventory.runId}:market:${offer.id}:${i}`);
+        assert.equal(item.location.space, "talismanStore");
+        manager.sellMarketItem(item.uid, item.location);
+    }
+    const before = manager.archive;
+    assert.throws(() => manager.buyMarketGoods(offer.id, goods, { space: "talismanStore" }), /限购/);
+    assert.deepEqual(manager.archive, before);
+    const restored = create();
+    assert.equal(restored.archive.state.marketPurchases.find(row => row.goodsId === offer.id).count, 10);
 });
 console.log(`坊市：${checks}组背包买卖、落点、限购与存档边界通过`);
