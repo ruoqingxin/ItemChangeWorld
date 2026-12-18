@@ -69,6 +69,8 @@ interface PlannedCast {
     castIndex: number;
     pay: number;
     slot: number;
+    /** 本张攻伐符成功释放时记下的令旗增伤，没有则为 0。 */
+    banner: number;
 }
 
 interface BasicOrder { side: Side; nth: number; created: number; }
@@ -103,6 +105,22 @@ export interface CombatUnit {
     diefeng: number;
     edgeUntil: number;
     edgeArmed: boolean;
+    edgeBonus: number;
+    chargeEdge: { until: number; base: number; per: number; interval: number; cap: number; started: number } | null;
+    weaken: { until: number; ratio: number; charges: number } | null;
+    bee: { until: number; amount: number; charges: number; source: string } | null;
+    reflect: { until: number; ratio: number; cap: number; used: number; source: string } | null;
+    leech: { until: number; amount: number; charges: number; source: string } | null;
+    flatGuard: { until: number; amount: number; charges: number } | null;
+    overGuard: { until: number; threshold: number; cap: number; used: number } | null;
+    drum: { until: number; bonuses: number[]; index: number } | null;
+    sunder: { until: number; pierce: number; charges: number } | null;
+    decoy: { until: number; cap: number; source: string } | null;
+    banner: { until: number; ratio: number; charges: number } | null;
+    dynamicArmor: { until: number; base: number; slope: number; cap: number } | null;
+    pauseUntil: number;
+    controlFrom: number;
+    controlUntil: number;
     emberUntil: number;
     emberArmed: boolean;
     cangfeng: number;
@@ -160,6 +178,7 @@ export interface RealmState {
     enemyGear: GearInstance[];
     enemySlots: Array<TalismanSlot | null>;
     pending: HitInst[];
+    pulses: Array<{ step: number; side: Side; amount: number; duration: number; source: string }>;
 }
 
 export interface RealmReport {
@@ -186,6 +205,9 @@ export interface RealmReport {
 }
 
 const HEAL_IDS = new Set(["F009", "F010", "F011"]);
+HEAL_IDS.add("L009");
+HEAL_IDS.add("L010");
+HEAL_IDS.add("L027");
 const EMBER_IDS = new Set(["F019", "F020", "F021", "F022", "F023"]);
 const PAY_SHIELD_IDS = new Set(["F023", "F024"]);
 
@@ -232,6 +254,12 @@ export function currentStats(state: RealmState, unit: CombatUnit): Stats {
     if (has(unit, "AT07") && unit.maxHp > 0 && unit.hp / unit.maxHp <= 0.4) { trait.spirit = (trait.spirit ?? 0) + 6; reveal(unit, "AT07"); }
     if (has(unit, "AT08") && state.stepIndex <= 800) { trait.spirit = (trait.spirit ?? 0) + 5; reveal(unit, "AT08"); }
     if (unit.rockBonus && unit.shields.some(row => row.tag === "kaijia" && row.amount > 0)) trait.armor = (trait.armor ?? 0) + 15;
+    const ward = unit.dynamicArmor;
+    if (ward && state.stepIndex <= ward.until && unit.maxHp > 0) {
+        const missing = Math.max(0, Math.min(1, 1 - unit.hp / unit.maxHp));
+        const extra = Math.round(ward.base + ward.slope * missing);
+        trait.armor = (trait.armor ?? 0) + Math.max(ward.base, Math.min(ward.cap, extra));
+    }
     const buffs: Array<{ stat: CombatStat; value: number }> = [];
     const debuffs: Array<{ stat: CombatStat; value: number }> = [];
     for (const status of unit.statuses) {
@@ -252,6 +280,8 @@ function blankUnit(side: Side, name: string): CombatUnit {
         slots: emptySlots(), sets: null, setIndex: 0, publicCd: 0, skillCd: {}, statuses: [], shields: [], rock: null,
         traits: [], revealedTraits: [], attackPaused: false, retreatLeft: -1, retreatUsed: false, retreatDone: false,
         basicCount: 0, castCount: 0, diefeng: 0, edgeUntil: -1, edgeArmed: false, emberUntil: -1, emberArmed: false,
+        edgeBonus: 0, chargeEdge: null, weaken: null, bee: null, reflect: null, leech: null, flatGuard: null, overGuard: null,
+        drum: null, sunder: null, decoy: null, banner: null, dynamicArmor: null, pauseUntil: -1, controlFrom: 0, controlUntil: 0,
         cangfeng: 0, cangfengReady: false, jieyongUsed: false, lastCastStep: 0, acted: false, overheal: 0, minHp: NAKED.hp,
         xiMing: false, phase: 1, phaseBase: null, rage: 0, vitality: 0, charge: null, exhaustStart: -1, exhaustUntil: -1,
         dipaiUntil: -1, rockBonus: false, flags: {}, regenReady: 0, thornReady: 0, nextSkill: {}, wear: 0, gear: [],
@@ -320,7 +350,7 @@ export function createRealmBattle(setup: RealmSetup): RealmState {
         basics: [], casts: [], autoEnemy: setup.autoEnemy !== false, autoPlayer: !!setup.autoPlayer,
         yangyuanReady: setup.yangyuanReady !== false, snap: { player: { stats: player.resident, hp: player.hp, ratio: 1 }, enemy: { stats: enemy.resident, hp: enemy.hp, ratio: 1 } },
         challenges: {}, enemyGear: cloneGear(enemy.gear), enemySlots: cloneSlots(enemy.slots),
-        pending: [],
+        pending: [], pulses: [],
     };
     if (!enemySetup.phase) opening(state);
     else preset(state, enemySetup.phase);
@@ -421,6 +451,7 @@ function unitOf(state: RealmState, side: Side): CombatUnit { return side === "pl
 
 function attackHalted(state: RealmState, unit: CombatUnit): boolean {
     if (unit.hp <= 0 || unit.attackPaused || unit.retreatLeft >= 0) return true;
+    if (unit.pauseUntil >= 0 && state.stepIndex <= unit.pauseUntil) return true;
     if (unit.charge?.pauseAttack && state.stepIndex <= unit.charge.untilStep) return true;
     if (unit.flags.dipai && state.stepIndex <= unit.dipaiUntil) return true;
     if (unit.flags.exhausting && state.stepIndex > unit.exhaustStart && state.stepIndex <= unit.exhaustUntil) return true;
@@ -562,6 +593,14 @@ export function castAllowed(state: RealmState, side: Side, slot: number): { ok: 
         const foe = unitOf(state, other(side));
         if (!bestStatus(foe, "buff")) return { ok: false, reason: "没有可驱散的增益" };
     }
+    const foe = unitOf(state, other(side));
+    if ((def.kind === "pause" || def.kind === "rewind") && controlLocked(foe, state.stepIndex)) return { ok: false, reason: "控制保护中" };
+    if (def.kind === "rewind" && foe.progress <= 0) return { ok: false, reason: "普攻进度为零" };
+    if (def.kind === "purify" && !hasPurify(unit)) return { ok: false, reason: "没有可净化的状态" };
+    if (def.kind === "seal" && !hasSeal(foe)) return { ok: false, reason: "没有可封灵的目标" };
+    if (def.kind === "convertShield" && unit.hp >= unit.maxHp) return { ok: false, reason: "满血不能使用即时治疗" };
+    if (def.kind === "convertShield" && shieldTotal(unit) <= 0) return { ok: false, reason: "没有可转化的护盾" };
+    if (def.kind === "lowHeal" && unit.hp >= unit.maxHp) return { ok: false, reason: "满血不能使用即时治疗" };
     return { ok: true, reason: "" };
 }
 
@@ -575,7 +614,7 @@ function tryCast(state: RealmState, unit: CombatUnit, slot: number): boolean {
     const def = talismanById(bound.talismanId);
     const stats = currentStats(state, unit);
     unit.castCount += 1;
-    const cast: PlannedCast = { side: unit.side, def, spirit: stats.spirit, bonus: 0, castIndex: unit.castCount, pay: def.pay ?? 0, slot };
+    const cast: PlannedCast = { side: unit.side, def, spirit: stats.spirit, bonus: 0, castIndex: unit.castCount, pay: def.pay ?? 0, slot, banner: 0 };
     cast.bonus = bonusFor(state, unit, cast);
     if (cast.pay > 0) unit.hp -= cast.pay;
     bound.count -= 1;
@@ -598,9 +637,11 @@ function tryCast(state: RealmState, unit: CombatUnit, slot: number): boolean {
 }
 
 function scalable(def: TalismanDef): boolean {
-    return ["hit", "multi", "poison", "burn", "heal", "hot", "shred", "payHit", "speedHit", "execute"].includes(def.kind) || def.kind === "shield";
+    return ["hit", "multi", "poison", "burn", "heal", "hot", "shred", "payHit", "speedHit", "execute",
+        "wheel", "shieldHit", "progressHit", "burnHit", "bloodHit", "armorHit", "buffHit", "rampPoison", "bee", "lowHeal", "leech",
+    ].includes(def.kind) || def.kind === "shield" || def.kind === "batchShield";
 }
-function isHeal(def: TalismanDef): boolean { return def.kind === "heal" || def.kind === "hot"; }
+function isHeal(def: TalismanDef): boolean { return def.kind === "heal" || def.kind === "hot" || def.kind === "lowHeal" || def.kind === "leech"; }
 
 function bonusFor(state: RealmState, unit: CombatUnit, cast: PlannedCast): number {
     let bonus = 0;
@@ -610,7 +651,7 @@ function bonusFor(state: RealmState, unit: CombatUnit, cast: PlannedCast): numbe
         reveal(unit, "AT03");
         if (scalable(def)) bonus += 0.2;
     }
-    if (has(unit, "AT04") && state.stepIndex - unit.lastCastStep >= 600 && (isHeal(def) || def.kind === "shield")) {
+    if (has(unit, "AT04") && state.stepIndex - unit.lastCastStep >= 600 && (isHeal(def) || def.kind === "shield" || def.kind === "batchShield")) {
         bonus += 0.2; reveal(unit, "AT04");
     }
     if (has(unit, "AT05") && !unit.jieyongUsed && scalable(def)) {
@@ -624,7 +665,167 @@ function bonusFor(state: RealmState, unit: CombatUnit, cast: PlannedCast): numbe
 
 function scale(cast: PlannedCast, amount: number): number { return amount * (1 + 0.02 * cast.spirit + cast.bonus); }
 
+function controlLocked(unit: CombatUnit, step: number): boolean {
+    return step >= unit.controlFrom && step < unit.controlUntil;
+}
+
+function armControl(unit: CombatUnit, step: number, from: number, until: number): void {
+    if (step >= unit.controlUntil) {
+        unit.controlFrom = from;
+        unit.controlUntil = until;
+        return;
+    }
+    unit.controlFrom = Math.min(unit.controlFrom, from);
+    unit.controlUntil = Math.max(unit.controlUntil, until);
+}
+
+function hasPurify(unit: CombatUnit): boolean {
+    return unit.statuses.some(row => (row.group === "poison" || row.group === "burn") && row.cleansable) || !!bestStatus(unit, "debuff");
+}
+
+function hasSeal(unit: CombatUnit): boolean {
+    return shieldTotal(unit) > 0 || unit.statuses.some(row => row.group === "buff" && row.dispellable);
+}
+
+function takeBanner(state: RealmState, cast: PlannedCast): number {
+    if (cast.def.role !== "攻伐") return 0;
+    const banner = unitOf(state, cast.side).banner;
+    if (!banner || state.stepIndex > banner.until || banner.charges <= 0) return 0;
+    banner.charges -= 1;
+    const ratio = banner.ratio;
+    if (banner.charges <= 0) unitOf(state, cast.side).banner = null;
+    return ratio;
+}
+
+function grantDueShields(state: RealmState): void {
+    const due = state.pulses.filter(row => row.step <= state.stepIndex);
+    state.pulses = state.pulses.filter(row => row.step > state.stepIndex);
+    for (const pulse of due) {
+        addShield(state, unitOf(state, pulse.side), pulse.amount, state.stepIndex + Math.round(pulse.duration * 100), pulse.source, "talisman");
+    }
+}
+
+/** 灵阶里不能用凡阶结算码表达的效果。毒和护盾按原规则叠加，其余同名状态重施时重置。 */
+function applySpiritCast(state: RealmState, cast: PlannedCast): void {
+    const unit = unitOf(state, cast.side);
+    const foe = unitOf(state, other(cast.side));
+    const def = cast.def;
+    const until = state.stepIndex + Math.round((def.duration ?? 0) * 100);
+    const powered = (amount: number) => scale(cast, amount) * (1 + (cast.banner || 0));
+    if (def.kind === "chargeEdge") {
+        unit.chargeEdge = {
+            until, base: def.amount ?? 15, per: def.alt ?? 10,
+            interval: Math.max(1, Math.round((def.delay || 0.5) * 100)), cap: def.cap ?? 55, started: state.stepIndex,
+        };
+    }
+    if (def.kind === "weakenStrike") foe.weaken = { until, ratio: def.amount ?? 0.6, charges: def.ticks ?? 2 };
+    if (def.kind === "bee") unit.bee = { until, amount: powered(def.amount ?? 0), charges: def.ticks ?? 4, source: def.id };
+    if (def.kind === "reflect") unit.reflect = { until, ratio: def.ratio ?? 0.5, cap: def.cap ?? 70, used: 0, source: def.id };
+    if (def.kind === "leech") unit.leech = { until, amount: scale(cast, def.amount ?? 0), charges: def.ticks ?? 4, source: def.id };
+    if (def.kind === "flatGuard") unit.flatGuard = { until, amount: def.amount ?? 20, charges: def.ticks ?? 3 };
+    if (def.kind === "overGuard") unit.overGuard = { until, threshold: def.amount ?? 35, cap: def.cap ?? 75, used: 0 };
+    if (def.kind === "drum") unit.drum = { until, bonuses: (def.hits ?? []).map(hit => hit.amount), index: 0 };
+    if (def.kind === "sunder") foe.sunder = { until, pierce: def.pierce ?? 0.7, charges: def.ticks ?? 3 };
+    if (def.kind === "decoy") unit.decoy = { until, cap: def.cap ?? 75, source: def.id };
+    if (def.kind === "banner") unit.banner = { until, ratio: def.ratio ?? 0.35, charges: def.ticks ?? 2 };
+    if (def.kind === "dynamicArmor") unit.dynamicArmor = { until, base: def.amount ?? 10, slope: def.alt ?? 25, cap: def.cap ?? 35 };
+    if (def.kind === "pause") {
+        const pauseUntil = state.stepIndex + Math.round((def.duration ?? 1.5) * 100);
+        foe.pauseUntil = pauseUntil;
+        armControl(foe, state.stepIndex, pauseUntil, pauseUntil + 300);
+    }
+    if (def.kind === "rewind") {
+        foe.progress = Math.max(0, foe.progress - Math.round((def.amount ?? 0.6) * PROG_SCALE));
+        armControl(foe, state.stepIndex, state.stepIndex, state.stepIndex + 300);
+    }
+    if (def.kind === "purify") {
+        unit.statuses = unit.statuses.filter(row => !((row.group === "poison" || row.group === "burn") && row.cleansable));
+        removeBest(unit, "debuff");
+    }
+    if (def.kind === "seal") {
+        for (let count = def.ticks ?? 2; count > 0; count -= 1) removeBest(foe, "buff");
+        absorb(foe, def.shred ?? 40);
+    }
+    if (def.kind === "convertShield") {
+        const use = Math.min(def.amount ?? 70, shieldTotal(unit));
+        absorb(unit, use);
+        heal(state, unit, Math.min(def.cap ?? 84, use * (def.ratio ?? 1.2)), def.id);
+    }
+    if (def.kind === "lowHeal") {
+        const low = unit.maxHp > 0 && unit.hp / unit.maxHp <= (def.ratio ?? 0.3);
+        heal(state, unit, scale(cast, low ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), def.id);
+    }
+    if (def.kind === "batchShield") {
+        for (const hit of def.hits ?? []) {
+            state.pulses.push({
+                step: state.stepIndex + Math.round(hit.delay * 100), side: cast.side,
+                amount: scale(cast, hit.amount), duration: def.duration ?? 4, source: def.id,
+            });
+        }
+    }
+}
+
+function consumeEdge(state: RealmState, attacker: CombatUnit): number {
+    let bonus = 0;
+    const flat = attacker.edgeArmed && state.stepIndex <= attacker.edgeUntil;
+    if (flat) bonus = Math.max(bonus, attacker.edgeBonus || 0);
+    const charge = attacker.chargeEdge;
+    const charging = !!charge && state.stepIndex <= charge.until;
+    if (charge && charging) {
+        const grown = charge.base + Math.floor((state.stepIndex - charge.started) / Math.max(1, charge.interval)) * charge.per;
+        bonus = Math.max(bonus, Math.min(charge.cap, grown));
+    }
+    if (flat || charging) {
+        attacker.edgeArmed = false;
+        attacker.chargeEdge = null;
+        if (flat) reveal(attacker, "F006");
+    }
+    return bonus;
+}
+
+function consumeDrum(state: RealmState, attacker: CombatUnit): number {
+    const drum = attacker.drum;
+    if (!drum || state.stepIndex > drum.until || drum.index >= drum.bonuses.length) return 0;
+    const bonus = drum.bonuses[drum.index] ?? 0;
+    drum.index += 1;
+    if (drum.index >= drum.bonuses.length) attacker.drum = null;
+    return bonus;
+}
+
+/** 纸人、赤鳞、水幕按这个顺序吃直接伤害。前面已经把伤害打成 0 时，后面的次数不扣。 */
+function guardDamage(state: RealmState, defender: CombatUnit, hit: HitInst, damage: number): number {
+    if (!hit.direct || hit.kind === "dot" || damage <= 0) return damage;
+    if (hit.basic && defender.decoy && state.stepIndex <= defender.decoy.until) {
+        const taken = Math.min(damage, defender.decoy.cap);
+        damage -= taken;
+        log(state, { from: defender.side, to: defender.side, sourceId: defender.decoy.source, raw: taken, note: "替身" });
+        defender.decoy = null;
+        if (damage <= 0) return 0;
+    }
+    const over = defender.overGuard;
+    if (over && state.stepIndex <= over.until && damage > over.threshold && over.used < over.cap) {
+        const cut = Math.min(damage - over.threshold, over.cap - over.used);
+        if (cut > 0) {
+            damage -= cut;
+            over.used += cut;
+            hit.reduced += cut;
+            if (over.used >= over.cap) defender.overGuard = null;
+        }
+    }
+    if (damage <= 0) return 0;
+    const flat = defender.flatGuard;
+    if (flat && state.stepIndex <= flat.until && flat.charges > 0) {
+        const cut = Math.min(damage, flat.amount);
+        damage -= cut;
+        flat.charges -= 1;
+        hit.reduced += cut;
+        if (flat.charges <= 0) defender.flatGuard = null;
+    }
+    return Math.max(0, damage);
+}
+
 function applyCasts(state: RealmState): void {
+    grantDueShields(state);
     const ordered = [...state.casts].sort((a, b) => (a.side === b.side ? a.slot - b.slot : a.side === "player" ? -1 : 1));
     for (const cast of ordered) {
         const unit = unitOf(state, cast.side);
@@ -667,8 +868,11 @@ function applyCasts(state: RealmState): void {
                 state.basics.push({ side: unit.side, nth: unit.basicCount + 1, created: state.seq++ });
             }
         }
+        cast.banner = takeBanner(state, cast);
+        applySpiritCast(state, cast);
         scheduleOffense(state, cast);
     }
+    grantDueShields(state);
     for (const unit of [state.player, state.enemy]) if (unit.templateId === "B002" && unit.phase === 2) maybeThorn(state, unit);
     if (state.enemy.flags.vineDue) { applyDot(state, state.player, "寄生毒藤", "poison", 8, 6, true); state.enemy.flags.vineDue = false; }
     if (state.enemy.flags.rootDue) { putDebuff(state, state.player, "盘根错节", "speed", -5, 800, true); state.enemy.flags.rootDue = false; }
@@ -682,28 +886,67 @@ function scheduleOffense(state: RealmState, cast: PlannedCast): void {
     const def = cast.def;
     const from = cast.side;
     const to = other(from);
+    const power = (amount: number) => scale(cast, amount) * (1 + (cast.banner || 0));
     const make = (raw: number, delay: number, segment: number, extra: Partial<HitInst> = {}) => {
         queueHit(state, { ...blankHit(state.stepIndex + Math.round(delay * 100), def.id, from, to, raw, "spell", segment), castIndex: cast.castIndex, direct: def.direct, ...extra });
     };
-    if (def.kind === "hit" || def.kind === "payHit") make(scale(cast, def.amount ?? 0), def.delay ?? 0, 1, { pierce: def.pierce ?? 0 });
-    if (def.kind === "multi") (def.hits ?? []).forEach((hit, index) => make(scale(cast, hit.amount), hit.delay, index + 1));
+    if (def.kind === "hit" || def.kind === "payHit") make(power(def.amount ?? 0), def.delay ?? 0, 1, { pierce: def.pierce ?? 0 });
+    if (def.kind === "multi") (def.hits ?? []).forEach((hit, index) => make(power(hit.amount), hit.delay, index + 1));
+    if (def.kind === "wheel") {
+        make(power(def.amount ?? 0), 0, 1);
+        make(power(def.amount ?? 0), def.delay ?? 1.5, 2, { pierce: def.pierce ?? 0 });
+    }
+    if (def.kind === "shieldHit") {
+        const shielded = shieldTotal(unitOf(state, from)) > 0;
+        make(power(shielded ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), 0, 1);
+    }
+    if (def.kind === "progressHit") {
+        const steps = Math.floor(unitOf(state, to).progress / PROG_SCALE * 10 + 1e-9);
+        const extra = Math.min(def.cap ?? 36, (def.alt ?? 0) * steps);
+        make(power((def.amount ?? 0) + extra), 0, 1);
+    }
+    if (def.kind === "burnHit") {
+        const burning = unitOf(state, to).statuses.some(row => row.group === "burn");
+        make(power(burning ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), 0, 1);
+    }
+    if (def.kind === "bloodHit") {
+        const self = unitOf(state, from);
+        const missing = self.maxHp > 0 ? Math.max(0, 1 - self.hp / self.maxHp) : 0;
+        make(power((def.amount ?? 0) + (def.alt ?? 0) * Math.floor(missing * 10 + 1e-9)), 0, 1);
+    }
+    if (def.kind === "armorHit") {
+        const armor = Math.max(0, currentStats(state, unitOf(state, from)).armor);
+        const extra = Math.min(def.cap ?? 35, Math.round(armor * (def.ratio ?? 0.8)));
+        make(power((def.amount ?? 0) + extra), 0, 1);
+    }
+    if (def.kind === "buffHit") {
+        const buffed = unitOf(state, to).statuses.some(row => row.group === "buff" && row.dispellable);
+        make(power(buffed ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), 0, 1);
+    }
+    if (def.kind === "rampPoison") {
+        for (const hit of def.hits ?? []) applyDot(state, unitOf(state, to), def.name, "poison", power(hit.amount), 1, true, def.id, Math.round(hit.delay * 100));
+    }
     if (def.kind === "speedHit") {
         const faster = currentStats(state, unitOf(state, from)).speed > currentStats(state, unitOf(state, to)).speed;
-        make(scale(cast, faster ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), 0, 1);
+        make(power(faster ? (def.alt ?? def.amount ?? 0) : (def.amount ?? 0)), 0, 1);
     }
     if (def.kind === "execute") {
         const foe = unitOf(state, to);
         const amount = foe.maxHp > 0 && foe.hp / foe.maxHp <= 0.3 ? (def.alt ?? 55) : (def.amount ?? 25);
-        make(scale(cast, amount), 0, 1);
+        make(power(amount), 0, 1);
     }
-    if (def.kind === "shred") make(scale(cast, def.amount ?? 0), 0, 1, { shred: def.shred ?? 0 });
-    if (def.kind === "poison" || def.kind === "burn") applyDot(state, unitOf(state, to), def.name, def.kind, scale(cast, def.amount ?? 0), def.ticks ?? 1, true, def.id);
+    if (def.kind === "shred") make(power(def.amount ?? 0), 0, 1, { shred: def.shred ?? 0 });
+    if (def.kind === "poison" || def.kind === "burn") applyDot(state, unitOf(state, to), def.name, def.kind, power(def.amount ?? 0), def.ticks ?? 1, true, def.id);
     if (def.kind === "heal" && def.delay) state.hits.push(blankHit(state.stepIndex + Math.round(def.delay * 100), def.id, from, from, scale(cast, def.amount ?? 0), "dot")); 
     if (def.kind === "heal" && !def.delay) heal(state, unitOf(state, from), scale(cast, def.amount ?? 0), def.id);
     if (def.kind === "hot") applyDot(state, unitOf(state, from), def.name, "hot", scale(cast, def.amount ?? 0), def.ticks ?? 1, false, def.id);
 }
 
-function armEdge(unit: CombatUnit, until: number, _amount: number): void { unit.edgeArmed = true; unit.edgeUntil = until; }
+function armEdge(unit: CombatUnit, until: number, amount: number): void {
+    unit.edgeArmed = true;
+    unit.edgeUntil = until;
+    unit.edgeBonus = amount;
+}
 
 function refreshTrait(state: RealmState, unit: CombatUnit, name: string, stat: CombatStat, value: number, until: number): void {
     const found = unit.statuses.find(row => row.group === "trait" && row.name === name);
@@ -728,9 +971,9 @@ function putDebuff(state: RealmState, target: CombatUnit, name: string, stat: Co
     target.statuses.push({ uid: state.uid++, name, group: "debuff", stat, value, untilStep: until, dispellable: true, cleansable, created: state.stepIndex, sourceId: name });
 }
 
-function applyDot(state: RealmState, target: CombatUnit, name: string, group: "poison" | "burn" | "hot", raw: number, ticks: number, cleansable: boolean, source = name): void {
+function applyDot(state: RealmState, target: CombatUnit, name: string, group: "poison" | "burn" | "hot", raw: number, ticks: number, cleansable: boolean, source = name, delaySteps = 100): void {
     target.statuses.push({
-        uid: state.uid++, name, group, value: raw, untilStep: state.stepIndex + ticks * 100, nextTick: state.stepIndex + 100,
+        uid: state.uid++, name, group, value: raw, untilStep: state.stepIndex + delaySteps + Math.max(0, ticks - 1) * 100, nextTick: state.stepIndex + delaySteps,
         ticksLeft: ticks, tickRaw: raw, dispellable: false, cleansable, created: state.seq++, sourceId: source,
     });
 }
@@ -786,6 +1029,15 @@ function collect(state: RealmState): void {
         const defender = unitOf(state, other(basic.side));
         if (attacker.hp <= 0) continue;
         state.hits.push(buildBasic(state, attacker, defender, basic));
+        const bee = attacker.bee;
+        if (bee && state.stepIndex <= bee.until && bee.charges > 0) {
+            bee.charges -= 1;
+            const extra = blankHit(state.stepIndex, bee.source, attacker.side, defender.side, bee.amount, "spell");
+            extra.direct = false;
+            extra.basic = false;
+            state.hits.push(extra);
+            if (bee.charges <= 0) attacker.bee = null;
+        }
     }
     for (const unit of [state.player, state.enemy]) {
         for (const status of unit.statuses) {
@@ -801,15 +1053,23 @@ function collect(state: RealmState): void {
 function buildBasic(state: RealmState, attacker: CombatUnit, defender: CombatUnit, order: BasicOrder): HitInst {
     const stats = state.snap[attacker.side].stats;
     const target = state.snap[defender.side];
-    let raw = stats.atk;
+    let atk = stats.atk;
+    const weaken = attacker.weaken;
+    if (weaken && state.stepIndex <= weaken.until && weaken.charges > 0) {
+        atk *= 1 - weaken.ratio;
+        weaken.charges -= 1;
+        if (weaken.charges <= 0) attacker.weaken = null;
+    }
+    let raw = atk;
     let pierce = 0;
     let pct = 0;
     let sunder = false;
     if (attacker.templateId === "B001" && order.nth % 4 === 0) {
-        raw = stats.atk * 1.6;
+        raw = atk * 1.6;
         sunder = true;
     } else {
-        if (attacker.edgeArmed && state.stepIndex <= attacker.edgeUntil) { raw += 28; attacker.edgeArmed = false; reveal(attacker, "F006"); }
+        raw += consumeEdge(state, attacker);
+        raw += consumeDrum(state, attacker);
         if (attacker.emberArmed && state.stepIndex <= attacker.emberUntil) { raw += 10; attacker.emberArmed = false; reveal(attacker, "WT08"); }
         if (has(attacker, "DT06")) { raw += stats.armor * 0.15; reveal(attacker, "DT06"); }
         if (has(attacker, "WT02") && state.snap[attacker.side].ratio <= 0.4) { pct += 0.25; reveal(attacker, "WT02"); }
@@ -830,7 +1090,16 @@ function mitigate(state: RealmState): void {
     const budget: Record<Side, number> = { player: Math.max(0, state.player.hp), enemy: Math.max(0, state.enemy.hp) };
     for (const hit of due) {
         const defender = unitOf(state, hit.to);
-        const armor = state.snap[hit.to].stats.armor * (1 - hit.pierce);
+        let pierce = hit.pierce;
+        if (hit.direct && hit.kind !== "dot" && hit.raw > 0) {
+            const opening = defender.sunder;
+            if (opening && state.stepIndex <= opening.until && opening.charges > 0) {
+                pierce = Math.max(pierce, opening.pierce);
+                opening.charges -= 1;
+                if (opening.charges <= 0) defender.sunder = null;
+            }
+        }
+        const armor = state.snap[hit.to].stats.armor * (1 - pierce);
         let damage = hit.kind === "dot" ? hit.raw : hit.raw * 50 / (50 + Math.max(0, armor));
         if (hit.shred > 0) {
             const shredded = absorb(defender, Math.min(hit.shred, shieldTotal(defender)));
@@ -842,6 +1111,7 @@ function mitigate(state: RealmState): void {
             hit.reduced += cut;
             defender.rock = null;
         }
+        damage = guardDamage(state, defender, hit, damage);
         const afterArmor = hit.kind === "dot" ? hit.raw * 50 / (50 + Math.max(0, armor)) : damage;
         const reducedByArmor = Math.max(0, hit.raw - (hit.kind === "dot" ? afterArmor : hit.raw * 50 / (50 + Math.max(0, armor))));
         hit.reduced += reducedByArmor;
@@ -906,6 +1176,23 @@ function commit(state: RealmState): void {
         if (attacker.charge && life > 0) attacker.charge.damageTaken += life;
         log(state, { from: defender.side, to: attacker.side, sourceId: "反震", raw: counter, shield: absorbed, life, hp: attacker.hp, note: "counter" });
     }
+    for (const hit of due) {
+        if (!hit.basic || hit.life <= 0) continue;
+        const defender = unitOf(state, hit.to);
+        const thorn = defender.reflect;
+        if (!thorn || state.stepIndex > thorn.until) continue;
+        const raw = Math.min(hit.life * thorn.ratio, Math.max(0, thorn.cap - thorn.used));
+        if (raw <= 0) continue;
+        thorn.used += raw;
+        const attacker = unitOf(state, hit.from);
+        const absorbed = absorb(attacker, raw);
+        const life = Math.min(attacker.hp, Math.max(0, raw - absorbed));
+        attacker.hp = Math.max(0, attacker.hp - life);
+        attacker.minHp = Math.min(attacker.minHp, attacker.hp);
+        if (attacker.charge && life > 0) attacker.charge.damageTaken += life;
+        log(state, { from: defender.side, to: attacker.side, sourceId: thorn.source, raw, shield: absorbed, life, hp: attacker.hp, note: "反伤" });
+        if (thorn.used >= thorn.cap - 1e-9) defender.reflect = null;
+    }
 }
 
 function follow(state: RealmState): void {
@@ -928,6 +1215,12 @@ function follow(state: RealmState): void {
             if (unit.cangfeng >= 3) { unit.cangfengReady = true; unit.cangfeng = 3; }
             if (unit.templateId === "M005" && unit.basicCount > 0 && unit.basicCount % 3 === 0) applyDot(state, unitOf(state, other(unit.side)), "毒牙", "poison", 6, 6, true);
             if (unit.templateId === "B001" && !rageHalted(state, unit)) unit.rage = Math.min(10000, unit.rage + 500 * basics.length);
+            if (unit.hp > 0 && unit.leech && state.stepIndex <= unit.leech.until && unit.leech.charges > 0) {
+                const times = Math.min(basics.length, unit.leech.charges);
+                for (let index = 0; index < times; index += 1) heal(state, unit, unit.leech.amount, unit.leech.source);
+                unit.leech.charges -= times;
+                if (unit.leech.charges <= 0) unit.leech = null;
+            }
         }
         for (const hit of basics) if (hit.sunder && unitOf(state, hit.to).hp > 0) putDebuff(state, unitOf(state, hit.to), "碎甲", "armor", -8, 600, true);
     }
@@ -1074,6 +1367,19 @@ function expire(state: RealmState): void {
         if (unit.flags.exhausting && state.stepIndex >= unit.exhaustUntil) unit.flags.exhausting = false;
         if (unit.edgeArmed && state.stepIndex > unit.edgeUntil) unit.edgeArmed = false;
         if (unit.emberArmed && state.stepIndex > unit.emberUntil) unit.emberArmed = false;
+        if (unit.chargeEdge && state.stepIndex > unit.chargeEdge.until) unit.chargeEdge = null;
+        if (unit.weaken && state.stepIndex > unit.weaken.until) unit.weaken = null;
+        if (unit.bee && state.stepIndex > unit.bee.until) unit.bee = null;
+        if (unit.reflect && state.stepIndex > unit.reflect.until) unit.reflect = null;
+        if (unit.leech && state.stepIndex > unit.leech.until) unit.leech = null;
+        if (unit.flatGuard && state.stepIndex > unit.flatGuard.until) unit.flatGuard = null;
+        if (unit.overGuard && state.stepIndex > unit.overGuard.until) unit.overGuard = null;
+        if (unit.drum && state.stepIndex > unit.drum.until) unit.drum = null;
+        if (unit.sunder && state.stepIndex > unit.sunder.until) unit.sunder = null;
+        if (unit.decoy && state.stepIndex > unit.decoy.until) unit.decoy = null;
+        if (unit.banner && state.stepIndex > unit.banner.until) unit.banner = null;
+        if (unit.dynamicArmor && state.stepIndex > unit.dynamicArmor.until) unit.dynamicArmor = null;
+        if (unit.pauseUntil >= 0 && state.stepIndex > unit.pauseUntil) unit.pauseUntil = -1;
     }
 }
 

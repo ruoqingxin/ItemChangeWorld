@@ -5,7 +5,7 @@ export type StatName = "hp" | "atk" | "armor" | "speed" | "spirit" | "luck";
 export type CombatStat = "atk" | "armor" | "speed" | "spirit";
 export type GearSlot = "weapon" | "armor" | "trinket";
 export type EnemyRank = "normal" | "elite" | "boss";
-export type TalismanRole = "攻伐" | "治愈" | "护身" | "增益" | "减益" | "特殊";
+export type TalismanRole = "攻伐" | "治愈" | "护身" | "增益" | "减益" | "特殊" | "控制";
 export type BattleResult = "kill" | "repel" | "retreat" | "death" | "mutual" | "timeout";
 
 export interface Stats {

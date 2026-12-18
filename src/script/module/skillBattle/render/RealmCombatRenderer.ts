@@ -373,7 +373,7 @@ export class RealmCombatRenderer {
 
         this.src(`img_cardFace${index}`, cooling ? CARD_SLOT_COOL : CARD_SLOT);
         // 已装备的凡阶符用自己的切图；空槽仍用淡化的共用火系图。
-        const ownArt = !empty && /^F\d{3}$/.test(skill?.code ?? "");
+        const ownArt = !empty && /^[FL]\d{3}$/.test(skill?.code ?? "");
         this.src(`img_cardArt${index}`, ownArt
             ? `${REALM_ROOT}talisman/${skill?.code}.png`
             : `${REALM_ROOT}art-${empty ? "fire" : artKey}.png`);
@@ -578,5 +578,6 @@ function elementArtKey(element: string, role: string): string {
     if (role === "护身") return "earth";
     if (role === "减益") return "water";
     if (role === "增益") return "fire";
+    if (role === "控制") return "water";
     return "metal";
 }

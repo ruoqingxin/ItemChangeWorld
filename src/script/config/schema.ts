@@ -388,6 +388,10 @@ export enum ETalismanRole {
      * 特殊
      */
     special = 6,
+    /**
+     * 控制
+     */
+    control = 7,
 }
 
 export class Ibattle_parameterConfig {

@@ -19,13 +19,13 @@ function lifeOf(report, source) {
 }
 
 test("主表数量、特性池和六套样本面板", () => {
-    assert.equal(catalog.TALISMANS.length, 36);
+    assert.equal(catalog.TALISMANS.length, 66);
     assert.equal(catalog.GEAR.length, 24);
     assert.equal(catalog.TRAITS.length, 24);
     assert.equal(catalog.ENEMIES.length, 18);
-    assert.equal(new Set(catalog.TALISMANS.map(row => row.id)).size, 36);
+    assert.equal(new Set(catalog.TALISMANS.map(row => row.id)).size, 66);
     const direct = catalog.TALISMANS.filter(row => row.direct);
-    assert.equal(direct.length, 16);
+    assert.equal(direct.length, 26);
     assert.ok(direct.every(row => row.role === "攻伐" && !["F008", "F021"].includes(row.id)));
     for (const gear of catalog.GEAR) {
         assert.equal(new Set(gear.traits).size, 4);
@@ -558,4 +558,65 @@ test("不同帧打包不改变同一指令的结果", () => {
     assert.equal(round2(state.player.hp), round2(full.playerHp));
     assert.equal(state.events.length, full.events.length);
 });
-console.log(`凡阶战斗内核：${passed} 项通过`);
+test("灵阶目录与设计稿边界", () => {
+    assert.equal(catalog.TALISMANS.filter(row => row.id.startsWith("L")).length, 30);
+    assert.equal(catalog.talismanById("L014").role, "控制");
+    assert.equal(catalog.talismanById("L024").role, "控制");
+    const quiet = {
+        player: { base: { hp: 240, atk: 18, armor: 0, speed: 0, spirit: 0 }, freezeAttack: true },
+        enemy: { templateId: "M001", base: { hp: 2000, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 2000, freezeAttack: true },
+        autoEnemy: false,
+    };
+    const rain = runUntil({
+        ...quiet,
+        player: { ...quiet.player, slots: slots(["L001"]) },
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 4);
+    const swords = rain.events.filter(event => event.sourceId === "L001" && event.note === "spell");
+    assert.equal(swords.length, 5);
+    assert.equal(round2(swords.reduce((sum, event) => sum + event.life, 0)), 65);
+
+    const healAt = (hp) => runUntil({
+        ...quiet,
+        player: { ...quiet.player, hp, slots: slots(["L009"]) },
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const low = healAt(72).events.find(event => event.sourceId === "L009" && event.note === "治疗");
+    const high = healAt(73).events.find(event => event.sourceId === "L009" && event.note === "治疗");
+    assert.equal(low.heal, 85);
+    assert.equal(high.heal, 40);
+
+    const convert = runUntil({
+        ...quiet,
+        player: { ...quiet.player, hp: 140, shield: 90, slots: slots(["L027"]) },
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const restored = convert.events.find(event => event.sourceId === "L027" && event.note === "治疗");
+    assert.equal(restored.heal, 84);
+    assert.equal(round2(convert.player.shields.reduce((sum, row) => sum + row.amount, 0)), 20);
+    assert.equal(round2(convert.player.hp), 224);
+
+    const vortex = runUntil({
+        ...quiet,
+        player: { ...quiet.player, slots: slots(["L012"]) },
+        enemy: { ...quiet.enemy, progress: 0.85 },
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+    }, 0);
+    const spun = vortex.events.find(event => event.sourceId === "L012" && event.note === "spell");
+    assert.equal(round2(spun.raw), 67);
+    assert.equal(round2(spun.life), 67);
+
+    const scales = runUntil({
+        ...quiet,
+        player: { ...quiet.player, slots: slots(["L019"]) },
+        commands: [{ at: 0, type: "cast", slot: 0 }],
+        scheduled: [
+            { step: 10, sourceId: "重击", from: "enemy", to: "player", raw: 90, kind: "spell", direct: true },
+            { step: 20, sourceId: "重击", from: "enemy", to: "player", raw: 80, kind: "spell", direct: true },
+        ],
+    }, 0.2);
+    const blows = scales.events.filter(event => event.sourceId === "重击" && event.note === "spell");
+    assert.deepEqual(blows.map(event => round2(event.life)), [35, 60]);
+    assert.deepEqual(blows.map(event => round2(event.reduced)), [55, 20]);
+});
+console.log(`实时战斗内核：${passed} 项通过`);

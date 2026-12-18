@@ -44,6 +44,7 @@ const ELEMENT_NAME: Record<number, string> = {
 const ROLE_NAME: Record<number, TalismanDef["role"]> = {
     [ETalismanRole.attack]: "攻伐", [ETalismanRole.heal]: "治愈", [ETalismanRole.guard]: "护身",
     [ETalismanRole.buff]: "增益", [ETalismanRole.debuff]: "减益", [ETalismanRole.special]: "特殊",
+    [ETalismanRole.control]: "控制",
 };
 const RANK_NAME: Record<number, EnemyDef["rank"]> = {
     [EEnemyTier.normal]: "normal", [EEnemyTier.elite]: "elite", [EEnemyTier.boss]: "boss",
@@ -180,7 +181,7 @@ export function loadRealmCatalog(tables: Tables): void {
         if (!talisman) throw new Error(`首领符匣引用无效：${row.id}`);
         return talisman.code;
     }));
-    if (TRAITS.length !== 24 || GEAR.length !== 24 || TALISMANS.length !== 36 || ENEMIES.length !== 18 ||
+    if (TRAITS.length !== 24 || GEAR.length !== 24 || TALISMANS.length !== 66 || ENEMIES.length !== 18 ||
         SAMPLES.length !== 6 || B003_SETS.length !== 3 || TALISMANS.some(row => !row.id) ||
         GEAR.some(row => row.traits.length !== 4)) throw new Error("实时战斗配置不完整");
 }

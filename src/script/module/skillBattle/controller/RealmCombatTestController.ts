@@ -538,7 +538,38 @@ export class RealmCombatTestController {
         if (def.kind === "execute") return `造成 ${amount} 点伤害；目标生命不高于 30% 时改为 ${this.number(def.alt)}`;
         if (def.kind === "progress") return `普攻进度增加 ${this.number(def.amount! * 100)} 个百分点`;
         if (def.kind === "dispelBuff") return "驱散敌方一个普通增益";
+        if (def.kind === "wheel") return `去程造成 ${amount} 点伤害，${this.number(def.delay ?? 0)} 秒后返程再造成 ${amount} 点，返程忽略 ${this.number((def.pierce ?? 0) * 100)}% 护甲`;
+        if (def.kind === "batchShield") return `分批获得护盾 ${this.hitText(def)}，每层持续 ${this.number(def.duration ?? 0)} 秒`;
+        if (def.kind === "chargeEdge") return `${this.number(def.duration ?? 0)} 秒内下一次普攻额外造成 ${amount} 点，每 ${this.number(def.delay ?? 0)} 秒再加 ${this.number(def.alt ?? 0)} 点，上限 ${this.number(def.cap ?? 0)} 点`;
+        if (def.kind === "weakenStrike") return `${this.number(def.duration ?? 0)} 秒内敌方接下来 ${def.ticks ?? 0} 次普攻物攻降低 ${this.number((def.amount ?? 0) * 100)}%`;
+        if (def.kind === "rampPoison") return `递增毒伤 ${this.hitText(def)}`;
+        if (def.kind === "bee") return `${this.number(def.duration ?? 0)} 秒内每次普攻追加 ${amount} 点，最多 ${def.ticks ?? 0} 次`;
+        if (def.kind === "reflect") return `${this.number(def.duration ?? 0)} 秒内反弹普攻实际生命损失的 ${this.number((def.ratio ?? 0) * 100)}%，最多 ${this.number(def.cap ?? 0)} 点`;
+        if (def.kind === "lowHeal") return `恢复 ${amount} 点；生命不高于 ${this.number((def.ratio ?? 0) * 100)}% 时改为 ${this.number(def.alt ?? 0)} 点`;
+        if (def.kind === "leech") return `${this.number(def.duration ?? 0)} 秒内接下来 ${def.ticks ?? 0} 次普攻命中各恢复 ${amount} 点`;
+        if (def.kind === "shieldHit") return `造成 ${amount} 点；自身有护盾时改为 ${this.number(def.alt ?? 0)} 点`;
+        if (def.kind === "progressHit") return `造成 ${amount} 点，敌方普攻进度每 10% 再加 ${this.number(def.alt ?? 0)} 点，最多再加 ${this.number(def.cap ?? 0)} 点`;
+        if (def.kind === "flatGuard") return `${this.number(def.duration ?? 0)} 秒内接下来 ${def.ticks ?? 0} 次直接攻击各最多减免 ${amount} 点`;
+        if (def.kind === "pause") return `暂停敌方普攻进度 ${this.number(def.duration ?? 0)} 秒`;
+        if (def.kind === "purify") return "清除全部普通中毒和灼烧，并清除 1 个普通减益";
+        if (def.kind === "burnHit") return `造成 ${amount} 点；目标灼烧时改为 ${this.number(def.alt ?? 0)} 点`;
+        if (def.kind === "bloodHit") return `造成 ${amount} 点，已损失生命每满 10% 再加 ${this.number(def.alt ?? 0)} 点`;
+        if (def.kind === "overGuard") return `${this.number(def.duration ?? 0)} 秒内减免超过 ${amount} 点的部分，累计最多 ${this.number(def.cap ?? 0)} 点`;
+        if (def.kind === "drum") return `${this.number(def.duration ?? 0)} 秒内接下来的普攻额外增加 ${this.hitText(def)} 点`;
+        if (def.kind === "armorHit") return `造成 ${amount} 点，另加当前护甲的 ${this.number((def.ratio ?? 0) * 100)}%，额外部分上限 ${this.number(def.cap ?? 0)} 点`;
+        if (def.kind === "dynamicArmor") return `${this.number(def.duration ?? 0)} 秒内按已损生命获得 ${amount}～${this.number(def.cap ?? 0)} 点护甲`;
+        if (def.kind === "rewind") return `敌方普攻进度回退 ${this.number((def.amount ?? 0) * 100)} 个百分点`;
+        if (def.kind === "sunder") return `${this.number(def.duration ?? 0)} 秒内接下来 ${def.ticks ?? 0} 次直接攻击忽略 ${this.number((def.pierce ?? 0) * 100)}% 护甲`;
+        if (def.kind === "buffHit") return `造成 ${amount} 点；目标有普通增益时改为 ${this.number(def.alt ?? 0)} 点`;
+        if (def.kind === "convertShield") return `消耗最多 ${amount} 点护盾，按 ${this.number((def.ratio ?? 0) * 100)}% 恢复生命，最多 ${this.number(def.cap ?? 0)} 点`;
+        if (def.kind === "decoy") return `${this.number(def.duration ?? 0)} 秒内替身代受下一次普攻，最多 ${this.number(def.cap ?? 0)} 点`;
+        if (def.kind === "seal") return `驱散最多 ${def.ticks ?? 0} 个普通增益，并削减最多 ${this.number(def.shred ?? 0)} 点护盾`;
+        if (def.kind === "banner") return `${this.number(def.duration ?? 0)} 秒内接下来 ${def.ticks ?? 0} 张攻伐符基础伤害提高 ${this.number((def.ratio ?? 0) * 100)}%`;
         return `${def.role}符`;
+    }
+
+    private hitText(def: TalismanDef): string {
+        return def.hits?.map(hit => this.number(hit.amount)).join("+") ?? "";
     }
 
     private enemyResourceText(enemy: CombatUnit): string {
@@ -676,18 +707,20 @@ export class RealmCombatTestController {
         return steps / 100;
     }
 
-    /** 按正式普攻公式预览下一击的原伤，不消耗锐锋、余烬，也不揭晓特性。 */
+    /** 按正式普攻公式预览下一击的原伤，不消耗锐锋、藏锋、战鼓、锁兵和余烬，也不揭晓特性。 */
     private previewBasic(attacker: CombatUnit, defender: CombatUnit, stats: { atk: number; armor: number }): {
         sourceId: string; raw: number; pierce: number; kind: string; direct: boolean; name: string;
     } {
         const nth = attacker.basicCount + 1;
+        let atk = stats.atk;
+        const weaken = attacker.weaken;
+        if (weaken && this.state.stepIndex <= weaken.until && weaken.charges > 0) atk *= 1 - weaken.ratio;
         if (attacker.templateId === "B001" && nth % 4 === 0) {
-            return { sourceId: "碎岩拳", name: "碎岩拳", raw: stats.atk * 1.6, pierce: 0, kind: "attack", direct: true };
+            return { sourceId: "碎岩拳", name: "碎岩拳", raw: atk * 1.6, pierce: 0, kind: "attack", direct: true };
         }
-        let raw = stats.atk;
+        let raw = atk + this.previewEdge(attacker) + this.previewDrum(attacker);
         let pierce = 0;
         let pct = 0;
-        if (attacker.edgeArmed && this.state.stepIndex <= attacker.edgeUntil) raw += 28;
         if (attacker.emberArmed && this.state.stepIndex <= attacker.emberUntil) raw += 10;
         if (attacker.traits.includes("DT06")) raw += stats.armor * 0.15;
         const atkRatio = attacker.maxHp > 0 ? attacker.hp / attacker.maxHp : 1;
@@ -699,6 +732,25 @@ export class RealmCombatTestController {
         if (attacker.templateId === "E001" && nth % 4 === 0) raw += 12;
         if (attacker.traits.includes("WT07")) pierce = 0.2;
         return { sourceId: "普攻", name: "普攻", raw: raw * (1 + pct), pierce, kind: "attack", direct: true };
+    }
+
+    /** 藏锋与锐锋取较高值。只读，不出手不清除。 */
+    private previewEdge(attacker: CombatUnit): number {
+        let bonus = 0;
+        if (attacker.edgeArmed && this.state.stepIndex <= attacker.edgeUntil) bonus = Math.max(bonus, attacker.edgeBonus || 0);
+        const charge = attacker.chargeEdge;
+        if (charge && this.state.stepIndex <= charge.until) {
+            const grown = charge.base + Math.floor((this.state.stepIndex - charge.started) / Math.max(1, charge.interval)) * charge.per;
+            bonus = Math.max(bonus, Math.min(charge.cap, grown));
+        }
+        return bonus;
+    }
+
+    /** 战鼓只看下一次加成，不推进次数。 */
+    private previewDrum(attacker: CombatUnit): number {
+        const drum = attacker.drum;
+        if (!drum || this.state.stepIndex > drum.until || drum.index >= drum.bonuses.length) return 0;
+        return drum.bonuses[drum.index] ?? 0;
     }
 
     /** 按护甲、岩甲和当前护盾估算这批伤害会扣多少生命。不改盾层和岩甲。 */
@@ -772,9 +824,74 @@ export class RealmCombatTestController {
                 return `普攻 +${n((def.amount ?? 0) * 100)}%`;
             case "dispelBuff":
                 return "驱散增益";
+            case "wheel":
+                return `往返各 ${n(def.amount ?? 0)}`;
+            case "batchShield":
+                return `分批补盾 ${this.compactHits(def)}`;
+            case "chargeEdge":
+                return `下击蓄力 +${n(def.amount ?? 0)}～${n(def.cap ?? 0)}`;
+            case "weakenStrike":
+                return `敌普攻物攻 −${n((def.amount ?? 0) * 100)}%×${def.ticks ?? 0}`;
+            case "rampPoison":
+                return `递增毒伤共 ${n((def.hits ?? []).reduce((sum, hit) => sum + hit.amount, 0))}`;
+            case "bee":
+                return `普攻追伤 ${n(def.amount ?? 0)}×${def.ticks ?? 0}`;
+            case "reflect":
+                return `普攻反伤 ${n((def.ratio ?? 0) * 100)}%`;
+            case "lowHeal":
+                return `恢复 ${n(def.amount ?? 0)}／${n(def.alt ?? 0)}`;
+            case "leech":
+                return `命中回血 ${n(def.amount ?? 0)}×${def.ticks ?? 0}`;
+            case "shieldHit":
+                return `有盾伤害 ${n(def.alt ?? 0)}`;
+            case "progressHit":
+                return `伤害 ${n(def.amount ?? 0)}～${n((def.amount ?? 0) + (def.cap ?? 0))}`;
+            case "flatGuard":
+                return `每击减 ${n(def.amount ?? 0)}×${def.ticks ?? 0}`;
+            case "pause":
+                return `暂停普攻 ${n(def.duration ?? 0)} 秒`;
+            case "purify":
+                return "解毒灭火，除 1 减益";
+            case "burnHit":
+                return `灼烧时伤害 ${n(def.alt ?? 0)}`;
+            case "bloodHit":
+                return "血越少伤害越高";
+            case "overGuard":
+                return `单击超 ${n(def.amount ?? 0)} 抵扣`;
+            case "drum":
+                return `普攻 +${this.compactHits(def, "／")}`;
+            case "armorHit":
+                return `护甲增伤，最高 ${n((def.amount ?? 0) + (def.cap ?? 0))}`;
+            case "dynamicArmor":
+                return `残血护甲 +${n(def.amount ?? 0)}～${n(def.cap ?? 0)}`;
+            case "rewind":
+                return `普攻回退 ${n((def.amount ?? 0) * 100)} 点进度`;
+            case "sunder":
+                return `穿甲 ${n((def.pierce ?? 0) * 100)}%×${def.ticks ?? 0}`;
+            case "buffHit":
+                return `敌有增益伤害 ${n(def.alt ?? 0)}`;
+            case "convertShield":
+                return `护盾转血 ${n((def.ratio ?? 0) * 100)}%`;
+            case "decoy":
+                return `替身挡普攻 ≤${n(def.cap ?? 0)}`;
+            case "seal":
+                return `驱散 ${def.ticks ?? 0} 项，削盾 ${n(def.shred ?? 0)}`;
+            case "banner":
+                return `两张攻符增伤 ${n((def.ratio ?? 0) * 100)}%`;
             default:
                 return def.role;
         }
+    }
+
+    /** 相同后续段写成 30+25×2，否则按分隔符连起来。 */
+    private compactHits(def: TalismanDef, separator = "+"): string {
+        const hits = def.hits ?? [];
+        if (!hits.length) return "";
+        const rest = hits.slice(1);
+        if (rest.length > 1 && rest.every(hit => hit.amount === rest[0].amount)) {
+            return `${this.number(hits[0].amount)}+${this.number(rest[0].amount)}×${rest.length}`;
+        }
+        return hits.map(hit => this.number(hit.amount)).join(separator);
     }
 
     /** 撤退、蓄力和下一击保留一位小数。 */
@@ -798,6 +915,10 @@ export class RealmCombatTestController {
         if (reason.includes("冷却")) return "冷却";
         if (reason.includes("满血")) return "满血";
         if (reason.includes("撤退")) return "撤退";
+        if (reason.includes("护盾")) return "护盾";
+        if (reason.includes("进度")) return "进度";
+        if (reason.includes("保护")) return "保护";
+        if (reason.includes("封灵")) return "封灵";
         if (reason.includes("状态")) return "无目标";
         if (reason.includes("生命")) return "生命";
         return "不可";
