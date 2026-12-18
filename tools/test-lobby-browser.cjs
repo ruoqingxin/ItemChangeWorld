@@ -50,6 +50,14 @@ async function click(page, key, part = null) {
     await page.waitForTimeout(100);
 }
 
+async function waitMessageTip(page, message) {
+    await page.waitForFunction(expected => {
+        const views = window.__skillBattlePreview.ui._openedViewList || [];
+        const tip = views.find(view => view.isOpened && String(view.path || "").endsWith("/UIMessageTipView.lh"));
+        return tip?.getElement("txt_content")?.text === expected;
+    }, message, { timeout: 10000 });
+}
+
 async function waitLobby(page) {
     await page.waitForFunction(() => window.__skillBattlePreview?.view?.isOpened &&
         window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh"));
@@ -199,17 +207,12 @@ async function assertLayout(page) {
                     await assertLayout(page);
                 }
                 await click(page, "btn_alchemy");
-                assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_notice").text), "炼丹炉尚未开放");
+                await waitMessageTip(page, "炼丹炉尚未开放");
                 assert.equal(await page.evaluate(() => {
-                    const view = window.__skillBattlePreview.view;
-                    const notice = view.getElement("box_notice");
-                    const corner = notice.localToGlobal(new Laya.Point());
-                    return ["alchemy", "forge", "warehouse", "library", "realm", "market"].every(name => {
-                        const plate = view.getElement(`img_${name}_plate`);
-                        const bottom = plate.localToGlobal(new Laya.Point(plate.width, plate.height));
-                        return bottom.y <= corner.y;
-                    });
-                }), true, "提示条不会覆盖建筑名称牌");
+                    const views = window.__skillBattlePreview.ui._openedViewList || [];
+                    const tip = views.find(view => view.isOpened && String(view.path || "").endsWith("/UIMessageTipView.lh"));
+                    return !!tip?.view?.mouseThrough;
+                }), true, "浮动提示不拦截大厅点击");
                 await screenshot(page, "lobby-notice-" + name);
             }
             for (const [key, message] of [
@@ -219,7 +222,7 @@ async function assertLayout(page) {
                 const facility = key.slice(4);
                 for (const part of ["img_" + facility + "_building", "img_" + facility + "_plate"]) {
                     await click(page, key, part);
-                    assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_notice").text), message);
+                    await waitMessageTip(page, message);
                 }
             }
             for (const part of ["img_market_building", "img_market_plate"]) {
@@ -246,11 +249,12 @@ async function assertLayout(page) {
             await click(page, "btn_close");
             await waitLobby(page);
             await click(page, "btn_realm", "img_realm_building");
-            await page.waitForFunction(() => window.__skillBattlePreview.panel?.opened);
+            await page.waitForFunction(() => window.__skillBattlePreview.view.path.endsWith("/RealmEntryView.lh") &&
+                window.__skillBattlePreview.view.isOpened);
             await screenshot(page, "lobby-preparation-" + name);
             const saved = await page.evaluate(() => localStorage.getItem("nowchange.expedition.v1"));
             assert.ok(saved);
-            await click(page, "btn_lobby_back");
+            await click(page, "btn_back");
             await waitLobby(page);
             assert.equal(await page.evaluate(() => localStorage.getItem("nowchange.expedition.v1")), saved,
                 "返回大厅不修改已准备的物品或探索状态");
@@ -259,8 +263,12 @@ async function assertLayout(page) {
             await waitLobby(page);
             assert.deepEqual(await page.evaluate(() => [Laya.SoundManager.musicMuted, Laya.SoundManager.soundMuted]), [true, true]);
             await click(page, "btn_realm");
-            await page.waitForFunction(() => window.__skillBattlePreview.panel?.opened);
-            await click(page, "invPrimary");
+            await page.waitForFunction(() => window.__skillBattlePreview.view.path.endsWith("/RealmEntryView.lh") &&
+                window.__skillBattlePreview.view.isOpened);
+            await click(page, "btn_primary");
+            await page.waitForFunction(() => window.__skillBattlePreview.view.path.endsWith("/RealmMapSelectView.lh") &&
+                window.__skillBattlePreview.view.isOpened);
+            await click(page, "btn_primary");
             await page.waitForFunction(() => window.__skillBattlePreview.trial.inventory?.phase === "active");
             await page.reload();
             await confirmStartup(page);

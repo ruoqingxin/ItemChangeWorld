@@ -13,6 +13,7 @@ import { visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { STAT_NAMES, traitDescription } from "../../skillBattle/utils/CombatConfig";
 import { UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 
 interface InventorySelection {
     uid: string; rotated: boolean; draft: InventoryCommand | null; token: BuildToken | null;
@@ -822,7 +823,7 @@ export class InventoryScreenController extends BuildScreenController {
         this.held = null;
         this.restoreSelection(h.previous);
         this.run(() => {
-            if (!h.valid) { this.notice = h.error; return; }
+            if (!h.valid) { this.notice = h.error; if (h.error) showMessageTip(h.error); return; }
             if (h.candidate) {
                 this.inventorySession.inventoryCommand(h.candidate,h.token);
                 this.clearSelection();
@@ -830,6 +831,7 @@ export class InventoryScreenController extends BuildScreenController {
                     const contents = h.candidate.contents, inside = contents.filter(m => m.to.space === "bag").length;
                     this.notice = `包内 ${inside} 件 · ${this.inventorySession.inventory!.phase === "preparation" ?
                         "退回仓库" : "退回交互仓库"} ${contents.length - inside} 件`;
+                    showMessageTip(this.notice);
                 }
             }
         });

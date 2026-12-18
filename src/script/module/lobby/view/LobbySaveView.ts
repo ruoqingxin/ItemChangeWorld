@@ -2,6 +2,7 @@ import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { UIViewportLayout } from "../../../games/ui/UIViewportLayout";
 import { UIManager } from "../../../games/ui/UIManager";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { openLobbyScreen, openRealmCombatTestScreen } from "../../gameplay/utils/GameplayNavigation";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
@@ -77,6 +78,7 @@ export class LobbySaveView extends UIBaseView {
             const trial = GameplayManager.getActive();
             if (trial.error) {
                 this.errorText.text = "必须清除存档后才能进入游戏";
+                showMessageTip(this.errorText.text);
                 return;
             }
             // 只有玩家确认后才建立真实整备档，读档不会重复发放初始物品。
@@ -84,6 +86,7 @@ export class LobbySaveView extends UIBaseView {
             openLobbyScreen();
         } catch (error) {
             this.errorText.text = `未能进入游戏：${(error as Error).message}`;
+            showMessageTip(this.errorText.text);
         } finally { this.submitting = false; }
     }
 

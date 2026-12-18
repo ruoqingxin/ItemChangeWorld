@@ -1,5 +1,6 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { LobbySettingsService } from "../service/LobbySettingsService";
 import type { LobbyAudioSettings } from "../service/LobbySettingsService";
 
@@ -38,7 +39,10 @@ export class LobbySettingsView extends UIBaseView {
             LobbySettingsService.applyAudio(next);
             this.message.text = "";
             this.updateView();
-        } catch { this.message.text = "设置保存失败，请重试"; }
+        } catch {
+            this.message.text = "设置保存失败，请重试";
+            showMessageTip(this.message.text);
+        }
     }
 
     public updateView(): void {

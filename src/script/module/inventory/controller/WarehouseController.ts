@@ -10,6 +10,7 @@ import { InventoryItemCtrl } from "../ctrl/InventoryItemCtrl";
 import type { InventoryAction, InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState } from "../types/InventoryTypes";
 import { openSkillBattleScreen, openTalismanAreaScreen } from "../../gameplay/utils/GameplayNavigation";
 import { UIManager } from "../../../games/ui/UIManager";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { ItemDetailView } from "../view/ItemDetailView";
 import { UIColors, UIGrid, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
 
@@ -171,7 +172,7 @@ export class WarehouseController {
             if(this.inventorySession.expire()){openSkillBattleScreen("settlement");return;}
             if(this.inventorySession.searching)this.inventorySession.advanceSearch();
             if(this.renderedRevision!==this.inventorySession.token.revision||this.inventorySession.searching)this.refresh();
-        } catch(e){this.notice=(e as Error).message;this.updateNotice();}
+        } catch(e){this.publishNotice((e as Error).message);}
     }
     private label(name: string,value: string): void {
         const n=this.nodes[name] as Laya.GTextField;
@@ -224,7 +225,7 @@ export class WarehouseController {
                 if(!selected)throw new Error(this.externalSource?"请先选中背包物品":"请先选中仓库物品");
                 const item=Rules.item(this.state!,selected);
                 if(this.externalSource)
-                    this.notice=this.externalSource.drop(Rules.item(this.workingState(),selected),{space:"warehouse"},this.inventorySession.token);
+                    this.publishNotice(this.externalSource.drop(Rules.item(this.workingState(),selected),{space:"warehouse"},this.inventorySession.token));
                 else this.inventorySession.inventoryCommand({type:"sell",uid:item.uid,from:item.location},this.inventorySession.token);
             }
             else if(name==="btn_repair_all")this.inventorySession.inventoryCommand({type:"repairAll"},this.inventorySession.token);
@@ -233,7 +234,7 @@ export class WarehouseController {
                 if(page<0||page>=this.availablePages)return;
                 this.inventoryPage=page;
             }
-        } catch(e){this.notice=(e as Error).message;}
+        } catch(e){this.publishNotice((e as Error).message);}
         this.refresh();
     }
     private sortStorage(): void {
@@ -242,7 +243,7 @@ export class WarehouseController {
         if(!state)return;
         const layout=Rules.sortedStorage(this.config,state,this.inventoryPage);
         const current=state.phase==="active"?Rules.sourcePlacements(this.config,state):Rules.warehousePlacements(this.config,state);
-        if(Rules.same(layout,current)){this.notice="当前页已整理";return;}
+        if(Rules.same(layout,current)){this.publishNotice("当前页已整理");return;}
         this.inventorySession.inventoryCommand({type:"sortStorage",page:this.inventoryPage},this.inventorySession.token);
         this.selected="";
     }
@@ -258,6 +259,7 @@ export class WarehouseController {
         const destination=intoBag?"背包":snapshot.phase==="active"?"来源仓库":"仓库";
         this.notice=plan.moved?`已移入${destination} ${plan.moved} 件`:"没有可转移的物品";
         if(plan.remaining)this.notice+=`，剩余 ${plan.remaining} 件（${plan.reason}）`;
+        showMessageTip(this.notice);
     }
     private onClickGridCell(_index: number,_ctrl: InventoryGridItemCtrl): void {
         if(!this.held&&!this.drag.suppressClick()){this.closeDetail();this.refresh();}
@@ -412,7 +414,13 @@ export class WarehouseController {
         const state=this.state,forge=(state as InventoryState & {map?:{nodes:Array<{id:number;icon?:string}>}})?.map?.nodes.some(n=>n.id===state.node&&n.icon==="forge");
         if(button)this.enabled(button,!!state&&state.flow?.phase!=="battle"&&(state.phase==="preparation"||!!forge)&&price>0&&!this.held);
     }
-    showNotice(text: string): void { this.notice=text;this.updateNotice(); }
+    showNotice(text: string): void { this.publishNotice(text); }
+    /** 动作完成或失败后的一次性提示。拖拽跟随提示仍留在界面上。 */
+    private publishNotice(text: string): void {
+        this.notice = text || "";
+        if (this.notice) showMessageTip(this.notice);
+        this.updateNotice();
+    }
     closeItemDetail(): void { this.closeDetail(); }
     get dragging(): boolean { return !!this.held||this.drag.suppressClick(); }
     bindSourceItem(node: Laya.GWidget): void {
@@ -480,13 +488,13 @@ export class WarehouseController {
             this.inventorySession.inventoryCommand(!this.state.bagColumns&&!this.overflow.length&&touchesBag?
                 {type:"reflowBag",action}:action,this.inventorySession.token);
             this.notice="";
-        }catch(e){this.notice=(e as Error).message;}
+        }catch(e){this.publishNotice((e as Error).message);}
         this.refresh();
     }
     private workingState(): InventoryState { return this.overflow.length?this.state!:this.displayState!; }
     private beginDrag(key: string,point: Laya.Point): boolean {
         try { this.inventorySession.pauseSearch(); }
-        catch(e){this.notice=(e as Error).message;this.updateNotice();return false;}
+        catch(e){this.publishNotice((e as Error).message);return false;}
         if(!this.state||this.state.phase==="ended"||this.state.flow?.phase==="battle")return false;
         const external=this.externalSource?.itemForNode(key);
         const item=external||this.itemForNode(key),node=this.nodes[key];if(!item)return false;
@@ -659,13 +667,13 @@ export class WarehouseController {
         try {
             if(!h.valid)throw new Error(h.error);
             if(this.isTrade(h,h.target!)){
-                this.notice=this.externalSource.drop(h.item,h.target!,h.token);
+                this.publishNotice(this.externalSource.drop(h.item,h.target!,h.token));
                 this.selected="";
             }else{
                 if(h.command){this.inventorySession.inventoryCommand(h.command,h.token);this.selected="";}
                 this.notice="";
             }
-        } catch(e){this.notice=(e as Error).message;}
+        } catch(e){this.publishNotice((e as Error).message);}
         this.refresh();
     }
     private isTrade(h: HeldItem,to: DropTarget): boolean {

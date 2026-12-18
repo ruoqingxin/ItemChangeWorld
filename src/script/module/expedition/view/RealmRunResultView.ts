@@ -2,6 +2,7 @@ import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openLobbyScreen, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { realmItemNames, realmTrial } from "../utils/RealmFlow";
 
 const REASON = { extract: "撤离成功", defeat: "探索失败", abandon: "主动放弃", timeout: "时间耗尽" };
@@ -73,7 +74,9 @@ export class RealmRunResultView extends UIBaseView {
             if (destination === "lobby") openLobbyScreen();
             else openSkillBattleScreen("start");
         } catch (error) {
-            this.error.text = (error as Error).message;
+            const text = (error as Error).message;
+            this.error.text = text;
+            showMessageTip(text);
         }
     }
 

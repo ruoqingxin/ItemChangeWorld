@@ -14,6 +14,7 @@ import { MarketCatalogService } from "../../market/service/MarketCatalogService"
 import { MarketRules } from "../../market/utils/MarketRules";
 import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { UIManager } from "../../../games/ui/UIManager";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
 
 export type TalismanAreaContext = "inventory" | "market";
@@ -126,7 +127,7 @@ export class TalismanAreaController {
             if (this.inventorySession.expire()) { openSkillBattleScreen("settlement"); return; }
             if (this.inventorySession.searching) this.inventorySession.advanceSearch();
             if (this.renderedRevision !== this.inventorySession.token.revision || this.inventorySession.searching) this.refresh();
-        } catch (e) { this.notice = (e as Error).message; this.updateNotice(); }
+        } catch (e) { this.publishNotice((e as Error).message); }
     }
     private label(name: string, value: string): void {
         const n = this.nodes[name] as Laya.GTextField;
@@ -462,7 +463,7 @@ export class TalismanAreaController {
                 const page = Number(name.slice(11)) - 1;
                 if (page >= 0 && page < this.availablePages) this.inventoryPage = page;
             }
-        } catch (e) { this.notice = (e as Error).message; }
+        } catch (e) { this.publishNotice((e as Error).message); }
         this.refresh();
     }
     private sortStorage(): void {
@@ -472,9 +473,15 @@ export class TalismanAreaController {
         const layout = Rules.sortedStorage(this.config, state, this.inventoryPage);
         const current = state.phase === "active" ? Rules.sourcePlacements(this.config, state)
             : Rules.warehousePlacements(this.config, state);
-        if (Rules.same(layout, current)) { this.notice = "当前页已整理"; return; }
+        if (Rules.same(layout, current)) { this.publishNotice("当前页已整理"); return; }
         this.inventorySession.inventoryCommand({ type: "sortStorage", page: this.inventoryPage }, this.inventorySession.token);
         this.selected = "";
+    }
+    /** 动作结果用浮动提示。拖拽过程中的提示仍写在界面上。 */
+    private publishNotice(text: string): void {
+        this.notice = text || "";
+        if (this.notice) showMessageTip(this.notice);
+        this.updateNotice();
     }
     private updateNotice(): void {
         this.label("txt_inventory_feedback", this.inventorySession.error || this.notice);
@@ -539,7 +546,7 @@ export class TalismanAreaController {
         return null;
     }
     private beginDrag(key: string, point: Laya.Point): boolean {
-        try { this.inventorySession.pauseSearch(); } catch (e) { this.notice = (e as Error).message; this.updateNotice(); return false; }
+        try { this.inventorySession.pauseSearch(); } catch (e) { this.publishNotice((e as Error).message); return false; }
         if (!this.state || this.state.phase === "ended" || this.state.flow?.phase === "battle") return false;
         const found = this.dragSource(key);
         const node = this.nodes[key];
@@ -767,17 +774,17 @@ export class TalismanAreaController {
                         current.limitCount !== shown.limitCount || current.enabled !== shown.enabled)
                         throw new Error("商品信息已更新，请重新查看后购买");
                     this.inventorySession.buyMarketGoods(shown.id, catalog, command.to, h.token);
-                    this.notice = "购买成功，符箓已存入符箓区域";
+                    this.publishNotice("购买成功，符箓已存入符箓区域");
                 } else {
                     const price = Rules.template(this.config, h.item).recyclePrice;
                     this.inventorySession.sellMarketItem(command.uid, command.from, h.token);
-                    this.notice = `出售成功，获得 ${price} 愿力`;
+                    this.publishNotice(`出售成功，获得 ${price} 愿力`);
                 }
             } else {
                 this.inventorySession.inventoryCommand(h.command as InventoryCommand, h.token);
-                this.notice = h.hint;
+                this.publishNotice(h.hint);
             }
-        } catch (e) { this.notice = (e as Error).message; }
+        } catch (e) { this.publishNotice((e as Error).message); }
         this.refresh();
     }
     private cancelDrag(): void {

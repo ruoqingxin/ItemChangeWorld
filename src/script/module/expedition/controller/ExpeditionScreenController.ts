@@ -9,6 +9,7 @@ import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout"
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { UIColors } from "../../common/ui/UIStyleTokens";
 import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 
 type MapPoint = { x: number; y: number };
 type MapBatch = { index: number; startX: number; endX: number; nodeIds: number[] };
@@ -197,7 +198,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 if (this.screen === "settlement") this.navigate("start");
             } else if (s.phase === "preparation") {
                 this.navigate("start");
-            } else if (s.flow?.phase === "battle") this.notice = "回合制战斗已移除";
+            } else if (s.flow?.phase === "battle") { this.notice = "回合制战斗已移除"; showMessageTip(this.notice); }
             else this.navigate(s.flow?.pending ? "build" : "map");
         });
     }
@@ -284,6 +285,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                         this.expedition.mapCommand({ type: "recover" });
                         const after = this.expedition.inventory!;
                         this.notice = `生命 +${this.format(after.hp - s.hp)} · 灵力 +${this.format(after.mp - s.mp)}`;
+                        showMessageTip(this.notice);
                     }
                     else if (Rules.source(this.expedition.inventory!)) this.openGround(true);
                     return;
@@ -319,7 +321,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
     protected beginDrag(key: string, point: Laya.Point): boolean {
         if (this.pageRole === "map") return false;
         try { this.expedition.pauseSearch(); }
-        catch (error) { this.notice = (error as Error).message; return false; }
+        catch (error) { this.notice = (error as Error).message; showMessageTip(this.notice); return false; }
         return super.beginDrag(key, point);
     }
     protected renderStart(): void {

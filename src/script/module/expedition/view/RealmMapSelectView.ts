@@ -2,6 +2,7 @@ import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openRealmEntry, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { realmTrial } from "../utils/RealmFlow";
 
 /** 当前正式秘境只有末法秘境这一张图。确认后才生成路线并开始计时。 */
@@ -69,11 +70,17 @@ export class RealmMapSelectView extends UIBaseView {
             trial.inventoryCommand({ type: "enter" });
             openSkillBattleScreen(trial.flow?.pending ? "build" : "map");
         } catch (error) {
-            this.error.text = (error as Error).message;
+            this.showActionError((error as Error).message);
         }
     }
 
     private onClickBack(): void { openRealmEntry(); }
+
+    /** 进入失败留在界面上，同时弹出浮动提示。刷新时的存档错误不弹。 */
+    private showActionError(text: string): void {
+        this.error.text = text;
+        showMessageTip(text);
+    }
 
     protected onClose(): void {}
 }

@@ -1,5 +1,6 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 
 export interface SkillBattleConfirmation {
     title: string;
@@ -44,6 +45,7 @@ export class SkillBattleConfirmView extends UIBaseView {
             this.close();
         } catch (error) {
             this.error.text = (error as Error).message;
+            showMessageTip(this.error.text);
         } finally { this.submitting = false; }
     }
 

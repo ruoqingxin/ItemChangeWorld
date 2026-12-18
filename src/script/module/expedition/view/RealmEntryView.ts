@@ -1,6 +1,7 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openLobbyScreen, openRealmMapSelect, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { realmGearText, realmTrial } from "../utils/RealmFlow";
 
 /** 进入秘境前的门厅。整备和选图从这里分开进入。 */
@@ -77,10 +78,16 @@ export class RealmEntryView extends UIBaseView {
 
     private onClickPack(): void {
         try { openSkillBattleScreen("inventory"); }
-        catch (error) { this.error.text = (error as Error).message; }
+        catch (error) { this.showActionError((error as Error).message); }
     }
 
     private onClickLobby(): void { openLobbyScreen(); }
+
+    /** 点击失败留在界面上，同时弹出浮动提示。打开时读到的存档错误不弹。 */
+    private showActionError(text: string): void {
+        this.error.text = text;
+        showMessageTip(text);
+    }
 
     protected onClose(): void {}
 }

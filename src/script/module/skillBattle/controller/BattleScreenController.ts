@@ -8,6 +8,7 @@ import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout"
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { BY_SKILL, traitDescription } from "../utils/CombatConfig";
 import type { CombatRendererFactory } from "../../gameplay/utils/CombatRendererFactory";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 
 type Screen = "start" | "battle" | "settlement";
 export type BattleScreenControllerSession = ExpeditionRunManager;
@@ -138,6 +139,7 @@ export class BattleScreenController {
         try { fn(); }
         catch (error) {
             this.notice = (error as Error).message;
+            showMessageTip(this.notice);
             if (this.opened && !refresh) this.refresh();
         }
         if (this.opened && refresh) this.refresh();

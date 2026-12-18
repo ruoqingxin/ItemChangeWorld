@@ -1,6 +1,7 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { UIManager } from "../../../games/ui/UIManager";
+import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { openMarketScreen, openRealmGate, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { LobbySettingsView } from "./LobbySettingsView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
@@ -10,8 +11,6 @@ export class LobbyView extends UIBaseView {
     get path(): string { return "ui/prefab/module/lobby/LobbyView.lh"; }
     private scene: Laya.GWidget;
     private background: Laya.GImage;
-    private notice: Laya.GWidget;
-    private noticeText: Laya.GTextField;
     private opening = false;
     private readonly nameplates: Laya.GImage[] = [];
     private readonly facilities: {
@@ -22,8 +21,6 @@ export class LobbyView extends UIBaseView {
     protected onConstruct(): void {
         this.scene = this.getElement("box_courtyard");
         this.background = this.getElement("img_courtyard");
-        this.notice = this.getElement("box_notice");
-        this.noticeText = this.getElement("txt_notice");
         const alchemy = this.getElement<Laya.GWidget>("btn_alchemy");
         const forge = this.getElement<Laya.GWidget>("btn_forge");
         const warehouse = this.getElement<Laya.GWidget>("btn_warehouse");
@@ -74,7 +71,6 @@ export class LobbyView extends UIBaseView {
 
     onOpen(): void {
         this.opening = false;
-        this.notice.visible = false;
         this.nameplates.forEach(plate => { plate.color = "#ffffff"; });
         LobbySettingsView.applySavedAudio();
         this.updateLayout();
@@ -125,18 +121,10 @@ export class LobbyView extends UIBaseView {
 
     private onClickSettings(): void { UIManager.ins().openForm(LobbySettingsView); }
 
-    private showNotice(text: string): void {
-        this.noticeText.text = text;
-        this.notice.visible = true;
-        this.removeTimer(this.hideNotice);
-        this.addOnceTimer(2400, this.hideNotice);
-    }
-
-    private hideNotice(): void { this.notice.visible = false; }
+    private showNotice(text: string): void { showMessageTip(text); }
 
     protected onClose(): void {
         this.opening = false;
-        this.notice.visible = false;
         UIManager.ins().closeForm(LobbySettingsView);
     }
 }
