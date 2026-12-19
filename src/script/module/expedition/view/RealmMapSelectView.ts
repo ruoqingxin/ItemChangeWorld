@@ -4,6 +4,7 @@ import { openRealmEntry, openSkillBattleScreen } from "../../gameplay/utils/Game
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { realmTrial } from "../utils/RealmFlow";
+import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
 
 /** 当前正式秘境只有末法秘境这一张图。确认后才生成路线并开始计时。 */
 export class RealmMapSelectView extends UIBaseView {
@@ -22,6 +23,7 @@ export class RealmMapSelectView extends UIBaseView {
     private back: Laya.GWidget;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.title = this.getElement("txt_title");
         this.leftTitle = this.getElement("txt_left_title");
         this.left = this.getElement("txt_left");

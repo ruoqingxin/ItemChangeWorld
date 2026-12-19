@@ -24,11 +24,11 @@ export interface IItemDetailRequest {
 
 /** 详情正文的语义色，均配深色底板使用。 */
 const DETAIL_COLORS = {
-    value: "#e4dccd",
-    label: "#a79f8f",
-    jade: "#a1d7ba",
-    gold: "#dfc58d",
-    danger: "#efa797",
+    value: "#d0c4b4",
+    label: "#a3978a",
+    jade: "#8fa591",
+    gold: "#ecc08a",
+    danger: "#d0907f",
 } as const;
 
 function escapeHtml(value: string): string {

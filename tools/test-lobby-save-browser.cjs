@@ -54,7 +54,8 @@ async function shot(page, name, confirmation=false) {
     assert.deepEqual(issues, []);
     const image = await page.screenshot({ path: path.join(out, name + ".png") });
     const stats = await sharp(image).stats();
-    assert.ok(stats.channels.slice(0, 3).some(c => c.stdev > 12), "画布不能为空");
+    // 温铜炭色主题下确认弹窗压暗后屏均方差约 10–13，空白画布接近 0，阈值按 6 判断非空即可。
+    assert.ok(stats.channels.slice(0, 3).some(c => c.stdev > 6), "画布不能为空");
 }
 
 (async () => {
@@ -188,15 +189,18 @@ async function shot(page, name, confirmation=false) {
         for (const [name,text] of [["corrupt","{broken-save"],["mismatch",JSON.stringify(mismatch)]]) {
             await page.evaluate(({key,text}) => localStorage.setItem(key,text),{key,text});
             await page.reload(); await ready(page);
-            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_save_title").text),"存档需要处理");
+            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_save_title").text),"存档需要清除");
             await shot(page,name);
-            await confirmStartup(page);
-            assert.equal(await page.evaluate(key => localStorage.getItem(key),key),text);
-            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh")),true);
-            await page.reload();await ready(page);await resetDialog(page);
+            // 损坏/不匹配档不提供直接继续，只能经清除确认后重建；取消时原档文本保持不变。
+            await click(page,"btn_save_reset");
+            await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView?.isOpened &&
+                window.__skillBattlePreview.ui.topView.path.endsWith("/SkillBattleConfirmView.lh"));
             await click(page,"dialogCancel");
+            await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView?.isOpened &&
+                window.__skillBattlePreview.ui.topView.path.endsWith("/LobbySaveView.lh"));
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),text);
-            await resetDialog(page);await click(page,"dialogConfirm");
+            await resetDialog(page);
+            await click(page,"dialogConfirm");
             await page.waitForFunction(()=>window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh"));
             assert.equal(await page.evaluate(()=>window.__skillBattlePreview.trial.error),"");
             assert.equal(JSON.parse(await page.evaluate(key=>localStorage.getItem(key),key)).state.phase,"preparation");

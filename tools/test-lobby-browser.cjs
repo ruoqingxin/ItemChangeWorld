@@ -154,7 +154,8 @@ async function assertLayout(page) {
                     if (node.textIns.textWidth > node.width + 1 || node.textIns.textHeight > node.height + 1)
                         issues.push(key + "文字溢出");
                     const fontSize = node.fontSize * (box.bottom - box.top) / node.height;
-                    if (Math.abs(fontSize - 23) > 0.01) issues.push(key + "字号随建筑缩放");
+                    // 定版字号阶：名签统一 21px（heading 档）
+                    if (Math.abs(fontSize - 21) > 0.01) issues.push(key + "字号随建筑缩放");
                 }
             }
             const plate = bounds(view.getElement("img_" + name + "_plate"));

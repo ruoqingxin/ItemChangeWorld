@@ -2,6 +2,7 @@ import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openRealmRunResult, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { realmBattleBrief } from "../utils/RealmFlow";
+import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
 
 /** 一场秘境战斗结束后的结算，不复用战斗操作条。 */
 export class RealmBattleResultView extends UIBaseView {
@@ -21,6 +22,7 @@ export class RealmBattleResultView extends UIBaseView {
     private runEnded = false;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.title = this.getElement("txt_title");
         this.leftTitle = this.getElement("txt_left_title");
         this.left = this.getElement("txt_left");
@@ -56,7 +58,7 @@ export class RealmBattleResultView extends UIBaseView {
         }
         this.runEnded = brief.runEnded;
         this.title.text = brief.outcome;
-        this.title.color = brief.runEnded ? "#e3907a" : "#f0e2c4";
+        this.title.color = brief.runEnded ? "#d0907f" : "#f4ecdf";
         this.left.text = `对手 ${brief.enemyName}\n剩余生命 ${brief.hpText}`;
         this.right.text = brief.lootText;
         this.extra.text = brief.nextText;

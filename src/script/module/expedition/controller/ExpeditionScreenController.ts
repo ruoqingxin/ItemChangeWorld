@@ -423,8 +423,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const skin = this.part(key, "Skin") as Laya.GImage;
         if (!mapNode && skin) skin.size(w, h);
         if (!label) return;
-        label.text = value; label.pos(4, 2); label.size(w - 8, h - 4); label.fontSize = 18;
-        label.color = selected ? "#ffd879" : "#e8edf0"; label.textIns.color = label.color;
+        label.text = value; label.pos(4, 2); label.size(w - 8, h - 4); label.fontSize = 15;
+        label.color = selected ? "#ecc08a" : "#d0c4b4"; label.textIns.color = label.color;
         label.align = "center"; label.valign = "middle"; label.textIns.wordWrap = true;
     }
     private get compactMap(): boolean {
@@ -470,7 +470,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.mapImageLoaded(image);
         button.graphics.clear();
         if (button.name === "expUse" && !disabled)
-            button.graphics.drawRect(8, 8, button.width - 16, button.height - 16, "rgba(237,202,115,0.07)");
+            button.graphics.drawRect(8, 8, button.width - 16, button.height - 16, "rgba(236,192,138,0.07)");
     }
     private mapLabel(key: string, value: string): void {
         const label = this.labels[key]; label.visible = true; label.text = value;
@@ -485,14 +485,14 @@ export class ExpeditionScreenController extends InventoryScreenController {
             "mapHpSlot", "mapHpTrack", "mapMpSlot", "mapMpTrack"])
             this.expeditionNodes[name].visible = true;
         this.mapLabel("expClock", this.timeText());
-        this.labels.expClock.color = s.map.warning ? "#f1b586" : "#fff2d2";
+        this.labels.expClock.color = s.map.warning ? "#ecc08a" : "#f4ecdf";
         for (const [key, title] of [["Stamina", "体力"], ["Weight", "负重"]]) {
             this.mapLabel(`exp${key}Label`, title);
             const weight = Inventory.weight(c, s);
             const value = key === "Stamina" ? s.stamina! : weight.current, max = key === "Stamina" ? c.rules.staminaMax : weight.limit;
             this.mapLabel(`exp${key}`, `${value} / ${max}`);
-            this.labels[`exp${key}`].color = key === "Weight" && value > max ? "#ffd1b3" :
-                key === "Stamina" && value <= c.rules.normalCost ? "#ffe1b1" : "#fff9e7";
+            this.labels[`exp${key}`].color = key === "Weight" && value > max ? "#d0907f" :
+                key === "Stamina" && value <= c.rules.normalCost ? "#ecc08a" : "#f4ecdf";
             this.expeditionNodes[`map${key}Slot`].visible = true;
             this.expeditionNodes[`map${key}Track`].visible = true;
             this.mapMeter(key, value, max);
@@ -508,7 +508,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         ] as const) {
             this.mapMeter(key, value, max);
             this.mapLabel(`exp${key}Value`, `${key === "Hp" ? "生命" : "灵力"}  ${this.format(value)} / ${this.format(max)}`);
-            this.labels[`exp${key}Value`].color = key === "Hp" && value <= max * 0.3 ? "#ffe0c3" : "#fff9e7";
+            this.labels[`exp${key}Value`].color = key === "Hp" && value <= max * 0.3 ? "#d0907f" : "#f4ecdf";
         }
         const blocking = this.buttons.expEnemyBlocking as Laya.GButton, build = this.buttons.expBuild;
         if (build) build.visible = false;
@@ -519,13 +519,13 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const label = this.labels.txt_expEnemyBlocking;
         label.visible = true;
         label.pos(38, 0); label.size(blocking.width - 38, blocking.height);
-        label.fontSize = this.compactMap ? 22 : 20;
-        label.color = blocking.selected ? "#fff2d2" : "#ffe1b1";
+        label.fontSize = this.compactMap ? 17 : 15;
+        label.color = blocking.selected ? "#f4ecdf" : "#d0c4b4";
         blocking.graphics.clear();
-        blocking.graphics.drawRect(4, 10, 24, 24, "#202a23", "#e3c98c", 2);
+        blocking.graphics.drawRect(4, 10, 24, 24, "#171412", "#c8ad8f", 2);
         if (blocking.selected) {
-            blocking.graphics.drawLine(9, 22, 15, 28, "#ffe1a0", 3);
-            blocking.graphics.drawLine(15, 28, 24, 16, "#ffe1a0", 3);
+            blocking.graphics.drawLine(9, 22, 15, 28, "#ecc08a", 3);
+            blocking.graphics.drawLine(15, 28, 24, 16, "#ecc08a", 3);
         }
     }
     private mapMeter(key: string, value: number, max: number): void {
@@ -686,7 +686,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const origin = page.localToGlobal(new Laya.Point());
         const start = ground.globalToLocal(origin, true);
         ground.visible = true; ground.graphics.clear();
-        ground.graphics.drawRect(start.x, start.y, page.width, page.height, "#3d4640");
+        ground.graphics.drawRect(start.x, start.y, page.width, page.height, "#2c2825");
         if (texture) {
 
             const anchor = page.globalToLocal(this.root.localToGlobal(new Laya.Point()));
@@ -697,7 +697,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         }
         const at = shade.globalToLocal(origin, true);
         shade.visible = true; shade.graphics.clear();
-        shade.graphics.drawRect(at.x, at.y, page.width, page.height, "rgba(12,14,14,0.28)");
+        shade.graphics.drawRect(at.x, at.y, page.width, page.height, "rgba(18,16,14,0.28)");
     }
     private renderMap(): void {
         const c = this.expedition.archive!.config, s = this.expedition.inventory!, current = Rules.node(c, s.node, s);
@@ -787,8 +787,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
                     used ? "已使用" : n.kind === "recovery" ? recovered.hp || recovered.mp ?
                         `生命+${this.format(recovered.hp)}  灵力+${this.format(recovered.mp)}` : "生命灵力已满" :
                         n.kind === "extract" ? "携带物品可带出" : n.kind === "start" ? "入境处" : "尚未使用");
-            this.labels.expContextStatus.color = tired ? "#efb7a5" : used || searched ? "#b8dbc6" :
-                n.kind === "extract" ? "#b7ded9" : "#e3e5d7";
+            this.labels.expContextStatus.color = tired ? "#d0907f" : used || searched ? "#8fa591" :
+                n.kind === "extract" ? "#ecc08a" : "#d0c4b4";
             this.mapAction("expUse", action, reach.has(n.id) && !used && !tired && (
                 (n.kind !== "recovery" || !!recovered.hp || !!recovered.mp) &&
                 (!!source || !["start", "transit"].includes(n.kind))));
@@ -804,14 +804,14 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const explored = !!source && source.revealed === source.entries.length;
         const selected = n.id === s.node || n.id === this.selectedNode;
         const disabled = !reach.has(n.id) && n.id !== s.node;
-        const border = selected ? "#ffe19a" : n.kind === "boss" ? "#d99aee" : n.kind === "elite" ? "#b98ae3" : "#d2ac67";
-        const fill = selected ? "#3d3022" : disabled ? "#1b2220" : "#17211e";
+        const border = selected ? "#ecc08a" : n.kind === "boss" ? "#d0907f" : n.kind === "elite" ? "#d58a52" : "#95806b";
+        const fill = selected ? "#443e39" : disabled ? "#171412" : "#2c2825";
         const viewingPast = this.mapBatchIndex < this.mapBatchForNode(s, s.node);
         this.button(key, n.name, point.x - MAP_CARD_WIDTH / 2, point.y - MAP_CARD_HEIGHT / 2,
             MAP_CARD_WIDTH, MAP_CARD_HEIGHT, !disabled && !viewingPast && !this.movement, selected);
         root.graphics.clear();
         root.graphics.drawRect(0, 0, MAP_CARD_WIDTH, MAP_CARD_HEIGHT, fill, border, selected ? 4 : 2);
-        root.graphics.drawRect(6, 6, MAP_CARD_IMAGE_SIZE + 8, MAP_CARD_HEIGHT - 12, "rgba(8,12,12,0.78)");
+        root.graphics.drawRect(6, 6, MAP_CARD_IMAGE_SIZE + 8, MAP_CARD_HEIGHT - 12, "rgba(18,16,14,0.78)");
         if (skin) skin.visible = false;
         if (image) {
             const art = n.kind === "search" ? n.icon! : ({
@@ -826,7 +826,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         if (label) {
             label.visible = true; label.pos(90, 10);
             label.size(MAP_CARD_WIDTH - 100, MAP_CARD_HEIGHT - 20);
-            label.fontSize = 18; label.color = selected ? "#ffe6a6" : disabled ? "#9aa59e" : "#f2e9d5";
+            label.fontSize = 15; label.color = selected ? "#ecc08a" : disabled ? "#a3978a" : "#d0c4b4";
             label.align = "center"; label.valign = "middle"; label.wordWrap = true; label.overflow = "shrink";
             label.text = `${n.name}\n\n${this.mapCardStatus(n, s)}`;
         }
@@ -943,8 +943,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
             const boundaryX = hiddenNode.x < batch.startX ? 0 : lines.width;
             trimAndDraw(visible, { x: boundaryX, y: visible.y }, active);
             const anchorY = Math.max(18, Math.min(lines.height - 18, visible.y));
-            lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 5, "#d2ac67");
-            if (visibleId === current) lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 10, "#ffe19a", null, 2);
+            lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 5, "#95806b");
+            if (visibleId === current) lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 10, "#ecc08a", null, 2);
         }
     }
     private dashedRoute(graphics: Laya.Graphics, route: MapPoint[], active: boolean): void {
@@ -971,8 +971,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
                     const draw = (height: number, alpha: number, color: string) =>
                         graphics.drawTexture(texture, -span * 0.14, -height / 2, span * 1.28, height, matrix, alpha, color);
 
-                    draw(active ? 28 : 28, active ? 1 : 1, active ? "#dbdbdbff" : "#9caaa1");
-                    draw(active ? 18 : 18, active ? 1 : 1, active ? "#f5ba84ff" : "#d3d3d3ff");
+                    draw(active ? 28 : 28, active ? 1 : 1, active ? "#f4ecdfff" : "#a3978a");
+                    draw(active ? 18 : 18, active ? 1 : 1, active ? "#ecc08aff" : "#95806bff");
                 }
                 offset += step;
             }

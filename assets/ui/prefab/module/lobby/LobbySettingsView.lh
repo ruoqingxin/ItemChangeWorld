@@ -72,8 +72,8 @@
               "height": 42,
               "text": "设置",
               "font": "KaiTi",
-              "fontSize": 30,
-              "color": "#fff0c9",
+              "fontSize": 29,
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -134,9 +134,9 @@
                   "height": 40,
                   "text": "背景音乐",
                   "font": "Microsoft YaHei",
-                  "fontSize": 20,
+                  "fontSize": 15,
                   "valign": "middle",
-                  "color": "#fff0c9",
+                  "color": "#f4ecdf",
                   "mouseEnabled": false
                 },
                 {
@@ -197,9 +197,9 @@
                   "height": 40,
                   "text": "游戏音效",
                   "font": "Microsoft YaHei",
-                  "fontSize": 20,
+                  "fontSize": 15,
                   "valign": "middle",
-                  "color": "#fff0c9",
+                  "color": "#f4ecdf",
                   "mouseEnabled": false
                 },
                 {
@@ -237,12 +237,13 @@
               "width": 416,
               "height": 32,
               "text": "",
-              "fontSize": 16,
-              "color": "#ffc4b6",
+              "fontSize": 13,
+              "color": "#d0907f",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             }
           ]
         }

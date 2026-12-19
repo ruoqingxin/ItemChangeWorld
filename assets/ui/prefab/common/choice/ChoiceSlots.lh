@@ -27,13 +27,14 @@
           "height": 74,
           "text": "",
           "zOrder": 1,
-          "fontSize": 22,
-          "color": "#e3e8de",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "align": "center",
           "valign": "middle",
           "wordWrap": true,
           "overflow": "shrink",
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -56,13 +57,14 @@
           "height": 74,
           "text": "",
           "zOrder": 1,
-          "fontSize": 22,
-          "color": "#e3e8de",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "align": "center",
           "valign": "middle",
           "wordWrap": true,
           "overflow": "shrink",
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -85,13 +87,14 @@
           "height": 74,
           "text": "",
           "zOrder": 1,
-          "fontSize": 22,
-          "color": "#e3e8de",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "align": "center",
           "valign": "middle",
           "wordWrap": true,
           "overflow": "shrink",
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -114,13 +117,14 @@
           "height": 74,
           "text": "",
           "zOrder": 1,
-          "fontSize": 22,
-          "color": "#e3e8de",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "align": "center",
           "valign": "middle",
           "wordWrap": true,
           "overflow": "shrink",
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -143,13 +147,14 @@
           "height": 74,
           "text": "",
           "zOrder": 1,
-          "fontSize": 22,
-          "color": "#e3e8de",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "align": "center",
           "valign": "middle",
           "wordWrap": true,
           "overflow": "shrink",
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -172,13 +177,14 @@
           "height": 74,
           "text": "",
           "zOrder": 1,
-          "fontSize": 22,
-          "color": "#e3e8de",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "align": "center",
           "valign": "middle",
           "wordWrap": true,
           "overflow": "shrink",
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         }
       ]
     }

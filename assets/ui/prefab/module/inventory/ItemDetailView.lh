@@ -93,8 +93,8 @@
               "width": 276,
               "height": 30,
               "font": "KaiTi",
-              "fontSize": 22,
-              "color": "#e4dccd",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "valign": "middle",
               "overflow": "shrink",
               "mouseEnabled": false
@@ -108,8 +108,8 @@
               "width": 320,
               "height": 284,
               "font": "Microsoft YaHei",
-              "fontSize": 18,
-              "color": "#e4dccd",
+              "fontSize": 15,
+              "color": "#f4ecdf",
               "wordWrap": true,
               "overflow": "visible",
               "leading": 6,
@@ -169,12 +169,13 @@
                   "y": 4,
                   "width": 304,
                   "height": 32,
-                  "fontSize": 18,
-                  "color": "#e4dccd",
+                  "fontSize": 15,
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false,
-                  "text": "使用"
+                  "text": "使用",
+                  "font": "Microsoft YaHei"
                 }
               ]
             }

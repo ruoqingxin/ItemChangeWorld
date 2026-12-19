@@ -53,11 +53,12 @@
       "_mouseState": 1,
       "text": "20",
       "fontSize": 12,
-      "color": "#1b1816",
+      "color": "#171412",
       "align": "center",
       "valign": "middle",
       "overflow": "shrink",
-      "wordWrap": true
+      "wordWrap": true,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "main_name",
@@ -70,8 +71,8 @@
       "_mouseState": 1,
       "text": "断甲刺",
       "font": "KaiTi",
-      "fontSize": 19,
-      "color": "#ece4d5",
+      "fontSize": 21,
+      "color": "#d0c4b4",
       "align": "center",
       "valign": "middle",
       "overflow": "shrink",
@@ -100,11 +101,12 @@
       "_mouseState": 1,
       "text": "单攻 · 物理",
       "fontSize": 11,
-      "color": "#c99d6c",
+      "color": "#c8ad8f",
       "align": "center",
       "valign": "middle",
       "overflow": "shrink",
-      "wordWrap": true
+      "wordWrap": true,
+      "font": "Microsoft YaHei"
     }
   ]
 }

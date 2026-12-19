@@ -35,10 +35,11 @@
           "height": 28,
           "_mouseState": 1,
           "text": "装备",
-          "fontSize": 18,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#f4ecdf",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_17",
@@ -50,9 +51,10 @@
           "_mouseState": 1,
           "text": "未装备武器",
           "fontSize": 17,
-          "color": "#ecefe7",
+          "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_18",
@@ -65,9 +67,10 @@
           "_mouseState": 1,
           "text": "未装备纳虚器",
           "fontSize": 17,
-          "color": "#ecefe7",
+          "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_20",
@@ -169,10 +172,11 @@
               "visible": false,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "invstart_29",
@@ -278,10 +282,11 @@
               "visible": false,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "invstart_37",
@@ -328,10 +333,11 @@
           "height": 28,
           "_mouseState": 1,
           "text": "斗法匣 · 5 格",
-          "fontSize": 18,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#f4ecdf",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_40",
@@ -362,10 +368,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -399,10 +406,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -436,10 +444,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -473,10 +482,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -510,10 +520,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         }
@@ -537,10 +548,11 @@
           "height": 28,
           "_mouseState": 1,
           "text": "归真匣 · 2 格",
-          "fontSize": 18,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#f4ecdf",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_11",
@@ -552,10 +564,11 @@
           "height": 88,
           "_mouseState": 1,
           "text": "归真匣保护非装备。\n其余携带物失败损失。",
-          "fontSize": 16,
-          "color": "#ecefe7",
+          "fontSize": 13,
+          "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_55",
@@ -586,10 +599,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -623,10 +637,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },

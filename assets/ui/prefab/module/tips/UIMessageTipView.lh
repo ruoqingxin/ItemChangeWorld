@@ -73,13 +73,14 @@
             }
           ],
           "text": "",
-          "fontSize": 30,
+          "fontSize": 29,
           "color": "#ffffff",
           "html": true,
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
-          "maxWidth": 600
+          "maxWidth": 600,
+          "font": "Microsoft YaHei"
         }
       ]
     }

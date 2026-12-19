@@ -66,7 +66,7 @@ export class LobbyView extends UIBaseView {
                 bottomRatio: (button.y + button.height) / 720,
             });
             this.nameplates.push(plate);
-            button.on(Laya.Event.MOUSE_OVER, this, () => { plate.color = "#fff4cb"; });
+            button.on(Laya.Event.MOUSE_OVER, this, () => { plate.color = "#f4ecdf"; });
             button.on(Laya.Event.MOUSE_OUT, this, () => { plate.color = "#ffffff"; });
         });
         this.view.on(Laya.Event.RESIZE, this, this.updateLayout);

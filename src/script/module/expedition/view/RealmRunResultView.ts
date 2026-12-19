@@ -5,6 +5,7 @@ import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { InventoryRules } from "../../inventory/utils/InventoryRules";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { realmItemNames, realmTrial } from "../utils/RealmFlow";
+import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
 
 const REASON = { extract: "撤离成功", defeat: "探索失败", abandon: "主动放弃", timeout: "时间耗尽" };
 
@@ -25,6 +26,7 @@ export class RealmRunResultView extends UIBaseView {
     private back: Laya.GWidget;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.title = this.getElement("txt_title");
         this.leftTitle = this.getElement("txt_left_title");
         this.left = this.getElement("txt_left");
@@ -62,7 +64,7 @@ export class RealmRunResultView extends UIBaseView {
         const state = trial.state, config = trial.config;
         this.error.text = "";
         this.title.text = reason;
-        this.title.color = state.result === "extract" ? "#a3d0ae" : "#e3907a";
+        this.title.color = state.result === "extract" ? "#8fa591" : "#d0907f";
         this.leftTitle.text = "带回与成长";
         // 本局参悟次数按已使用的借法台/悟道点节点统计；符箓区域为长期储物，胜败都会保留。
         const gained = state.map.used.filter(id => {

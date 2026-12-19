@@ -27,10 +27,11 @@
       "height": 30,
       "_mouseState": 1,
       "text": "仓库",
-      "fontSize": 20,
-      "color": "#ecefe7",
+      "fontSize": 17,
+      "color": "#f4ecdf",
       "overflow": "shrink",
-      "letterSpacing": 0
+      "letterSpacing": 0,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "invstart_881",
@@ -62,10 +63,11 @@
           "height": 30,
           "_mouseState": 1,
           "text": "",
-          "fontSize": 18,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -107,10 +109,11 @@
               "height": 20,
               "_mouseState": 1,
               "text": "全部",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -143,10 +146,11 @@
               "height": 20,
               "_mouseState": 1,
               "text": "药与修补",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -179,10 +183,11 @@
               "height": 20,
               "_mouseState": 1,
               "text": "书与材料",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -215,10 +220,11 @@
               "height": 20,
               "_mouseState": 1,
               "text": "装备",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         }
@@ -2687,9 +2693,10 @@
           "_mouseState": 1,
           "text": "1/1",
           "fontSize": 17,
-          "color": "#ecefe7",
+          "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_854",
@@ -2720,10 +2727,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "<",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -2756,10 +2764,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": ">",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -2791,10 +2800,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#e8edf0",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -2827,10 +2837,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#e8edf0",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -2863,10 +2874,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#e8edf0",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -2899,10 +2911,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#e8edf0",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -2935,10 +2948,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#e8edf0",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -2971,10 +2985,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#e8edf0",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -3007,10 +3022,11 @@
               "height": 30,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#e8edf0",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         }

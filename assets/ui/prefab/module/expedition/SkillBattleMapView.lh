@@ -1503,11 +1503,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_13",
@@ -1565,11 +1566,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_17",
@@ -1627,11 +1629,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_21",
@@ -1689,11 +1692,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_25",
@@ -1751,11 +1755,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_29",
@@ -1813,11 +1818,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_33",
@@ -1875,11 +1881,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_37",
@@ -1937,11 +1944,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_41",
@@ -1999,11 +2007,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_45",
@@ -2061,11 +2070,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_49",
@@ -2123,11 +2133,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_53",
@@ -2185,11 +2196,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_57",
@@ -2247,11 +2259,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_61",
@@ -2309,11 +2322,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_65",
@@ -2371,11 +2385,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_69",
@@ -2433,11 +2448,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_73",
@@ -2495,11 +2511,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_77",
@@ -2557,11 +2574,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_81",
@@ -2619,11 +2637,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_85",
@@ -2681,11 +2700,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_89",
@@ -2743,11 +2763,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_93",
@@ -2805,11 +2826,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_97",
@@ -2867,11 +2889,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_101",
@@ -2929,11 +2952,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_105",
@@ -2991,11 +3015,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_109",
@@ -3053,11 +3078,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_113",
@@ -3115,11 +3141,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_117",
@@ -3177,11 +3204,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_121",
@@ -3239,11 +3267,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_125",
@@ -3301,11 +3330,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_129",
@@ -3363,11 +3393,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_133",
@@ -3425,11 +3456,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "exp_SkillBattleStartView_137",
@@ -3487,11 +3519,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "ba8ff69999dd4845bda09ae0636da10c",
@@ -3549,11 +3582,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "db062c2f896b4f40a26c5f28f1a2ae2c",
@@ -3611,11 +3645,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "c18384b98e3e44dfbdd8eca057dc3dbd",
@@ -3673,11 +3708,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "1e048bb92ee84f88ae21e51eb57df88c",
@@ -3735,11 +3771,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "874f5c05d4ff471c9226f83c97ed2035",
@@ -3797,11 +3834,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "182fea4e2dd24028bda879f8373fb69e",
@@ -3859,11 +3897,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "54137aa7b03a4274848ef79416c54b15",
@@ -3921,11 +3960,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "570b1997d6934d1ca1835debedc2d894",
@@ -3983,11 +4023,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "4c510a544694409f9f224921047b6226",
@@ -4045,11 +4086,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "377f822848de469bba9b4c3554aece81",
@@ -4107,11 +4149,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "61d9f6fa38404e3089ae46079a224afb",
@@ -4169,11 +4212,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "a439d9d69fbc4be4837d5940761ced78",
@@ -4231,11 +4275,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "f8ff6abb52f64b488c4b2993cf774faf",
@@ -4293,11 +4338,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "104236efe7574fab9c0686f35fdb1690",
@@ -4355,11 +4401,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "8230de5bb62f48f18e8fe7ab0a3b4838",
@@ -4417,11 +4464,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "df8cbac203ec4299a939454b6aeb0a33",
@@ -4479,11 +4527,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "066000c7b4324220a549bf8ad4fd4e04",
@@ -4541,11 +4590,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "1eec22571da64a6db3fe01ff3e6bfa36",
@@ -4603,11 +4653,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "3ad325be611d4defa2b0b753a4640647",
@@ -4665,11 +4716,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "86dbca41d7404d99a6b989724b2ed6e2",
@@ -4727,11 +4779,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "84a5603c99c24d67b561b5ea86c05b8c",
@@ -4789,11 +4842,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "3fb41ed70d8646e79177a78d9df0ef4a",
@@ -4851,11 +4905,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "bdd732c4cc8d41c2b92bff09aed075d3",
@@ -4913,11 +4968,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "933e9a852ee446f98a97f4e988f287c4",
@@ -4975,11 +5031,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "cf1f3e708e804f298f613fe987bcdb4f",
@@ -5037,11 +5094,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "2af17b4a85c2477c9a9f9a9b3dda0ab1",
@@ -5099,11 +5157,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "99efeabfb46f41af92c70e1eb677230a",
@@ -5161,11 +5220,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "1e5b21bf411d4c0faa0b913a6b52de9c",
@@ -5223,11 +5283,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "38160ed18f1145979f8f93a8fe464d10",
@@ -5285,11 +5346,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "41220ac7f37f4f5d9b6490dfc2b536d2",
@@ -5347,11 +5409,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "554216b21b5e42e7b2cb15b987c9f1f8",
@@ -5409,11 +5472,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "55f63134fc1b4f3e83286516ff61a6ba",
@@ -5471,11 +5535,12 @@
                           "visible": false,
                           "_mouseState": 1,
                           "text": "",
-                          "fontSize": 18,
-                          "color": "#e8edf0",
+                          "fontSize": 15,
+                          "color": "#d0c4b4",
                           "overflow": "shrink",
                           "x": 90,
-                          "y": 10
+                          "y": 10,
+                          "font": "Microsoft YaHei"
                         },
                         {
                           "_$id": "6ace1e4bb1e2459ab9b0a28b3231f782",
@@ -5577,9 +5642,9 @@
                   "height": 28,
                   "_mouseState": 1,
                   "text": "",
-                  "font": "SimSun",
-                  "fontSize": 24,
-                  "color": "#f3d68a",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#f4ecdf",
                   "bold": true,
                   "align": "center",
                   "valign": "middle",
@@ -5597,11 +5662,12 @@
                   "height": 40,
                   "_mouseState": 1,
                   "text": "",
-                  "fontSize": 18,
-                  "color": "#e3e5d7",
+                  "fontSize": 15,
+                  "color": "#d0c4b4",
                   "align": "center",
                   "valign": "middle",
-                  "overflow": "shrink"
+                  "overflow": "shrink",
+                  "font": "Microsoft YaHei"
                 },
                 {
                   "_$id": "exp_SkillBattleStartView_144",
@@ -5675,9 +5741,9 @@
                         }
                       ],
                       "text": "",
-                      "font": "SimSun",
-                      "fontSize": 24,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 15,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -5840,8 +5906,8 @@
                       ],
                       "text": "20:00",
                       "font": "Microsoft YaHei",
-                      "fontSize": 28,
-                      "color": "#fff2d2",
+                      "fontSize": 29,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -6086,9 +6152,9 @@
                         }
                       ],
                       "text": "普通 0",
-                      "font": "SimSun",
-                      "fontSize": 22,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 15,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -6222,9 +6288,9 @@
                         }
                       ],
                       "text": "精英 0",
-                      "font": "SimSun",
-                      "fontSize": 22,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 15,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -6358,9 +6424,9 @@
                         }
                       ],
                       "text": "首领 0",
-                      "font": "SimSun",
-                      "fontSize": 22,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 15,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -6483,9 +6549,9 @@
                         }
                       ],
                       "text": "体力",
-                      "font": "SimSun",
-                      "fontSize": 22,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 15,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -6668,8 +6734,8 @@
                       ],
                       "text": "-- / --",
                       "font": "Microsoft YaHei",
-                      "fontSize": 19,
-                      "color": "#ecebe1",
+                      "fontSize": 15,
+                      "color": "#d0c4b4",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -6792,9 +6858,9 @@
                         }
                       ],
                       "text": "负重",
-                      "font": "SimSun",
-                      "fontSize": 22,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 15,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -6977,8 +7043,8 @@
                       ],
                       "text": "-- / --",
                       "font": "Microsoft YaHei",
-                      "fontSize": 19,
-                      "color": "#ecebe1",
+                      "fontSize": 15,
+                      "color": "#d0c4b4",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -7172,7 +7238,7 @@
                     }
                   ],
                   "text": "",
-                  "fontSize": 18,
+                  "fontSize": 15,
                   "color": "#efa797",
                   "fitContent": 1,
                   "align": "center",
@@ -7183,7 +7249,8 @@
                     20,
                     8,
                     20
-                  ]
+                  ],
+                  "font": "Microsoft YaHei"
                 },
                 {
                   "_$id": "exp_SkillBattleStartView_147",
@@ -7310,9 +7377,9 @@
                         }
                       ],
                       "text": "行囊",
-                      "font": "SimSun",
-                      "fontSize": 25,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 17,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -7516,9 +7583,9 @@
                         }
                       ],
                       "text": "构筑",
-                      "font": "SimSun",
-                      "fontSize": 25,
-                      "color": "#fff2d2",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 17,
+                      "color": "#f4ecdf",
                       "bold": true,
                       "align": "center",
                       "valign": "middle",
@@ -7706,9 +7773,9 @@
                             }
                           ],
                           "text": "放弃本局",
-                          "font": "SimSun",
-                          "fontSize": 22,
-                          "color": "#fff2d2",
+                          "font": "Microsoft YaHei",
+                          "fontSize": 15,
+                          "color": "#f4ecdf",
                           "bold": true,
                           "align": "center",
                           "valign": "middle",
@@ -7768,8 +7835,8 @@
                       "width": 150,
                       "height": 40,
                       "font": "Microsoft YaHei",
-                      "fontSize": 18,
-                      "color": "#ecefe7",
+                      "fontSize": 15,
+                      "color": "#d0c4b4",
                       "align": "center",
                       "valign": "middle",
                       "wordWrap": true,
@@ -7811,8 +7878,8 @@
                   "_mouseState": 1,
                   "text": "上一批",
                   "font": "Microsoft YaHei",
-                  "fontSize": 20,
-                  "color": "#fff2d2",
+                  "fontSize": 15,
+                  "color": "#f4ecdf",
                   "bold": true,
                   "align": "center",
                   "valign": "middle",
@@ -7864,8 +7931,8 @@
                   "_mouseState": 1,
                   "text": "下一批",
                   "font": "Microsoft YaHei",
-                  "fontSize": 20,
-                  "color": "#fff2d2",
+                  "fontSize": 15,
+                  "color": "#f4ecdf",
                   "bold": true,
                   "align": "center",
                   "valign": "middle",
@@ -7981,9 +8048,9 @@
                     }
                   ],
                   "text": "散修",
-                  "font": "SimSun",
-                  "fontSize": 22,
-                  "color": "#f3d68a",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 17,
+                  "color": "#ecc08a",
                   "bold": true,
                   "align": "center",
                   "valign": "middle",
@@ -8112,8 +8179,8 @@
                   ],
                   "text": "-- / --",
                   "font": "Microsoft YaHei",
-                  "fontSize": 19,
-                  "color": "#ecebe1",
+                  "fontSize": 15,
+                  "color": "#d0c4b4",
                   "bold": true,
                   "align": "center",
                   "valign": "middle",
@@ -8252,8 +8319,8 @@
                   ],
                   "text": "-- / --",
                   "font": "Microsoft YaHei",
-                  "fontSize": 19,
-                  "color": "#ecebe1",
+                  "fontSize": 15,
+                  "color": "#d0c4b4",
                   "bold": true,
                   "align": "center",
                   "valign": "middle",
@@ -8366,8 +8433,8 @@
               "height": 24,
               "text": "",
               "font": "Microsoft YaHei",
-              "fontSize": 18,
-              "color": "#f2dfab",
+              "fontSize": 15,
+              "color": "#ecc08a",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false,

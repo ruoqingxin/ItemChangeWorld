@@ -161,7 +161,7 @@ export class RealmCombatRenderer {
             return;
         }
         label.text = parts.join("  ");
-        label.color = "#f7eddd";
+        label.color = "#efe3cf";
         label.visible = true;
         label.alpha = 1;
         label.pos(origin.x, origin.y);
@@ -194,7 +194,7 @@ export class RealmCombatRenderer {
             sub.visible = false;
         }
         label.text = `+${this.amount(amount)}`;
-        label.color = "#f0d7b0";
+        label.color = "#efe3cf";
         label.visible = true;
         label.alpha = 1;
         label.pos(origin.x, origin.y);
@@ -270,7 +270,7 @@ export class RealmCombatRenderer {
         if (statusNode) {
             statusNode.text = status;
             statusNode.visible = !!status;
-            statusNode.color = status.startsWith("预警") ? "#f0c7a4" : "#d5a06c";
+            statusNode.color = status.startsWith("预警") ? "#d0907f" : "#ecc08a";
         }
     }
 
@@ -342,8 +342,8 @@ export class RealmCombatRenderer {
         const seconds = value.endsWith("秒") ? Number.parseFloat(value) : Number.NaN;
         const urgent = Number.isFinite(seconds) && seconds <= 0.6;
         const color = label === "撤退" || urgent
-            ? (prefix === "player" ? "#f6d7b4" : "#f6c7b8")
-            : (prefix === "player" ? "#e2b184" : "#dfa092");
+            ? (prefix === "player" ? "#ecc08a" : "#d0907f")
+            : (prefix === "player" ? "#ecc08a" : "#d0907f");
         this.color(`txt_${prefix}Next`, color);
     }
 
@@ -414,13 +414,13 @@ export class RealmCombatRenderer {
             dot.alpha = unavailable ? 0.6 : 1;
             this.src(`img_cardDot${index}`, cooling ? DOT_COOL : DOT);
         }
-        const roleColor = cooling ? "#f0cda4" : "#d9cab5";
+        const roleColor = cooling ? "#ecc08a" : "#a3978a";
         const coolingText = (skill?.stateText ?? "").includes("冷却");
-        const stateColor = cooling ? "#e2a56d" : coolingText ? "#d9a878" : (skill && !skill.enabled ? "#d29a86" : "#a19587");
-        this.color(`txt_cardName${index}`, cooling ? "#f7eee1" : "#f3eadc");
-        this.color(`txt_cardCount${index}`, cooling ? "#eab078" : "#cba982");
+        const stateColor = cooling ? "#ecc08a" : coolingText ? "#ecc08a" : (skill && !skill.enabled ? "#d0907f" : "#a3978a");
+        this.color(`txt_cardName${index}`, cooling ? "#f4ecdf" : "#f4ecdf");
+        this.color(`txt_cardCount${index}`, cooling ? "#ecc08a" : "#c8ad8f");
         this.color(`txt_cardRole${index}`, roleColor);
-        this.color(`txt_cardEffect${index}`, cooling ? "#c9a98a" : "#a19587");
+        this.color(`txt_cardEffect${index}`, cooling ? "#ecc08a" : "#a3978a");
         this.color(`txt_cardState${index}`, stateColor);
         const stateLabel = this.field(`txt_cardState${index}`);
         if (stateLabel) stateLabel.visible = !!stateText;
@@ -464,7 +464,7 @@ export class RealmCombatRenderer {
             if (label) {
                 label.text = option?.label ?? "";
                 const retreat = !!option && option.key === "retreat";
-                label.color = option?.selected ? "#eab77f" : retreat ? "#f0e2cf" : "#b3a696";
+                label.color = option?.selected ? "#ecc08a" : retreat ? "#f4ecdf" : "#a3978a";
             }
             const face = this.image(`img_cmdFace${i}`);
             if (face && option) {

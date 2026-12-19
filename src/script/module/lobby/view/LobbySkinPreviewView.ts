@@ -200,7 +200,7 @@ export class LobbySkinPreviewView extends UIBaseView {
 
         this.loading = true;
         this.previewStatus.visible = true;
-        this.previewStatus.color = "#d9dfda";
+        this.previewStatus.color = "#a3978a";
         this.previewStatus.text = "正在加载完整 Spine 部件资源…";
         this.statusText.text = SPINE_SOURCE;
         Laya.loader.load(SPINE_SOURCE, Laya.Loader.SPINE).then((loaded: Laya.SpineTemplet) => {
@@ -225,7 +225,7 @@ export class LobbySkinPreviewView extends UIBaseView {
         }).catch((error: Error) => {
             this.loading = false;
             this.previewStatus.text = `加载失败：${error?.message || "未知错误"}`;
-            this.previewStatus.color = "#ff9f8b";
+            this.previewStatus.color = "#d0907f";
             this.statusText.text = "请确认 hero_01.json、hero_01.atlas 和全部 PNG 均已加载。";
         });
     }
@@ -422,7 +422,7 @@ export class LobbySkinPreviewView extends UIBaseView {
         this.comboText.text = `${body.label} / ${head.label} / ${weapon.label}`;
         this.progressText.text = `${this.currentCombination() + 1} / ${this.combinationCount()}`;
         this.autoText.text = this.autoRunning ? "停止巡测" : "自动巡测";
-        this.autoText.color = this.autoRunning ? "#f0d79c" : "#e7e1d4";
+        this.autoText.color = this.autoRunning ? "#ecc08a" : "#f4ecdf";
         this.animationText.text = `动画：${animation} ▸`;
         const presetPrefix = this.activePresetLabel ? `已应用「${this.activePresetLabel}」 · ` : "";
         this.statusText.text = `${presetPrefix}身体 ${body.name} · 头部 ${head.name} · 武器 ${weapon.name || "无"} · 当前动画 ${animation}`;

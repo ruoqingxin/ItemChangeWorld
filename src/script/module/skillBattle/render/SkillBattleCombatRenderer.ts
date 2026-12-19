@@ -60,8 +60,8 @@ export const INSTANCE_NODE: Record<string, { host: string; inner: string }> = ((
 
 /** 定版操作层配色，仅用于运行时文字与飘字着色。 */
 const C = {
-    text: "#ece4d5", muted: "#a99d8c", copper: "#c99d6c", ember: "#e59b5d",
-    bone: "#f0e6d6", ink: "#1b1816", damage: "#fff6ea",
+    text: "#d0c4b4", muted: "#a3978a", copper: "#c8ad8f", ember: "#ecc08a",
+    bone: "#efe3cf", ink: "#171412", damage: "#f4ecdf",
 } as const;
 
 const PORTRAITS = {
@@ -610,7 +610,7 @@ export class SkillBattleCombatRenderer {
         this.text("txt_tipDesc", selected.description || "点选招式查看说明与预计伤害");
         // 主钮招式不可用时，把「预计伤害 —」换成具体原因，玩家点了才知道为什么。
         this.text("txt_tipDamage", model.mainReason || `预计伤害  ${model.expectedDamage > 0 ? model.expectedDamage : "—"}`);
-        this.color("txt_tipDamage", model.mainReason ? "#e3907a" : C.text);
+        this.color("txt_tipDamage", model.mainReason ? "#d0907f" : C.text);
         this.text("txt_tipCd", `冷却  ${selected.cdText || "无"}`);
         if (model.expectedNote) this.text("txt_tipNote", model.expectedNote);
     }
@@ -694,7 +694,7 @@ export class SkillBattleCombatRenderer {
         model.options.slice(0, 4).forEach((option, i) => {
             this.show(`img_option${i}`, true); this.show(`txt_option${i}`, true);
             this.text(`txt_option${i}`, option.label);
-            this.color(`txt_option${i}`, option.selected ? "#d9b586" : C.muted);
+            this.color(`txt_option${i}`, option.selected ? "#ecc08a" : C.muted);
             const node = this.el<Laya.GWidget>(`img_option${i}`);
             if (node) { node.mouseEnabled = !model.locked; node.alpha = 1; }
             node?.offAll(Laya.Event.CLICK);

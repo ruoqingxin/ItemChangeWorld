@@ -184,7 +184,7 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
-    "ui/atlas/module/lobby/hud-strip.png",
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
     "ui/texture/common/hub_background.png",
     "ui/texture/inventory/warehouse-body.png"
   ],
@@ -220,7 +220,7 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
-    "ui/atlas/module/lobby/hud-strip.png",
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
     "ui/texture/common/hub_background.png",
     "ui/texture/inventory/warehouse-body.png"
   ],
@@ -256,7 +256,7 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
-    "ui/atlas/module/lobby/hud-strip.png",
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
     "ui/texture/common/hub_background.png",
     "ui/texture/inventory/warehouse-body.png"
   ],
@@ -292,7 +292,7 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
-    "ui/atlas/module/lobby/hud-strip.png",
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
     "ui/texture/common/hub_background.png",
     "ui/texture/inventory/warehouse-body.png"
   ],
@@ -1293,7 +1293,7 @@
     "ui/atlas/module/inventory/repair-tool.png",
     "ui/atlas/module/inventory/spirit-fruit.png",
     "ui/atlas/module/inventory/sword-book.png",
-    "ui/atlas/module/lobby/hud-strip.png",
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
     "ui/image/expeditionNodes/clean/node-alchemy.png",
     "ui/image/expeditionNodes/clean/node-battle-loot.png",
     "ui/image/expeditionNodes/clean/node-beast.png",
@@ -1678,7 +1678,7 @@
     "ui/texture/inventory/warehouse-body.png"
   ],
   "ui/prefab/module/lobby/LobbySaveView.lh": [
-    "ui/atlas/module/lobby/hud-strip.png",
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
     "ui/texture/lobby/lobby-courtyard.png",
     "ui/texture/lobby/settings-panel.png"
   ],

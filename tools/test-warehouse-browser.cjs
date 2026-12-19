@@ -340,8 +340,14 @@ async function details(page,source,name){
                     await page.setViewportSize(size);await page.waitForTimeout(150);await layout(page);
                 }
             }
-            await click(page,"btn_close");await click(page,"btn_realm");await click(page,"invPrimary");
-            await page.waitForFunction(()=>window.__skillBattlePreview.panel.pageRole==="map");
+            await click(page,"btn_close");
+            await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView?.path?.endsWith("/LobbyView.lh"));
+            await click(page,"btn_realm");
+            await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView?.path?.endsWith("/RealmEntryView.lh"));
+            await click(page,"btn_primary");
+            await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView?.path?.endsWith("/RealmMapSelectView.lh"));
+            await click(page,"btn_primary");
+            await page.waitForFunction(()=>window.__skillBattlePreview.panel?.pageRole==="map");
             await click(page,"expStorage");await warehouse(page);await layout(page);
             await pageTabs(page,7);
             await click(page,"expLootPage7");

@@ -146,7 +146,7 @@ export class UIManager extends Laya.EventDispatcher {
         this._mask.makeFullSize(this._uiRoot);
         this._mask.addRelation(this._uiRoot, Laya.RelationType.Size);
 
-        this._mask.graphics.drawRect(0, 0, 1, 1, "#000000e0", null, 1, true);
+        this._mask.graphics.drawRect(0, 0, 1, 1, "#12100ee0", null, 1, true);
         UIUtils.addClickListener(this._mask, this, this._onClickMask);
         UIUtils.setActive(this._mask, false);
     }

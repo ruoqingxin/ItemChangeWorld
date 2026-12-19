@@ -2,6 +2,7 @@ import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openLobbyScreen, openRealmMapSelect, openSkillBattleScreen, openTalismanCraftScreen } from "../../gameplay/utils/GameplayNavigation";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
+import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
 import { realmGearText, realmTrial } from "../utils/RealmFlow";
 
 /** 进入秘境前的门厅。整备和选图从这里分开进入。 */
@@ -23,6 +24,7 @@ export class RealmEntryView extends UIBaseView {
     private backText: Laya.GTextField;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.title = this.getElement("txt_title");
         this.leftTitle = this.getElement("txt_left_title");
         this.left = this.getElement("txt_left");

@@ -8,6 +8,7 @@ import { realmTrial } from "../../expedition/utils/RealmFlow";
 import type { ExpeditionConfig, ExpeditionState } from "../../expedition/types/ExpeditionRunTypes";
 import type { InventoryTemplate, TalismanRecipe } from "../types/InventoryTypes";
 import { InventoryRules } from "../utils/InventoryRules";
+import { WarehouseSkinUtils } from "../utils/WarehouseSkinUtils";
 import { TalismanRecipeItemCtrl, type ITalismanRecipeItemData } from "../ctrl/TalismanRecipeItemCtrl";
 import { TALISMANS } from "../../skillBattle/realm/RealmCatalog";
 import type { TalismanDef } from "../../skillBattle/realm/RealmTypes";
@@ -28,7 +29,7 @@ const FILTER_TEXTS: Record<RecipeFilter, string> = {
 const BLOCK_TEXT: Record<"locked" | "space" | "material" | "wish", string> = {
     locked: "未解锁", space: "符箓区域已满", material: "材料不足", wish: "愿力不足",
 };
-const COLOR_READY = "#a1d7ba", COLOR_BLOCKED = "#f1b586", COLOR_LOCKED = "#8f887c", COLOR_HINT = "#a99d8c";
+const COLOR_READY = "#8fa591", COLOR_BLOCKED = "#ecc08a", COLOR_LOCKED = "#a3978a", COLOR_HINT = "#a3978a";
 
 /** 制符界面：左侧筛选与配方列表（含解锁/可制状态），右侧成品说明、所需材料、愿力与制符按钮。 */
 export class TalismanCraftView extends UIBaseView {
@@ -59,6 +60,7 @@ export class TalismanCraftView extends UIBaseView {
     private noticeError = false;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.wishText = this.getElement("txt_wish");
         this.detailName = this.getElement("txt_detail_name");
         this.detailMeta = this.getElement("txt_detail_meta");
@@ -178,7 +180,7 @@ export class TalismanCraftView extends UIBaseView {
         for (const filter of Object.keys(FILTER_BUTTONS) as RecipeFilter[]) {
             const active = filter === this.filter;
             const button = this.filterButtons[filter], text = this.filterTexts[filter];
-            if (text) { text.text = labels[filter]; text.color = active ? "#fff0c9" : "#b9b0a0"; text.bold = active; }
+            if (text) { text.text = labels[filter]; text.color = active ? "#ecc08a" : "#a3978a"; text.bold = active; }
             if (button) button.alpha = active ? 1 : 0.72;
         }
     }
@@ -187,7 +189,7 @@ export class TalismanCraftView extends UIBaseView {
     private updateFeedback(): void {
         if (this.notice) {
             this.feedback.text = this.notice;
-            this.feedback.color = this.noticeError ? "#efa797" : COLOR_READY;
+            this.feedback.color = this.noticeError ? "#d0907f" : COLOR_READY;
             return;
         }
         const config = this.config, state = this.state;
@@ -222,7 +224,7 @@ export class TalismanCraftView extends UIBaseView {
         const block = InventoryRules.craftBlockReason(config, state, recipe.id);
         const poor = state.wish < recipe.wishCost;
         this.detailCost.text = `愿力手工费：${recipe.wishCost}（持有 ${state.wish}）${poor ? "，愿力不足" : ""}`;
-        this.detailCost.color = poor ? "#efa797" : "#dfc58d";
+        this.detailCost.color = poor ? "#d0907f" : "#ecc08a";
         const unlocked = block !== "locked";
         this.detailUnlock.text = `配方状态：${InventoryRules.unlockStatusText(config, state, recipe.id)}`;
         this.detailUnlock.color = unlocked ? COLOR_READY : COLOR_BLOCKED;

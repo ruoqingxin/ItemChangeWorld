@@ -88,7 +88,7 @@ export class InventoryScreenController extends BuildScreenController {
                 this.buttons[n.name] = n;
                 n.on(Laya.Event.CLICK,this,() => this.command(n.name));
                 n.on(Laya.Event.MOUSE_OVER,this,() => {
-                    if (n.name === "invRotate") this.label("invNotice","旋转 90 度",18,"#d5dce4");
+                    if (n.name === "invRotate") this.label("invNotice","旋转 90 度",15,"#d0c4b4");
                 });
                 if (/^inv(List\d+|Item\d+|Weapon|Container)$/.test(n.name))
                     n.on(Laya.Event.MOUSE_DOWN,this,(event: Laya.Event) => this.dragController.arm(n.name,event));
@@ -391,7 +391,7 @@ export class InventoryScreenController extends BuildScreenController {
         const src = image.src;
         image.src = ""; image.src = src;
     }
-    private qualityFrame(n: Laya.GWidget, t: InventoryTemplate, selected = false, color = "#f4f5e9"): void {
+    private qualityFrame(n: Laya.GWidget, t: InventoryTemplate, selected = false, color = "#f4ecdf"): void {
         const bg = this.part(n.name, "Bg") as Laya.GImage;
         bg.size(n.width,n.height); this.qualityImage(bg,t);
         const outline = this.namedChild(n, n.name+"Selection") as Laya.GWidget;
@@ -410,13 +410,13 @@ export class InventoryScreenController extends BuildScreenController {
             if (this.nodes[key]) this.nodes[key].visible = !state && !session.error;
         this.label("invTitle","末法寻仙 · 储物演练",26,UIColors.gold);
         this.label("invClock",actual?.phase === "active" ? this.timeText() : actual?.phase === "preparation" ? "整备" : "演练库存",22);
-        this.label("invEquipTitle","装备",18,"#c2dbdd");
+        this.label("invEquipTitle","装备",17,"#c8ad8f");
         this.label("invBattleTitle","斗法匣 · 5 格",18,UIColors.gold);
         const safeConfig = save?.config;
         this.label("invSafeTitle",`归真匣 · ${safeConfig ?
-            safeConfig.spaces.safeWidth * safeConfig.spaces.safeHeight : 2} 格`,18,"#a5d8b9");
-        this.label("invProtection","归真匣保护非装备。\n其余携带物失败损失。",16,"#bbcbd0");
-        this.label("invBagTitle","纳虚器",20,"#c2dbdd");
+            safeConfig.spaces.safeWidth * safeConfig.spaces.safeHeight : 2} 格`,17,"#8fa591");
+        this.label("invProtection","归真匣保护非装备。\n其余携带物失败损失。",13,"#a3978a");
+        this.label("invBagTitle","纳虚器",17,"#c8ad8f");
         this.label("invSourceTitle",actual?.phase === "active" ? `节点 ${actual.node + 1} · 来源仓库` :
             actual?.phase === "ended" ? "结算账本" : "统一库存 · 演练物品",20,UIColors.gold);
         this.control("invPrimary",!state || state.phase === "ended" ? "建立新演练库存" :
@@ -447,7 +447,7 @@ export class InventoryScreenController extends BuildScreenController {
             if (space === "bag") {
                 const weight=Rules.weight(save.config,state);
                 this.label("invBagTitle",`纳虚器 · ${Rules.bagCapacity(save.config,state)} 格 · ${weight.current}/${weight.limit}`,20);
-                if (!cols) this.label("invEmptyBag","未装备纳虚器",22,"#c2cbcf");
+                if (!cols) this.label("invEmptyBag","未装备纳虚器",17,"#a3978a");
             }
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
                 if(space === "bag" && y*cols+x >= Rules.bagCapacity(save.config,state))continue;
@@ -526,7 +526,7 @@ export class InventoryScreenController extends BuildScreenController {
         if (state.phase === "active" && !revealed) this.control("invReveal","揭示当前来源",editable);
         else this.control("invPrev","<",this.inventoryPage > 0);
         this.control("invNext",">",this.inventoryPage + 1 < pages);
-        this.label("invPage",`${list.length} 件 · ${this.inventoryPage + 1}/${pages}`,17,"#b9c9cf");
+        this.label("invPage",`${list.length} 件 · ${this.inventoryPage + 1}/${pages}`,15,"#a3978a");
         const selected = actual!.items.find(i => i.uid === this.uid);
         const stats=Rules.stats(save.config,state);
         let detail = selected ? this.describeItem(selected) : `生命 ${this.format(state.hp)} / ${stats.hp}\n灵力 ${this.format(state.mp)} / ${stats.mp}\n物攻 ${stats.a} · 精神 ${stats.s}\n护甲 ${stats.armor} · 速度 ${stats.speed}`;
@@ -534,9 +534,9 @@ export class InventoryScreenController extends BuildScreenController {
         if (this.draft?.type === "extract") detail = "确认撤离\n仅带回当前携带物，来源仓库内物品不带出。";
         else if (this.draft?.type === "abandon") detail = "确认放弃\n只保留归真匣，所有携带装备及其他内容损失。";
         if (state.phase === "ended") detail = `${{extract:"撤离成功",defeat:"战斗失败",abandon:"已主动放弃",timeout:"演练超时"}[state.result!]}\n带回 ${state.returned.length} 件 · 损失 ${state.lost.length} 件\n已消耗 ${state.consumed.length} 件${selected ? `\n${Rules.template(save.config,selected).name}` : ""}`;
-        this.label("invDetail",detail,18,"#d9e1e5");
+        this.label("invDetail",detail,15,"#d0c4b4");
         this.label("invNotice",session.error || this.draftError || this.notice ||
-            (this.draft ? "预览未提交" : ""),18,this.draftError ? "#ffb4a8" : "#c2d1d8");
+            (this.draft ? "预览未提交" : ""),15,this.draftError ? "#d0907f" : "#d0c4b4");
         this.control("invRotate","\u21bb",editable && !!selected && Rules.template(save.config,selected).rotate);
         (this.part("invRotate", "Icon") as Laya.GImage).visible = false;
         this.control("invCancel","取消",!!this.uid || !!this.draft);
@@ -887,8 +887,8 @@ export class InventoryScreenController extends BuildScreenController {
             if (control?.visible) { control.mouseEnabled = false; control.alpha = 0.4; }
         }
         this.control("invRotate","\u21bb",t.rotate);
-        this.label("invDetail",this.describeItem(Rules.item(this.inventorySession.inventory!,h.uid)),18,"#d9e1e5");
-        this.label("invNotice",h.error || "",18,h.valid ? "#a7e5bf" : "#ffb4a8");
+        this.label("invDetail",this.describeItem(Rules.item(this.inventorySession.inventory!,h.uid)),15,"#d0c4b4");
+        this.label("invNotice",h.error || "",15,h.valid ? "#8fa591" : "#d0907f");
     }
     protected renderBattle(): void {
         super.renderBattle();

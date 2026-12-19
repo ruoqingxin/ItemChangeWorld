@@ -35,10 +35,11 @@ def button(name: str, node_id: str, x: int, y: int, w: int, h: int, label: str, 
             {
                 "_$id": f"{node_id}_skin", "_$type": "GImage", "name": f"{name}_skin",
                 "x": 0, "y": 0, "width": w, "height": h,
-                "src": "ui/atlas/module/lobby/hud-strip.png", "color": "#cbb48a",
+                "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
                 "autoSize": False, "mouseEnabled": False,
             },
-            text(text_name, f"{node_id}_text", 8, 8, w - 16, h - 16, label, 18, "#fff0c9", "center", "middle"),
+            text(text_name, f"{node_id}_text", 8, 8, w - 16, h - 16, label, 15,
+                 "#ecc08a" if text_name == "txt_craft" else "#f4ecdf", "center", "middle"),
         ],
     }
 
@@ -52,10 +53,10 @@ def tab_button(name: str, node_id: str, x: int, y: int, w: int, h: int, label: s
             {
                 "_$id": f"{node_id}_skin", "_$type": "GImage", "name": f"{name}_skin",
                 "x": 0, "y": 0, "width": w, "height": h,
-                "src": "ui/atlas/module/lobby/hud-strip.png", "color": "#cbb48a",
+                "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
                 "autoSize": False, "mouseEnabled": False,
             },
-            text(text_name, f"{node_id}_text", 4, 1, w - 8, h - 2, label, 15, "#e8dcc4", "center", "middle"),
+            text(text_name, f"{node_id}_text", 4, 1, w - 8, h - 2, label, 15, "#a3978a", "center", "middle"),
         ],
     }
 
@@ -82,8 +83,8 @@ def build_item() -> str:
                 "_$id": "talisman_recipe_item_icon", "_$type": "GImage", "name": "img_item_icon",
                 "x": 6, "y": 4, "width": 40, "height": 40, "autoSize": False, "mouseEnabled": False,
             },
-            text("txt_item_name", "talisman_recipe_item_name", 52, 2, 214, 44, "", 16, "#e7e1d4", valign="middle"),
-            text("txt_item_state", "talisman_recipe_item_state", 272, 2, 148, 44, "", 13, "#b9c3bf",
+            text("txt_item_name", "talisman_recipe_item_name", 52, 2, 214, 44, "", 15, "#f4ecdf", valign="middle"),
+            text("txt_item_state", "talisman_recipe_item_state", 272, 2, 148, 44, "", 13, "#a3978a",
                  align="right", valign="middle"),
         ],
     }
@@ -96,9 +97,9 @@ def build_view(template_uuid: str) -> None:
     panel_id = "talisman_craft_panel"
     adapter_id = "talisman_craft_adapter"
     bg_id = "talisman_craft_bg"
-    kicker = text("txt_kicker", "talisman_craft_kicker", 48, 36, 904, 24, "末法寻仙 · 符箓", 16, "#a99d8c")
-    title = text("txt_title", "talisman_craft_title", 48, 64, 400, 52, "制符", 36, "#f0e2c4", font="KaiTi")
-    wish = text("txt_wish", "talisman_craft_wish", 510, 78, 442, 28, "", 18, "#c99d6c", align="right")
+    kicker = text("txt_kicker", "talisman_craft_kicker", 48, 36, 904, 24, "末法寻仙 · 符箓", 13, "#a3978a")
+    title = text("txt_title", "talisman_craft_title", 48, 64, 400, 52, "制符", 29, "#f4ecdf", font="KaiTi")
+    wish = text("txt_wish", "talisman_craft_wish", 510, 78, 442, 28, "", 15, "#c8ad8f", align="right")
     recipe_list = {
         "_$id": "talisman_craft_list", "_$type": "GList", "name": "list_recipes",
         "x": 48, "y": 148, "width": 432, "height": 362, "mouseThrough": True,
@@ -110,13 +111,13 @@ def build_view(template_uuid: str) -> None:
             "name": "TalismanRecipeItem", "active": True, "x": 0, "y": 0, "visible": True,
         }],
     }
-    detail_name = text("txt_detail_name", "talisman_craft_detail_name", 510, 136, 442, 38, "", 26, "#f0e2c4")
-    detail_meta = text("txt_detail_meta", "talisman_craft_detail_meta", 510, 178, 442, 24, "", 15, "#a99d8c")
-    detail_desc = text("txt_detail_desc", "talisman_craft_detail_desc", 510, 206, 442, 148, "", 15, "#ece4d5")
-    detail_materials = text("txt_detail_materials", "talisman_craft_detail_materials", 510, 358, 442, 104, "", 15, "#ece4d5")
-    detail_cost = text("txt_detail_cost", "talisman_craft_detail_cost", 510, 466, 442, 22, "", 15, "#dfc58d")
-    detail_unlock = text("txt_detail_unlock", "talisman_craft_detail_unlock", 510, 492, 442, 22, "", 15, "#a1d7ba")
-    feedback = text("txt_feedback", "talisman_craft_feedback", 268, 540, 464, 38, "", 16, "#a99d8c")
+    detail_name = text("txt_detail_name", "talisman_craft_detail_name", 510, 136, 442, 38, "", 21, "#f4ecdf")
+    detail_meta = text("txt_detail_meta", "talisman_craft_detail_meta", 510, 178, 442, 24, "", 15, "#a3978a")
+    detail_desc = text("txt_detail_desc", "talisman_craft_detail_desc", 510, 206, 442, 148, "", 15, "#d0c4b4")
+    detail_materials = text("txt_detail_materials", "talisman_craft_detail_materials", 510, 358, 442, 104, "", 15, "#d0c4b4")
+    detail_cost = text("txt_detail_cost", "talisman_craft_detail_cost", 510, 466, 442, 22, "", 15, "#ecc08a")
+    detail_unlock = text("txt_detail_unlock", "talisman_craft_detail_unlock", 510, 492, 442, 22, "", 15, "#8fa591")
+    feedback = text("txt_feedback", "talisman_craft_feedback", 268, 540, 464, 38, "", 15, "#a3978a")
     # 配方筛选页签：全部 / 可制符 / 已解锁 / 未解锁，位于标题与列表之间。
     filter_tabs = [
         tab_button("btn_filter_all", "talisman_craft_filter_all", 48, 116, 100, 26, "全部", "txt_filter_all"),

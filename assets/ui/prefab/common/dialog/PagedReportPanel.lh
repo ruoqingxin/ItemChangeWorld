@@ -39,11 +39,12 @@
           "width": 960,
           "height": 44,
           "text": "战斗记录",
-          "fontSize": 28,
-          "color": "#ecefe7",
+          "fontSize": 29,
+          "color": "#f4ecdf",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink"
+          "overflow": "shrink",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "dialog_97",
@@ -54,11 +55,12 @@
           "width": 960,
           "height": 36,
           "text": "",
-          "fontSize": 20,
-          "color": "#ecefe7",
+          "fontSize": 17,
+          "color": "#d0c4b4",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink"
+          "overflow": "shrink",
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -81,11 +83,12 @@
           "width": 928,
           "height": 360,
           "text": "",
-          "fontSize": 22,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink"
+          "overflow": "shrink",
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -108,11 +111,12 @@
           "width": 120,
           "height": 34,
           "text": "1/1",
-          "fontSize": 18,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink"
+          "overflow": "shrink",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "dialog_103",
@@ -143,13 +147,14 @@
               "width": 164,
               "height": 30,
               "text": "上一场",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "wordWrap": true,
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -182,13 +187,14 @@
               "width": 164,
               "height": 30,
               "text": "下一场",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "wordWrap": true,
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -221,13 +227,14 @@
               "width": 134,
               "height": 34,
               "text": "<",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "wordWrap": true,
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -260,13 +267,14 @@
               "width": 134,
               "height": 34,
               "text": ">",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "wordWrap": true,
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -299,13 +307,14 @@
               "width": 164,
               "height": 34,
               "text": "返回",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "wordWrap": true,
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         }

@@ -53,8 +53,8 @@
       "width": 130,
       "height": 30,
       "text": "散修",
-      "fontSize": 22,
-      "color": "#ece4d5",
+      "fontSize": 21,
+      "color": "#d0c4b4",
       "align": "left",
       "valign": "middle",
       "wordWrap": true,
@@ -72,12 +72,13 @@
       "height": 24,
       "text": "240 / 240",
       "fontSize": 13,
-      "color": "#a99d8c",
+      "color": "#a3978a",
       "align": "right",
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_hero_hp_bg",
@@ -149,12 +150,13 @@
       "height": 24,
       "text": "6",
       "fontSize": 15,
-      "color": "#ece4d5",
+      "color": "#d0c4b4",
       "align": "center",
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_hero_chip",
@@ -183,7 +185,8 @@
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_enemy_base",
@@ -243,12 +246,13 @@
       "height": 24,
       "text": "10",
       "fontSize": 15,
-      "color": "#ece4d5",
+      "color": "#d0c4b4",
       "align": "center",
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_enemy_intent_label",
@@ -260,12 +264,13 @@
       "height": 24,
       "text": "普攻",
       "fontSize": 12,
-      "color": "#a99d8c",
+      "color": "#a3978a",
       "align": "left",
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_enemy_intent_extra",
@@ -276,13 +281,14 @@
       "width": 44,
       "height": 24,
       "text": "",
-      "fontSize": 10,
+      "fontSize": 11,
       "color": "#e59b5d",
       "align": "left",
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_enemy_pred",
@@ -306,12 +312,13 @@
       "height": 28,
       "text": "预计伤害  −20",
       "fontSize": 12,
-      "color": "#fff6ea",
+      "color": "#f4ecdf",
       "align": "center",
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_enemy_name",
@@ -323,7 +330,7 @@
       "height": 26,
       "text": "山门游兵",
       "fontSize": 17,
-      "color": "#ece4d5",
+      "color": "#d0c4b4",
       "align": "left",
       "valign": "middle",
       "wordWrap": true,
@@ -341,12 +348,13 @@
       "height": 20,
       "text": "82 / 110",
       "fontSize": 11,
-      "color": "#a99d8c",
+      "color": "#a3978a",
       "align": "right",
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_enemy_hp_bg",
@@ -399,7 +407,8 @@
       "valign": "middle",
       "wordWrap": true,
       "overflow": "shrink",
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "card_enemy_dead",
@@ -410,8 +419,8 @@
       "width": 180,
       "height": 48,
       "text": "殁",
-      "fontSize": 30,
-      "color": "#a99d8c",
+      "fontSize": 29,
+      "color": "#a3978a",
       "align": "center",
       "valign": "middle",
       "wordWrap": true,

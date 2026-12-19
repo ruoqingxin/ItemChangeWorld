@@ -637,7 +637,7 @@
           "width": 130,
           "height": 34,
           "text": "散修",
-          "fontSize": 28,
+          "fontSize": 29,
           "color": "#f4ecdf",
           "align": "left",
           "valign": "middle",
@@ -663,7 +663,8 @@
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "bold": true
+          "bold": true,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "c776a87b621941f69ba59927de92170b",
@@ -675,12 +676,13 @@
           "height": 18,
           "text": "/ 0",
           "fontSize": 12,
-          "color": "#998d7f",
+          "color": "#a3978a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "681fa27b960b424c85f1d311dec89247",
@@ -740,12 +742,13 @@
           "height": 18,
           "text": "下一击",
           "fontSize": 11,
-          "color": "#b3a696",
+          "color": "#a3978a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "307e9eb9cc174f42a1c9db17426d72e0",
@@ -756,14 +759,15 @@
           "width": 46,
           "height": 20,
           "text": "—",
-          "fontSize": 14,
+          "fontSize": 13,
           "color": "#ecc08a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "bold": true
+          "bold": true,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "fbaa6ad5df384b9a9c724358dd676e33",
@@ -799,12 +803,13 @@
           "height": 18,
           "text": "攻 0  甲 0  速 0",
           "fontSize": 11,
-          "color": "#9e9284",
+          "color": "#a3978a",
           "align": "right",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "637d6fb0915046549834872573cf1e0e",
@@ -836,7 +841,8 @@
           "wordWrap": false,
           "mouseEnabled": false,
           "bold": true,
-          "visible": false
+          "visible": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "e00dde5720ed48b5b8d94d90abb0b636",
@@ -848,13 +854,14 @@
           "height": 16,
           "text": "",
           "fontSize": 11,
-          "color": "#d5a06c",
+          "color": "#ecc08a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "visible": false
+          "visible": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "c5564665335445b5ae42cb6304fbaab9",
@@ -889,8 +896,8 @@
           "width": 180,
           "height": 36,
           "text": "自动普攻",
-          "fontSize": 28,
-          "color": "#f0e8da",
+          "fontSize": 29,
+          "color": "#f4ecdf",
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
@@ -930,12 +937,13 @@
               "height": 24,
               "text": "操作",
               "fontSize": 12,
-              "color": "#d6c9b8",
+              "color": "#d0c4b4",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -970,12 +978,13 @@
               "height": 24,
               "text": "操作",
               "fontSize": 12,
-              "color": "#d6c9b8",
+              "color": "#d0c4b4",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1010,12 +1019,13 @@
               "height": 24,
               "text": "操作",
               "fontSize": 12,
-              "color": "#d6c9b8",
+              "color": "#d0c4b4",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1050,12 +1060,13 @@
               "height": 24,
               "text": "操作",
               "fontSize": 12,
-              "color": "#d6c9b8",
+              "color": "#d0c4b4",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1069,14 +1080,15 @@
           "height": 20,
           "text": "",
           "fontSize": 13,
-          "color": "#dca173",
+          "color": "#d58a52",
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
           "stroke": 1,
-          "strokeColor": "#12100e"
+          "strokeColor": "#12100e",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "c4e02e1152c94a1889dab5ec1fa66440",
@@ -1123,7 +1135,7 @@
           "width": 156,
           "height": 34,
           "text": "敌人",
-          "fontSize": 28,
+          "fontSize": 29,
           "color": "#f4ecdf",
           "align": "right",
           "valign": "middle",
@@ -1149,7 +1161,8 @@
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "bold": true
+          "bold": true,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "4ba04899cf5e4d678e9c2414fa577d38",
@@ -1161,12 +1174,13 @@
           "height": 18,
           "text": "/ 0",
           "fontSize": 12,
-          "color": "#998d7f",
+          "color": "#a3978a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "ecba3e71272a47b78112d1742645a1e3",
@@ -1239,12 +1253,13 @@
           "height": 18,
           "text": "攻 0  甲 0  速 0",
           "fontSize": 11,
-          "color": "#9e9284",
+          "color": "#a3978a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "d7146e64498a4a3db160755348dc362b",
@@ -1276,7 +1291,8 @@
           "wordWrap": false,
           "mouseEnabled": false,
           "bold": true,
-          "visible": false
+          "visible": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "bff79ca0806e454ea284ad506cd98b22",
@@ -1288,12 +1304,13 @@
           "height": 18,
           "text": "下一击",
           "fontSize": 11,
-          "color": "#b3a696",
+          "color": "#a3978a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "e4168c1f197a4c83af65e24c19c44e0e",
@@ -1304,14 +1321,15 @@
           "width": 61,
           "height": 20,
           "text": "—",
-          "fontSize": 14,
-          "color": "#dfa092",
+          "fontSize": 13,
+          "color": "#d0907f",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "bold": true
+          "bold": true,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "94dcc76f83eb4bae8237d6382b871e0d",
@@ -1347,13 +1365,14 @@
           "height": 16,
           "text": "",
           "fontSize": 11,
-          "color": "#d5a06c",
+          "color": "#ecc08a",
           "align": "right",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "visible": false
+          "visible": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "3f135b642fe04024995f4c1329367fda",
@@ -1437,7 +1456,8 @@
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "ef9e4a6ed5664e35a665efd124b2753f",
@@ -1494,8 +1514,8 @@
               "width": 74,
               "height": 92,
               "text": "",
-              "fontSize": 19,
-              "color": "#f6cf9f",
+              "fontSize": 15,
+              "color": "#ecc08a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -1504,7 +1524,8 @@
               "bold": true,
               "visible": false,
               "stroke": 2,
-              "strokeColor": "#0b0908"
+              "strokeColor": "#0b0908",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "61197b10ca6a400aa091e83e7c0c95a5",
@@ -1528,7 +1549,7 @@
               "height": 20,
               "text": "火",
               "fontSize": 13,
-              "color": "#fbf2e2",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -1546,8 +1567,8 @@
               "width": 82,
               "height": 24,
               "text": "符箓",
-              "fontSize": 20,
-              "color": "#f3eadc",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
@@ -1566,13 +1587,14 @@
               "height": 20,
               "text": "×0",
               "fontSize": 15,
-              "color": "#cba982",
+              "color": "#c8ad8f",
               "align": "right",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
               "mouseEnabled": false,
-              "bold": true
+              "bold": true,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "a1ade520444b4b1396ba295fd04ed5fc",
@@ -1596,12 +1618,13 @@
               "height": 17,
               "text": "攻伐",
               "fontSize": 11,
-              "color": "#d9cab5",
+              "color": "#a3978a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "678220d11813464b96c40f15cb0e9969",
@@ -1618,7 +1641,8 @@
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "27636d5038d747e0970ef7facd3d7e5a",
@@ -1642,12 +1666,13 @@
               "height": 15,
               "text": "可用",
               "fontSize": 11,
-              "color": "#a19587",
+              "color": "#a3978a",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "c683424b737c4e7a903da8f2d31449aa",
@@ -1732,8 +1757,8 @@
               "width": 74,
               "height": 92,
               "text": "",
-              "fontSize": 19,
-              "color": "#f6cf9f",
+              "fontSize": 15,
+              "color": "#ecc08a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -1742,7 +1767,8 @@
               "bold": true,
               "visible": false,
               "stroke": 2,
-              "strokeColor": "#0b0908"
+              "strokeColor": "#0b0908",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "311850d55ad24eaeb96a8c2c0098857f",
@@ -1766,7 +1792,7 @@
               "height": 20,
               "text": "火",
               "fontSize": 13,
-              "color": "#fbf2e2",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -1784,8 +1810,8 @@
               "width": 82,
               "height": 24,
               "text": "符箓",
-              "fontSize": 20,
-              "color": "#f3eadc",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
@@ -1804,13 +1830,14 @@
               "height": 20,
               "text": "×0",
               "fontSize": 15,
-              "color": "#cba982",
+              "color": "#c8ad8f",
               "align": "right",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
               "mouseEnabled": false,
-              "bold": true
+              "bold": true,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "1e23667da76d483a811e4fd0ef6768cf",
@@ -1834,12 +1861,13 @@
               "height": 17,
               "text": "攻伐",
               "fontSize": 11,
-              "color": "#d9cab5",
+              "color": "#a3978a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "545c53691d3e43ecab2f650ffe66043f",
@@ -1856,7 +1884,8 @@
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "a7a84b4b4172462a800bfeb0f7c38fb8",
@@ -1880,12 +1909,13 @@
               "height": 15,
               "text": "可用",
               "fontSize": 11,
-              "color": "#a19587",
+              "color": "#a3978a",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "528c8ebb962d4e36bff9e5cffe221d62",
@@ -1970,8 +2000,8 @@
               "width": 74,
               "height": 92,
               "text": "",
-              "fontSize": 19,
-              "color": "#f6cf9f",
+              "fontSize": 15,
+              "color": "#ecc08a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -1980,7 +2010,8 @@
               "bold": true,
               "visible": false,
               "stroke": 2,
-              "strokeColor": "#0b0908"
+              "strokeColor": "#0b0908",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "54152513c0e142d0b38cbf4183a2bf47",
@@ -2004,7 +2035,7 @@
               "height": 20,
               "text": "火",
               "fontSize": 13,
-              "color": "#fbf2e2",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -2022,8 +2053,8 @@
               "width": 82,
               "height": 24,
               "text": "符箓",
-              "fontSize": 20,
-              "color": "#f3eadc",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
@@ -2042,13 +2073,14 @@
               "height": 20,
               "text": "×0",
               "fontSize": 15,
-              "color": "#cba982",
+              "color": "#c8ad8f",
               "align": "right",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
               "mouseEnabled": false,
-              "bold": true
+              "bold": true,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "998177d8cd7f4a1ab64c157c1a2f4fa3",
@@ -2072,12 +2104,13 @@
               "height": 17,
               "text": "攻伐",
               "fontSize": 11,
-              "color": "#d9cab5",
+              "color": "#a3978a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "ee300f99874346108a2511e956ea52fb",
@@ -2094,7 +2127,8 @@
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "8d71c8e1632f4e238196f7f617dbee7d",
@@ -2118,12 +2152,13 @@
               "height": 15,
               "text": "可用",
               "fontSize": 11,
-              "color": "#a19587",
+              "color": "#a3978a",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "8d27daf79e15469e978a65c2f692dbd2",
@@ -2208,8 +2243,8 @@
               "width": 74,
               "height": 92,
               "text": "",
-              "fontSize": 19,
-              "color": "#f6cf9f",
+              "fontSize": 15,
+              "color": "#ecc08a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -2218,7 +2253,8 @@
               "bold": true,
               "visible": false,
               "stroke": 2,
-              "strokeColor": "#0b0908"
+              "strokeColor": "#0b0908",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "45d94c59a47340fb8d4467c4a833b8a5",
@@ -2242,7 +2278,7 @@
               "height": 20,
               "text": "火",
               "fontSize": 13,
-              "color": "#fbf2e2",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -2260,8 +2296,8 @@
               "width": 82,
               "height": 24,
               "text": "符箓",
-              "fontSize": 20,
-              "color": "#f3eadc",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
@@ -2280,13 +2316,14 @@
               "height": 20,
               "text": "×0",
               "fontSize": 15,
-              "color": "#cba982",
+              "color": "#c8ad8f",
               "align": "right",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
               "mouseEnabled": false,
-              "bold": true
+              "bold": true,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "87dbc07351c64df28f1e5d90ef9dfe8a",
@@ -2310,12 +2347,13 @@
               "height": 17,
               "text": "攻伐",
               "fontSize": 11,
-              "color": "#d9cab5",
+              "color": "#a3978a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "40d3ac7fa14a45ba8992f8373e81e63b",
@@ -2332,7 +2370,8 @@
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "916b5c83f33a4293a65fd53e1eb8c2c4",
@@ -2356,12 +2395,13 @@
               "height": 15,
               "text": "可用",
               "fontSize": 11,
-              "color": "#a19587",
+              "color": "#a3978a",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "f1f9582d39b845acbcbbf3535c9842d3",
@@ -2446,8 +2486,8 @@
               "width": 74,
               "height": 92,
               "text": "",
-              "fontSize": 19,
-              "color": "#f6cf9f",
+              "fontSize": 15,
+              "color": "#ecc08a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -2456,7 +2496,8 @@
               "bold": true,
               "visible": false,
               "stroke": 2,
-              "strokeColor": "#0b0908"
+              "strokeColor": "#0b0908",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "a763cceab6184f04aedd9f2983f88afd",
@@ -2480,7 +2521,7 @@
               "height": 20,
               "text": "火",
               "fontSize": 13,
-              "color": "#fbf2e2",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
@@ -2498,8 +2539,8 @@
               "width": 82,
               "height": 24,
               "text": "符箓",
-              "fontSize": 20,
-              "color": "#f3eadc",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
@@ -2518,13 +2559,14 @@
               "height": 20,
               "text": "×0",
               "fontSize": 15,
-              "color": "#cba982",
+              "color": "#c8ad8f",
               "align": "right",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
               "mouseEnabled": false,
-              "bold": true
+              "bold": true,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "3106c73d2b074c69bc8e47004435d0f8",
@@ -2548,12 +2590,13 @@
               "height": 17,
               "text": "攻伐",
               "fontSize": 11,
-              "color": "#d9cab5",
+              "color": "#a3978a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "0e3bd530b1104e7abd1946c70f90935c",
@@ -2570,7 +2613,8 @@
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "c7b9c276102b47d7a914666b9a085866",
@@ -2594,12 +2638,13 @@
               "height": 15,
               "text": "可用",
               "fontSize": 11,
-              "color": "#a19587",
+              "color": "#a3978a",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
               "wordWrap": false,
-              "mouseEnabled": false
+              "mouseEnabled": false,
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "03883938330b4f329bfcb4b7b7114302",
@@ -2639,12 +2684,13 @@
           "height": 18,
           "text": "共用冷却",
           "fontSize": 11,
-          "color": "#bfb2a1",
+          "color": "#a3978a",
           "align": "right",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
-          "mouseEnabled": false
+          "mouseEnabled": false,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "da4d52a46efc4692bf62eae08f084234",
@@ -2679,14 +2725,15 @@
           "width": 66,
           "height": 20,
           "text": "就绪",
-          "fontSize": 14,
-          "color": "#eab77f",
+          "fontSize": 13,
+          "color": "#ecc08a",
           "align": "left",
           "valign": "middle",
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "bold": true
+          "bold": true,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "eeceb2667c9140daad74fbe9371d894d",
@@ -2698,7 +2745,7 @@
           "height": 48,
           "text": "",
           "fontSize": 44,
-          "color": "#f7eddd",
+          "color": "#efe3cf",
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
@@ -2707,7 +2754,8 @@
           "bold": true,
           "visible": false,
           "stroke": 4,
-          "strokeColor": "#221914"
+          "strokeColor": "#221914",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "bfbfd64cff7544379015e572d476966c",
@@ -2719,7 +2767,7 @@
           "height": 18,
           "text": "",
           "fontSize": 11,
-          "color": "#e6b98c",
+          "color": "#ecc08a",
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
@@ -2727,7 +2775,8 @@
           "mouseEnabled": false,
           "visible": false,
           "stroke": 2,
-          "strokeColor": "#0b0908"
+          "strokeColor": "#0b0908",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "600582e11c0b49c89d902d591967dce3",
@@ -2739,7 +2788,7 @@
           "height": 48,
           "text": "",
           "fontSize": 44,
-          "color": "#f7eddd",
+          "color": "#efe3cf",
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
@@ -2748,7 +2797,8 @@
           "bold": true,
           "visible": false,
           "stroke": 4,
-          "strokeColor": "#221914"
+          "strokeColor": "#221914",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "4277a6a142e445b8863acfed41429aa8",
@@ -2760,7 +2810,7 @@
           "height": 18,
           "text": "",
           "fontSize": 11,
-          "color": "#e6b98c",
+          "color": "#ecc08a",
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
@@ -2768,7 +2818,8 @@
           "mouseEnabled": false,
           "visible": false,
           "stroke": 2,
-          "strokeColor": "#0b0908"
+          "strokeColor": "#0b0908",
+          "font": "Microsoft YaHei"
         }
       ]
     }

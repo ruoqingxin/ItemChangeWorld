@@ -7,6 +7,7 @@ import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { openLobbyScreen } from "../../gameplay/utils/GameplayNavigation";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
 import { LobbySkinPreviewView } from "./LobbySkinPreviewView";
+import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
 
 export class LobbySaveView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
@@ -22,6 +23,7 @@ export class LobbySaveView extends UIBaseView {
     private submitting = false;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.title = this.getElement("txt_save_title");
         this.detail = this.getElement("txt_save_detail");
         this.status = this.getElement("txt_save_status");

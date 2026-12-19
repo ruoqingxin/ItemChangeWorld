@@ -13,38 +13,102 @@
         "_$ref": "lobby_skin_adapter"
       },
       "elements": [
-        { "_$ref": "lobby_skin_adapter" },
-        { "_$ref": "lobby_skin_body_count" },
-        { "_$ref": "lobby_skin_body_list" },
-        { "_$ref": "lobby_skin_preview_box" },
-        { "_$ref": "lobby_skin_preview_status" },
-        { "_$ref": "lobby_skin_combo_text" },
-        { "_$ref": "lobby_skin_progress_text" },
-        { "_$ref": "lobby_skin_prev_btn" },
-        { "_$ref": "lobby_skin_next_btn" },
-        { "_$ref": "lobby_skin_random_btn" },
-        { "_$ref": "lobby_skin_auto_btn" },
-        { "_$ref": "lobby_skin_auto_text" },
-        { "_$ref": "lobby_skin_play_btn" },
-        { "_$ref": "lobby_skin_play_text" },
-        { "_$ref": "lobby_skin_animation_btn" },
-        { "_$ref": "lobby_skin_animation_text" },
-        { "_$ref": "lobby_skin_head_count" },
-        { "_$ref": "lobby_skin_head_list" },
-        { "_$ref": "lobby_skin_weapon_count" },
-        { "_$ref": "lobby_skin_weapon_list" },
-        { "_$ref": "lobby_skin_close_btn" },
-        { "_$ref": "lobby_skin_status_text" },
-        { "_$ref": "lobby_skin_preset_shadow" },
-        { "_$ref": "lobby_skin_preset_flame" },
-        { "_$ref": "lobby_skin_preset_frost" },
-        { "_$ref": "lobby_skin_preset_gold" },
-        { "_$ref": "lobby_skin_preset_verdant" },
-        { "_$ref": "lobby_skin_preset_violet" },
-        { "_$ref": "lobby_skin_preset_phantom" },
-        { "_$ref": "lobby_skin_preset_berserker" },
-        { "_$ref": "lobby_skin_preset_bamboo" },
-        { "_$ref": "lobby_skin_preset_occultist" }
+        {
+          "_$ref": "lobby_skin_adapter"
+        },
+        {
+          "_$ref": "lobby_skin_body_count"
+        },
+        {
+          "_$ref": "lobby_skin_body_list"
+        },
+        {
+          "_$ref": "lobby_skin_preview_box"
+        },
+        {
+          "_$ref": "lobby_skin_preview_status"
+        },
+        {
+          "_$ref": "lobby_skin_combo_text"
+        },
+        {
+          "_$ref": "lobby_skin_progress_text"
+        },
+        {
+          "_$ref": "lobby_skin_prev_btn"
+        },
+        {
+          "_$ref": "lobby_skin_next_btn"
+        },
+        {
+          "_$ref": "lobby_skin_random_btn"
+        },
+        {
+          "_$ref": "lobby_skin_auto_btn"
+        },
+        {
+          "_$ref": "lobby_skin_auto_text"
+        },
+        {
+          "_$ref": "lobby_skin_play_btn"
+        },
+        {
+          "_$ref": "lobby_skin_play_text"
+        },
+        {
+          "_$ref": "lobby_skin_animation_btn"
+        },
+        {
+          "_$ref": "lobby_skin_animation_text"
+        },
+        {
+          "_$ref": "lobby_skin_head_count"
+        },
+        {
+          "_$ref": "lobby_skin_head_list"
+        },
+        {
+          "_$ref": "lobby_skin_weapon_count"
+        },
+        {
+          "_$ref": "lobby_skin_weapon_list"
+        },
+        {
+          "_$ref": "lobby_skin_close_btn"
+        },
+        {
+          "_$ref": "lobby_skin_status_text"
+        },
+        {
+          "_$ref": "lobby_skin_preset_shadow"
+        },
+        {
+          "_$ref": "lobby_skin_preset_flame"
+        },
+        {
+          "_$ref": "lobby_skin_preset_frost"
+        },
+        {
+          "_$ref": "lobby_skin_preset_gold"
+        },
+        {
+          "_$ref": "lobby_skin_preset_verdant"
+        },
+        {
+          "_$ref": "lobby_skin_preset_violet"
+        },
+        {
+          "_$ref": "lobby_skin_preset_phantom"
+        },
+        {
+          "_$ref": "lobby_skin_preset_berserker"
+        },
+        {
+          "_$ref": "lobby_skin_preset_bamboo"
+        },
+        {
+          "_$ref": "lobby_skin_preset_occultist"
+        }
       ],
       "prefabs": null,
       "mapperType": 1
@@ -64,7 +128,12 @@
           "target": {
             "_$ref": "lobby_skin_panel_root"
           },
-          "data": [1, 0, 2, 0]
+          "data": [
+            1,
+            0,
+            2,
+            0
+          ]
         }
       ],
       "_$child": [
@@ -101,8 +170,8 @@
           "height": 28,
           "text": "Spine 皮肤组合测试",
           "font": "KaiTi",
-          "fontSize": 26,
-          "color": "#f0d79c",
+          "fontSize": 29,
+          "color": "#f4ecdf",
           "valign": "middle",
           "mouseEnabled": false
         },
@@ -116,8 +185,8 @@
           "height": 20,
           "text": "全部组合 · 身体 × 头部 × 武器",
           "font": "Microsoft YaHei",
-          "fontSize": 14,
-          "color": "#aab6b2",
+          "fontSize": 13,
+          "color": "#a3978a",
           "valign": "middle",
           "mouseEnabled": false
         },
@@ -150,7 +219,7 @@
               "text": "幽影刺客",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -186,7 +255,7 @@
               "text": "赤焰妖将",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -222,7 +291,7 @@
               "text": "玄冰守卫",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -258,7 +327,7 @@
               "text": "金令尊者",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -294,7 +363,7 @@
               "text": "青木祭司",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -330,7 +399,7 @@
               "text": "紫电魔修",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -366,7 +435,7 @@
               "text": "白发魅影",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -402,7 +471,7 @@
               "text": "赤发狂客",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -438,7 +507,7 @@
               "text": "斗笠剑客",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -474,7 +543,7 @@
               "text": "黑袍术士",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#e7e1d4",
+              "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
               "mouseEnabled": false
@@ -511,8 +580,8 @@
               "height": 26,
               "text": "身体",
               "font": "KaiTi",
-              "fontSize": 22,
-              "color": "#f0d79c",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "valign": "middle",
               "mouseEnabled": false
             },
@@ -527,7 +596,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#aeb8b4",
+              "color": "#a3978a",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -596,8 +665,8 @@
               "height": 28,
               "text": "实时预览",
               "font": "KaiTi",
-              "fontSize": 22,
-              "color": "#f0d79c",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "valign": "middle",
               "mouseEnabled": false
             },
@@ -632,8 +701,8 @@
                   "height": 42,
                   "text": "正在加载完整 Spine 资源…",
                   "font": "Microsoft YaHei",
-                  "fontSize": 18,
-                  "color": "#d9dfda",
+                  "fontSize": 15,
+                  "color": "#a3978a",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -650,8 +719,8 @@
               "height": 26,
               "text": "身体 / 头部 / 无武器",
               "font": "Microsoft YaHei",
-              "fontSize": 14,
-              "color": "#e7e1d4",
+              "fontSize": 13,
+              "color": "#f4ecdf",
               "valign": "middle",
               "mouseEnabled": false
             },
@@ -666,7 +735,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#dfc58d",
+              "color": "#c8ad8f",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -699,8 +768,8 @@
                   "height": 34,
                   "text": "上一组",
                   "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#e7e1d4",
+                  "fontSize": 13,
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -735,8 +804,8 @@
                   "height": 34,
                   "text": "下一组",
                   "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#e7e1d4",
+                  "fontSize": 13,
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -771,8 +840,8 @@
                   "height": 34,
                   "text": "随机",
                   "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#e7e1d4",
+                  "fontSize": 13,
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -807,8 +876,8 @@
                   "height": 34,
                   "text": "自动巡测",
                   "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#e7e1d4",
+                  "fontSize": 13,
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -843,8 +912,8 @@
                   "height": 34,
                   "text": "暂停",
                   "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#e7e1d4",
+                  "fontSize": 13,
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -880,7 +949,7 @@
                   "text": "动画：idle_y ▸",
                   "font": "Microsoft YaHei",
                   "fontSize": 13,
-                  "color": "#e7e1d4",
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -919,8 +988,8 @@
               "height": 26,
               "text": "头部",
               "font": "KaiTi",
-              "fontSize": 22,
-              "color": "#f0d79c",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "valign": "middle",
               "mouseEnabled": false
             },
@@ -935,7 +1004,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#aeb8b4",
+              "color": "#a3978a",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -1004,8 +1073,8 @@
               "height": 26,
               "text": "武器",
               "font": "KaiTi",
-              "fontSize": 22,
-              "color": "#f0d79c",
+              "fontSize": 21,
+              "color": "#f4ecdf",
               "valign": "middle",
               "mouseEnabled": false
             },
@@ -1020,7 +1089,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#aeb8b4",
+              "color": "#a3978a",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -1094,7 +1163,7 @@
           "text": "准备加载完整部件资源",
           "font": "Microsoft YaHei",
           "fontSize": 13,
-          "color": "#aeb8b4",
+          "color": "#a3978a",
           "align": "center",
           "valign": "middle",
           "mouseEnabled": false

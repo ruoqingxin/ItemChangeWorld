@@ -29,7 +29,7 @@
       "text": "",
       "font": "Microsoft YaHei",
       "fontSize": 15,
-      "color": "#e7e1d4",
+      "color": "#f4ecdf",
       "valign": "middle",
       "overflow": "shrink",
       "mouseEnabled": false
@@ -45,7 +45,7 @@
       "text": "",
       "font": "Microsoft YaHei",
       "fontSize": 12,
-      "color": "#b9c3bf",
+      "color": "#a3978a",
       "align": "right",
       "valign": "middle",
       "overflow": "shrink",

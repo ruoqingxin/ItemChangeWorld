@@ -38,10 +38,11 @@
       "height": 30,
       "_mouseState": 1,
       "text": "纳虚器",
-      "fontSize": 20,
-      "color": "#ecefe7",
+      "fontSize": 17,
+      "color": "#f4ecdf",
       "overflow": "shrink",
-      "letterSpacing": 0
+      "letterSpacing": 0,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "inventory_bag_scroll_up",
@@ -127,10 +128,11 @@
       "height": 112,
       "_mouseState": 1,
       "text": "",
-      "fontSize": 18,
-      "color": "#ecefe7",
+      "fontSize": 15,
+      "color": "#d0c4b4",
       "overflow": "shrink",
-      "letterSpacing": 0
+      "letterSpacing": 0,
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "region_6",
@@ -152,10 +154,11 @@
           "height": 120,
           "_mouseState": 1,
           "text": "",
-          "fontSize": 22,
-          "color": "#ecefe7",
+          "fontSize": 17,
+          "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0
+          "letterSpacing": 0,
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_61",
@@ -185,10 +188,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -221,10 +225,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -257,10 +262,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -293,10 +299,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -329,10 +336,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -365,10 +373,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -401,10 +410,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -437,10 +447,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -473,10 +484,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -510,10 +522,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -547,10 +560,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -584,10 +598,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -621,10 +636,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -658,10 +674,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -695,10 +712,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -732,10 +750,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -768,10 +787,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -805,10 +825,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -842,10 +863,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -879,10 +901,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -916,10 +939,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -953,10 +977,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -990,10 +1015,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1027,10 +1053,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1063,10 +1090,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1100,10 +1128,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1137,10 +1166,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1174,10 +1204,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1211,10 +1242,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1248,10 +1280,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1285,10 +1318,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1322,10 +1356,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1358,10 +1393,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1395,10 +1431,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1432,10 +1469,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1469,10 +1507,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1506,10 +1545,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1543,10 +1583,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1580,10 +1621,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1617,10 +1659,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1653,10 +1696,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1690,10 +1734,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1727,10 +1772,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1764,10 +1810,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1801,10 +1848,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1838,10 +1886,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1875,10 +1924,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -1912,10 +1962,11 @@
               "height": 46,
               "_mouseState": 1,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0
+              "letterSpacing": 0,
+              "font": "Microsoft YaHei"
             }
           ]
         }

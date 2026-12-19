@@ -61,11 +61,12 @@
               "width": 576,
               "height": 44,
               "text": "确认",
-              "fontSize": 28,
-              "color": "#ecefe7",
+              "fontSize": 29,
+              "color": "#f4ecdf",
               "wordWrap": true,
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "dialog_84",
@@ -76,11 +77,12 @@
               "width": 576,
               "height": 104,
               "text": "",
-              "fontSize": 22,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "wordWrap": true,
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "dialog_85",
@@ -91,11 +93,12 @@
               "width": 576,
               "height": 54,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "wordWrap": true,
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "region_92",
@@ -136,13 +139,14 @@
                       "width": 184,
                       "height": 46,
                       "text": "取消",
-                      "fontSize": 18,
-                      "color": "#ecefe7",
+                      "fontSize": 15,
+                      "color": "#d0c4b4",
                       "wordWrap": true,
                       "mouseEnabled": false,
                       "align": "center",
                       "valign": "middle",
-                      "overflow": "shrink"
+                      "overflow": "shrink",
+                      "font": "Microsoft YaHei"
                     }
                   ]
                 },
@@ -175,13 +179,14 @@
                       "width": 184,
                       "height": 46,
                       "text": "确认",
-                      "fontSize": 18,
-                      "color": "#ecefe7",
+                      "fontSize": 15,
+                      "color": "#d0c4b4",
                       "wordWrap": true,
                       "mouseEnabled": false,
                       "align": "center",
                       "valign": "middle",
-                      "overflow": "shrink"
+                      "overflow": "shrink",
+                      "font": "Microsoft YaHei"
                     }
                   ]
                 }

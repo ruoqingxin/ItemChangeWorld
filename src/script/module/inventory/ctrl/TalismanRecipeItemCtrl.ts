@@ -33,7 +33,7 @@ export class TalismanRecipeItemCtrl extends ListItemCtrl<ITalismanRecipeItemData
         this.icon.src = data.icon;
         this.icon.visible = true;
         this.nameText.text = data.name;
-        this.nameText.color = data.selected ? "#fff0c9" : qualityColor(data.quality);
+        this.nameText.color = data.selected ? "#f4ecdf" : qualityColor(data.quality);
         this.nameText.bold = data.selected;
         this.stateText.text = data.state;
         this.stateText.color = data.stateColor;

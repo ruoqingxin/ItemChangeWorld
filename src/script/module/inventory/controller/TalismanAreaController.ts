@@ -358,7 +358,7 @@ export class TalismanAreaController {
             if (caption) {
                 caption.visible = !locked; caption.text = String(i);
                 caption.bold = i === this.inventoryPage + 1;
-                caption.color = i === this.inventoryPage + 1 ? "#e4dccd" : "#e4dccd";
+                caption.color = i === this.inventoryPage + 1 ? "#f4ecdf" : "#a3978a";
             }
             button.mouseEnabled = !locked && !this.held;
             button.alpha = this.held ? 0.6 : 1;

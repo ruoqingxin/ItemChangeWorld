@@ -28,7 +28,7 @@ export class LobbySkinItemCtrl extends ListItemCtrl<ILobbySkinItemData> {
             ? `${UIAssets.warehouseRoot}page-selected.png`
             : `${UIAssets.warehouseRoot}page-normal.png`;
         this.label.text = data.label;
-        this.label.color = data.selected ? "#fff0c9" : UIColors.text;
+        this.label.color = data.selected ? "#f4ecdf" : UIColors.text;
         this.label.bold = data.selected;
         this.meta.pos(data.width - 50, 2);
         this.meta.text = data.meta;

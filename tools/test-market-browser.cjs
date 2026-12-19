@@ -161,7 +161,8 @@ async function drag(page,from,to,{valid,auto=false,rotate=false,cancel=false,sho
     if(shot){
         const image=await page.screenshot({path:path.join(out,shot+".png")});
         const {data,info}=await sharp(image).removeAlpha().raw().toBuffer({resolveWithObject:true});
-        const color=valid?[118,255,173]:[255,98,98];
+        // 定版语义色：可放置灰玉 #8fa591，不可放置绯铜 #d0907f（与 UIColors.valid / invalid 同源）
+        const color=valid?[143,165,145]:[208,144,127];
         let pixels=0;
         for(let i=0;i<data.length;i+=info.channels)
             if(color.every((value,c)=>Math.abs(data[i+c]-value)<16))pixels++;

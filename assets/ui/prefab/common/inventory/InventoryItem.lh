@@ -29,10 +29,11 @@
       "width": 38,
       "height": 46,
       "text": "",
-      "fontSize": 18,
-      "color": "#ecefe7",
+      "fontSize": 15,
+      "color": "#d0c4b4",
       "mouseEnabled": false,
-      "overflow": "shrink"
+      "overflow": "shrink",
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "item_icon",
@@ -56,9 +57,10 @@
       "height": 46,
       "text": "",
       "fontSize": 12,
-      "color": "#ecefe7",
+      "color": "#d0c4b4",
       "mouseEnabled": false,
-      "overflow": "shrink"
+      "overflow": "shrink",
+      "font": "Microsoft YaHei"
     },
     {
       "_$id": "item_selection",

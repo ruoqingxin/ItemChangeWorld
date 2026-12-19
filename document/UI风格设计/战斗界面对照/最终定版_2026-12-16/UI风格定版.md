@@ -99,3 +99,27 @@
 
 - 战斗界面定版效果图：`document/UI风格设计/战斗界面对照/最终定版_2026-12-16/战斗界面_定版效果图.png`（2560×1440，1280×720 的 2 倍图）、同名 `.html`、`元素总表.md` 与 `设计说明.md`。新绘素材在 `art/reference/battle/`：`battle-enemy-{wolf,rat,boar}.png`、`battle-avatar-{wolf,rat,boar,player}.png`、`battle-talisman-{feijian,huti,huoqiu,hanqi,huichun}.png`；2026-12-16 已接入运行资源（`assets/ui/texture/skillBattle/realm/` 切图与 `cards/` 敌人卡图），接入记录见 `09_整合开发/08_界面交互与资源要求.md`。
 - 其余界面（大厅、地图、坊市、背包）继续按 2026-12-02 操作层定版执行，色值与描边统一取本文令牌；不重做视觉方向。
+
+## 十一、2026-12-19 全界面统一落地
+
+用户反馈全部界面风格杂乱，要求按本文定版统一；缺少合适素材时直接生成/重制。本轮不重写玩法，只统一点、线、面、字与场景氛围。
+
+- **令牌单一来源**：`src/script/module/common/ui/UIStyleTokens.ts` 重写为定版令牌（`UITheme`、`UIFontSize`），`UIColors`、`UIInventoryStyle` 全部指向令牌；脚本内硬编码色值清点完毕，只保留令牌与 `#ffffff`（仅用于贴图灰度着色）。
+- **预制体文字**：`tools/unify-ui-text-style.py` 归一化全部 33 个 `.lh` 的 `GTextField`：楷体只保留给主标题、名号、符名与符匣类「名」；其余按钮、页签、数值、说明统一 `Microsoft YaHei`；字号归并到 `29 / 21 / 17 / 15 / 13 / 11–12` 阶（`txt_equip_title` 受 24px 高框限制保持 17）；旧色按语义映射到 `paper-100/300`、`muted-500`、`copper-300`、`ember-300`、`jade-500`、`crimson-300`、`bone-300`，状态色不再用冷蓝或亮金。
+- **按钮与弹窗**：制符界面、门厅、选图、结算、存档等界面内沿用旧青绿描金 `hud-strip.png` 的按钮统一换为 `ui/atlas/module/warehouse/graphite/button-normal.png`，并在 `RealmEntryView`、`RealmMapSelectView`、`RealmBattleResultView`、`RealmRunResultView`、`LobbySaveView`、`TalismanCraftView` 构造时调用 `WarehouseSkinUtils.configure` 应用九宫格。弹窗面板 `inventory/warehouse-body.png` 与 `lobby/settings-panel.png` 由纯黑/深绿金边重绘为炭灰渐变、哑铜细外框与内缩极淡细线的双层线（切角 10px，保持哑光，不加斜向高光斑）。
+- **图集皮肤**：`tools/unify-ui-skins.py` 将大厅 8 张青绿描金 HUD、背包/通用 5 张蓝灰底、地图手绘 21 张面板/按钮/徽记/图标/路线点共 34 张按暖铜重映射（保形、降饱和、压冷色与亮金）；地图槽位、进度条框与轨、气血（灰玉）/灵力（哑铜）/体力（余烬）/负重（铜灰）共 7 张矢量重绘；三张场景底图 `lobby-courtyard.png`（0.55/0.92/薄雾 0.18）、`ancient-sect-ground-final.png`（0.40/0.62/0.18）、`hub_background.png`（0.42/0.90/0.16）做降饱和、暖灰薄雾与明度分层；大厅六张建筑立绘属内容层，不重画造型，只轻度降饱和并叠 7% 暖雾且保留原 Alpha。首次运行前原图备份在 `tmp/backup-style/`，脚本幂等，原图也可由 git 找回。
+- **保留项**：Q 版角色、装备原画、六档品质框（蓝/紫/金/红等品质色）与地图手绘地表属内容层，保留原设色；`Spine 皮肤组合测试` 为调试页沿用原皮肤。
+- **验证**：`tsc --noEmit`；`check-ui-structure` 20 预制体/72 脚本；`ui-assets` 33 预制体/899 图片；规则测试 `realm-combat` 49、`combat-release` 14、`inventory-map` 31、`market` 15、`project-structure` 18 界面/1046 节点全部通过；浏览器回归大厅多视口布局像素、存档、仓库、坊市（拖拽反馈像素改按 `jade-500 #8fa591` / `crimson-300 #d0907f` 断言）、符箓通过；按现行门厅流程走查并截图门厅、制符、选图、地图、行囊、坊市、实战、本场结算、放弃确认、探索结算与皮肤预览，未见溢出或遮挡。
+- **未做/边界**：LayaAirIDE 内嵌窗口与真机未另验；`tools/test-map-card-browser.cjs`、`tools/test-combat-release-browser.cjs` 仍针对已下线的旧整备/回合制流程，属历史脚本，本次未重写（与样式无关）。
+
+## 十二、2026-12-20 美术刷新（场景重绘 + 炭铜控件）
+
+用户反馈统一后界面仍偏平、缺少质感，要求直接调整或重新出图。本轮在令牌与版式不变的前提下，用生成母图重做场景与面板底板，并重绘九宫格控件。
+
+- **母图**：`art/reference/ui_refresh_2026-12-19/` 保存 4 张 1920×1080 场景母图（`hub_dusk.jpg` 仙侠黄昏山门谷地、`courtyard_dawn.jpg` 金色清晨山谷庭院、`map_autumn.jpg` 俯视秋色遗迹苔原、`battle_dusk.jpg` 黄昏破败演武场）与 `panel_frame.png`（2496×1664 炭黑石纹 + 哑铜回纹框面板）。母图只作脚本输入，运行资源仍走原路径与 `.meta`。
+- **场景落地**（`tools/refresh_ui_art.py scenes`）：`lobby-courtyard.png`（1920×1080，饱和 0.72 / 亮度 0.86 / 薄雾 0.08，两侧 0.10、底部 0.16）、`hub_background.png`（2752×1536 RGBA，0.80 / 0.82 / 0.06，底部 0.20）、`ancient-sect-ground-final.png`（1376×768 RGBA，0.56 / 0.70 / 0.09，偏橄榄赭石，底部 0.14）、`skillBattle/cards/battle-bg-warm.png`（1280×720，0.78 / 0.78 / 0.05 + 对比 1.06，底部 0.34、两侧 0.20）；先做对比/饱和/色偏，再叠暖灰薄雾与底部/侧边压暗，托住面板与立绘。大厅 6 张建筑立绘仍由 `unify-ui-skins.py` 轻度处理，不重画。
+- **主面板**（`refresh_ui_art.py panels`）：取母图中心 1600×1000 纯净石纹转暖炭灰（约 `#211d19`），重绘 10px 圆角 + 贴边 1.5px 哑铜线 + 内缩发丝线 + 四角 13px 折线回纹 + 四边中点小菱钉，边框带压到 16px 内，避免与原预制体约 20px 内容留白相撞；输出 `inventory/warehouse-body.png`（1000×624）与 `lobby/settings-panel.png`（520×352）。
+- **九宫格控件**（`refresh_ui_art.py controls`）：重绘石墨 `button-{normal,pressed,disabled}`、`square-*`、`page-{normal,selected,locked}`、`cell`、`panel`、`panel-main`、`panel-strip`、`detail-frame`：哑光纵向渐变 + 铜边 + 顶部内高光 + 底部内阴影；按下态更深并换余烬边 `#ecc08a`，选中页签余烬渐变，禁用态降对比；面板类整体压深一档，与炭黑弹窗同一明度层级。
+- **六档品质**（`refresh_ui_art.py quality`）：`inventory/quality-1..6.png` 保留原图案与 Alpha，只把高饱和蓝/紫/金/红收进温铜宝石色：普通暖灰、优秀灰玉、精良青瓷蓝、稀有暮紫、史诗古金、传说朱砂；`UIQualityColors` 同步为 `#d8cfc0 / #9cc2a8 / #9dbdd4 / #bcaad4 / #dcbd7c / #d49388`（索引 1–6）。
+- **脚本分工**：`unify-ui-skins.py` 仅保留图集重着色、地图槽位/进度条与建筑立绘处理，不再覆盖面板与四张场景；两脚本均幂等，`refresh_ui_art.py` 可带 `scenes|panels|controls|quality` 参数单独运行。
+- **验证**：`tsc --noEmit`；`check-ui-structure` 20/72；`ui-assets` 33/899；规则测试 `realm-combat` 49、`combat-release` 14、`inventory-map` 31、`market` 15、`project-structure` 18 界面/1046 节点全部通过；浏览器回归大厅（5 视口）、存档、仓库、坊市（拖拽反馈像素）、符箓全部通过；实机截图复核门厅、制符、选图、行囊、坊市、地图、仓库、实战、本场结算、确认弹窗、探索结算与设置页，无遮挡或边框碰撞。`test-lobby-save-browser.cjs` 的「画布不能为空」阈值因炭色弹窗更暗由 12 调到 6（其余断言未改）。

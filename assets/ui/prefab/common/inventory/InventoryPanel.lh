@@ -42,10 +42,11 @@
           "width": 590,
           "height": 46,
           "text": "末法寻仙 · 行前整备",
-          "fontSize": 26,
-          "color": "#ecefe7",
+          "fontSize": 29,
+          "color": "#f4ecdf",
           "mouseEnabled": false,
-          "overflow": "shrink"
+          "overflow": "shrink",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_7",
@@ -68,10 +69,11 @@
           "width": 174,
           "height": 40,
           "text": "整备",
-          "fontSize": 22,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "mouseEnabled": false,
-          "overflow": "shrink"
+          "overflow": "shrink",
+          "font": "Microsoft YaHei"
         },
         {
           "_$id": "invstart_884",
@@ -116,10 +118,11 @@
               "width": 40,
               "height": 32,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -166,10 +169,11 @@
               "width": 40,
               "height": 32,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -216,10 +220,11 @@
               "width": 126,
               "height": 32,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         }
@@ -330,10 +335,11 @@
           "width": 1228,
           "height": 32,
           "text": "",
-          "fontSize": 18,
-          "color": "#ecefe7",
+          "fontSize": 15,
+          "color": "#d0c4b4",
           "mouseEnabled": false,
-          "overflow": "shrink"
+          "overflow": "shrink",
+          "font": "Microsoft YaHei"
         }
       ]
     },
@@ -392,10 +398,11 @@
               "width": 40,
               "height": 46,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             },
             {
               "_$id": "invstart_891",
@@ -443,10 +450,11 @@
               "width": 92,
               "height": 46,
               "text": "取消",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -481,10 +489,11 @@
               "width": 210,
               "height": 46,
               "text": "确认提交",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -519,10 +528,11 @@
               "width": 118,
               "height": 46,
               "text": "使用",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -557,10 +567,11 @@
               "width": 118,
               "height": 46,
               "text": "放回仓库",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -607,10 +618,11 @@
               "width": 222,
               "height": 46,
               "text": "入境",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         },
@@ -657,10 +669,11 @@
               "width": 176,
               "height": 46,
               "text": "",
-              "fontSize": 18,
-              "color": "#ecefe7",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink"
+              "overflow": "shrink",
+              "font": "Microsoft YaHei"
             }
           ]
         }

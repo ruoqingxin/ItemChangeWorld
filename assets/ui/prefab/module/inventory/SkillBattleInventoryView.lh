@@ -490,8 +490,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -665,8 +665,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -827,8 +827,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -888,8 +888,8 @@
                           "_mouseState": 1,
                           "text": "普通归真匣",
                           "font": "KaiTi",
-                          "fontSize": 24,
-                          "color": "#e4dccd",
+                          "fontSize": 21,
+                          "color": "#f4ecdf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -1172,8 +1172,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -1310,8 +1310,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -1448,8 +1448,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -1586,8 +1586,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -1724,8 +1724,8 @@
                                   "_mouseState": 1,
                                   "text": "",
                                   "font": "KaiTi",
-                                  "fontSize": 18,
-                                  "color": "#e4dccd",
+                                  "fontSize": 15,
+                                  "color": "#f4ecdf",
                                   "overflow": "shrink"
                                 },
                                 {
@@ -1886,8 +1886,8 @@
                           "_mouseState": 1,
                           "text": "",
                           "font": "KaiTi",
-                          "fontSize": 18,
-                          "color": "#e4dccd",
+                          "fontSize": 15,
+                          "color": "#f4ecdf",
                           "overflow": "shrink"
                         },
                         {
@@ -1947,8 +1947,8 @@
                       "_mouseState": 1,
                       "text": "仓库",
                       "font": "KaiTi",
-                      "fontSize": 24,
-                      "color": "#e4dccd",
+                      "fontSize": 21,
+                      "color": "#f4ecdf",
                       "valign": "middle"
                     },
                     {
@@ -2035,7 +2035,7 @@
                               "text": "1",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e4dccd",
+                              "color": "#f4ecdf",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -2089,7 +2089,7 @@
                               "text": "2",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e4dccd",
+                              "color": "#f4ecdf",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -2142,7 +2142,7 @@
                               "text": "3",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e4dccd",
+                              "color": "#f4ecdf",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -2195,7 +2195,7 @@
                               "text": "4",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e4dccd",
+                              "color": "#f4ecdf",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -2248,7 +2248,7 @@
                               "text": "5",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e4dccd",
+                              "color": "#f4ecdf",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -2301,7 +2301,7 @@
                               "text": "6",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e4dccd",
+                              "color": "#f4ecdf",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -2354,7 +2354,7 @@
                               "text": "7",
                               "font": "Microsoft YaHei",
                               "fontSize": 17,
-                              "color": "#e4dccd",
+                              "color": "#f4ecdf",
                               "align": "center",
                               "valign": "middle",
                               "overflow": "shrink"
@@ -2387,7 +2387,7 @@
                       "text": "",
                       "font": "Microsoft YaHei",
                       "fontSize": 17,
-                      "color": "#a99d8c",
+                      "color": "#a3978a",
                       "align": "center",
                       "valign": "middle",
                       "overflow": "shrink"
@@ -2425,9 +2425,9 @@
                           "anchorY": 0.5,
                           "_mouseState": 1,
                           "text": "整理",
-                          "font": "KaiTi",
-                          "fontSize": 24,
-                          "color": "#e4dccd",
+                          "font": "Microsoft YaHei",
+                          "fontSize": 21,
+                          "color": "#f4ecdf",
                           "fitContent": 1,
                           "align": "center",
                           "valign": "middle"
@@ -2468,9 +2468,9 @@
                       "height": 32,
                       "_mouseState": 1,
                       "text": "负重：59/100",
-                      "font": "KaiTi",
-                      "fontSize": 24,
-                      "color": "#e4dccd",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 21,
+                      "color": "#f4ecdf",
                       "align": "center",
                       "valign": "middle",
                       "overflow": "shrink"
@@ -2725,9 +2725,9 @@
                   "anchorY": 0.5,
                   "_mouseState": 1,
                   "text": "关闭",
-                  "font": "KaiTi",
-                  "fontSize": 24,
-                  "color": "#e4dccd",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 21,
+                  "color": "#f4ecdf",
                   "fitContent": 1,
                   "align": "center",
                   "valign": "middle"
