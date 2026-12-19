@@ -11,6 +11,7 @@ export class LobbyView extends UIBaseView {
     get path(): string { return "ui/prefab/module/lobby/LobbyView.lh"; }
     private scene: Laya.GWidget;
     private background: Laya.GImage;
+    private wishText: Laya.GTextField;
     private opening = false;
     private readonly nameplates: Laya.GImage[] = [];
     private readonly facilities: {
@@ -21,6 +22,7 @@ export class LobbyView extends UIBaseView {
     protected onConstruct(): void {
         this.scene = this.getElement("box_courtyard");
         this.background = this.getElement("img_courtyard");
+        this.wishText = this.getElement("txt_wish_amount");
         const alchemy = this.getElement<Laya.GWidget>("btn_alchemy");
         const forge = this.getElement<Laya.GWidget>("btn_forge");
         const warehouse = this.getElement<Laya.GWidget>("btn_warehouse");
@@ -32,6 +34,7 @@ export class LobbyView extends UIBaseView {
             try{
                 const session=GameplayManager.getMapTrial();
                 session.inventoryCommand({type:"repairAll"});
+                this.refreshWish();
                 this.showNotice(`修理完成，剩余愿力 ${session.inventory.wish}`);
             }catch(e){this.showNotice((e as Error).message);}
         });
@@ -74,6 +77,18 @@ export class LobbyView extends UIBaseView {
         this.nameplates.forEach(plate => { plate.color = "#ffffff"; });
         LobbySettingsView.applySavedAudio();
         this.updateLayout();
+        this.refreshWish();
+    }
+
+    /** 从坊市、仓库或设置等界面返回大厅时刷新顶栏愿力，与存档余额保持一致。 */
+    protected onDisplayChange(active: boolean): void {
+        if (active) this.refreshWish();
+    }
+
+    /** 大厅顶栏愿力数值：读取当前探索档余额，无存档时显示 0。 */
+    private refreshWish(): void {
+        const trial = GameplayManager.getMapTrial();
+        this.wishText.text = String(trial.error ? 0 : trial.inventory?.wish ?? 0);
     }
 
     private updateLayout(): void {

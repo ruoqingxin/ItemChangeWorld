@@ -246,6 +246,9 @@
         },
         {
           "_$ref": "ugr64l6s"
+        },
+        {
+          "_$ref": "skillbattle_inventory_feedback"
         }
       ],
       "prefabs": null,
@@ -2372,6 +2375,22 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "_$id": "skillbattle_inventory_feedback",
+                      "_$type": "GTextField",
+                      "name": "txt_inventory_feedback",
+                      "x": 9,
+                      "y": 506,
+                      "width": 446,
+                      "height": 28,
+                      "text": "",
+                      "font": "Microsoft YaHei",
+                      "fontSize": 17,
+                      "color": "#a99d8c",
+                      "align": "center",
+                      "valign": "middle",
+                      "overflow": "shrink"
                     },
                     {
                       "_$id": "v9plmzge",

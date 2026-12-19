@@ -114,6 +114,34 @@ export class InventoryRules {
         const rule = `累计${name} ${need} 次`;
         return this.unlockReached(recipe.unlock, state) ? `已解锁（${rule}）` : `未解锁：${rule}（${current}/${need}）`;
     }
+    /** 符箓品阶名，按品质 1–6 对应凡/灵/玄/地/天/仙，用于参悟解锁提示与界面文案。 */
+    static readonly TALISMAN_TIER_NAMES = ["凡阶", "灵阶", "玄阶", "地阶", "天阶", "仙阶"];
+    /** 参悟次数从 before 增至 after 时新跨过的品阶门槛名（按门槛升序去重），没有新解锁返回空数组。 */
+    static newlyUnlockedTierNames(config: InventoryConfig, before: number, after: number): string[] {
+        if (!(after > before)) return [];
+        const tiers = new Map<number, string>();
+        for (const recipe of config.recipes) {
+            if (recipe.unlock.kind !== "insight") continue;
+            const need = recipe.unlock.requiredCount;
+            if (need <= before || need > after || tiers.has(need)) continue;
+            const template = config.templates.find(row => row.id === recipe.itemId);
+            tiers.set(need, this.TALISMAN_TIER_NAMES[(template?.quality ?? 1) - 1] ?? "高阶");
+        }
+        return [...tiers.entries()].sort((a, b) => a[0] - b[0]).map(([, name]) => name);
+    }
+    /**
+     * 制符阻断原因，顺序与 craftTalisman 的校验一致：配方未解锁 → 符箓区域空位不足 → 材料不足 → 愿力不足。
+     * 返回 null 表示可以制符；界面列表状态与规则共用同一口径。
+     */
+    static craftBlockReason(config: InventoryConfig, state: InventoryState, recipeId: number):
+        "locked" | "space" | "material" | "wish" | null {
+        const recipe = config.recipes.find(row => row.id === recipeId);
+        if (!recipe || !this.unlockReached(recipe.unlock, state)) return "locked";
+        if (this.talismanStoreSlots(state).filter(id => id == null).length < recipe.makeCount) return "space";
+        if (recipe.materials.some(row => this.craftMaterialCount(state, row.itemId) < row.count)) return "material";
+        if (state.wish < recipe.wishCost) return "wish";
+        return null;
+    }
     static recipe(config: InventoryConfig, recipeId: number): TalismanRecipe {
         const row = config.recipes.find(t => t.id === recipeId);
         if (!row) throw new Error("制符配方不存在");

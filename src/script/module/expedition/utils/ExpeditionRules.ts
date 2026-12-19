@@ -281,6 +281,11 @@ export class ExpeditionRules {
         }
         return paths;
     }
+    /** 首次击杀战斗节点的固定愿力奖励（普通 / 精英 / 首领），随战斗结算一并写入探索档。 */
+    private static readonly BATTLE_WISH_REWARD: Record<string, number> = { normal: 8, elite: 24, boss: 80 };
+    static battleWishReward(kind: string): number {
+        return this.BATTLE_WISH_REWARD[kind] ?? 0;
+    }
     static recovery(c: ExpeditionConfig, s: ExpeditionState): { hp: number; mp: number } {
         const p = Inventory.stats(c,s), ratio = c.rules.recoveryPercent / 100;
         return { hp: Math.min(p.hp-s.hp,Math.round(p.hp*ratio)),
@@ -367,6 +372,8 @@ export class ExpeditionRules {
         if (report.result === "kill") {
             if (s.map.cleared.includes(s.node)) throw new Error("战后来源重复");
             s.map.cleared.push(s.node);
+            // 首杀固定愿力奖励：随命令重放计入本局余额，作为制符手工费与坊市购买的稳定货币来源。
+            s.wish += this.battleWishReward(this.node(c, s.node, s).kind);
             this.makeSource(c, s, seed);
         }
     }

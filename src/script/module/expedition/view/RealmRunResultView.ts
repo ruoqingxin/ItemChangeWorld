@@ -2,6 +2,7 @@ import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openLobbyScreen, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
+import { InventoryRules } from "../../inventory/utils/InventoryRules";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { realmItemNames, realmTrial } from "../utils/RealmFlow";
 
@@ -58,13 +59,26 @@ export class RealmRunResultView extends UIBaseView {
             return;
         }
         const reason = REASON[trial.state.result!] || "本局结束";
+        const state = trial.state, config = trial.config;
         this.error.text = "";
         this.title.text = reason;
-        this.title.color = trial.state.result === "extract" ? "#a3d0ae" : "#e3907a";
-        this.left.text = realmItemNames(trial.config, trial.state, trial.state.returned);
-        this.right.text = realmItemNames(trial.config, trial.state, trial.state.lost);
-        const kept = trial.state.result === "extract" ? "随身和归真匣里的物品会进入仓库。" : "归真匣里的物品会进入仓库，装备和随身物品已经损失。";
-        this.extra.text = `${realmItemNames(trial.config, trial.state, trial.state.consumed)}\n${kept}`;
+        this.title.color = state.result === "extract" ? "#a3d0ae" : "#e3907a";
+        this.leftTitle.text = "带回与成长";
+        // 本局参悟次数按已使用的借法台/悟道点节点统计；符箓区域为长期储物，胜败都会保留。
+        const gained = state.map.used.filter(id => {
+            const kind = config.nodes.find(node => node.id === id)?.kind;
+            return kind === "borrow" || kind === "insight";
+        }).length;
+        const stored = state.items.filter(item => item.location.space === "talismanStore")
+            .map(item => InventoryRules.template(config, item).name);
+        const storeLine = stored.length
+            ? `符箓区域 ${stored.length} 张：${stored.slice(0, 6).join("、")}${stored.length > 6 ? " 等" : ""}`
+            : "符箓区域：暂无符箓";
+        this.left.text = `${realmItemNames(config, state, state.returned)}\n\n` +
+            `参悟 +${gained} 次（累计 ${InventoryRules.progress(state).insights} 次）\n${storeLine}\n当前愿力 ${state.wish}`;
+        this.right.text = realmItemNames(config, state, state.lost);
+        const kept = state.result === "extract" ? "随身和归真匣物品入仓库，符箓区域保留。" : "归真匣物品入仓库，装备和随身物品损失；符箓区域保留。";
+        this.extra.text = `${realmItemNames(config, state, state.consumed)}\n${kept}`;
     }
 
     private finish(destination: "entry" | "lobby"): void {

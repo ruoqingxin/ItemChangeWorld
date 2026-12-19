@@ -126,9 +126,18 @@ export class ExpeditionScreenController extends InventoryScreenController {
         blocking.on(Laya.Event.CLICK, this, () => this.command(blocking.name));
     }
     openHubScreen(): void {
+        // 首次进入、战斗结算返回或读档回到地图时默认选中当前节点，直接显示搜索 / 参悟 / 开战 / 撤离操作区。
+        const current = this.expedition.inventory;
+        if (this.pageRole === "map" && current?.phase === "active" && this.selectedNode === null)
+            this.selectedNode = current.node;
         super.openHubScreen(); Laya.timer.loop(50, this, this.searchTick);
         Laya.stage.off(Laya.Event.CLICK, this, this.dismissContext);
-        Laya.stage.on(Laya.Event.CLICK, this, this.dismissContext);
+        // 进入地图的这次点击仍会冒泡到舞台，延后一帧绑定，避免刚自动选中的当前节点被立刻取消。
+        Laya.timer.callLater(this, () => {
+            if (!this.opened) return;
+            Laya.stage.off(Laya.Event.CLICK, this, this.dismissContext);
+            Laya.stage.on(Laya.Event.CLICK, this, this.dismissContext);
+        });
     }
     openSettlementScreen(): void { super.openSettlementScreen(); Laya.timer.loop(50, this, this.searchTick); }
     openEncounter(): void { super.openEncounter(); Laya.timer.loop(50, this, this.searchTick); }
@@ -278,9 +287,13 @@ export class ExpeditionScreenController extends InventoryScreenController {
                         return;
                     }
                     if (n.kind === "borrow" || n.kind === "insight") {
+                        const before = Inventory.progress(s).insights;
                         this.expedition.mapCommand({ type: n.kind });
-                        const insights = this.expedition.inventory?.progress?.insights ?? 0;
-                        this.notice = `参悟符箓 +1 · 累计参悟 ${insights} 次`;
+                        const after = this.expedition.inventory?.progress?.insights ?? 0;
+                        // 参悟跨过品阶门槛时在提示里点名新解锁的制符品阶，避免玩家不知道参悟的用处。
+                        const unlocked = Inventory.newlyUnlockedTierNames(this.expedition.archive!.config, before, after);
+                        this.notice = `参悟符箓 +1 · 累计参悟 ${after} 次` +
+                            (unlocked.length ? ` · 解锁${unlocked.join("、")}制符配方` : "");
                         showMessageTip(this.notice);
                     } else if (n.kind === "recovery") {
                         this.expedition.mapCommand({ type: "recover" });
@@ -692,7 +705,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
         if (this.presentedMapRunId !== s.runId) {
             this.presentedMapRunId = s.runId;
             this.mapBatchIndex = this.mapBatchForNode(s, s.node);
-            this.selectedNode = null;
+            // 新一局首次渲染时沿用“默认选中当前节点”的规则，而不是清空选中。
+            this.selectedNode = s.phase === "active" && s.flow?.phase !== "battle" ? s.node : null;
         }
         if (batches.length) this.mapBatchIndex = Math.max(0, Math.min(batches.length - 1, this.mapBatchIndex));
         const batch = batches[this.mapBatchIndex] || { index: 0, startX: 0, endX: MAP_BATCH_SPAN, nodeIds: [] };

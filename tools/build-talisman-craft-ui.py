@@ -43,6 +43,23 @@ def button(name: str, node_id: str, x: int, y: int, w: int, h: int, label: str, 
     }
 
 
+def tab_button(name: str, node_id: str, x: int, y: int, w: int, h: int, label: str, text_name: str) -> dict:
+    """配方列表上方的筛选页签：与小按钮同族的窄条底板，文字更小以适应一行四枚。"""
+    return {
+        "_$id": node_id, "_$type": "GWidget", "name": name,
+        "x": x, "y": y, "width": w, "height": h, "mouseEnabled": True,
+        "_$child": [
+            {
+                "_$id": f"{node_id}_skin", "_$type": "GImage", "name": f"{name}_skin",
+                "x": 0, "y": 0, "width": w, "height": h,
+                "src": "ui/atlas/module/lobby/hud-strip.png", "color": "#cbb48a",
+                "autoSize": False, "mouseEnabled": False,
+            },
+            text(text_name, f"{node_id}_text", 4, 1, w - 8, h - 2, label, 15, "#e8dcc4", "center", "middle"),
+        ],
+    }
+
+
 def write_prefab(name: str, data: dict) -> None:
     path = INVENTORY / f"{name}.lh"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -84,7 +101,7 @@ def build_view(template_uuid: str) -> None:
     wish = text("txt_wish", "talisman_craft_wish", 510, 78, 442, 28, "", 18, "#c99d6c", align="right")
     recipe_list = {
         "_$id": "talisman_craft_list", "_$type": "GList", "name": "list_recipes",
-        "x": 48, "y": 140, "width": 432, "height": 372, "mouseThrough": True,
+        "x": 48, "y": 148, "width": 432, "height": 362, "mouseThrough": True,
         "layout": {"type": 3, "columns": 1, "rowGap": 4, "columnGap": 0},
         "_templateNode": {"_$ref": "talisman_craft_template", "_$tmpl": "itemTemplate"},
         "_initItemNum": None,
@@ -99,7 +116,14 @@ def build_view(template_uuid: str) -> None:
     detail_materials = text("txt_detail_materials", "talisman_craft_detail_materials", 510, 358, 442, 104, "", 15, "#ece4d5")
     detail_cost = text("txt_detail_cost", "talisman_craft_detail_cost", 510, 466, 442, 22, "", 15, "#dfc58d")
     detail_unlock = text("txt_detail_unlock", "talisman_craft_detail_unlock", 510, 492, 442, 22, "", 15, "#a1d7ba")
-    feedback = text("txt_feedback", "talisman_craft_feedback", 268, 540, 464, 38, "", 16, "#efa797")
+    feedback = text("txt_feedback", "talisman_craft_feedback", 268, 540, 464, 38, "", 16, "#a99d8c")
+    # 配方筛选页签：全部 / 可制符 / 已解锁 / 未解锁，位于标题与列表之间。
+    filter_tabs = [
+        tab_button("btn_filter_all", "talisman_craft_filter_all", 48, 116, 100, 26, "全部", "txt_filter_all"),
+        tab_button("btn_filter_craftable", "talisman_craft_filter_craftable", 156, 116, 100, 26, "可制符", "txt_filter_craftable"),
+        tab_button("btn_filter_unlocked", "talisman_craft_filter_unlocked", 264, 116, 100, 26, "已解锁", "txt_filter_unlocked"),
+        tab_button("btn_filter_locked", "talisman_craft_filter_locked", 372, 116, 100, 26, "未解锁", "txt_filter_locked"),
+    ]
     back = button("btn_back", "talisman_craft_back", 48, 536, 200, 46, "返回", "txt_back")
     craft = button("btn_craft", "talisman_craft_craft", 752, 536, 200, 46, "制符", "txt_craft")
 
@@ -113,7 +137,7 @@ def build_view(template_uuid: str) -> None:
                 "width": 1000, "height": 624,
                 "src": "ui/texture/inventory/warehouse-body.png", "autoSize": False, "mouseEnabled": False,
             },
-            kicker, title, wish, recipe_list, detail_name, detail_meta, detail_desc, detail_materials,
+            kicker, title, wish, *filter_tabs, recipe_list, detail_name, detail_meta, detail_desc, detail_materials,
             detail_cost, detail_unlock, feedback, back, craft,
         ],
     }
@@ -135,6 +159,10 @@ def build_view(template_uuid: str) -> None:
             "elements": [{"_$ref": ref} for ref in [
                 bg_id, adapter_id, panel_id, "talisman_craft_panel_img", "talisman_craft_kicker",
                 "talisman_craft_title", "talisman_craft_wish", "talisman_craft_list",
+                "talisman_craft_filter_all", "talisman_craft_filter_all_text", "talisman_craft_filter_all_skin",
+                "talisman_craft_filter_craftable", "talisman_craft_filter_craftable_text", "talisman_craft_filter_craftable_skin",
+                "talisman_craft_filter_unlocked", "talisman_craft_filter_unlocked_text", "talisman_craft_filter_unlocked_skin",
+                "talisman_craft_filter_locked", "talisman_craft_filter_locked_text", "talisman_craft_filter_locked_skin",
                 "talisman_craft_detail_name", "talisman_craft_detail_meta", "talisman_craft_detail_desc",
                 "talisman_craft_detail_materials", "talisman_craft_detail_cost", "talisman_craft_detail_unlock",
                 "talisman_craft_feedback", "talisman_craft_back", "talisman_craft_back_text",

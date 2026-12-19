@@ -113,13 +113,185 @@
               "mouseEnabled": false
             },
             {
+              "_$id": "talisman_craft_filter_all",
+              "_$type": "GWidget",
+              "name": "btn_filter_all",
+              "x": 48,
+              "y": 116,
+              "width": 100,
+              "height": 26,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "talisman_craft_filter_all_skin",
+                  "_$type": "GImage",
+                  "name": "btn_filter_all_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 100,
+                  "height": 26,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "talisman_craft_filter_all_text",
+                  "_$type": "GTextField",
+                  "name": "txt_filter_all",
+                  "x": 4,
+                  "y": 1,
+                  "width": 92,
+                  "height": 24,
+                  "text": "全部",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#e8dcc4",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "talisman_craft_filter_craftable",
+              "_$type": "GWidget",
+              "name": "btn_filter_craftable",
+              "x": 156,
+              "y": 116,
+              "width": 100,
+              "height": 26,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "talisman_craft_filter_craftable_skin",
+                  "_$type": "GImage",
+                  "name": "btn_filter_craftable_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 100,
+                  "height": 26,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "talisman_craft_filter_craftable_text",
+                  "_$type": "GTextField",
+                  "name": "txt_filter_craftable",
+                  "x": 4,
+                  "y": 1,
+                  "width": 92,
+                  "height": 24,
+                  "text": "可制符",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#e8dcc4",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "talisman_craft_filter_unlocked",
+              "_$type": "GWidget",
+              "name": "btn_filter_unlocked",
+              "x": 264,
+              "y": 116,
+              "width": 100,
+              "height": 26,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "talisman_craft_filter_unlocked_skin",
+                  "_$type": "GImage",
+                  "name": "btn_filter_unlocked_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 100,
+                  "height": 26,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "talisman_craft_filter_unlocked_text",
+                  "_$type": "GTextField",
+                  "name": "txt_filter_unlocked",
+                  "x": 4,
+                  "y": 1,
+                  "width": 92,
+                  "height": 24,
+                  "text": "已解锁",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#e8dcc4",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "talisman_craft_filter_locked",
+              "_$type": "GWidget",
+              "name": "btn_filter_locked",
+              "x": 372,
+              "y": 116,
+              "width": 100,
+              "height": 26,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "talisman_craft_filter_locked_skin",
+                  "_$type": "GImage",
+                  "name": "btn_filter_locked_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 100,
+                  "height": 26,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "talisman_craft_filter_locked_text",
+                  "_$type": "GTextField",
+                  "name": "txt_filter_locked",
+                  "x": 4,
+                  "y": 1,
+                  "width": 92,
+                  "height": 24,
+                  "text": "未解锁",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#e8dcc4",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
               "_$id": "talisman_craft_list",
               "_$type": "GList",
               "name": "list_recipes",
               "x": 48,
-              "y": 140,
+              "y": 148,
               "width": 432,
-              "height": 372,
+              "height": 362,
               "mouseThrough": true,
               "layout": {
                 "type": 3,
@@ -263,7 +435,7 @@
               "text": "",
               "font": "Microsoft YaHei",
               "fontSize": 16,
-              "color": "#efa797",
+              "color": "#a99d8c",
               "align": "left",
               "valign": "top",
               "wordWrap": true,
@@ -393,6 +565,42 @@
         },
         {
           "_$ref": "talisman_craft_list"
+        },
+        {
+          "_$ref": "talisman_craft_filter_all"
+        },
+        {
+          "_$ref": "talisman_craft_filter_all_text"
+        },
+        {
+          "_$ref": "talisman_craft_filter_all_skin"
+        },
+        {
+          "_$ref": "talisman_craft_filter_craftable"
+        },
+        {
+          "_$ref": "talisman_craft_filter_craftable_text"
+        },
+        {
+          "_$ref": "talisman_craft_filter_craftable_skin"
+        },
+        {
+          "_$ref": "talisman_craft_filter_unlocked"
+        },
+        {
+          "_$ref": "talisman_craft_filter_unlocked_text"
+        },
+        {
+          "_$ref": "talisman_craft_filter_unlocked_skin"
+        },
+        {
+          "_$ref": "talisman_craft_filter_locked"
+        },
+        {
+          "_$ref": "talisman_craft_filter_locked_text"
+        },
+        {
+          "_$ref": "talisman_craft_filter_locked_skin"
         },
         {
           "_$ref": "talisman_craft_detail_name"

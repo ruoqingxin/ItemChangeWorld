@@ -2,6 +2,8 @@ import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import type { List } from "../../../games/uilib/List";
 import type { BuildToken } from "../../build/types/BuildTypes";
 import type { ExpeditionRunManager } from "../../expedition/manager/ExpeditionRunManager";
+import type { ExpeditionState } from "../../expedition/types/ExpeditionRunTypes";
+import { ExpeditionRules } from "../../expedition/utils/ExpeditionRules";
 import { InventoryRules as Rules } from "../utils/InventoryRules";
 import { InventoryTransferUtils } from "../utils/InventoryTransferUtils";
 import { InventoryDragController } from "../ctrl/InventoryDragController";
@@ -154,7 +156,16 @@ export class WarehouseController {
             for(const ctrl of this.itemCtrls.values())ctrl.rootNode.destroy();
             this.itemCtrls.clear();
         }
-        this.opened=true;this.refresh();Laya.timer.loop(50,this,this.tick);
+        this.opened=true;this.resumeSourceSearch();this.refresh();Laya.timer.loop(50,this,this.tick);
+    }
+    /** 局内重新打开来源仓库（含读档恢复、看完地图/符箓区域回来）时续上未完成的来源搜索，避免剩余物品无法再搜出。 */
+    private resumeSourceSearch(): void {
+        const state=this.inventorySession.inventory as ExpeditionState|null;
+        if(!state||state.phase!=="active"||state.flow?.phase!=="ready")return;
+        const box=ExpeditionRules.source(state);
+        if(!box||!box.opened||box.revealed>=box.entries.length||state.interactionSource!==state.node)return;
+        try{this.inventorySession.startSearch();}
+        catch(error){this.notice=(error as Error).message;}
     }
     resizeTo(_view: Laya.GWidget): void { this.onResize(); }
     suspend(): void {
@@ -406,13 +417,21 @@ export class WarehouseController {
         this.selected="";
     }
     private updateNotice(): void {
-        this.label("txt_inventory_feedback",this.inventorySession.error||this.notice||
+        this.label("txt_inventory_feedback",this.inventorySession.error||this.notice||this.searchStatusText()||
             (this.overflow.length?`${this.overflow.length} 件物品需要先取出，再完成八列整理`:`愿力 ${this.state?.wish??0}`));
         const button=this.nodes.btn_repair_all,price=this.state?Rules.repairCost(this.state):0;
         const repairText=this.nodes.txt_repair_all as Laya.GTextField;
         if(repairText)repairText.text=`修理 · ${price} 愿力`;
         const state=this.state,forge=(state as InventoryState & {map?:{nodes:Array<{id:number;icon?:string}>}})?.map?.nodes.some(n=>n.id===state.node&&n.icon==="forge");
         if(button)this.enabled(button,!!state&&state.flow?.phase!=="battle"&&(state.phase==="preparation"||!!forge)&&price>0&&!this.held);
+    }
+    /** 来源搜索进行中的底部状态文字；未在搜索或已搜完返回空串，由调用方回退到默认提示。 */
+    private searchStatusText(): string {
+        const state=this.state;
+        if(!state||state.phase!=="active"||!this.inventorySession.searching)return "";
+        const box=state.phase==="active"?ExpeditionRules.source(state as ExpeditionState):undefined;
+        if(!box||box.revealed>=box.entries.length)return "";
+        return `正在搜索… 已找到 ${box.revealed} / ${box.entries.length} 件`;
     }
     showNotice(text: string): void { this.publishNotice(text); }
     /** 动作完成或失败后的一次性提示。拖拽跟随提示仍留在界面上。 */

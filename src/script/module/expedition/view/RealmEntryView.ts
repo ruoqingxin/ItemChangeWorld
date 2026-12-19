@@ -72,7 +72,7 @@ export class RealmEntryView extends UIBaseView {
         this.primary.mouseEnabled = true;
         this.primary.alpha = 1;
         this.left.text = realmGearText(trial.config, trial.state);
-        this.right.text = "先整理要带入的装备和药品，再选择地图。\n\n计时从确认进入地图才开始，整备和选图都不计入。";
+        this.right.text = "先整理要带入的装备、药品并装配符箓，再选择地图。\n\n计时从确认进入地图才开始，整备和选图都不计入。";
     }
 
     private onClickMap(): void {

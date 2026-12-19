@@ -14,7 +14,23 @@ import type { TalismanDef } from "../../skillBattle/realm/RealmTypes";
 import { describeTalisman } from "../../skillBattle/realm/TalismanText";
 import { QUALITY_NAMES } from "../../skillBattle/utils/CombatConfig";
 
-/** 制符界面：左侧配方列表与解锁状态，右侧成品说明、所需材料、愿力与制符按钮。 */
+/** 配方列表筛选：全部 / 当前可制符 / 已解锁 / 未解锁。 */
+type RecipeFilter = "all" | "craftable" | "unlocked" | "locked";
+const FILTER_BUTTONS: Record<RecipeFilter, string> = {
+    all: "btn_filter_all", craftable: "btn_filter_craftable",
+    unlocked: "btn_filter_unlocked", locked: "btn_filter_locked",
+};
+const FILTER_TEXTS: Record<RecipeFilter, string> = {
+    all: "txt_filter_all", craftable: "txt_filter_craftable",
+    unlocked: "txt_filter_unlocked", locked: "txt_filter_locked",
+};
+/** 与 InventoryRules.craftBlockReason 一一对应的阻断文案。 */
+const BLOCK_TEXT: Record<"locked" | "space" | "material" | "wish", string> = {
+    locked: "未解锁", space: "符箓区域已满", material: "材料不足", wish: "愿力不足",
+};
+const COLOR_READY = "#a1d7ba", COLOR_BLOCKED = "#f1b586", COLOR_LOCKED = "#8f887c", COLOR_HINT = "#a99d8c";
+
+/** 制符界面：左侧筛选与配方列表（含解锁/可制状态），右侧成品说明、所需材料、愿力与制符按钮。 */
 export class TalismanCraftView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/inventory/TalismanCraftView.lh"; }
@@ -29,10 +45,18 @@ export class TalismanCraftView extends UIBaseView {
     private craftButton: Laya.GWidget;
     private craftText: Laya.GTextField;
     private recipeList: List<TalismanRecipeItemCtrl>;
+    private readonly filterButtons: Partial<Record<RecipeFilter, Laya.GWidget>> = {};
+    private readonly filterTexts: Partial<Record<RecipeFilter, Laya.GTextField>> = {};
     private config: ExpeditionConfig | null = null;
     private state: ExpeditionState | null = null;
     private selectedId = 0;
+    private filter: RecipeFilter = "all";
+    /** 当前筛选后列表中的配方，点击行下标按此表取配方。 */
+    private rows: TalismanRecipe[] = [];
     private craftEnabled = false;
+    /** 最近一次制符操作的结果提示；为空时底部改为显示引导提示。 */
+    private notice = "";
+    private noticeError = false;
 
     protected onConstruct(): void {
         this.wishText = this.getElement("txt_wish");
@@ -59,13 +83,20 @@ export class TalismanCraftView extends UIBaseView {
         this.recipeList.rootNode.scroller = scroller;
         this.recipeList.rootNode.itemTemplate = Laya.loader.getRes("ui/prefab/module/inventory/TalismanRecipeItem.lh") as Laya.Prefab;
         this.recipeList.setClickListener(this, this.onClickRecipe);
+        for (const filter of Object.keys(FILTER_BUTTONS) as RecipeFilter[]) {
+            const button = this.getElement<Laya.GWidget>(FILTER_BUTTONS[filter]);
+            this.filterButtons[filter] = button;
+            this.filterTexts[filter] = this.getElement<Laya.GTextField>(FILTER_TEXTS[filter]);
+            this.addClickListener(button, () => this.onClickFilter(filter));
+        }
         this.addClickListener(this.getElement("btn_back"), this.close);
         this.addClickListener(this.craftButton, this.onClickCraft);
     }
 
     onOpen(): void {
-        this.feedback.text = "";
-        this.selectedId = 0;
+        this.notice = "";
+        this.noticeError = false;
+        this.filter = "all";
         this.refresh();
     }
 
@@ -79,45 +110,93 @@ export class TalismanCraftView extends UIBaseView {
         if ("error" in trial) {
             this.config = null;
             this.state = null;
+            this.rows = [];
             this.recipeList.array = [];
             this.wishText.text = "";
+            this.notice = trial.error;
+            this.noticeError = true;
             this.showEmptyDetail(trial.error);
+            this.renderTabs(0, 0, 0);
+            this.updateFeedback();
             return;
         }
         const config = trial.config as ExpeditionConfig, state = trial.state as ExpeditionState;
         this.config = config;
         this.state = state;
-        if (!config.recipes.some(row => row.id === this.selectedId)) this.selectedId = config.recipes[0]?.id ?? 0;
+        if (!config.recipes.some(row => row.id === this.selectedId)) this.selectedId = this.defaultRecipeId(config, state);
         const storeSlots = InventoryRules.talismanStoreSlots(state);
         const free = storeSlots.filter(id => id == null).length;
         const insights = InventoryRules.progress(state).insights;
-        this.wishText.text = `愿力 ${state.wish} · 参悟 ${insights} 次 · 符箓区域空位 ${free}/${storeSlots.length}`;
-        this.recipeList.array = config.recipes.map(recipe => this.rowData(config, state, recipe, free));
-        this.renderDetail(config, state, free);
+        // 先按解锁与可制情况分桶，再用同一份判定结果驱动筛选列表、页签计数与底部提示。
+        const all = config.recipes;
+        const unlocked = all.filter(row => InventoryRules.craftBlockReason(config, state, row.id) !== "locked");
+        const craftable = all.filter(row => InventoryRules.craftBlockReason(config, state, row.id) === null);
+        this.rows = this.filterRows(all, unlocked, craftable);
+        // 切换筛选后若当前选中行已不在可见列表里，改为选中筛选结果首行，避免右侧详情与页签不符。
+        if (this.rows.length && !this.rows.some(row => row.id === this.selectedId)) this.selectedId = this.rows[0].id;
+        this.wishText.text = `愿力 ${state.wish} · 参悟 ${insights} 次 · 可制 ${craftable.length} 项 · 符箓区域空位 ${free}/${storeSlots.length}`;
+        this.recipeList.array = this.rows.map(recipe => this.rowData(config, state, recipe));
+        this.renderDetail(config, state);
+        this.renderTabs(all.length, craftable.length, unlocked.length);
+        this.updateFeedback();
     }
 
-    private rowData(config: ExpeditionConfig, state: ExpeditionState, recipe: TalismanRecipe,
-        freeSlots: number): ITalismanRecipeItemData {
+    /** 按当前页签筛出要显示的配方；顺序始终沿用配置表原顺序。 */
+    private filterRows(all: TalismanRecipe[], unlocked: TalismanRecipe[], craftable: TalismanRecipe[]): TalismanRecipe[] {
+        if (this.filter === "craftable") return craftable;
+        if (this.filter === "unlocked") return unlocked;
+        if (this.filter === "locked") return all.filter(row => InventoryRules.craftBlockReason(this.config!, this.state!, row.id) === "locked");
+        return all;
+    }
+
+    /** 首次打开时的默认选中：优先当前可制符的配方，其次任一已解锁，最后取第一条。 */
+    private defaultRecipeId(config: ExpeditionConfig, state: ExpeditionState): number {
+        const firstCraftable = config.recipes.find(row => InventoryRules.craftBlockReason(config, state, row.id) === null);
+        if (firstCraftable) return firstCraftable.id;
+        const firstUnlocked = config.recipes.find(row => InventoryRules.craftBlockReason(config, state, row.id) !== "locked");
+        return (firstUnlocked ?? config.recipes[0])?.id ?? 0;
+    }
+
+    private rowData(config: ExpeditionConfig, state: ExpeditionState, recipe: TalismanRecipe): ITalismanRecipeItemData {
         const template = this.template(config, recipe.itemId);
-        const unlocked = InventoryRules.talismanUnlocked(config, state, recipe.id);
-        const ready = unlocked && this.canCraft(state, recipe, freeSlots);
+        const block = InventoryRules.craftBlockReason(config, state, recipe.id);
         return {
             name: template?.name ?? "未知符箓",
             icon: template?.icon ?? "",
             quality: template?.quality ?? 1,
-            state: !unlocked ? "未解锁" : ready ? "可制符" : "材料不足",
-            stateColor: !unlocked ? "#8f887c" : ready ? "#a1d7ba" : "#f1b586",
+            state: block ? BLOCK_TEXT[block] : "可制符",
+            stateColor: !block ? COLOR_READY : block === "locked" ? COLOR_LOCKED : COLOR_BLOCKED,
             selected: recipe.id === this.selectedId,
         };
     }
 
-    /** 与 craftTalisman 规则同一口径：符箓区域空位、愿力与四类储物空间材料数量。 */
-    private canCraft(state: ExpeditionState, recipe: TalismanRecipe, freeSlots: number): boolean {
-        return freeSlots >= recipe.makeCount && state.wish >= recipe.wishCost &&
-            recipe.materials.every(row => InventoryRules.craftMaterialCount(state, row.itemId) >= row.count);
+    private renderTabs(total: number, craftable: number, unlocked: number): void {
+        const labels: Record<RecipeFilter, string> = {
+            all: `全部 ${total}`, craftable: `可制符 ${craftable}`,
+            unlocked: `已解锁 ${unlocked}`, locked: `未解锁 ${total - unlocked}`,
+        };
+        for (const filter of Object.keys(FILTER_BUTTONS) as RecipeFilter[]) {
+            const active = filter === this.filter;
+            const button = this.filterButtons[filter], text = this.filterTexts[filter];
+            if (text) { text.text = labels[filter]; text.color = active ? "#fff0c9" : "#b9b0a0"; text.bold = active; }
+            if (button) button.alpha = active ? 1 : 0.72;
+        }
     }
 
-    private renderDetail(config: ExpeditionConfig, state: ExpeditionState, freeSlots: number): void {
+    /** 底部提示：显示制符成功/失败结果；没有结果时在无可制配方的情况下给出下一步引导。 */
+    private updateFeedback(): void {
+        if (this.notice) {
+            this.feedback.text = this.notice;
+            this.feedback.color = this.noticeError ? "#efa797" : COLOR_READY;
+            return;
+        }
+        const config = this.config, state = this.state;
+        const ready = !!config && !!state && config.recipes.some(row => InventoryRules.craftBlockReason(config, state, row.id) === null);
+        this.feedback.text = ready ? "" : "暂无可制符箓：探索秘境搜寻材料，出售多余物品换取愿力。";
+        this.feedback.color = COLOR_HINT;
+    }
+
+    private renderDetail(config: ExpeditionConfig, state: ExpeditionState): void {
         const recipe = config.recipes.find(row => row.id === this.selectedId);
         if (!recipe) {
             this.showEmptyDetail("没有可用的制符配方");
@@ -140,13 +219,14 @@ export class TalismanCraftView extends UIBaseView {
             return `${material?.name ?? "未知材料"}：需要 ${row.count}，拥有 ${have}${have < row.count ? "（不足）" : ""}`;
         });
         this.detailMaterials.text = `所需材料\n${lines.join("\n")}`;
+        const block = InventoryRules.craftBlockReason(config, state, recipe.id);
         const poor = state.wish < recipe.wishCost;
         this.detailCost.text = `愿力手工费：${recipe.wishCost}（持有 ${state.wish}）${poor ? "，愿力不足" : ""}`;
         this.detailCost.color = poor ? "#efa797" : "#dfc58d";
-        const unlocked = InventoryRules.talismanUnlocked(config, state, recipe.id);
+        const unlocked = block !== "locked";
         this.detailUnlock.text = `配方状态：${InventoryRules.unlockStatusText(config, state, recipe.id)}`;
-        this.detailUnlock.color = unlocked ? "#a1d7ba" : "#f1b586";
-        const ready = unlocked && this.canCraft(state, recipe, freeSlots);
+        this.detailUnlock.color = unlocked ? COLOR_READY : COLOR_BLOCKED;
+        const ready = block === null;
         this.craftEnabled = ready;
         this.craftButton.mouseEnabled = ready;
         this.craftButton.alpha = ready ? 1 : 0.45;
@@ -179,10 +259,17 @@ export class TalismanCraftView extends UIBaseView {
 
     private onClickRecipe(index: number): void {
         if (!this.config) return;
-        const recipe = this.config.recipes[index];
+        const recipe = this.rows[index];
         if (!recipe || recipe.id === this.selectedId) return;
         this.selectedId = recipe.id;
-        this.feedback.text = "";
+        this.notice = "";
+        this.refresh();
+    }
+
+    private onClickFilter(filter: RecipeFilter): void {
+        if (!this.config || this.filter === filter) return;
+        this.filter = filter;
+        this.notice = "";
         this.refresh();
     }
 
@@ -192,12 +279,15 @@ export class TalismanCraftView extends UIBaseView {
         const name = recipe ? this.template(this.config, recipe.itemId)?.name ?? "符箓" : "符箓";
         try {
             GameplayManager.getMapTrial().inventoryCommand({ type: "craftTalisman", recipeId: this.selectedId });
+            this.notice = `已制得 ${name} ×${recipe?.makeCount ?? 1}，存入符箓区域；可在整备的符箓匣中装配`;
+            this.noticeError = false;
             this.refresh();
-            this.feedback.text = `已制得 ${name} ×${recipe?.makeCount ?? 1}`;
-            showMessageTip(this.feedback.text);
+            showMessageTip(`已制得 ${name} ×${recipe?.makeCount ?? 1}`);
         } catch (error) {
-            this.feedback.text = (error as Error).message;
-            showMessageTip(this.feedback.text);
+            this.notice = (error as Error).message;
+            this.noticeError = true;
+            this.refresh();
+            showMessageTip(this.notice);
         }
     }
 

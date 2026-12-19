@@ -43,6 +43,8 @@ export function realmGearText(config: ExpeditionConfig, state: ExpeditionState):
     const equipped = Inventory.equipped(state);
     const gear = equipped.length ? equipped.map(item => Inventory.template(config, item).name).join("、") : "尚未装备";
     const talisman = (state.talismanSlots ?? []).filter(id => id != null).length;
+    const stored = Inventory.talismanStoreSlots(state).filter(id => id != null).length;
+    const insights = Inventory.progress(state).insights;
     const stats = Inventory.stats(config, state);
     return [
         `生命 ${Math.round(state.hp)} / ${stats.hp}`,
@@ -50,7 +52,8 @@ export function realmGearText(config: ExpeditionConfig, state: ExpeditionState):
         `愿力 ${state.wish}`,
         `体力 ${state.stamina ?? 0} / ${config.rules.staminaMax}`,
         `装备 ${gear}`,
-        `符匣已装配 ${talisman} 张`,
+        `符匣已装配 ${talisman} 张 · 符箓区域 ${stored} 张`,
+        `累计参悟 ${insights} 次`,
     ].join("\n");
 }
 

@@ -15,6 +15,7 @@ import type { RealmEvent } from "../realm/RealmTypes";
 import { realmSetup } from "../realm/RealmRun";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { realmBattleBrief } from "../../expedition/utils/RealmFlow";
+import { ExpeditionRules } from "../../expedition/utils/ExpeditionRules";
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
 import { RealmCombatRenderer } from "../render/RealmCombatRenderer";
 import type {
@@ -138,7 +139,8 @@ export class RealmCombatTestController {
             next = "回到地图后可以再次挑战。";
         } else {
             const names = this.lootNames();
-            loot = names || "敌人已清除，这里没有掉落。";
+            const reward = this.wishRewardText();
+            loot = [reward, names].filter(Boolean).join("\n") || "敌人已清除，这里没有掉落。";
             next = names ? "回到地图后，在这里搜索掉落。" : "敌人已清除，可以继续探索。";
         }
         realmBattleBrief.current = {
@@ -149,6 +151,15 @@ export class RealmCombatTestController {
             nextText: next,
             runEnded: !!ended,
         };
+    }
+
+    /** 首杀愿力奖励文案：仅击杀返回「愿力 +N」，其余返回空串；数值与结算规则同源。 */
+    private wishRewardText(): string {
+        if (this.state.result !== "kill") return "";
+        const state = GameplayManager.getMapTrial().inventory;
+        const node = state?.map.nodes.find(row => row.id === state.node);
+        const reward = ExpeditionRules.battleWishReward(node?.kind ?? "");
+        return reward > 0 ? `愿力 +${reward}` : "";
     }
 
     private lootNames(): string {
@@ -176,9 +187,11 @@ export class RealmCombatTestController {
         const state = trial.inventory;
         const box = state?.map.sources.find(row => row.node === state.node);
         const names = box?.entries.slice(0, 4).map(item => Inventory.template(trial.config, item).name) ?? [];
-        if (!names.length) return `${head}。敌人已清除。`;
+        const reward = this.wishRewardText();
+        const gained = reward ? `，获得${reward}` : "";
+        if (!names.length) return `${head}${gained}。敌人已清除。`;
         const extra = box!.entries.length > names.length ? `等 ${box!.entries.length} 件` : "";
-        return `${head}。掉落 ${names.join("、")}${extra}，回到地图后在这里搜索。`;
+        return `${head}${gained}。掉落 ${names.join("、")}${extra}，回到地图后在这里搜索。`;
     }
 
     private onFrame(): void {
