@@ -31,6 +31,15 @@ export const UIGrid = {
     gap: 2,
 } as const;
 
+/** 六档品质文字色：普通白、优秀绿、精良蓝、稀有紫、史诗金、传说红；索引 1–6，0 仅作占位。 */
+export const UIQualityColors = ["#e8e2d4", "#e8e2d4", "#86e08c", "#7ec8f2", "#c39cff", "#f2c65a", "#f26b62"] as const;
+
+/** 品质越界或缺失时按普通白显示，不改写模板品质。 */
+export function qualityColor(quality?: number): string {
+    const value = Number.isInteger(quality) ? quality as number : 1;
+    return UIQualityColors[Math.max(1, Math.min(6, value))];
+}
+
 export const UIAssets = {
     warehouseRoot: "ui/atlas/module/warehouse/graphite/",
     qualityRoot: "ui/atlas/module/inventory/quality-",
