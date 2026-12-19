@@ -1,5 +1,4 @@
-/** 演武页和秘境开战共用的启动标记。由导航在打开界面前写入。 */
-export const realmLaunch: { kind: "drill" | "run"; open: ((kind: "drill" | "run") => void) | null } = {
-    kind: "drill",
+/** 秘境开战到战斗界面的启动回调。由导航在初始化时写入。 */
+export const realmLaunch: { open: (() => void) | null } = {
     open: null,
 };

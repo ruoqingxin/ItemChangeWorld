@@ -69,6 +69,10 @@ export class ExpeditionRunConfigUtils {
             mapVersion: r.map_version, nodes,
             variants: byConfigId(tables.map_variant.getDataList(), "掉落条目表").map(v =>
                 ({ family:configCategory(v.family, LOOT_FAMILIES, "掉落类别"),templateId:v.item_id,weight:v.weight })),
+            talismanDrops: byConfigId(tables.realm_talisman_drop.getDataList(), "符箓掉落表").map(row => ({
+                id: row.id, poolId: row.pool_id, itemId: row.item_id, chance: row.chance,
+                min: row.min_count, max: row.max_count,
+            })),
             pools,
             rules: { limitMs:r.limit_ms,searchMs:r.search_ms,recoveryPercent:r.recovery_percent,
                 staminaMax:r.stamina_max,moveCost:r.move_cost,normalCost:r.normal_cost,eliteCost:r.elite_cost,

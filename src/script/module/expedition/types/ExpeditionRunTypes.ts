@@ -26,9 +26,14 @@ export interface ExpeditionPool {
     id: number; code: string; min: number; max: number; minWeight: number; durability: [number,number];
     categories: number[]; qualities: number[];
 }
+/** 符箓秘境掉落：每次生成对应掉落池来源时独立按概率判定一次。 */
+export interface ExpeditionTalismanDrop {
+    id: number; poolId: number; itemId: number; chance: number; min: number; max: number;
+}
 export interface ExpeditionConfig extends InventoryConfig {
     mapVersion: string; nodes: ExpeditionNode[];
     pools: ExpeditionPool[]; variants: Array<{ family: string; templateId: number; weight: number }>;
+    talismanDrops: ExpeditionTalismanDrop[];
     rules: { limitMs: number; searchMs: number; recoveryPercent: number;
         staminaMax: number; moveCost: number; normalCost: number; eliteCost: number; bossCost: number; searchCost: number;
         moveHpPercent: number; searchHpPercent: number; transitMin: number; transitMax: number; searchMin: number; searchMax: number;

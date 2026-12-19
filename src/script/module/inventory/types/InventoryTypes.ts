@@ -1,5 +1,5 @@
 import type { BattleWeapon } from "../../skillBattle/types/BattleTypes";
-import type { BuildCommand, BuildConfig, BuildState } from "../../build/types/BuildTypes";
+import type { BuildConfig, BuildState } from "../../build/types/BuildTypes";
 import type { EQuality } from "../../../config/schema";
 import type { EquipmentInstance } from "../../skillBattle/types/CombatTypes";
 import type { MarketPurchaseCount } from "../../market/types/MarketTypes";
@@ -20,10 +20,19 @@ export interface InventoryTemplate {
 export interface InventoryItem { uid: string; templateId: number; location: InventoryLocation; durability: number | null; equipment?: EquipmentInstance; }
 export interface InventoryWarehousePlacement { uid: string; page: number; x: number; y: number; rotated: boolean; }
 export type InventoryWarehouseTarget = Omit<InventoryWarehousePlacement,"uid">;
+export type TalismanUnlockKind = "initial" | "insight";
+export interface TalismanUnlock { kind: TalismanUnlockKind; requiredCount: number; }
 export interface TalismanRecipeMaterial { itemId: number; count: number; }
 export interface TalismanRecipe {
     id: number; itemId: number; wishCost: number; makeCount: number;
     materials: TalismanRecipeMaterial[];
+    /** 配方解锁条件：初始掌握或累计参悟达标。 */
+    unlock: TalismanUnlock;
+}
+/** 跨局累计的配方解锁进度，保存在探索档中随命令完整重放。 */
+export interface TalismanProgress {
+    /** 在借法台/悟道点累计参悟的次数。 */
+    insights: number;
 }
 export interface InventoryConfig {
     build: BuildConfig; templates: InventoryTemplate[];
@@ -52,6 +61,8 @@ export interface InventoryState {
     talismanSlots?: Array<number | null>;
     /** 符箓区域：专用符箓储物区，12 列 × 6 行普通格，每张符箓占 2×2 格且不可叠加，共 18 槽；每槽记录一张符箓的模板 ID。不占背包格、不计负重、不随战斗结算损失。 */
     talismanStore?: Array<number | null>;
+    /** 符箓配方解锁进度：累计击败、撤离与开启来源次数，跨局保留。 */
+    progress?: TalismanProgress;
 }
 export interface InventoryMove { uid: string; from: InventoryLocation; to: InventoryLocation; }
 export type InventoryAction =
@@ -73,7 +84,6 @@ export type InventoryAction =
         warehouseTo?: InventoryWarehouseTarget }
     | { type: "use"; uid: string; from: InventoryLocation }
     | { type: "extract" | "abandon" | "timeout" }
-    | { type: "craftTalisman"; recipeId: number; storeSlot?: number }
-    | { type: "build"; command: BuildCommand };
+    | { type: "craftTalisman"; recipeId: number; storeSlot?: number };
 export type InventoryCommand = InventoryAction | { type: "reflowBag"; action: InventoryAction };
 export type InventoryWeapon = BattleWeapon;

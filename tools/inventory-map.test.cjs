@@ -427,6 +427,7 @@ test("掉落引用覆盖全部新物品，草药矿材兽材按来源区分",()=
             }
             for(const item of entries){
                 const t=I.template(c,item);seen.add(t.id);
+                if(t.kind==="talisman")continue;
                 if(pool.code==="herb")assert.ok(t.id>=901&&t.id<=906);
                 if(pool.code==="ore")assert.ok(t.id>=907&&t.id<=912);
                 if(pool.code==="beast")assert.ok(!(t.id>=919&&t.id<=924));
@@ -434,7 +435,7 @@ test("掉落引用覆盖全部新物品，草药矿材兽材按来源区分",()=
             }
         }
     }
-    // 符箓只在坊市出售，不进入地图掉落。
+    // 普通掉落由物品变体表覆盖，符箓按符箓秘境掉落表进入地图来源。
     const dropped=c.templates.filter(t=>t.kind!=="talisman");
     assert.deepEqual([...new Set(c.variants.map(v=>v.templateId))].sort((a,b)=>a-b),dropped.map(t=>t.id));
     for(const family of ["weapon","armor","accessory","hp","mp","material","book","container"])
@@ -803,5 +804,41 @@ test("制符配方按材料与愿力产出符箓并进入符箓区域，不足�
     assert.throws(()=>I.validateConfig(missing),/已投放符箓缺少制符配方/);
     const none=structuredClone(c);delete none.recipes;
     assert.throws(()=>I.validateConfig(none),/制符配方配置无效/);
+});
+test("符箓秘境掉落按掉落池独立判定并追加到来源",()=>{
+    assert.ok(c.talismanDrops.length>0,"缺少符箓秘境掉落配置");
+    const pool=c.pools.find(row=>row.code==="herb"),node=c.nodes.find(n=>n.poolId===pool.id);
+    const config=structuredClone(c);
+    config.talismanDrops=[{id:1,poolId:pool.id,itemId:1901,chance:100,min:1,max:1}];
+    const s=structuredClone(start());s.node=node.id;
+    R.makeSource(config,s,733);
+    assert.equal(R.source(s).entries.filter(item=>item.templateId===1901).length,1);
+    const miss=structuredClone(c);
+    miss.talismanDrops=[{id:1,poolId:pool.id,itemId:1901,chance:0,min:1,max:1}];
+    assert.throws(()=>R.validateConfig(miss),/符箓掉落配置无效/);
+    const otherNode=c.nodes.find(n=>n.kind==="search"&&n.poolId&&n.poolId!==pool.id);
+    assert.ok(otherNode);
+    const other=structuredClone(start());other.node=otherNode.id;
+    R.makeSource(config,other,733);
+    assert.equal(R.source(other).entries.filter(item=>item.templateId===1901).length,0);
+});
+test("配方按品阶参悟解锁，未达门槛拒绝制符",()=>{
+    const recipe=c.recipes.find(r=>r.unlock.kind==="insight"&&r.unlock.requiredCount===1);
+    assert.ok(recipe,"应存在灵阶参悟 1 次的配方");
+    const base=start();
+    assert.equal(I.talismanUnlocked(c,base,recipe.id),false);
+    assert.match(I.unlockStatusText(c,base,recipe.id),/未解锁：累计参悟 1 次（0\/1）/);
+    const build=(s)=>{s.wish=100;
+        for(const m of recipe.materials)for(let i=0;i<m.count;i++)
+            s.items.push(I.createItem(c,m.itemId,`unlock-mat-${m.itemId}-${i}`,{space:"warehouse"},17));
+        return s;};
+    const locked=build(structuredClone(base));
+    assert.throws(()=>I.apply(c,locked,{type:"craftTalisman",recipeId:recipe.id},1000),/配方尚未解锁/);
+    const unlocked=build(structuredClone(base));I.addInsight(unlocked);
+    assert.equal(I.talismanUnlocked(c,unlocked,recipe.id),true);
+    assert.match(I.unlockStatusText(c,unlocked,recipe.id),/已解锁（累计参悟 1 次）/);
+    const crafted=I.apply(c,unlocked,{type:"craftTalisman",recipeId:recipe.id},1000).state;
+    assert.ok(crafted.items.some(i=>i.uid===`${crafted.runId}:craft:${recipe.id}:1`));
+    I.validate(c,crafted);
 });
 console.log(`储物与地图：${groups} 组通过`);

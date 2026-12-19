@@ -2,11 +2,8 @@ import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import type { ExpeditionRunManager } from "../../expedition/manager/ExpeditionRunManager";
 import { UIManager } from "../../../games/ui/UIManager";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
-import { SkillBattleReportView } from "../view/SkillBattleReportView";
-import { SkillBattleBuildInfoView } from "../../build/view/SkillBattleBuildInfoView";
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
-import { BY_SKILL, traitDescription } from "../utils/CombatConfig";
 import type { CombatRendererFactory } from "../../gameplay/utils/CombatRendererFactory";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 
@@ -157,10 +154,6 @@ export class BattleScreenController {
             if (key === "reset") { this.resetConfirm = true; return; }
             if (key === "newRun") { this.startRun(); return; }
             if (key === "hub" || key === "loot") { this.navigate("start"); return; }
-            if (key === "battleReport" || (key === "report" && this.screen !== "start")) {
-                this.openReport(); return;
-            }
-            if (key === "build" && this.screen !== "start") { this.openReport(true); return; }
         });
     }
     refresh(): void {
@@ -250,30 +243,8 @@ export class BattleScreenController {
             },
         });
     }
-    protected openReport(build = false): void {
-        this.overlay = build ? "build" : "log";
-        this.renderOverlay();
-    }
-    protected renderOverlay(): void {
-        if (this.modalOpen || !this.opened) return;
-        const build = this.overlay === "build";
-        const records = (build ? [this.session.record].filter(Boolean) : this.session.records).map((record,index) => {
-            let lines: string[] = [];
-            lines = [...record.setup.skills.map(k => `${BY_SKILL[k].name} · ${BY_SKILL[k].description}`),
-                ...record.state.equipment.map(g => `${g.name} · ${traitDescription(g.instance)}`)];
-            return { title: build ? record.setup.enemy.name : `第 ${index + 1} 场 · ${record.setup.enemy.name}`, lines };
-        });
-        this.modalOpen = true;
-        const request = {
-            title: build ? "当前构筑" : "战斗记录", records,
-            closed: () => {
-                this.overlay = null; this.modalOpen = false; this.popup = null;
-                if (this.opened) this.refresh();
-            },
-        };
-        this.popup = build
-            ? UIManager.ins().openForm(SkillBattleBuildInfoView, request)
-            : UIManager.ins().openForm(SkillBattleReportView, request);
-    }
+    /** 旧战斗报告与构筑说明界面已随回合制战斗表移除。 */
+    protected openReport(_build = false): void {}
+    protected renderOverlay(): void { this.overlay = null; }
 
 }

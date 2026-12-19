@@ -124,6 +124,23 @@ export class ExpeditionRules {
             families.delete(v.family);
         }
         if (families.size) throw new Error(`掉落组缺少物品：${[...families].join("、")}`);
+        if (!Array.isArray(c.talismanDrops) || new Set(c.talismanDrops.map(d => d.id)).size !== c.talismanDrops.length)
+            throw new Error("符箓掉落配置无效");
+        const talismanKeys = new Set<string>(), dropTotal = new Map<number, number>();
+        for (const drop of c.talismanDrops) {
+            const template = c.templates.find(t => t.id === drop.itemId);
+            const key = `${drop.poolId}:${drop.itemId}`;
+            if (!Number.isSafeInteger(drop.id) || drop.id <= 0 || !poolIds.has(drop.poolId) ||
+                !template || template.kind !== "talisman" || talismanKeys.has(key) ||
+                !Number.isSafeInteger(drop.chance) || drop.chance < 1 || drop.chance > 100 ||
+                !Number.isSafeInteger(drop.min) || !Number.isSafeInteger(drop.max) ||
+                drop.min < 1 || drop.max > 3 || drop.min > drop.max)
+                throw new Error(`符箓掉落配置无效：${drop.id}`);
+            talismanKeys.add(key);
+            const total = (dropTotal.get(drop.poolId) ?? 0) + drop.max;
+            if (total > 4) throw new Error(`符箓掉落同一池张数超限：${drop.id}`);
+            dropTotal.set(drop.poolId, total);
+        }
     }
     static start(c: ExpeditionConfig, seed: number, runId: string): ExpeditionState {
         this.validateConfig(c);
@@ -298,6 +315,14 @@ export class ExpeditionRules {
             entries.push(Inventory.createItem(c,templateId,`${s.runId}:loot:${node.key}:${i}`,
                 {space:"source",node:s.node},seed,durability));
         }
+        // 符箓秘境掉落：按配置顺序对每条独立判定，额外追加到本次来源。
+        for (const drop of c.talismanDrops) {
+            if (drop.poolId !== pool.id || random.below(100) >= drop.chance) continue;
+            const count = drop.min + random.below(drop.max - drop.min + 1);
+            for (let k = 0; k < count; k++)
+                entries.push(Inventory.createItem(c, drop.itemId, `${s.runId}:taldrop:${node.key}:${drop.id}:${k}`,
+                    { space: "source", node: s.node }, seed));
+        }
         s.map.sources.push({ node: s.node, entries, opened: false, revealed: 0, progressMs: 0 });
         s.sourceLayouts!.push({node:s.node,slots:[]});
         Inventory.syncSources(c,s);
@@ -306,7 +331,7 @@ export class ExpeditionRules {
         if(s.stamina!>=cost) { s.stamina!-=cost;return true; }
         s.hp=Math.max(0,s.hp-Math.round(Inventory.stats(c,s).hp*hpPercent/100));
         if(s.hp>0)return true;
-        s.flow!.phase="ended";s.flow!.endReason="defeat";s.flow!.pending=null;
+        s.flow!.phase="ended";s.flow!.endReason="defeat";
         Inventory.settle(s,"defeat");return false;
     }
     /** 同一节点重试沿用第一次抽到的实时敌人。 */
@@ -333,7 +358,7 @@ export class ExpeditionRules {
         s.realm = null;
         if (report.result === "death" || report.result === "mutual") {
             s.hp = 0;
-            s.flow!.phase = "ended"; s.flow!.endReason = "defeat"; s.flow!.pending = null;
+            s.flow!.phase = "ended"; s.flow!.endReason = "defeat";
             Inventory.settle(s, "defeat");
             return;
         }
@@ -381,8 +406,8 @@ export class ExpeditionRules {
         if (s.realm && !["realmAct", "realmSettle", "abandon", "timeout", "warnings"].includes(command.type))
             throw new Error("请先完成当前战斗");
         const ready = () => {
-            if (s.phase !== "active" || s.flow?.phase !== "ready" || s.flow.pending || s.realm)
-                throw new Error("请先完成当前选择或战斗");
+            if (s.phase !== "active" || s.flow?.phase !== "ready" || s.realm)
+                throw new Error("请先完成当前战斗");
         };
         const finish = (reason: "extract" | "abandon" | "timeout") => {
             if (s.phase !== "active" || !s.flow) throw new Error("当前未入境");
@@ -448,13 +473,14 @@ export class ExpeditionRules {
             case "realmSettle":
                 this.settleRealm(c, s, seed);
                 break;
-            case "borrow": case "insight":
+            case "borrow": case "insight": {
                 ready();
                 if (this.node(c,s.node,s).kind !== command.type || s.map.used.includes(s.node)) throw new Error("此处奖励不可用");
-                s.flow = Build.offer(c.build,s.flow!,`${command.type}:${this.node(c,s.node,s).key}`,
-                    command.type === "borrow" ? "active" : "passive");
+                // 借法台/悟道点改为参悟符箓：累计参悟次数，用于按品阶解锁制符配方。
+                Inventory.addInsight(s);
                 s.map.used.push(s.node);
                 break;
+            }
             case "recover": {
                 ready();
                 if (this.node(c,s.node,s).kind !== "recovery" || s.map.used.includes(s.node)) throw new Error("恢复处不可用");
@@ -506,17 +532,7 @@ export class ExpeditionRules {
             case "reprepare":
                 this.reprepare(c, s);
                 break;
-            case "build": {
-                if (command.command.type === "action" || command.command.type === "battle")
-                    throw new Error("回合制战斗已移除");
-                if (s.phase !== "active" || !s.flow || !["choose","loadout"].includes(command.command.type))
-                    throw new Error("图上奖励须由对应节点发起");
-                s.flow = Build.apply(c.build, s.flow, command.command, at).state;
-                break;
-            }
             default: {
-
-                if (s.phase === "active" && s.flow?.pending) throw new Error("请先完成强制选择");
                 const result = Inventory.apply(c,s,command,at);
                 s = result.state as ExpeditionState;
                 s.revision--;
@@ -524,7 +540,7 @@ export class ExpeditionRules {
         }
         if (s.warehouseLayout) s.warehouseLayout = Inventory.warehousePlacements(c,s);
         Inventory.syncSources(c,s);
-        if(s.flow?.phase!=="battle")Inventory.clampResources(c,s);
+        Inventory.clampResources(c,s);
         s.revision++;
         Inventory.validate(c,s);
         return { state: s };

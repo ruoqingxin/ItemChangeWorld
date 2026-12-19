@@ -158,7 +158,7 @@ export class InventoryScreenController extends BuildScreenController {
         }
         if (this.dragController?.suppressClick()) return;
         if (key === "invToggle") {
-            this.run(() => { this.clearSelection(); this.navigate(this.pageRole === "build" ? "inventory" : "build"); }); return;
+            this.run(() => { this.clearSelection(); this.navigate(this.pageRole === "inventory" ? "map" : "inventory"); }); return;
         }
         if (key.startsWith("inv")) {
             this.run(() => this.inventoryCommand(key)); return;
@@ -306,12 +306,6 @@ export class InventoryScreenController extends BuildScreenController {
         return this.inventorySession.inventory;
     }
     protected renderStart(): void {
-        if (this.inventorySession.inventory?.phase === "active" && this.pageRole === "build") {
-            super.renderStart();
-            this.button("invToggle","储物",24,78,128,48);
-
-            return;
-        }
         this.renderInventory();
     }
     protected renderSettlement(): void {
@@ -426,8 +420,7 @@ export class InventoryScreenController extends BuildScreenController {
         this.label("invSourceTitle",actual?.phase === "active" ? `节点 ${actual.node + 1} · 来源仓库` :
             actual?.phase === "ended" ? "结算账本" : "统一库存 · 演练物品",20,UIColors.gold);
         this.control("invPrimary",!state || state.phase === "ended" ? "建立新演练库存" :
-            state.phase === "preparation" ? "入境" : state.flow?.phase === "battle" ? "返回战斗" :
-            state.flow?.pending ? "领取借法" : state.node < state.flow!.battles.length ? "前往下一节点" : "进入战斗",!session.error && !this.draft);
+            state.phase === "preparation" ? "入境" : "返回地图",!session.error && !this.draft);
         if (session.error) this.control("invAbandon","清除损坏档");
         if (!state || !save) { this.label("invNotice",session.error || ""); return; }
         const editable = state.phase !== "ended" && state.flow?.phase !== "battle";
@@ -556,10 +549,9 @@ export class InventoryScreenController extends BuildScreenController {
             (state.phase === "preparation" || activeSource ? state.phase==="preparation" || state.interactionSource===state.node : revealed));
         if (state.phase === "active") {
             this.control("invAbandon","放弃",true);
-            this.control("invExtract","撤离",editable && !state.flow?.pending && !this.draft);
-            const victories = state.flow!.battles.filter(b => b.state.phase === "victory").length;
-            this.control("invNodePrev","<",editable && state.node > 0 && !state.flow?.pending && !this.draft);
-            this.control("invNodeNext",">",editable && state.node < victories && !state.flow?.pending && !this.draft);
+            this.control("invExtract","撤离",editable && !this.draft);
+            this.control("invNodePrev","<",false);
+            this.control("invNodeNext",">",false);
             this.button("invToggle","构筑",630,16,128,46,editable && !this.draft);
         }
         if(this.itemAreas.bagItemsArea instanceof Laya.GPanel){

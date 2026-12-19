@@ -34,10 +34,7 @@ test("主表数量、特性池和六套样本面板", () => {
         assert.equal(new Set(gear.traits).size, 4);
         for (const trait of gear.traits) assert.equal(catalog.TRAITS.find(row => row.id === trait).slot, gear.slot);
     }
-    catalog.SAMPLES.forEach((sample, index) => {
-        const stats = catalog.residentStats(catalog.NAKED, catalog.sampleGear(index));
-        assert.deepEqual([stats.hp, stats.atk, stats.armor, stats.speed, stats.spirit, stats.luck], [...sample.panel]);
-    });
+    assert.equal(catalog.sampleGear, undefined);
     const panels = catalog.enumeratePanels();
     assert.equal(panels.sets, 512);
     assert.equal(panels.unique, 379);
@@ -478,7 +475,11 @@ test("T30 新一次探索重新允许护体", () => {
 
 test("T31 主动回春后撤退保留治疗", () => {
     const report = runRealmBattle({
-        player: { gear: catalog.sampleGear(0), hp: 140, freezeAttack: true, slots: slots(["F009"]) },
+        player: { gear: [
+            catalog.makeGear("W001", "WT01", 100, "W001-0"),
+            catalog.makeGear("D001", "DT01", 100, "D001-1"),
+            catalog.makeGear("A004", "AT08", 100, "A004-2"),
+        ], hp: 140, freezeAttack: true, slots: slots(["F009"]) },
         enemy: { templateId: "M001", base: { atk: 0 }, freezeAttack: true },
         autoEnemy: false,
         commands: [{ at: 0, type: "cast", slot: 0 }, { at: 0.1, type: "retreat" }],

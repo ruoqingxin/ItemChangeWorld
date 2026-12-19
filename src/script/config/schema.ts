@@ -394,101 +394,15 @@ export enum ETalismanRole {
     control = 7,
 }
 
-export class Ibattle_parameterConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.code = _buf_.ReadString()
-        this.value = _buf_.ReadFloat()
-    }
-
+export enum ETalismanUnlockKind {
     /**
-     * 固定正整数编号
+     * 初始掌握
      */
-    readonly id: number
+    initial = 1,
     /**
-     * 独立程序行为码
+     * 参悟
      */
-    readonly code: string
-    /**
-     * 规则参数；布尔值0关闭1开启，数组索引从0开始
-     */
-    readonly value: number
-
-
-}
-
-export class Ibattle_ruleConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.player_hp = _buf_.ReadInt()
-        this.player_mp = _buf_.ReadInt()
-        this.base_attack = _buf_.ReadInt()
-        this.base_spirit = _buf_.ReadInt()
-        this.base_defense = _buf_.ReadInt()
-        this.base_speed = _buf_.ReadInt()
-        this.active_slots = _buf_.ReadInt()
-        this.version = _buf_.ReadInt()
-    }
-
-    /**
-     * 固定正整数编号
-     */
-    readonly id: number
-    /**
-     * 角色基础生命上限
-     */
-    readonly player_hp: number
-    /**
-     * 角色基础法力上限
-     */
-    readonly player_mp: number
-    /**
-     * 角色基础物理攻击
-     */
-    readonly base_attack: number
-    /**
-     * 角色基础精神力
-     */
-    readonly base_spirit: number
-    /**
-     * 角色基础护甲
-     */
-    readonly base_defense: number
-    /**
-     * 角色基础速度
-     */
-    readonly base_speed: number
-    /**
-     * 主动技能位数量
-     */
-    readonly active_slots: number
-    /**
-     * 战斗规则版本号
-     */
-    readonly version: number
-
-
-}
-
-export class Ibattle_start_skillConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.skill_id = _buf_.ReadInt()
-    }
-
-    /**
-     * 固定正整数编号
-     */
-    readonly id: number
-    /**
-     * 关联技能编号
-     */
-    readonly skill_id: number
-
-
+    insight = 2,
 }
 
 export class IcontainerConfig {
@@ -516,109 +430,6 @@ export class IcontainerConfig {
      * 装备后提供的背包承重
      */
     readonly weight_limit: number
-
-
-}
-
-export class Ienemy_actionConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.enemy_id = _buf_.ReadInt()
-        this.order = _buf_.ReadInt()
-        this.code = _buf_.ReadString()
-    }
-
-    /**
-     * 固定正整数编号
-     */
-    readonly id: number
-    /**
-     * 关联敌人编号
-     */
-    readonly enemy_id: number
-    /**
-     * 从1开始循环执行
-     */
-    readonly order: number
-    /**
-     * 独立程序行为码
-     */
-    readonly code: string
-
-
-}
-
-export class IenemyConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.code = _buf_.ReadString()
-        this.name = _buf_.ReadString()
-        this.tier = _buf_.ReadInt()
-        this.hp = _buf_.ReadInt()
-        this.mp = _buf_.ReadInt()
-        this.attack = _buf_.ReadInt()
-        this.spirit = _buf_.ReadInt()
-        this.armor = _buf_.ReadInt()
-        this.speed = _buf_.ReadInt()
-        this.heal_uses = _buf_.ReadInt()
-        this.ward_uses = _buf_.ReadInt()
-        this.purify_uses = _buf_.ReadInt()
-    }
-
-    /**
-     * 固定正整数编号
-     */
-    readonly id: number
-    /**
-     * 独立程序行为码
-     */
-    readonly code: string
-    /**
-     * 中文名称
-     */
-    readonly name: string
-    /**
-     * 敌人级别
-     */
-    readonly tier: EEnemyTier
-    /**
-     * 生命上限
-     */
-    readonly hp: number
-    /**
-     * 法力上限
-     */
-    readonly mp: number
-    /**
-     * 物理攻击
-     */
-    readonly attack: number
-    /**
-     * 精神力
-     */
-    readonly spirit: number
-    /**
-     * 护甲
-     */
-    readonly armor: number
-    /**
-     * 速度
-     */
-    readonly speed: number
-    /**
-     * 每战治疗次数上限
-     */
-    readonly heal_uses: number
-    /**
-     * 每战护盾次数上限
-     */
-    readonly ward_uses: number
-    /**
-     * 每战净化次数上限
-     */
-    readonly purify_uses: number
 
 
 }
@@ -1883,114 +1694,41 @@ export class Irealm_ruleConfig {
 
 }
 
-export class Irealm_sample_gearConfig {
+export class Irealm_talisman_dropConfig {
 
     constructor(_buf_: ByteBuf) {
         this.id = _buf_.ReadInt()
-        this.sample_id = _buf_.ReadInt()
-        this.sort = _buf_.ReadInt()
-        this.gear_id = _buf_.ReadInt()
-        this.trait_id = _buf_.ReadInt()
+        this.pool_id = _buf_.ReadInt()
+        this.item_id = _buf_.ReadInt()
+        this.chance = _buf_.ReadInt()
+        this.min_count = _buf_.ReadInt()
+        this.max_count = _buf_.ReadInt()
     }
 
     /**
-     * 固定正整数编号
+     * 固定掉落编号
      */
     readonly id: number
     /**
-     * 样本编号
+     * 所属掉落池编号
      */
-    readonly sample_id: number
+    readonly pool_id: number
     /**
-     * 穿戴顺序
+     * 掉落符箓物品编号
      */
-    readonly sort: number
+    readonly item_id: number
     /**
-     * 装备编号
+     * 掉落概率百分比；每次生成该池来源独立判定
      */
-    readonly gear_id: number
+    readonly chance: number
     /**
-     * 特性编号
+     * 最少张数
      */
-    readonly trait_id: number
-
-
-}
-
-export class Irealm_sample_spellConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.sample_id = _buf_.ReadInt()
-        this.sort = _buf_.ReadInt()
-        this.talisman_id = _buf_.ReadInt()
-    }
-
+    readonly min_count: number
     /**
-     * 固定正整数编号
+     * 最多张数
      */
-    readonly id: number
-    /**
-     * 样本编号
-     */
-    readonly sample_id: number
-    /**
-     * 符位顺序
-     */
-    readonly sort: number
-    /**
-     * 符箓编号
-     */
-    readonly talisman_id: number
-
-
-}
-
-export class Irealm_sampleConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.name = _buf_.ReadString()
-        this.hp = _buf_.ReadInt()
-        this.atk = _buf_.ReadInt()
-        this.armor = _buf_.ReadInt()
-        this.speed = _buf_.ReadInt()
-        this.spirit = _buf_.ReadInt()
-        this.luck = _buf_.ReadInt()
-    }
-
-    /**
-     * 固定正整数编号
-     */
-    readonly id: number
-    /**
-     * 样本名称
-     */
-    readonly name: string
-    /**
-     * 样本面板生命
-     */
-    readonly hp: number
-    /**
-     * 样本面板物攻
-     */
-    readonly atk: number
-    /**
-     * 样本面板护甲
-     */
-    readonly armor: number
-    /**
-     * 样本面板速度
-     */
-    readonly speed: number
-    /**
-     * 样本面板灵性
-     */
-    readonly spirit: number
-    /**
-     * 样本面板气运
-     */
-    readonly luck: number
+    readonly max_count: number
 
 
 }
@@ -2083,6 +1821,35 @@ export class Irealm_talisman_recipeConfig {
      * 每次产出张数
      */
     readonly make_count: number
+
+
+}
+
+export class Irealm_talisman_unlockConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.recipe_id = _buf_.ReadInt()
+        this.unlock_kind = _buf_.ReadInt()
+        this.required_count = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定解锁编号
+     */
+    readonly id: number
+    /**
+     * 所属配方编号
+     */
+    readonly recipe_id: number
+    /**
+     * 解锁类别
+     */
+    readonly unlock_kind: ETalismanUnlockKind
+    /**
+     * 达标数量；初始掌握填 0
+     */
+    readonly required_count: number
 
 
 }
@@ -2234,84 +2001,6 @@ export class IrepairConfig {
 
 }
 
-export class Iskill_effectConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.skill_id = _buf_.ReadInt()
-        this.code = _buf_.ReadString()
-        this.value = _buf_.ReadFloat()
-    }
-
-    /**
-     * 固定正整数编号
-     */
-    readonly id: number
-    /**
-     * 关联技能编号
-     */
-    readonly skill_id: number
-    /**
-     * 独立程序行为码
-     */
-    readonly code: string
-    /**
-     * 独立效果参数；比例使用小数
-     */
-    readonly value: number
-
-
-}
-
-export class IskillConfig {
-
-    constructor(_buf_: ByteBuf) {
-        this.id = _buf_.ReadInt()
-        this.code = _buf_.ReadString()
-        this.name = _buf_.ReadString()
-        this.mp_cost = _buf_.ReadInt()
-        this.cooldown = _buf_.ReadInt()
-        this.kind = _buf_.ReadInt()
-        this.uses = _buf_.ReadInt()
-        this.description = _buf_.ReadString()
-    }
-
-    /**
-     * 固定正整数编号
-     */
-    readonly id: number
-    /**
-     * 独立程序行为码
-     */
-    readonly code: string
-    /**
-     * 中文名称
-     */
-    readonly name: string
-    /**
-     * 施放法力消耗
-     */
-    readonly mp_cost: number
-    /**
-     * 冷却回合数
-     */
-    readonly cooldown: number
-    /**
-     * 伤害类别
-     */
-    readonly kind: EDamageKind
-    /**
-     * 每战使用次数；0表示不限
-     */
-    readonly uses: number
-    /**
-     * 具体技能效果
-     */
-    readonly description: string
-
-
-}
-
 export class IstaminaConfig {
 
     constructor(_buf_: ByteBuf) {
@@ -2328,307 +2017,6 @@ export class IstaminaConfig {
      */
     readonly amount: number
 
-
-}
-
-export class battle_rule {
-    private _dataMap: Map<number, Ibattle_ruleConfig>
-
-    private _dataList: Ibattle_ruleConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Ibattle_ruleConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Ibattle_ruleConfig
-            _v = new Ibattle_ruleConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Ibattle_ruleConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Ibattle_ruleConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Ibattle_ruleConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-export class battle_parameter {
-    private _dataMap: Map<number, Ibattle_parameterConfig>
-
-    private _dataList: Ibattle_parameterConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Ibattle_parameterConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Ibattle_parameterConfig
-            _v = new Ibattle_parameterConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Ibattle_parameterConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Ibattle_parameterConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Ibattle_parameterConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-export class battle_start_skill {
-    private _dataMap: Map<number, Ibattle_start_skillConfig>
-
-    private _dataList: Ibattle_start_skillConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Ibattle_start_skillConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Ibattle_start_skillConfig
-            _v = new Ibattle_start_skillConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Ibattle_start_skillConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Ibattle_start_skillConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Ibattle_start_skillConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-export class skill {
-    private _dataMap: Map<number, IskillConfig>
-
-    private _dataList: IskillConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, IskillConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: IskillConfig
-            _v = new IskillConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, IskillConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): IskillConfig[] { this.load();return this._dataList; }
-
-    get(key: number): IskillConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-export class skill_effect {
-    private _dataMap: Map<number, Iskill_effectConfig>
-
-    private _dataList: Iskill_effectConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Iskill_effectConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Iskill_effectConfig
-            _v = new Iskill_effectConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Iskill_effectConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Iskill_effectConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Iskill_effectConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-export class enemy {
-    private _dataMap: Map<number, IenemyConfig>
-
-    private _dataList: IenemyConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, IenemyConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: IenemyConfig
-            _v = new IenemyConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, IenemyConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): IenemyConfig[] { this.load();return this._dataList; }
-
-    get(key: number): IenemyConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-export class enemy_action {
-    private _dataMap: Map<number, Ienemy_actionConfig>
-
-    private _dataList: Ienemy_actionConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Ienemy_actionConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Ienemy_actionConfig
-            _v = new Ienemy_actionConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Ienemy_actionConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Ienemy_actionConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Ienemy_actionConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
 
 }
 
@@ -3671,144 +3059,6 @@ export class realm_rule {
 }
 
 /**
- * 实时演武样本
- */
-export class realm_sample {
-    private _dataMap: Map<number, Irealm_sampleConfig>
-
-    private _dataList: Irealm_sampleConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Irealm_sampleConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Irealm_sampleConfig
-            _v = new Irealm_sampleConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Irealm_sampleConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Irealm_sampleConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Irealm_sampleConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-/**
- * 实时演武样本装备
- */
-export class realm_sample_gear {
-    private _dataMap: Map<number, Irealm_sample_gearConfig>
-
-    private _dataList: Irealm_sample_gearConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Irealm_sample_gearConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Irealm_sample_gearConfig
-            _v = new Irealm_sample_gearConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Irealm_sample_gearConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Irealm_sample_gearConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Irealm_sample_gearConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-/**
- * 实时演武样本符箓
- */
-export class realm_sample_spell {
-    private _dataMap: Map<number, Irealm_sample_spellConfig>
-
-    private _dataList: Irealm_sample_spellConfig[]
-    private _loaded:boolean=false;
-    private _buf: ByteBuf;
-    constructor(_buf_: ByteBuf) {
-        this._buf = _buf_;
-        this._loaded = false;
-    }
-
-    private load():void{
-        if(this._loaded){
-            return;
-        }
-        let _buf_ = this._buf;
-        if(!_buf_){
-            console.error("_buf_ null");
-            return;
-        }
-        this._dataMap = new Map<number, Irealm_sample_spellConfig>()
-        this._dataList = []
-
-        for(let n = _buf_.ReadInt(); n > 0; n--) {
-            let _v: Irealm_sample_spellConfig
-            _v = new Irealm_sample_spellConfig(_buf_)
-            this._dataList.push(_v)
-            this._dataMap.set(_v.id, _v)
-
-        }
-        this._loaded = true;
-    }
-    getDataMap(): Map<number, Irealm_sample_spellConfig> {this.load(); return this._dataMap; }
-
-    getDataList(): Irealm_sample_spellConfig[] { this.load();return this._dataList; }
-
-    get(key: number): Irealm_sample_spellConfig | undefined {
-		this.load();
-        return this._dataMap.get(key);
-    }
-
-}
-
-/**
  * 玄符真人符匣
  */
 export class realm_boss_spell {
@@ -4452,23 +3702,101 @@ export class realm_talisman_material {
 
 }
 
+/**
+ * 符箓制符配方解锁条件
+ */
+export class realm_talisman_unlock {
+    private _dataMap: Map<number, Irealm_talisman_unlockConfig>
+
+    private _dataList: Irealm_talisman_unlockConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_talisman_unlockConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_talisman_unlockConfig
+            _v = new Irealm_talisman_unlockConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_talisman_unlockConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_talisman_unlockConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_talisman_unlockConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 符箓秘境掉落
+ */
+export class realm_talisman_drop {
+    private _dataMap: Map<number, Irealm_talisman_dropConfig>
+
+    private _dataList: Irealm_talisman_dropConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_talisman_dropConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_talisman_dropConfig
+            _v = new Irealm_talisman_dropConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_talisman_dropConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_talisman_dropConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_talisman_dropConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
 type ByteBufLoader = (file: string) => ByteBuf
 
 export class Tables {
-    private _battle_rule: battle_rule
-    get battle_rule(): battle_rule  { return this._battle_rule;}
-    private _battle_parameter: battle_parameter
-    get battle_parameter(): battle_parameter  { return this._battle_parameter;}
-    private _battle_start_skill: battle_start_skill
-    get battle_start_skill(): battle_start_skill  { return this._battle_start_skill;}
-    private _skill: skill
-    get skill(): skill  { return this._skill;}
-    private _skill_effect: skill_effect
-    get skill_effect(): skill_effect  { return this._skill_effect;}
-    private _enemy: enemy
-    get enemy(): enemy  { return this._enemy;}
-    private _enemy_action: enemy_action
-    get enemy_action(): enemy_action  { return this._enemy_action;}
     private _item: item
     get item(): item  { return this._item;}
     private _equipment: equipment
@@ -4523,21 +3851,6 @@ export class Tables {
      * 实时战斗规则
      */
     get realm_rule(): realm_rule  { return this._realm_rule;}
-    private _realm_sample: realm_sample
-    /**
-     * 实时演武样本
-     */
-    get realm_sample(): realm_sample  { return this._realm_sample;}
-    private _realm_sample_gear: realm_sample_gear
-    /**
-     * 实时演武样本装备
-     */
-    get realm_sample_gear(): realm_sample_gear  { return this._realm_sample_gear;}
-    private _realm_sample_spell: realm_sample_spell
-    /**
-     * 实时演武样本符箓
-     */
-    get realm_sample_spell(): realm_sample_spell  { return this._realm_sample_spell;}
     private _realm_boss_spell: realm_boss_spell
     /**
      * 玄符真人符匣
@@ -4608,16 +3921,19 @@ export class Tables {
      * 符箓配方材料明细
      */
     get realm_talisman_material(): realm_talisman_material  { return this._realm_talisman_material;}
+    private _realm_talisman_unlock: realm_talisman_unlock
+    /**
+     * 符箓制符配方解锁条件
+     */
+    get realm_talisman_unlock(): realm_talisman_unlock  { return this._realm_talisman_unlock;}
+    private _realm_talisman_drop: realm_talisman_drop
+    /**
+     * 符箓秘境掉落
+     */
+    get realm_talisman_drop(): realm_talisman_drop  { return this._realm_talisman_drop;}
 
     static getTableNames(): string[] {
         let names: string[] = [];
-        names.push('battle_rule');
-        names.push('battle_parameter');
-        names.push('battle_start_skill');
-        names.push('skill');
-        names.push('skill_effect');
-        names.push('enemy');
-        names.push('enemy_action');
         names.push('item');
         names.push('equipment');
         names.push('equipment_base');
@@ -4642,9 +3958,6 @@ export class Tables {
         names.push('map_pool_weapon');
         names.push('market_goods');
         names.push('realm_rule');
-        names.push('realm_sample');
-        names.push('realm_sample_gear');
-        names.push('realm_sample_spell');
         names.push('realm_boss_spell');
         names.push('realm_talisman');
         names.push('realm_talisman_hit');
@@ -4659,17 +3972,12 @@ export class Tables {
         names.push('realm_gear_trait');
         names.push('realm_talisman_recipe');
         names.push('realm_talisman_material');
+        names.push('realm_talisman_unlock');
+        names.push('realm_talisman_drop');
         return names;
     }
 
     constructor(loader: ByteBufLoader) {
-        this._battle_rule = new battle_rule(loader('battle_rule'))
-        this._battle_parameter = new battle_parameter(loader('battle_parameter'))
-        this._battle_start_skill = new battle_start_skill(loader('battle_start_skill'))
-        this._skill = new skill(loader('skill'))
-        this._skill_effect = new skill_effect(loader('skill_effect'))
-        this._enemy = new enemy(loader('enemy'))
-        this._enemy_action = new enemy_action(loader('enemy_action'))
         this._item = new item(loader('item'))
         this._equipment = new equipment(loader('equipment'))
         this._equipment_base = new equipment_base(loader('equipment_base'))
@@ -4694,9 +4002,6 @@ export class Tables {
         this._map_pool_weapon = new map_pool_weapon(loader('map_pool_weapon'))
         this._market_goods = new market_goods(loader('market_goods'))
         this._realm_rule = new realm_rule(loader('realm_rule'))
-        this._realm_sample = new realm_sample(loader('realm_sample'))
-        this._realm_sample_gear = new realm_sample_gear(loader('realm_sample_gear'))
-        this._realm_sample_spell = new realm_sample_spell(loader('realm_sample_spell'))
         this._realm_boss_spell = new realm_boss_spell(loader('realm_boss_spell'))
         this._realm_talisman = new realm_talisman(loader('realm_talisman'))
         this._realm_talisman_hit = new realm_talisman_hit(loader('realm_talisman_hit'))
@@ -4711,6 +4016,8 @@ export class Tables {
         this._realm_gear_trait = new realm_gear_trait(loader('realm_gear_trait'))
         this._realm_talisman_recipe = new realm_talisman_recipe(loader('realm_talisman_recipe'))
         this._realm_talisman_material = new realm_talisman_material(loader('realm_talisman_material'))
+        this._realm_talisman_unlock = new realm_talisman_unlock(loader('realm_talisman_unlock'))
+        this._realm_talisman_drop = new realm_talisman_drop(loader('realm_talisman_drop'))
 
 
     }

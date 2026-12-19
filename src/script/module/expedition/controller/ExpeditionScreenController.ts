@@ -50,8 +50,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
     constructor(view: UIBaseView, readonly expedition: ExpeditionRunManager,
         navigate: (s: SkillBattlePage) => void, screen: "start" | "battle" | "settlement",
         page: SkillBattlePage = screen, rendererFactory?: import("../../gameplay/utils/CombatRendererFactory").CombatRendererFactory) {
-        super(view, expedition, s => navigate(s === "settlement" && expedition.inventory?.phase === "active" ?
-            expedition.flow?.pending?"build":"map" : s), screen, page, rendererFactory);
+        super(view, expedition, s => navigate(s === "settlement" && expedition.inventory?.phase === "active" ? "map" : s),
+            screen, page, rendererFactory);
         for (let i = 1; i <= 7; i++) {
             const n = this.nodes[`expLootPage${i}`];
             if (!n) continue;
@@ -198,8 +198,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 if (this.screen === "settlement") this.navigate("start");
             } else if (s.phase === "preparation") {
                 this.navigate("start");
-            } else if (s.flow?.phase === "battle") { this.notice = "回合制战斗已移除"; showMessageTip(this.notice); }
-            else this.navigate(s.flow?.pending ? "build" : "map");
+            } else this.navigate("map");
         });
     }
     protected command(key: string): void {
@@ -241,7 +240,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         if (key === "invToggle") {
             this.run(() => { this.expedition.pauseSearch(); this.navigate(this.expedition.inventory?.phase==="preparation"?"inventory":"map"); }); return;
         }
-        if (key === "invPrimary" && this.expedition.inventory?.phase === "active" && !this.expedition.flow?.pending) {
+        if (key === "invPrimary" && this.expedition.inventory?.phase === "active") {
             this.run(() => { this.expedition.pauseSearch(); this.navigate("map"); }); return;
         }
         if (key.startsWith("exp")) {
@@ -257,7 +256,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                     this.expedition.pauseSearch(); this.inventoryPage = +page[1] - 1; return;
                 }
                 if (key === "expStorage") { this.openGround(); return; }
-                if (key === "expBuild") { this.navigate("build"); return; }
+
                 if (key === "expAbandon") {
                     this.requestConfirmation("放弃本局？", "仅保留归真匣合规物品，装备及其他携带物损失。",
                         () => { this.expedition.mapCommand({ type: "abandon" }); this.navigate("settlement"); });
@@ -269,7 +268,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                         // 地图确认开战进入实时内核。查看节点和换装不走到这里。
                         this.expedition.mapCommand({ type: "realmFight" });
                         if (!realmLaunch.open) throw new Error("实时战斗界面尚未就绪");
-                        realmLaunch.open("run");
+                        realmLaunch.open();
                         return;
                     }
                     if (s.map.used.includes(id)) return;
@@ -279,8 +278,10 @@ export class ExpeditionScreenController extends InventoryScreenController {
                         return;
                     }
                     if (n.kind === "borrow" || n.kind === "insight") {
-                        this.expedition.mapCommand({ type: n.kind }); this.mapOpen = false;
-                        this.navigate("build");
+                        this.expedition.mapCommand({ type: n.kind });
+                        const insights = this.expedition.inventory?.progress?.insights ?? 0;
+                        this.notice = `参悟符箓 +1 · 累计参悟 ${insights} 次`;
+                        showMessageTip(this.notice);
                     } else if (n.kind === "recovery") {
                         this.expedition.mapCommand({ type: "recover" });
                         const after = this.expedition.inventory!;
@@ -306,9 +307,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 }
             }); return;
         }
-        const pending = this.expedition.flow?.pending;
         super.command(key);
-        if (this.opened && pending && !this.expedition.flow?.pending) this.navigate("map");
     }
     private openGround(search = false): void {
         if (search) this.expedition.openSource();
@@ -334,14 +333,13 @@ export class ExpeditionScreenController extends InventoryScreenController {
         super.renderStart();
         if (s?.phase === "active" && this.labels.resultTitle?.text === "剑土双道试炼")
             this.labels.resultTitle.text = "秘境构筑";
-        if (s?.flow?.pending && this.buttons.invToggle) this.buttons.invToggle.visible = false;
         if (this.nodes?.inventoryRoot?.visible) {
             this.label("invTitle", this.pageRole === "start" ? "末法寻仙 · 行前整备" :
                 s?.phase === "active" ? "末法寻仙 · 秘境行囊" : "末法寻仙 · 仓库", 26, UIColors.gold);
             this.label("invSourceTitle", s?.phase === "active" ? "来源仓库" : "仓库", 20, UIColors.gold);
             if (!s) this.label("invClock", "行前整备", 22);
-            this.control("invPrimary", !s || s.phase === "ended" ? "开始整备" : s.phase === "preparation" ? "进入秘境" :
-                s.flow?.pending ? "领取借法" : "地图", !this.expedition.error);
+            this.control("invPrimary", !s || s.phase === "ended" ? "开始整备" :
+                s.phase === "preparation" ? "进入秘境" : "地图", !this.expedition.error);
             if(s?.phase==="preparation")this.button("invToggle","装备与行囊",630,16,174,46);
             for (const key of ["invNodePrev", "invNodeNext"]) this.nodes[key].visible = false;
             if (s?.phase === "active") {
@@ -351,7 +349,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                     ` · 搜索 ${Math.floor(box.progressMs / Rules.searchDuration(c, s) * 100)}%` : " · 交互仓库"), 20, UIColors.gold);
                 this.nodes.invReveal.visible = false;
                 if (box && box.revealed < box.entries.length)
-                    this.control("invReveal", this.expedition.searching ? "暂停搜索" : box.opened ? "继续搜索" : "搜索", !s.flow?.pending && !this.held);
+                    this.control("invReveal", this.expedition.searching ? "暂停搜索" : box.opened ? "继续搜索" : "搜索", !this.held);
                 if (box && box.revealed < box.entries.length && this.inventoryPage === 0) {
                     const items = Object.entries(this.buttons).filter(([key, n]) => /^invList\d+$/.test(key) && n.visible).map(([, n]) => n);
                     const cell = Array.from({ length: 56 }, (_, i) => this.nodes[`invSourceCell${i}`]).find(cell => {
@@ -370,14 +368,14 @@ export class ExpeditionScreenController extends InventoryScreenController {
                     this.nodes.invSourceTitle.width = 380;
                     this.renderSearchSpinner();
                 }
-                this.nodes.invExtract.visible = n.kind === "extract" && !s.flow?.pending;
+                this.nodes.invExtract.visible = n.kind === "extract";
                 for (const key of ["invAll", "invMedicine", "invMaterials", "invEquipment", "invPrev", "invNext", "invPage"])
                     this.nodes[key].visible = false;
                 placeInDesign(this.nodes.invReveal, this.root, 804, 112); this.nodes.invReveal.size(180, 30);
                 for (let i = 1; i <= 7; i++) this.button(`expLootPage${i}`, String(i),
                     800 + (i - 1) * 64, 550, 58, 38, !this.held, this.inventoryPage === i - 1);
             }
-        } else if (s?.phase === "active" && !s.flow?.pending) {
+        } else if (s?.phase === "active") {
             this.buttons.actions.visible = false;
             const b = this.buttons.invToggle;
             if (b) { b.visible = true; }
@@ -386,10 +384,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 const l = this.part("newRun", "Text") as Laya.GTextField;
                 if (l.text === "进入下一战" || l.text === "结束演练") l.text = "返回地图";
             }
-        }
-        if (this.pageRole === "build") {
-            const reset = this.labels.txt_reset;
-            if (reset) reset.text = "放弃本局";
         }
     }
     protected sourcePageCount(count: number): number {
@@ -504,6 +498,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             this.labels[`exp${key}Value`].color = key === "Hp" && value <= max * 0.3 ? "#ffe0c3" : "#fff9e7";
         }
         const blocking = this.buttons.expEnemyBlocking as Laya.GButton, build = this.buttons.expBuild;
+        if (build) build.visible = false;
         blocking.visible = true;
         blocking.selected = s.map.debugEnemyBlocking !== false;
         blocking.size(this.compactMap ? 264 : 234, 44);
@@ -639,7 +634,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const current = Rules.node(c, s.node, s), ownBatch = batches[playerBatch];
         const neighbours = s.map.edges.flatMap(([a, b]) => a === s.node ? [b] : b === s.node ? [a] : [])
             .map(id => Rules.node(c, id, s));
-        return this.nodeHandled(c, s, s.node) && !s.flow?.pending &&
+        return this.nodeHandled(c, s, s.node) &&
             !neighbours.some(n => n.x > current.x && ownBatch.nodeIds.includes(n.id)) &&
             neighbours.some(n => n.x > current.x && this.mapBatchForNode(s, n.id) > batch.index);
     }
@@ -747,7 +742,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
             s.map.warning === 300000 ? "剩余时间不足五分钟" : s.map.warning === 600000 ? "剩余时间不足十分钟" : ""));
         this.expeditionNodes.mapNoticeSkin.visible = !!this.labels.expNotice.text;
         this.mapAction("expStorage", "行囊", !this.movement);
-        this.mapAction("expBuild", "构筑", !this.movement);
         this.buttons.expEnemyBlocking.mouseEnabled = !this.movement;
         this.renderMapBatchControls(c, s, batch, batches);
         if (!this.movement && this.selectedNode === s.node && current.kind !== "transit" && points.has(s.node)) {
@@ -761,7 +755,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             const action = used ? "已使用" : enemy ? "开战" :
                 source?.opened ? searched ? "查看物品" : "查看来源" : source || n.kind === "search" ? "搜索" :
                     n.kind === "extract" ? "安全撤离" : n.kind === "recovery" ? "休息" :
-                        n.kind === "borrow" ? "借法" : n.kind === "insight" ? "悟道" : "已在此处";
+                        n.kind === "borrow" || n.kind === "insight" ? "参悟符箓" : "已在此处";
             const title = enemy ? ({ normal: "普通敌人", elite: "精英敌人", boss: "首领" })[n.kind] :
                 source && isBattleNode(n) ? "战后掉落" : n.kind === "recovery" ? "恢复点" : n.kind === "extract" ? "撤离点" : n.name;
             const context = this.expeditionNodes.expContextBackground;

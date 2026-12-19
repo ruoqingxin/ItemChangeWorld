@@ -1,0 +1,433 @@
+{
+  "_$ver": 1,
+  "_$id": "talisman_craft_root",
+  "_$type": "GWidget",
+  "name": "TalismanCraftView",
+  "width": 1280,
+  "height": 720,
+  "_$child": [
+    {
+      "_$id": "talisman_craft_bg",
+      "_$type": "GImage",
+      "name": "screenBackground",
+      "width": 1280,
+      "height": 720,
+      "src": "ui/texture/common/hub_background.png",
+      "autoSize": false,
+      "mouseEnabled": false
+    },
+    {
+      "_$id": "talisman_craft_adapter",
+      "_$type": "GWidget",
+      "name": "adapter",
+      "width": 1280,
+      "height": 720,
+      "mouseThrough": true,
+      "_$child": [
+        {
+          "_$id": "talisman_craft_panel",
+          "_$type": "GWidget",
+          "name": "box_panel",
+          "x": 140,
+          "y": 48,
+          "width": 1000,
+          "height": 624,
+          "mouseThrough": false,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "talisman_craft_adapter"
+              },
+              "data": [
+                6,
+                0,
+                13,
+                0
+              ]
+            }
+          ],
+          "_$child": [
+            {
+              "_$id": "talisman_craft_panel_img",
+              "_$type": "GImage",
+              "name": "img_panel",
+              "width": 1000,
+              "height": 624,
+              "src": "ui/texture/inventory/warehouse-body.png",
+              "autoSize": false,
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_kicker",
+              "_$type": "GTextField",
+              "name": "txt_kicker",
+              "x": 48,
+              "y": 36,
+              "width": 904,
+              "height": 24,
+              "text": "末法寻仙 · 符箓",
+              "font": "Microsoft YaHei",
+              "fontSize": 16,
+              "color": "#a99d8c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_title",
+              "_$type": "GTextField",
+              "name": "txt_title",
+              "x": 48,
+              "y": 64,
+              "width": 400,
+              "height": 52,
+              "text": "制符",
+              "font": "KaiTi",
+              "fontSize": 36,
+              "color": "#f0e2c4",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_wish",
+              "_$type": "GTextField",
+              "name": "txt_wish",
+              "x": 510,
+              "y": 78,
+              "width": 442,
+              "height": 28,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 18,
+              "color": "#c99d6c",
+              "align": "right",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_list",
+              "_$type": "GList",
+              "name": "list_recipes",
+              "x": 48,
+              "y": 140,
+              "width": 432,
+              "height": 372,
+              "mouseThrough": true,
+              "layout": {
+                "type": 3,
+                "columns": 1,
+                "rowGap": 4,
+                "columnGap": 0
+              },
+              "_templateNode": {
+                "_$ref": "talisman_craft_template",
+                "_$tmpl": "itemTemplate"
+              },
+              "_initItemNum": null,
+              "_$child": [
+                {
+                  "_$id": "talisman_craft_template",
+                  "_$prefab": "d28e209f-e4f0-4653-abeb-7ed2b53c93b1",
+                  "name": "TalismanRecipeItem",
+                  "active": true,
+                  "x": 0,
+                  "y": 0,
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "_$id": "talisman_craft_detail_name",
+              "_$type": "GTextField",
+              "name": "txt_detail_name",
+              "x": 510,
+              "y": 136,
+              "width": 442,
+              "height": 38,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 26,
+              "color": "#f0e2c4",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_detail_meta",
+              "_$type": "GTextField",
+              "name": "txt_detail_meta",
+              "x": 510,
+              "y": 178,
+              "width": 442,
+              "height": 24,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 15,
+              "color": "#a99d8c",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_detail_desc",
+              "_$type": "GTextField",
+              "name": "txt_detail_desc",
+              "x": 510,
+              "y": 206,
+              "width": 442,
+              "height": 148,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 15,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_detail_materials",
+              "_$type": "GTextField",
+              "name": "txt_detail_materials",
+              "x": 510,
+              "y": 358,
+              "width": 442,
+              "height": 104,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 15,
+              "color": "#ece4d5",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_detail_cost",
+              "_$type": "GTextField",
+              "name": "txt_detail_cost",
+              "x": 510,
+              "y": 466,
+              "width": 442,
+              "height": 22,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 15,
+              "color": "#dfc58d",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_detail_unlock",
+              "_$type": "GTextField",
+              "name": "txt_detail_unlock",
+              "x": 510,
+              "y": 492,
+              "width": 442,
+              "height": 22,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 15,
+              "color": "#a1d7ba",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_feedback",
+              "_$type": "GTextField",
+              "name": "txt_feedback",
+              "x": 268,
+              "y": 540,
+              "width": 464,
+              "height": 38,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 16,
+              "color": "#efa797",
+              "align": "left",
+              "valign": "top",
+              "wordWrap": true,
+              "overflow": "shrink",
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "talisman_craft_back",
+              "_$type": "GWidget",
+              "name": "btn_back",
+              "x": 48,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "talisman_craft_back_skin",
+                  "_$type": "GImage",
+                  "name": "btn_back_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "talisman_craft_back_text",
+                  "_$type": "GTextField",
+                  "name": "txt_back",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "返回",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
+              "_$id": "talisman_craft_craft",
+              "_$type": "GWidget",
+              "name": "btn_craft",
+              "x": 752,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "talisman_craft_craft_skin",
+                  "_$type": "GImage",
+                  "name": "btn_craft_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "talisman_craft_craft_text",
+                  "_$type": "GTextField",
+                  "name": "txt_craft",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "制符",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_$comp": [
+    {
+      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
+      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
+      "adapter": {
+        "_$ref": "talisman_craft_adapter"
+      },
+      "mapperType": 2,
+      "elements": [
+        {
+          "_$ref": "talisman_craft_bg"
+        },
+        {
+          "_$ref": "talisman_craft_adapter"
+        },
+        {
+          "_$ref": "talisman_craft_panel"
+        },
+        {
+          "_$ref": "talisman_craft_panel_img"
+        },
+        {
+          "_$ref": "talisman_craft_kicker"
+        },
+        {
+          "_$ref": "talisman_craft_title"
+        },
+        {
+          "_$ref": "talisman_craft_wish"
+        },
+        {
+          "_$ref": "talisman_craft_list"
+        },
+        {
+          "_$ref": "talisman_craft_detail_name"
+        },
+        {
+          "_$ref": "talisman_craft_detail_meta"
+        },
+        {
+          "_$ref": "talisman_craft_detail_desc"
+        },
+        {
+          "_$ref": "talisman_craft_detail_materials"
+        },
+        {
+          "_$ref": "talisman_craft_detail_cost"
+        },
+        {
+          "_$ref": "talisman_craft_detail_unlock"
+        },
+        {
+          "_$ref": "talisman_craft_feedback"
+        },
+        {
+          "_$ref": "talisman_craft_back"
+        },
+        {
+          "_$ref": "talisman_craft_back_text"
+        },
+        {
+          "_$ref": "talisman_craft_craft"
+        },
+        {
+          "_$ref": "talisman_craft_craft_text"
+        }
+      ]
+    }
+  ]
+}

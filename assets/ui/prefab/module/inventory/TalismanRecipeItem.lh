@@ -1,0 +1,71 @@
+{
+  "_$ver": 1,
+  "_$id": "talisman_recipe_item_root",
+  "_$type": "GWidget",
+  "name": "TalismanRecipeItem",
+  "width": 428,
+  "height": 48,
+  "visible": false,
+  "mouseEnabled": true,
+  "_$child": [
+    {
+      "_$id": "talisman_recipe_item_bg",
+      "_$type": "GImage",
+      "name": "img_item_bg",
+      "x": 0,
+      "y": 0,
+      "width": 428,
+      "height": 48,
+      "autoSize": false,
+      "mouseEnabled": false,
+      "src": "ui/atlas/module/warehouse/graphite/page-normal.png"
+    },
+    {
+      "_$id": "talisman_recipe_item_icon",
+      "_$type": "GImage",
+      "name": "img_item_icon",
+      "x": 6,
+      "y": 4,
+      "width": 40,
+      "height": 40,
+      "autoSize": false,
+      "mouseEnabled": false
+    },
+    {
+      "_$id": "talisman_recipe_item_name",
+      "_$type": "GTextField",
+      "name": "txt_item_name",
+      "x": 52,
+      "y": 2,
+      "width": 214,
+      "height": 44,
+      "text": "",
+      "font": "Microsoft YaHei",
+      "fontSize": 16,
+      "color": "#e7e1d4",
+      "align": "left",
+      "valign": "middle",
+      "wordWrap": true,
+      "overflow": "shrink",
+      "mouseEnabled": false
+    },
+    {
+      "_$id": "talisman_recipe_item_state",
+      "_$type": "GTextField",
+      "name": "txt_item_state",
+      "x": 272,
+      "y": 2,
+      "width": 148,
+      "height": 44,
+      "text": "",
+      "font": "Microsoft YaHei",
+      "fontSize": 13,
+      "color": "#b9c3bf",
+      "align": "right",
+      "valign": "middle",
+      "wordWrap": true,
+      "overflow": "shrink",
+      "mouseEnabled": false
+    }
+  ]
+}

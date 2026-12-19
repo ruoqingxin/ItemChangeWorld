@@ -4,7 +4,7 @@ import { BattleRules as Core } from "../../skillBattle/utils/BattleRules";
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
 import { ExpeditionRules as Rules } from "../utils/ExpeditionRules";
 import type { GameStorage } from "../../common/types/GameStorage";
-import type { BuildCommand, BuildSave, BuildToken } from "../../build/types/BuildTypes";
+import type { BuildSave, BuildToken } from "../../build/types/BuildTypes";
 import type { InventoryCommand, InventoryConfig, InventoryLocation } from "../../inventory/types/InventoryTypes";
 import type { ExpeditionCommand, ExpeditionConfig, ExpeditionSave } from "../types/ExpeditionRunTypes";
 import type { MarketGoods } from "../../market/types/MarketTypes";
@@ -93,12 +93,8 @@ export class ExpeditionRunManager {
         return Rules.apply(s.config,s.state,command,this.clock(),s.seed);
     }
     inventoryCommand(command: InventoryCommand, token = this.token) {
-        if (command.type === "build" || command.type === "timeout") throw new Error("请使用专用入口");
+        if (command.type === "timeout") throw new Error("请使用专用入口");
         return this.commit(command,token);
-    }
-    dispatch(command: Exclude<BuildCommand,{type:"action"}>, token = this.token) {
-        if (["extract","abandon"].includes(command.type)) return this.commit({type:command.type as "extract"|"abandon"},token);
-        return this.commit({type:"build",command},token);
     }
     mapCommand(command: ExpeditionCommand, token = this.token) {
         if (command.type === "buyMarketGoods" || command.type === "sellMarketItem") throw new Error("交易请使用坊市专用入口");
@@ -125,7 +121,7 @@ export class ExpeditionRunManager {
     openSource(): void {
         this.readable(); this.expire();
         const s=this.data.save;
-        if(!s || s.state.phase!=="active" || s.state.flow?.phase!=="ready" || s.state.flow.pending)
+        if(!s || s.state.phase!=="active" || s.state.flow?.phase!=="ready")
             throw new Error("当前不能打开来源");
         const box=Rules.source(s.state);
         if(box && !box.opened)this.startSearch();
@@ -134,7 +130,7 @@ export class ExpeditionRunManager {
     startSearch(): void {
         this.readable(); this.expire();
         const s = this.data.save;
-        if (!s || s.state.phase !== "active" || s.state.flow?.phase !== "ready" || s.state.flow.pending)
+        if (!s || s.state.phase !== "active" || s.state.flow?.phase !== "ready")
             throw new Error("当前不能搜索");
         const box = Rules.source(s.state);
         if (!box || box.revealed === box.entries.length) throw new Error("此处已搜索完毕");

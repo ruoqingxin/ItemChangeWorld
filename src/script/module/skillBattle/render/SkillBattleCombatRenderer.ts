@@ -250,7 +250,7 @@ const DECOR_BASES = [
     "img_tipPanel", "img_pouchPanel", "img_arcLine",
     "img_mpPlate", "img_groupPlate", "img_mainTagFace",
 ] as const;
-/** 行动头像项尺寸，与 tools/import-battle-card-prefab.cjs 的 AVATAR_SIZE 一致。 */
+/** 行动头像项尺寸，与预制体 orderArea 内头像项尺寸一致。 */
 const ORDER_ITEM_SIZE = 70;
 /**
  * 行动条九宫竖条的高度换算：IDE 定版 4 格总高 329、项间距 83，

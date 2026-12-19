@@ -72,6 +72,13 @@ for (const file of files.filter(file => file.endsWith(".lh")).sort()) {
             deps.add(relative(image));
         }
     }
+    // 制符列表运行时按配方成品换符箓图标，打开制符界面前同样预载整套符箓切图。
+    if (relative(file) === "ui/prefab/module/inventory/TalismanCraftView.lh") {
+        for (const image of files.filter(candidate =>
+            relative(candidate).startsWith("ui/texture/skillBattle/realm/talisman/") && candidate.endsWith(".png"))) {
+            deps.add(relative(image));
+        }
+    }
     if (/module[\\/](skillBattle|gameplay|inventory|build|market)[\\/]/.test(file)) for (const image of files.filter(candidate =>
         (relative(candidate).startsWith("ui/atlas/module/inventory/") ||
             relative(candidate).startsWith("ui/atlas/module/equipment/") ||

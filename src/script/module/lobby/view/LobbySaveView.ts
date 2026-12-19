@@ -4,7 +4,7 @@ import { UIViewportLayout } from "../../../games/ui/UIViewportLayout";
 import { UIManager } from "../../../games/ui/UIManager";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
-import { openLobbyScreen, openRealmCombatTestScreen } from "../../gameplay/utils/GameplayNavigation";
+import { openLobbyScreen } from "../../gameplay/utils/GameplayNavigation";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
 import { LobbySkinPreviewView } from "./LobbySkinPreviewView";
 
@@ -32,7 +32,6 @@ export class LobbySaveView extends UIBaseView {
         UIViewportLayout.coverBackground(this.getElement("img_save_background"), this.view);
         this.addClickListener(this.confirmButton, this.onClickConfirm);
         this.addClickListener(this.resetButton, this.onClickReset);
-        this.addClickListener(this.getElement("btn_realm_combat"), this.onClickRealmCombat);
         this.addClickListener(this.getElement("btn_skin_preview"), () => {
             UIManager.ins().openForm(LobbySkinPreviewView);
         });
@@ -88,12 +87,6 @@ export class LobbySaveView extends UIBaseView {
             this.errorText.text = `未能进入游戏：${(error as Error).message}`;
             showMessageTip(this.errorText.text);
         } finally { this.submitting = false; }
-    }
-
-    /** 独立演武只打开内存测试页，不创建或读取探索档。 */
-    private onClickRealmCombat(): void {
-        if (this.submitting || this.resetConfirmation) return;
-        openRealmCombatTestScreen();
     }
 
     private onClickReset(): void {

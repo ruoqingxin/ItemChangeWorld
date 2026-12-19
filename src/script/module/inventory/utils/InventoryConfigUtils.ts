@@ -1,10 +1,10 @@
 import { EItemKind, Tables } from "../../../config/schema";
 import { byConfigId } from "../../../config/ConfigRows";
-import { configCategory, ITEM_KINDS } from "../../../config/ConfigCategories";
+import { configCategory, ITEM_KINDS, TALISMAN_UNLOCK_KINDS } from "../../../config/ConfigCategories";
 import { BuildConfigUtils } from "../../build/utils/BuildConfigUtils";
 import { BASES, RULES } from "../../skillBattle/utils/CombatConfig";
 
-import type { InventoryConfig, InventoryTemplate, TalismanRecipe } from "../types/InventoryTypes";
+import type { InventoryConfig, InventoryTemplate, TalismanRecipe, TalismanUnlock } from "../types/InventoryTypes";
 
 export class InventoryConfigUtils {
     static read(tables: Tables): InventoryConfig {
@@ -104,6 +104,18 @@ export class InventoryConfigUtils {
             list.push({ itemId: row.item_id, count: row.count });
             materials.set(row.recipe_id, list);
         }
+        const unlocks = new Map<number, TalismanUnlock>();
+        for (const row of byConfigId(tables.realm_talisman_unlock.getDataList(), "制符解锁表")) {
+            if (!recipeIds.has(row.recipe_id))
+                throw new Error(`制符解锁条目缺少所属配方：${row.id}`);
+            if (unlocks.has(row.recipe_id))
+                throw new Error(`制符解锁条目重复：${row.id}`);
+            const kind = configCategory(row.unlock_kind, TALISMAN_UNLOCK_KINDS, "符箓解锁类别");
+            if (!Number.isSafeInteger(row.required_count) || row.required_count < 0 ||
+                (kind === "initial" ? row.required_count !== 0 : row.required_count < 1))
+                throw new Error(`制符解锁门槛无效：${row.id}`);
+            unlocks.set(row.recipe_id, { kind, requiredCount: row.required_count });
+        }
         const recipeItems = new Set<number>();
         const recipes = recipeRows.map(row => {
             const template = templates.find(t => t.id === row.talisman_id);
@@ -117,8 +129,10 @@ export class InventoryConfigUtils {
                 throw new Error(`制符配方手工费或产出数量无效：${row.id}`);
             const list = materials.get(row.id);
             if (!list?.length) throw new Error(`制符配方缺少材料：${row.id}`);
+            const unlock = unlocks.get(row.id);
+            if (!unlock) throw new Error(`制符配方缺少解锁条件：${row.id}`);
             return { id: row.id, itemId: row.talisman_id, wishCost: row.wish_cost, makeCount: row.make_count,
-                materials: list.slice().sort((a, b) => a.itemId - b.itemId) };
+                materials: list.slice().sort((a, b) => a.itemId - b.itemId), unlock };
         });
         for (const template of templates) {
             if (template.kind === "talisman" && !recipeItems.has(template.id))

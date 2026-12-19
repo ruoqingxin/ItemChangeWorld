@@ -1,63 +1,37 @@
 import { BattleRules as Core } from "../../skillBattle/utils/BattleRules";
-import { ENEMIES, RULES, SKILLS, combatSignature } from "../../skillBattle/utils/CombatConfig";
 import type { BuildCommand, BuildConfig, BuildState } from "../types/BuildTypes";
+/**
+ * 探索流程状态。旧回合制技能三选一与技能装配已移除；
+ * 地图借法台/悟道点的参悟改记在 InventoryState.progress，这里只负责探索阶段与结束原因。
+ */
 export class BuildRules {
-    static validateConfig(config:BuildConfig):void {
+    static validateConfig(config: BuildConfig): void {
         const setup = config.setup;
-        if(!config.version||config.combatSignature!==combatSignature()||!config.encounters.length||
-            config.encounters.some(e=>!ENEMIES.some(k=>k.id===e.enemyId)) ||
-            !setup?.rulesId || !ENEMIES.some(e=>e.id===setup.enemyId) || setup.skills.length>RULES.activeSlots)
-            throw new Error("战斗节点配置无效");
+        if (!config.version || !setup?.rulesId || !setup.player ||
+            !Number.isFinite(setup.player.maxHp) || setup.player.maxHp <= 0 ||
+            !Number.isFinite(setup.player.maxMp) || setup.player.maxMp < 0 ||
+            !Array.isArray(setup.potions) || !setup.potions.length ||
+            !Array.isArray(config.encounters) || !config.encounters.length ||
+            config.encounters.some(e => !e?.id))
+            throw new Error("整备配置无效");
     }
-    static start(config:BuildConfig,seed:number,runId:string):BuildState {
+    static start(config: BuildConfig, seed: number, runId: string): BuildState {
         this.validateConfig(config);
-        if(!Number.isInteger(seed)||seed<1||seed>0xffffffff||!runId)throw new Error("随机种子或局标识无效");
-        return {skills:Core.clone(config.setup.skills),knownSkills:Core.clone(config.setup.skills),rng:seed,runId,revision:0,phase:"ready",
-            endReason:null,paidChoices:0,pending:null,sources:[],battles:[]};
+        if (!Number.isInteger(seed) || seed < 1 || seed > 0xffffffff || !runId) throw new Error("随机种子或局标识无效");
+        return { rng: seed, runId, revision: 0, phase: "ready", endReason: null, battles: [] };
     }
-    static offer(_config:BuildConfig,snapshot:BuildState,source:string,_kind:"active"|"passive"):BuildState {
-        const s=Core.clone(snapshot);
-        if(s.phase!=="ready"||s.pending||s.sources.includes(source))throw new Error("技能机缘不可重复领取");
-        const pool=SKILLS.filter(k=>!["basic","guard"].includes(k.code)&&!s.knownSkills.includes(k.code));
-        const candidates:number[]=[];
-        while(pool.length&&candidates.length<3){
-            s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;
-            const index=Math.floor(s.rng/4294967296*pool.length);
-            candidates.push(pool.splice(index,1)[0].id);
+    static apply(_config: BuildConfig, snapshot: BuildState, command: BuildCommand, _at: number): { state: BuildState } {
+        const s = Core.clone(snapshot);
+        if (s.phase === "ended") throw new Error("本局已结束");
+        switch (command.type) {
+            case "extract":
+                if (s.phase !== "ready") throw new Error("请先完成当前战斗");
+                s.phase = "ended"; s.endReason = "complete"; break;
+            case "abandon": case "timeout":
+                s.phase = "ended"; s.endReason = command.type; break;
+            default: throw new Error("不支持的探索操作");
         }
-        s.sources.push(source);
-        if(candidates.length)s.pending={kind:"skill",source,candidates};
-        s.revision++;return s;
-    }
-    static apply(_config:BuildConfig,snapshot:BuildState,command:BuildCommand,_at:number):
-        {state:BuildState} {
-        const s=Core.clone(snapshot);
-        if(s.phase==="ended")throw new Error("本局已结束");
-        const ready=()=>{if(s.phase!=="ready"||s.pending)throw new Error("请先完成当前战斗或选择");};
-        switch(command.type){
-            case "loadout":
-                ready();
-                if(command.skills.length>RULES.activeSlots||new Set(command.skills).size!==command.skills.length||
-                    command.skills.some(k=>!s.knownSkills.includes(k)))throw new Error("最多装配五个已掌握技能");
-                s.skills=Core.clone(command.skills);break;
-            case "choose": {
-                const p=s.pending,skill=SKILLS.find(k=>k.id===command.id);
-                if(!p||p.source!==command.source||!p.candidates.includes(command.id)||!skill)throw new Error("技能候选已过期");
-                s.knownSkills.push(skill.code);s.paidChoices++;s.pending=null;
-                if(s.skills.length<5)s.skills.push(skill.code);
-                else if(command.slot!==undefined){
-                    if(!Number.isInteger(command.slot)||command.slot<0||command.slot>=5)throw new Error("替换技能位无效");
-                    s.skills[command.slot]=skill.code;
-                }
-                break;
-            }
-            case "battle":
-            case "action":
-                throw new Error("回合制战斗已移除");
-            case "extract":ready();s.phase="ended";s.endReason="complete";break;
-            case "abandon":case "timeout":s.phase="ended";s.endReason=command.type;s.pending=null;break;
-            default:throw new Error("不支持的技能操作");
-        }
-        s.revision++;return {state:s};
+        s.revision++;
+        return { state: s };
     }
 }

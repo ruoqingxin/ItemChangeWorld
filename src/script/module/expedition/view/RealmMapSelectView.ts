@@ -68,7 +68,7 @@ export class RealmMapSelectView extends UIBaseView {
         try {
             const trial = GameplayManager.getMapTrial();
             trial.inventoryCommand({ type: "enter" });
-            openSkillBattleScreen(trial.flow?.pending ? "build" : "map");
+            openSkillBattleScreen("map");
         } catch (error) {
             this.showActionError((error as Error).message);
         }

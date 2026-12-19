@@ -1,6 +1,6 @@
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 
-export type SkillBattlePage = "start" | "battle" | "settlement" | "inventory" | "build" | "map";
+export type SkillBattlePage = "start" | "battle" | "settlement" | "inventory" | "map";
 
 
 export function pagePosition(node: Laya.GWidget, root: Laya.GWidget): Laya.Point {

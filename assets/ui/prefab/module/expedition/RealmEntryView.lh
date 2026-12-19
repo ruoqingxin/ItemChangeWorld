@@ -264,10 +264,53 @@
               ]
             },
             {
+              "_$id": "RealmEntryView_craft",
+              "_$type": "GWidget",
+              "name": "btn_craft",
+              "x": 268,
+              "y": 536,
+              "width": 200,
+              "height": 46,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_craft_img",
+                  "_$type": "GImage",
+                  "name": "btn_craft_skin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 200,
+                  "height": 46,
+                  "src": "ui/atlas/module/lobby/hud-strip.png",
+                  "color": "#cbb48a",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "RealmEntryView_craft_text",
+                  "_$type": "GTextField",
+                  "name": "txt_craft",
+                  "x": 8,
+                  "y": 8,
+                  "width": 184,
+                  "height": 30,
+                  "text": "制符",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 18,
+                  "color": "#fff0c9",
+                  "align": "center",
+                  "valign": "middle",
+                  "wordWrap": true,
+                  "overflow": "shrink",
+                  "mouseEnabled": false
+                }
+              ]
+            },
+            {
               "_$id": "RealmEntryView_back",
               "_$type": "GWidget",
               "name": "btn_back",
-              "x": 268,
+              "x": 488,
               "y": 536,
               "width": 200,
               "height": 46,
@@ -419,6 +462,12 @@
         },
         {
           "_$ref": "RealmEntryView_back_text"
+        },
+        {
+          "_$ref": "RealmEntryView_craft"
+        },
+        {
+          "_$ref": "RealmEntryView_craft_text"
         }
       ]
     }

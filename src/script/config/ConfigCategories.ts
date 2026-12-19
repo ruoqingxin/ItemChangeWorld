@@ -1,4 +1,4 @@
-import { EEnemyTier, EItemKind, ELootFamily, EMapNodeKind, EPotionResource } from "./schema";
+import { EEnemyTier, EItemKind, ELootFamily, EMapNodeKind, EPotionResource, ETalismanUnlockKind } from "./schema";
 
 export const ITEM_KINDS = {
     [EItemKind.weapon]: "weapon", [EItemKind.hp]: "hp", [EItemKind.mp]: "mp", [EItemKind.mixed]: "mixed",
@@ -26,6 +26,10 @@ export const LOOT_FAMILIES = {
     [ELootFamily.book]: "book", [ELootFamily.container]: "container", [ELootFamily.weapon]: "weapon",
     [ELootFamily.armor]: "armor", [ELootFamily.accessory]: "accessory",
 } as const satisfies Record<ELootFamily, string>;
+
+export const TALISMAN_UNLOCK_KINDS = {
+    [ETalismanUnlockKind.initial]: "initial", [ETalismanUnlockKind.insight]: "insight",
+} as const satisfies Record<ETalismanUnlockKind, string>;
 
 // 配置使用数值枚举，在读取边界转为规则核的行为标识，未知值必须拒绝。
 export function configCategory<T extends string>(value: number, codes: Readonly<Record<number, T>>, field: string): T {

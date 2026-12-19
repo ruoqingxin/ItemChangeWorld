@@ -1,77 +1,34 @@
 import { Tables } from "../../../config/schema";
-import type { CombatSkill, CombatStats, EnemyTemplate, EquipmentInstance, EquipmentTrait, StatKey } from "../types/CombatTypes";
+import type { CombatStats, EquipmentInstance, EquipmentTrait, StatKey } from "../types/CombatTypes";
 
 export const STAT_KEYS: StatKey[] = ["hp","mp","a","s","armor","speed"];
 export const STAT_NAMES: Record<StatKey,string> = {hp:"生命",mp:"法力",a:"物攻",s:"精神",armor:"护甲",speed:"速度"};
 export const QUALITY_NAMES = ["普通","优秀","精良","稀有","史诗","传说"];
 export interface CombatRuleConfig {
-    player: CombatStats; activeSlots: number; equipmentSlots: number; traitsPerItem: number;
-    mainActions: number; medicineUsesPerOwnTurn: number; medicineUsesAction: number;
-    potionCells: number; hpPotion: number; mpPotion: number; shieldCap: number; statusTicks: number;
-    statusLimits: Record<string,number>; bleedRatio: number; burnRatio: number; chillReduction: number;
-    armorConstant: number; basicMana: number; lifePaymentRate: number; lifePaymentMin: number;
-    durabilityQuality: number[]; durabilityLoss: number[][]; repairPrice: number[]; repairSand: number;
-    route: number[]; pressureEvery: number; pressureMax: number; pressureHp: number; pressureAttack: number;
+    player: CombatStats;
+    durabilityQuality: number[];
+    repairPrice: number[];
 }
 export interface EquipmentBase { id: number; code: string; name: string; slot: number; main: StatKey; weight?: number; durability: number; }
 export interface TraitTemplate { id: number; code: string; name: string; slot: number; text: string; p: number[][]; n?: number[][]; }
-export let RULES: CombatRuleConfig;
-export let SKILLS: CombatSkill[] = [];
-export let BY_SKILL: Record<string,CombatSkill> = {};
-export let ENEMIES: EnemyTemplate[] = [];
+/**
+ * 整备与物品面板沿用的基础数值。旧回合制战斗规则表删除后固定为常量：
+ * 生命/物攻/护甲/速度与 realm_rule 裸装一致，法力与精神沿用整备面板的 36/18；
+ * 耐久品质加成与愿力修复单价同样来自原规则参数，调整时与《符箓经济数值设定》同步。
+ */
+export const RULES: CombatRuleConfig = {
+    player: { hp: 240, mp: 36, a: 18, s: 18, armor: 6, speed: 10 },
+    durabilityQuality: [0, 4, 8, 12, 16, 20],
+    repairPrice: [1, 1, 2, 2, 3, 4],
+};
 export let BASES: EquipmentBase[] = [];
 export let TRAITS: TraitTemplate[] = [];
 export let WINDOWS: number[][] = [];
 export let MAIN: Record<string,number[][]> = {};
 export let SUB: Record<string,number[][]> = {};
 export let POTIONS: Array<{code:string; name:string; resource:number; hp:number; mp:number; shield:number}> = [];
-export let START_SKILLS: string[] = [];
-export function combatSignature():string {
-    return JSON.stringify({RULES,SKILLS,ENEMIES,BASES,TRAITS,WINDOWS,MAIN,SUB,POTIONS,START_SKILLS});
-}
 export class CombatConfig {
     static load(t: Tables): void {
-        const row = t.battle_rule.get(1);
-        if (!row || row.version !== 2 || row.active_slots !== 5) throw new Error("单行动战斗配置版本无效");
-        // 导表的单精度浮点先恢复配置精度，避免0.4等倍率改变整数取整边界。
-        const decimal=(n:number)=>Number(n.toFixed(6));
-        const parameter = Object.fromEntries(t.battle_parameter.getDataList().map(p=>[p.code,decimal(p.value)]));
-        const value = (code:string) => {
-            if (!Number.isFinite(parameter[code])) throw new Error(`战斗参数缺失：${code}`);
-            return parameter[code];
-        };
-        RULES = {
-            player: {hp:row.player_hp,mp:row.player_mp,a:row.base_attack,s:row.base_spirit,armor:row.base_defense,speed:row.base_speed},
-            activeSlots:row.active_slots,equipmentSlots:value("equipmentSlots"),traitsPerItem:value("traitsPerItem"),
-            mainActions:value("mainActions"),medicineUsesPerOwnTurn:value("medicineUsesPerOwnTurn"),medicineUsesAction:value("medicineUsesAction"),
-            potionCells:value("potionCells"),hpPotion:value("hpPotion"),mpPotion:value("mpPotion"),shieldCap:value("shieldCap"),
-            statusTicks:value("statusTicks"),statusLimits:Object.fromEntries(["bleed","burn","chill","mark"].map(k=>[k,value(`statusLimits.${k}`)])),
-            bleedRatio:value("bleedRatio"),burnRatio:value("burnRatio"),chillReduction:value("chillReduction"),armorConstant:value("armorConstant"),
-            basicMana:value("basicMana"),lifePaymentRate:value("lifePaymentRate"),lifePaymentMin:value("lifePaymentMin"),
-            durabilityQuality:Array.from({length:6},(_,i)=>value(`durabilityQuality.${i}`)),
-            durabilityLoss:Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>value(`durabilityLoss.${i}.${j}`))),
-            repairPrice:Array.from({length:6},(_,i)=>value(`repairPrice.${i}`)),repairSand:value("repairSand"),
-            route:Array.from({length:8},(_,i)=>value(`route.${i}`)),pressureEvery:value("pressureEvery"),pressureMax:value("pressureMax"),
-            pressureHp:value("pressureHp"),pressureAttack:value("pressureAttack"),
-        };
-        SKILLS = t.skill.getDataList().map(s => ({id:s.id,code:s.code,name:s.name,mp:s.mp_cost,cd:s.cooldown,kind:s.kind,uses:s.uses,
-            description:s.description,effect:{}}));
-        BY_SKILL = Object.fromEntries(SKILLS.map(s=>[s.code,s]));
-        for (const fx of t.skill_effect.getDataList()) {
-            const skill = SKILLS.find(s=>s.id===fx.skill_id);
-            if (!skill || fx.code in skill.effect || !Number.isFinite(fx.value)) throw new Error("技能效果引用或参数无效");
-            skill.effect[fx.code] = decimal(fx.value);
-        }
-        START_SKILLS = t.battle_start_skill.getDataList().map(s=>{
-            const skill=SKILLS.find(k=>k.id===s.skill_id);
-            if(!skill || ["basic","guard"].includes(skill.code))throw new Error("起始主动技能无效");
-            return skill.code;
-        });
-        ENEMIES = t.enemy.getDataList().map(e=>({
-            id:e.id,name:e.name,tier:e.tier,hp:e.hp,mp:e.mp,a:e.attack,s:e.spirit,armor:e.armor,speed:e.speed,
-            healUses:e.heal_uses,wardUses:e.ward_uses,purifyUses:e.purify_uses,
-            pattern:t.enemy_action.getDataList().filter(a=>a.enemy_id===e.id).sort((a,b)=>a.order-b.order).map(a=>a.code),
-        }));
         BASES = t.equipment_base.getDataList().map(b=>({id:b.id,code:b.code,name:b.name,slot:b.slot,main:STAT_KEYS[b.main_stat-1],durability:b.durability}));
         MAIN = {}; SUB = {};
         for(const key of STAT_KEYS) {
@@ -91,8 +48,7 @@ export class CombatConfig {
             resource:p.resource,hp:[1,3].includes(p.resource)?p.amount:0,mp:p.resource===2?p.amount:p.secondary_amount,
             shield:p.resource===4?p.amount:0,
         }));
-        if(SKILLS.length!==36 || TRAITS.length!==24 || BASES.length!==24 || ENEMIES.length!==15 ||
-            ENEMIES.some(e=>!e.pattern.length) || START_SKILLS.length>5)throw new Error("战斗内容配置不完整");
+        if(TRAITS.length!==24 || BASES.length!==24 || POTIONS.length!==6 || WINDOWS.length!==6)throw new Error("装备与药效配置不完整");
     }
 }
 export function rng(seed:number):()=>number {

@@ -15,10 +15,11 @@ const clone=B.clone;
 function memory(){
     const data=new Map();return {data,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
 }
-test("真实配置包、六属性及五技能位",()=>{
+test("真实配置包、六属性与整备药效",()=>{
     assert.deepEqual(C.RULES.player,{hp:240,mp:36,a:18,s:18,armor:6,speed:10});
-    assert.equal(C.SKILLS.length,36);assert.equal(C.BASES.length,24);assert.equal(C.TRAITS.length,24);
-    assert.equal(C.ENEMIES.length,15);assert.equal(c.build.setup.skills.length,5);
+    assert.equal(C.BASES.length,24);assert.equal(C.TRAITS.length,24);
+    assert.equal(C.RULES.durabilityQuality.length,6);assert.equal(C.RULES.repairPrice.length,6);
+    assert.equal(c.build.setup.potions.length,6);assert.ok(c.build.encounters.length>0);
     for(let id=101;id<=108;id++){
         assert.equal(tables.item.get(id),undefined);assert.equal(tables.equipment.get(id),undefined);
         assert(!tables.map_variant.getDataList().some(row=>row.item_id===id));
@@ -88,12 +89,27 @@ test("愿力修理不足整笔回滚，出售所得进入同档账本",()=>{
     const cost=I.repairCost(s);assert(s.wish>=cost);
     s=I.apply(c,s,{type:"repairAll"},1000).state;assert.equal(s.wish,price-cost);assert.equal(I.repairCost(s),0);
 });
-test("技能机缘只给主动，保存候选且最多装配五招",()=>{
-    const s=F.start(c.build,733,"skills"),offer=F.offer(c.build,s,"node","active");
-    assert.equal(offer.pending.candidates.length,3);assert.deepEqual(F.offer(c.build,s,"node","active"),offer);
-    const next=F.apply(c.build,offer,{type:"choose",source:"node",id:offer.pending.candidates[0],slot:2},1000).state;
-    assert.equal(next.skills.length,5);assert.equal(next.knownSkills.length,6);
-    assert.throws(()=>F.apply(c.build,next,{type:"loadout",skills:[...next.skills,"ignite"]},1000));
+test("探索流程只保留阶段与结束原因，旧技能操作不再存在",()=>{
+    const s=F.start(c.build,733,"flow");
+    assert.equal(s.phase,"ready");assert.deepEqual(s.battles,[]);
+    const complete=F.apply(c.build,s,{type:"extract"},1000).state;
+    assert.equal(complete.phase,"ended");assert.equal(complete.endReason,"complete");
+    assert.throws(()=>F.apply(c.build,complete,{type:"abandon"},1000),/本局已结束/);
+    assert.throws(()=>F.apply(c.build,s,{type:"choose"},1000),/不支持的探索操作/);
+    assert.equal(typeof F.offer, "undefined");
+});
+test("借法台与悟道点改为参悟，不再进入技能三选一",()=>{
+    const base=X.start(c,733,"insight");
+    let s=X.apply(c,base,{type:"enter"},1000,733).state;
+    const node=s.map.nodes.find(n=>n.kind==="insight");
+    assert.ok(node);
+    s=structuredClone(s);s.node=node.id;s.map.used=[];s.realm=null;
+    const after=X.apply(c,s,{type:"insight"},1000,733).state;
+    assert.equal(after.progress.insights,1);
+    assert.equal(after.flow.phase,"ready");
+    assert.ok(!("pending" in after.flow));
+    assert.deepEqual(after.map.used,[node.id]);
+    assert.throws(()=>X.apply(c,after,{type:"insight"},1000,733),/此处奖励不可用/);
 });
 test("新地图敌人按实时品级固定、掉落包含三部位且可重放",()=>{
     const a=X.apply(c,state(),{type:"enter"},1000,733).state,b=X.apply(c,state(),{type:"enter"},1000,733).state;

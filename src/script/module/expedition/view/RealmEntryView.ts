@@ -1,6 +1,6 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
-import { openLobbyScreen, openRealmMapSelect, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
+import { openLobbyScreen, openRealmMapSelect, openSkillBattleScreen, openTalismanCraftScreen } from "../../gameplay/utils/GameplayNavigation";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { realmGearText, realmTrial } from "../utils/RealmFlow";
 
@@ -19,6 +19,7 @@ export class RealmEntryView extends UIBaseView {
     private primary: Laya.GWidget;
     private primaryText: Laya.GTextField;
     private secondaryText: Laya.GTextField;
+    private craftText: Laya.GTextField;
     private backText: Laya.GTextField;
 
     protected onConstruct(): void {
@@ -33,9 +34,11 @@ export class RealmEntryView extends UIBaseView {
         this.primary = this.getElement("btn_primary");
         this.primaryText = this.getElement("txt_primary");
         this.secondaryText = this.getElement("txt_secondary");
+        this.craftText = this.getElement("txt_craft");
         this.backText = this.getElement("txt_back");
         this.addClickListener(this.primary, this.onClickMap);
         this.addClickListener(this.getElement("btn_secondary"), this.onClickPack);
+        this.addClickListener(this.getElement("btn_craft"), this.onClickCraft);
         this.addClickListener(this.getElement("btn_back"), this.onClickLobby);
     }
 
@@ -54,6 +57,7 @@ export class RealmEntryView extends UIBaseView {
         this.extra.text = "";
         this.primaryText.text = "选择地图";
         this.secondaryText.text = "整理行囊";
+        this.craftText.text = "制符";
         this.backText.text = "返回大厅";
         const trial = realmTrial();
         if ("error" in trial) {
@@ -78,6 +82,11 @@ export class RealmEntryView extends UIBaseView {
 
     private onClickPack(): void {
         try { openSkillBattleScreen("inventory"); }
+        catch (error) { this.showActionError((error as Error).message); }
+    }
+
+    private onClickCraft(): void {
+        try { openTalismanCraftScreen(); }
         catch (error) { this.showActionError((error as Error).message); }
     }
 

@@ -1,6 +1,6 @@
 /**
  * 战斗界面定版切图。静态框架、卡片、按钮、血条等全部预先生成为 PNG，
- * 由 SkillBattleBattleView.lh 中的 GImage 节点引用；运行时代码不再绘制静态 UI。
+ * 由 SkillBattleCombatView.lh 与 RealmCombatTestView.lh 中的 GImage 节点引用；运行时代码不再绘制静态 UI。
  * 源图风格取自 document/UI风格设计/战斗界面对照/效果图/定版_战斗界面_主钮式.png。
  * 新切图的 .meta 由脚本按 LayaAirIDE 导入格式首次落盘（textureType 2 / sRGB / 预乘透明），
  * 已存在的 .meta 不覆盖，保住 IDE 分配的 UUID；格式与 EditorSettings.textureType=2 一致。

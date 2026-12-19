@@ -192,7 +192,7 @@ async function shot(page, name, confirmation=false) {
             await shot(page,name);
             await confirmStartup(page);
             assert.equal(await page.evaluate(key => localStorage.getItem(key),key),text);
-            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.path.endsWith("/SkillBattleStartView.lh")),true);
+            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh")),true);
             await page.reload();await ready(page);await resetDialog(page);
             await click(page,"dialogCancel");
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),text);

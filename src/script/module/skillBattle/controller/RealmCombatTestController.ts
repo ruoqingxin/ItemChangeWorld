@@ -8,20 +8,10 @@ import {
     stepRealmBattle,
 } from "../realm/RealmEngine";
 import type { CombatUnit, RealmState } from "../realm/RealmEngine";
-import {
-    ENEMIES,
-    SAMPLES,
-    TALISMANS,
-    bindSlots,
-    gearById,
-    sampleGear,
-    talismanById,
-    traitById,
-} from "../realm/RealmCatalog";
+import { TALISMANS, gearById, talismanById, traitById } from "../realm/RealmCatalog";
 import { PROG_SCALE } from "../realm/RealmTypes";
 import { describeTalisman, shortTalismanEffect } from "../realm/TalismanText";
 import type { RealmEvent } from "../realm/RealmTypes";
-import { realmLaunch } from "../realm/RealmLaunch";
 import { realmSetup } from "../realm/RealmRun";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { realmBattleBrief } from "../../expedition/utils/RealmFlow";
@@ -47,17 +37,15 @@ const RESULT_TEXT = {
     timeout: "超时",
 } as const;
 
-/** 独立演武控制器只持有内存状态，直接推进凡阶内核的同一份战斗状态。 */
+/** 秘境实时战斗控制器：读取探索档中的战斗快照，直接推进凡阶内核的同一份战斗状态。 */
 export class RealmCombatTestController {
     readonly cards: RealmCombatRenderer;
     state: RealmState;
-    sampleIndex = 0;
-    enemyIndex = 0;
     selectedSlot = 0;
     notice = "";
     opened = false;
-    /** 秘境开战和独立演武共用控制器，用这个标记区分存档结算。 */
-    runMode = false;
+    /** 保留给界面判断是否走探索档结算；独立演武入口移除后恒为 true。 */
+    runMode = true;
     private runSettled = false;
     private settleAttempted = false;
     /** 秘境战斗已经交出本场结算，避免每帧重复打开。 */
@@ -77,8 +65,6 @@ export class RealmCombatTestController {
 
     open(): void {
         this.opened = true;
-        this.runMode = realmLaunch.kind === "run";
-        realmLaunch.kind = "drill";
         this.runSettled = false;
         this.settleAttempted = false;
         this.runPresented = false;
@@ -93,25 +79,7 @@ export class RealmCombatTestController {
     }
 
     private startBattle(): void {
-        if (this.runMode) {
-            this.startRunBattle();
-            return;
-        }
-        // 演武页可能比正式入口更早打开。先取统一配置，目录里的样本和敌人才可用。
-        GameplayManager.getConfig();
-        const sample = SAMPLES[this.sampleIndex];
-        this.state = createRealmBattle({
-            seed: 1,
-            player: {
-                gear: sampleGear(this.sampleIndex),
-                slots: bindSlots(Array.from(sample.slots)),
-            },
-            enemy: { templateId: ENEMIES[this.enemyIndex].id },
-            autoEnemy: true,
-        });
-        this.selectedSlot = 0;
-        this.notice = `凡阶演武 · ${sample.name} · ${ENEMIES[this.enemyIndex].name}`;
-        this.render();
+        this.startRunBattle();
     }
 
     private startRunBattle(): void {
@@ -249,30 +217,13 @@ export class RealmCombatTestController {
             this.presentRunResult(true);
             return;
         }
-        if (this.runMode) {
-            if (key === "retreat") this.schedule(this.state.player.retreatLeft >= 0 ? "cancelRetreat" : "retreat");
-            else if (key === "report") this.showReport();
-            return;
-        }
-        if (key === "restart") {
-            this.startBattle();
-        } else if (key === "sample") {
-            this.sampleIndex = (this.sampleIndex + 1) % SAMPLES.length;
-            this.startBattle();
-        } else if (key === "enemyPrev" || key === "enemy" || key === "enemyNext") {
-            const direction = key === "enemyPrev" ? -1 : 1;
-            this.enemyIndex = (this.enemyIndex + direction + ENEMIES.length) % ENEMIES.length;
-            this.startBattle();
-        } else if (key === "retreat") {
-            this.schedule(this.state.player.retreatLeft >= 0 ? "cancelRetreat" : "retreat");
-        } else if (key === "report") {
-            this.showReport();
-        }
+        if (key === "retreat") this.schedule(this.state.player.retreatLeft >= 0 ? "cancelRetreat" : "retreat");
+        else if (key === "report") this.showReport();
     }
 
     private cast(): void {
         if (this.state.result) {
-            this.notice = this.runMode ? this.runResultText() : `本场${RESULT_TEXT[this.state.result]}，点第一项重开`;
+            this.notice = this.runResultText();
             this.render();
             return;
         }
@@ -293,7 +244,7 @@ export class RealmCombatTestController {
             type,
             ...(type === "cast" ? { slot: this.selectedSlot } : {}),
         };
-        if (this.runMode) GameplayManager.getMapTrial().mapCommand({ type: "realmAct", action: command });
+        GameplayManager.getMapTrial().mapCommand({ type: "realmAct", action: command });
         this.state.commands.push(command);
     }
 
@@ -309,11 +260,11 @@ export class RealmCombatTestController {
     }
 
     private showBuild(): void {
-        const sample = SAMPLES[this.sampleIndex];
-        const gear = sampleGear(this.sampleIndex).map(item =>
-            `${gearById(item.gearId).name}·${traitById(item.traitId).name}`).join(" / ");
-        const slots = Array.from(sample.slots).map(id => talismanById(id).name).join(" / ");
-        this.notice = `${sample.name}：${gear} ｜ 符匣：${slots}`;
+        const player = this.state.player;
+        const gear = player.gear.map(item =>
+            `${gearById(item.gearId).name}·${traitById(item.traitId).name}`).join(" / ") || "无装备";
+        const slots = player.slots.filter(Boolean).map(row => talismanById(row!.talismanId).name).join(" / ") || "空符匣";
+        this.notice = `当前配装：${gear} ｜ 符匣：${slots}`;
         this.render();
     }
 
@@ -456,7 +407,7 @@ export class RealmCombatTestController {
         const playerStatus = this.threatText(enemy, enemyStats, player, playerStats) || this.statusText(player);
         return {
             round: 0,
-            metaLabel: this.runMode ? `实时 · ${this.state.enemy.name}` : `实时 · ${SAMPLES[this.sampleIndex].name}`,
+            metaLabel: `实时 · ${this.state.enemy.name}`,
             time: this.timeText(),
             player: {
                 name: "散修",
@@ -499,30 +450,13 @@ export class RealmCombatTestController {
     }
 
     private options(): IBattleCardOption[] {
-        if (this.runMode) {
-            if (this.state.result) {
-                return [{ key: "back", label: "查看本场结算", selected: false }];
-            }
-            const retreating = this.state.player.retreatLeft >= 0;
-            return [
-                { key: "retreat", label: retreating ? "取消撤退" : "撤退", selected: retreating },
-                { key: "report", label: "战报", selected: false },
-            ];
-        }
         if (this.state.result) {
-            return [
-                { key: "restart", label: `重开 · ${SAMPLES[this.sampleIndex].name}`, selected: false },
-                { key: "sample", label: "换样本", selected: false },
-                { key: "enemy", label: "换敌人", selected: false },
-                { key: "report", label: "战报", selected: false },
-            ];
+            return [{ key: "back", label: "查看本场结算", selected: false }];
         }
         const retreating = this.state.player.retreatLeft >= 0;
         return [
-            { key: "sample", label: `样本：${SAMPLES[this.sampleIndex].name}`, selected: false },
-            { key: "enemyPrev", label: "敌人 ‹", selected: false },
-            { key: "enemyNext", label: "敌人 ›", selected: false },
             { key: "retreat", label: retreating ? "取消撤退" : "撤退", selected: retreating },
+            { key: "report", label: "战报", selected: false },
         ];
     }
 

@@ -1,7 +1,7 @@
 import { BattleRules as Core } from "../../skillBattle/utils/BattleRules";
 import { BuildRules as Build } from "../../build/utils/BuildRules";
 import type { BattleCarry, BattleResult, BattleWeapon } from "../../skillBattle/types/BattleTypes";
-import type { InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState, InventoryTemplate, InventoryWarehousePlacement, InventoryWarehouseTarget } from "../types/InventoryTypes";
+import type { InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState, InventoryTemplate, InventoryWarehousePlacement, InventoryWarehouseTarget, TalismanProgress, TalismanRecipe, TalismanUnlock, TalismanUnlockKind } from "../types/InventoryTypes";
 import { activeTraits, BASES, MAIN, rollItem, RULES, STAT_KEYS, statsFromItems, SUB, TRAITS, WINDOWS } from "../../skillBattle/utils/CombatConfig";
 import { talismanById } from "../../skillBattle/realm/RealmCatalog";
 import type { TalismanSlot } from "../../skillBattle/realm/RealmTypes";
@@ -79,6 +79,51 @@ export class InventoryRules {
         if (!row) throw new Error("物品模板不存在");
         return row;
     }
+    static emptyProgress(): TalismanProgress {
+        return { insights: 0 };
+    }
+    static progress(state: InventoryState): TalismanProgress {
+        return state.progress ?? this.emptyProgress();
+    }
+    /** 累计解锁进度只用于读取和展示；写入统一经 addProgress，保证重放结果一致。 */
+    private static progressCount(state: InventoryState, kind: TalismanUnlockKind): number {
+        return kind === "insight" ? this.progress(state).insights : 0;
+    }
+    /** 借法台/悟道点参悟一次，跨局累计用于解锁制符配方。 */
+    static addInsight(state: InventoryState): void {
+        const p = state.progress ?? (state.progress = this.emptyProgress());
+        p.insights++;
+    }
+    static unlockRequirementName(kind: TalismanUnlockKind): string {
+        return kind === "initial" ? "初始掌握" : "参悟";
+    }
+    private static unlockReached(unlock: TalismanUnlock, state: InventoryState): boolean {
+        return unlock.kind === "initial" || this.progressCount(state, unlock.kind) >= unlock.requiredCount;
+    }
+    static talismanUnlocked(config: InventoryConfig, state: InventoryState, recipeId: number): boolean {
+        const recipe = config.recipes.find(row => row.id === recipeId);
+        return !!recipe && this.unlockReached(recipe.unlock, state);
+    }
+    /** 界面与报错共用的解锁状态文本：已掌握 / 已解锁（条件）/ 未解锁：累计条件（当前/需求）。 */
+    static unlockStatusText(config: InventoryConfig, state: InventoryState, recipeId: number): string {
+        const recipe = config.recipes.find(row => row.id === recipeId);
+        if (!recipe) return "配方不存在";
+        if (recipe.unlock.kind === "initial") return "已掌握";
+        const name = this.unlockRequirementName(recipe.unlock.kind), need = recipe.unlock.requiredCount;
+        const current = Math.min(this.progressCount(state, recipe.unlock.kind), need);
+        const rule = `累计${name} ${need} 次`;
+        return this.unlockReached(recipe.unlock, state) ? `已解锁（${rule}）` : `未解锁：${rule}（${current}/${need}）`;
+    }
+    static recipe(config: InventoryConfig, recipeId: number): TalismanRecipe {
+        const row = config.recipes.find(t => t.id === recipeId);
+        if (!row) throw new Error("制符配方不存在");
+        return row;
+    }
+    /** 制符会从仓库、背包、安全箱与战斗空间扣料；界面展示的拥有量按同一口径统计。 */
+    static craftMaterialCount(state: InventoryState, itemId: number): number {
+        return state.items.filter(item => item.templateId === itemId &&
+            ["warehouse", "bag", "safe", "battle"].includes(item.location.space)).length;
+    }
     static weapon(config: InventoryConfig, item: InventoryItem): BattleWeapon {
         const t = this.template(config,item);
         if (t.kind !== "weapon") throw new Error("物品不是武器");
@@ -144,11 +189,14 @@ export class InventoryRules {
         const recipeItems = new Set<number>();
         for (const r of config.recipes) {
             const output = config.templates.find(t => t.id === r.itemId);
+            const unlock = r.unlock;
             if (!output || output.kind !== "talisman" || recipeItems.has(r.itemId) ||
                 !int(r.id, 1) || !int(r.wishCost, 0) || !int(r.makeCount, 1, 99) ||
                 !Array.isArray(r.materials) || !r.materials.length ||
                 r.materials.some(m => !int(m.count, 1) || !config.templates.some(t => t.id === m.itemId && t.kind === "material")) ||
-                new Set(r.materials.map(m => m.itemId)).size !== r.materials.length)
+                new Set(r.materials.map(m => m.itemId)).size !== r.materials.length ||
+                !unlock || !["initial","insight"].includes(unlock.kind) ||
+                !int(unlock.requiredCount, 0) || (unlock.kind === "initial" ? unlock.requiredCount !== 0 : unlock.requiredCount < 1))
                 throw new Error("制符配方配置无效");
             recipeItems.add(r.itemId);
         }
@@ -175,7 +223,8 @@ export class InventoryRules {
         }
         const state: InventoryState = { runId, revision: 0, phase: "preparation", enteredAt: null, deadlineAt: null,
             flow: null, items, hp: config.build.setup.player.maxHp, mp: config.build.setup.player.maxMp,
-            node: 0, revealed: [], result: null, returned: [], lost: [], consumed: [], wish:0 };
+            node: 0, revealed: [], result: null, returned: [], lost: [], consumed: [], wish:0,
+            progress: this.emptyProgress() };
         this.validate(config, state);
         return state;
     }
@@ -817,6 +866,8 @@ export class InventoryRules {
                 if (!recipe) throw new Error("制符配方不存在");
                 const output = config.templates.find(row => row.id === recipe.itemId);
                 if (!output || output.kind !== "talisman") throw new Error("制符配方成品无效");
+                if (!this.unlockReached(recipe.unlock, state))
+                    throw new Error(`配方尚未解锁：${output.name}（${this.unlockStatusText(config, state, recipe.id)}）`);
                 if (!Number.isSafeInteger(recipe.wishCost) || recipe.wishCost < 0 ||
                     !Number.isSafeInteger(recipe.makeCount) || recipe.makeCount < 1)
                     throw new Error("制符配方无效");
@@ -896,6 +947,8 @@ export class InventoryRules {
         if(state.bagColumns !== undefined && state.bagColumns !== this.BAG_COLUMNS)throw new Error("背包列数无效");
         if (!state.items.length || new Set(state.items.map(i => i.uid)).size !== state.items.length ||
             !Number.isSafeInteger(state.revision) || state.revision < 0) throw new Error("物品 UID 或修订无效");
+        if (state.progress && Object.values(state.progress).some(v => !Number.isSafeInteger(v) || v < 0))
+            throw new Error("符箓解锁进度无效");
         if (state.warehouseLayout !== undefined) {
             if (!Array.isArray(state.warehouseLayout) ||
                 state.warehouseLayout.length !== state.items.filter(i => i.location.space === "warehouse").length ||

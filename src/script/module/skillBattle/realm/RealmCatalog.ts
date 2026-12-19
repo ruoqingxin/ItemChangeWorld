@@ -14,20 +14,12 @@ export interface RealmRule {
     drinkPercent: number;
     nurture: number;
 }
-export interface RealmSample {
-    name: string;
-    gear: Array<[string, string]>;
-    slots: string[];
-    panel: number[];
-}
-
 export let REALM_RULE: RealmRule = { version: "", spellBase: 0, guardPercent: 0, guardSeconds: 0, drinkPercent: 0, nurture: 0 };
 export let NAKED: Stats = { hp: 0, atk: 0, armor: 0, speed: 0, spirit: 0, luck: 0 };
 export let TRAITS: TraitDef[] = [];
 export let GEAR: GearDef[] = [];
 export let TALISMANS: TalismanDef[] = [];
 export let ENEMIES: EnemyDef[] = [];
-export let SAMPLES: RealmSample[] = [];
 export let ENEMY_SKILLS: EnemySkillDef[] = [];
 export let B003_SETS: string[][] = [];
 
@@ -161,22 +153,6 @@ export function loadRealmCatalog(tables: Tables): void {
         wear: row.wear,
         ...(row.cultivator_id ? { cultivator: cultivatorById(row.cultivator_id) } : {}),
     }));
-    const sampleGear = tables.realm_sample_gear.getDataList();
-    const sampleSpell = tables.realm_sample_spell.getDataList();
-    SAMPLES = tables.realm_sample.getDataList().sort((a, b) => a.id - b.id).map(row => ({
-        name: row.name,
-        gear: children(sampleGear, row.id, item => item.sample_id).map(item => {
-            const gear = gearRows.get(item.gear_id), trait = traitRows.get(item.trait_id);
-            if (!gear || !trait) throw new Error(`演武样本装备无效：${item.id}`);
-            return [gear.code, trait.code] as [string, string];
-        }),
-        slots: children(sampleSpell, row.id, item => item.sample_id).map(item => {
-            const talisman = talismanRows.get(item.talisman_id);
-            if (!talisman) throw new Error(`演武样本符箓无效：${item.id}`);
-            return talisman.code;
-        }),
-        panel: [row.hp, row.atk, row.armor, row.speed, row.spirit, row.luck],
-    }));
     const boss = tables.realm_boss_spell.getDataList();
     const setNos = [...new Set(boss.map(row => row.set_no))].sort((a, b) => a - b);
     B003_SETS = setNos.map(setNo => boss.filter(row => row.set_no === setNo).sort((a, b) => a.sort - b.sort).map(row => {
@@ -188,7 +164,7 @@ export function loadRealmCatalog(tables: Tables): void {
         enemyCode: row.enemy_code, skill: row.skill, name: row.name, sealTier: row.seal_tier, stealTo: row.steal_to || "",
     }));
     if (TRAITS.length !== 24 || GEAR.length !== 24 || TALISMANS.length !== 138 || ENEMIES.length !== 18 ||
-        SAMPLES.length !== 6 || B003_SETS.length !== 3 || ENEMY_SKILLS.length === 0 ||
+        B003_SETS.length !== 3 || ENEMY_SKILLS.length === 0 ||
         TALISMANS.some(row => !row.id) || GEAR.some(row => row.traits.length !== 4) ||
         ENEMY_SKILLS.some(row => ![0, 1, 2].includes(row.sealTier))) throw new Error("实时战斗配置不完整");
 }
@@ -264,10 +240,6 @@ export function makeGear(gearId: string, traitId: string, durability = 100, uid 
     const trait = traitById(traitId);
     if (trait.slot !== gear.slot || !gear.traits.includes(traitId)) throw new Error(`${gearId} 不能携带 ${traitId}`);
     return { uid, gearId, traitId, durability };
-}
-
-export function sampleGear(index: number): GearInstance[] {
-    return SAMPLES[index].gear.map(([gearId, traitId], position) => makeGear(gearId, traitId, 100, `${gearId}-${position}`));
 }
 
 export function emptySlots(): Array<TalismanSlot | null> {

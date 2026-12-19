@@ -1,15 +1,10 @@
 import { UIManager } from "../../../games/ui/UIManager";
-import { SkillBattleStartView } from "../view/SkillBattleStartView";
 import { SkillBattleCombatView } from "../../skillBattle/view/SkillBattleCombatView";
-import { SkillBattleSettlementView } from "../view/SkillBattleSettlementView";
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import { SkillBattleMapView } from "../../expedition/view/SkillBattleMapView";
 import { GameplayManager } from "../manager/GameplayManager";
 import { SkillBattleInventoryView } from "../../inventory/view/SkillBattleInventoryView";
-import { SkillBattleBuildView } from "../../build/view/SkillBattleBuildView";
 import { SkillBattleConfirmView } from "../view/SkillBattleConfirmView";
-import { SkillBattleReportView } from "../../skillBattle/view/SkillBattleReportView";
-import { SkillBattleBuildInfoView } from "../../build/view/SkillBattleBuildInfoView";
 import type { SkillBattlePage } from "./GameplayLayout";
 import { LobbyView } from "../../lobby/view/LobbyView";
 import { LobbySettingsView } from "../../lobby/view/LobbySettingsView";
@@ -17,6 +12,7 @@ import { LobbySaveView } from "../../lobby/view/LobbySaveView";
 import type { BattleScreenController } from "../../skillBattle/controller/BattleScreenController";
 import { MarketView } from "../../market/view/MarketView";
 import { TalismanAreaView } from "../../inventory/view/TalismanAreaView";
+import { TalismanCraftView } from "../../inventory/view/TalismanCraftView";
 import type { TalismanAreaContext } from "../../inventory/controller/TalismanAreaController";
 import { RealmCombatTestView } from "../../skillBattle/view/RealmCombatTestView";
 import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
@@ -32,10 +28,9 @@ let inventoryReturnView: UIBaseView | null = null;
 export function closeSkillBattleScreens(): void {
     inventoryReturnView = null;
     const ui = UIManager.ins();
-    for (const view of [SkillBattleStartView, SkillBattleCombatView, SkillBattleMapView,
-        SkillBattleSettlementView, SkillBattleInventoryView, SkillBattleBuildView,
-        SkillBattleConfirmView, SkillBattleReportView, SkillBattleBuildInfoView,
-        LobbyView, LobbySettingsView, LobbySaveView, MarketView, TalismanAreaView, RealmCombatTestView,
+    for (const view of [SkillBattleCombatView, SkillBattleMapView, SkillBattleInventoryView,
+        SkillBattleConfirmView, LobbyView, LobbySettingsView, LobbySaveView, MarketView,
+        TalismanAreaView, TalismanCraftView, RealmCombatTestView,
         RealmEntryView, RealmMapSelectView, RealmBattleResultView, RealmRunResultView]) ui.closeForm<UIBaseView>(view);
 }
 
@@ -45,13 +40,12 @@ export function openGameEntry(): void {
     currentSkillBattleView = UIManager.ins().openForm(LobbySaveView);
 }
 
-/** 独立演武不读探索档。秘境确认开战传入 run，沿用同一内核和界面。 */
-export function openRealmCombatTestScreen(kind: "drill" | "run" = "drill"): void {
-    realmLaunch.kind = kind;
+/** 秘境确认开战后进入实时战斗界面，沿用探索档结算。独立演武入口已移除。 */
+export function openRealmBattleScreen(): void {
     closeSkillBattleScreens();
     currentSkillBattleView = UIManager.ins().openForm(RealmCombatTestView);
 }
-realmLaunch.open = openRealmCombatTestScreen;
+realmLaunch.open = openRealmBattleScreen;
 
 export function openRealmEntry(): void {
     closeSkillBattleScreens();
@@ -122,6 +116,13 @@ export function closeTalismanAreaScreen(): void {
     UIManager.ins().closeForm(TalismanAreaView);
 }
 
+/** 从门厅或符箓区域打开制符界面；叠在门厅上方，关闭后回到原界面。 */
+export function openTalismanCraftScreen(): void {
+    const ui = UIManager.ins();
+    if (ui.getForm(TalismanCraftView)?.isOpenedOrOpening) return;
+    ui.openForm(TalismanCraftView);
+}
+
 export function openLobbyScreen(): void {
     const trial = GameplayManager.getActive();
     if (!trial.error && !trial.inventory) {
@@ -150,12 +151,10 @@ export function openLobbyHome(): void {
 export function openSkillBattleScreen(screen: SkillBattleScreen): void {
     const state = GameplayManager.getMapTrial().inventory;
     if (state?.phase !== "ended" && state?.realm) {
-        openRealmCombatTestScreen("run");
+        openRealmBattleScreen();
         return;
     }
     if (state?.phase === "ended") screen = "settlement";
-    else if (state?.phase === "active" && state.flow?.phase === "battle") screen = "battle";
-    else if (state?.phase === "active" && state.flow?.pending) screen = "build";
     else if (screen === "start" && state?.phase === "active") screen = "map";
     else if (!state || state.phase === "preparation") screen = screen === "inventory" ? "inventory" : "start";
     GameplayManager.onTrialExpired = () => openSkillBattleScreen("settlement");
@@ -176,6 +175,5 @@ export function openSkillBattleScreen(screen: SkillBattleScreen): void {
     if (screen === "start") currentSkillBattleView = ui.openForm(RealmEntryView);
     else if (screen === "battle") currentSkillBattleView = ui.openForm(SkillBattleCombatView);
     else if (screen === "map") currentSkillBattleView = ui.openForm(SkillBattleMapView);
-    else if (screen === "build") currentSkillBattleView = ui.openForm(SkillBattleBuildView);
     else currentSkillBattleView = ui.openForm(RealmRunResultView);
 }
