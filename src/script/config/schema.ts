@@ -2029,6 +2029,64 @@ export class Irealm_talisman_hitConfig {
 
 }
 
+export class Irealm_talisman_materialConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.recipe_id = _buf_.ReadInt()
+        this.item_id = _buf_.ReadInt()
+        this.count = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定条目编号
+     */
+    readonly id: number
+    /**
+     * 所属配方编号
+     */
+    readonly recipe_id: number
+    /**
+     * 材料物品编号
+     */
+    readonly item_id: number
+    /**
+     * 消耗数量
+     */
+    readonly count: number
+
+
+}
+
+export class Irealm_talisman_recipeConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.talisman_id = _buf_.ReadInt()
+        this.wish_cost = _buf_.ReadInt()
+        this.make_count = _buf_.ReadInt()
+    }
+
+    /**
+     * 固定配方编号
+     */
+    readonly id: number
+    /**
+     * 成品符箓物品编号
+     */
+    readonly talisman_id: number
+    /**
+     * 制符愿力手工费
+     */
+    readonly wish_cost: number
+    /**
+     * 每次产出张数
+     */
+    readonly make_count: number
+
+
+}
+
 export class Irealm_talismanConfig {
 
     constructor(_buf_: ByteBuf) {
@@ -4302,6 +4360,98 @@ export class realm_gear_trait {
 
 }
 
+/**
+ * 符箓制符配方（手工费与产出）
+ */
+export class realm_talisman_recipe {
+    private _dataMap: Map<number, Irealm_talisman_recipeConfig>
+
+    private _dataList: Irealm_talisman_recipeConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_talisman_recipeConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_talisman_recipeConfig
+            _v = new Irealm_talisman_recipeConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_talisman_recipeConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_talisman_recipeConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_talisman_recipeConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
+ * 符箓配方材料明细
+ */
+export class realm_talisman_material {
+    private _dataMap: Map<number, Irealm_talisman_materialConfig>
+
+    private _dataList: Irealm_talisman_materialConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_talisman_materialConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_talisman_materialConfig
+            _v = new Irealm_talisman_materialConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_talisman_materialConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_talisman_materialConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_talisman_materialConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
 type ByteBufLoader = (file: string) => ByteBuf
 
 export class Tables {
@@ -4448,6 +4598,16 @@ export class Tables {
      * 实时装备特性
      */
     get realm_gear_trait(): realm_gear_trait  { return this._realm_gear_trait;}
+    private _realm_talisman_recipe: realm_talisman_recipe
+    /**
+     * 符箓制符配方（手工费与产出）
+     */
+    get realm_talisman_recipe(): realm_talisman_recipe  { return this._realm_talisman_recipe;}
+    private _realm_talisman_material: realm_talisman_material
+    /**
+     * 符箓配方材料明细
+     */
+    get realm_talisman_material(): realm_talisman_material  { return this._realm_talisman_material;}
 
     static getTableNames(): string[] {
         let names: string[] = [];
@@ -4497,6 +4657,8 @@ export class Tables {
         names.push('realm_trait');
         names.push('realm_gear');
         names.push('realm_gear_trait');
+        names.push('realm_talisman_recipe');
+        names.push('realm_talisman_material');
         return names;
     }
 
@@ -4547,6 +4709,8 @@ export class Tables {
         this._realm_trait = new realm_trait(loader('realm_trait'))
         this._realm_gear = new realm_gear(loader('realm_gear'))
         this._realm_gear_trait = new realm_gear_trait(loader('realm_gear_trait'))
+        this._realm_talisman_recipe = new realm_talisman_recipe(loader('realm_talisman_recipe'))
+        this._realm_talisman_material = new realm_talisman_material(loader('realm_talisman_material'))
 
 
     }

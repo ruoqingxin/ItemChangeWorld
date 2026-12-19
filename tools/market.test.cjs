@@ -10,14 +10,22 @@ const goods = MarketConfigUtils.read(tables), clone = structuredClone;
 const bag = { space: "bag", x: 1, y: 0, rotated: true };
 let checks = 0;
 function test(name, body) { body(); checks++; console.log("通过", name); }
-function session() {
+function session(cfg = config) {
     const data = new Map();
     const storage = { fail: false, getItem: key => data.get(key) ?? null,
         setItem(key, value) { if (this.fail) throw Error("写入失败"); data.set(key, value); },
         removeItem: key => data.delete(key) };
-    const create = () => new ExpeditionRunManager(new SkillBattleManager(), storage, () => 1000, config);
-    const manager = create(); manager.prepare(config, 733);
+    const create = () => new ExpeditionRunManager(new SkillBattleManager(), storage, () => 1000, cfg);
+    const manager = create(); manager.prepare(cfg, 733);
     return { manager, storage, create };
+}
+// 出售起始仓库补给换愿力；高阶用例追加一件高回收材料来源以覆盖多次符箓买卖的差额。
+const richConfig = clone(config);
+richConfig.fixtures.push({ id: 20, templateId: 311, count: 30, durability: 0, node: 0 });
+richConfig.fixtures.push({ id: 21, templateId: 311, count: 30, durability: 0, node: 0 });
+function sellWarehouse(manager) {
+    for (const item of manager.inventory.items.filter(i => i.location.space === "warehouse"))
+        manager.inventoryCommand({ type: "sell", uid: item.uid, from: item.location });
 }
 function sell(manager, uid) {
     const state = InventoryRules.bagProjection(config, manager.inventory).state;
@@ -42,12 +50,15 @@ function fit(save, offer) {
         }
     throw Error("未找到背包落点：" + offer.itemId);
 }
-test("330件真实商品引用完整，零售价与限购来自生成表（符箓10、其余1）", () => {
+test("330件真实商品引用完整，符箓售价与限购来自生成表（符箓限购10、其余1）", () => {
     assert.equal(goods.length, 330);
     assert.deepEqual(goods.map(row => row.itemId), config.templates.map(row => row.id));
     const talismanIds = new Set(config.templates.filter(row => row.kind === "talisman").map(row => row.id));
-    assert.equal(goods.filter(row => talismanIds.has(row.itemId)).length, 138);
-    assert(goods.every(row => row.price === 0 && row.limitCount === (talismanIds.has(row.itemId) ? 10 : 1) && row.enabled));
+    const talismanGoods = goods.filter(row => talismanIds.has(row.itemId));
+    assert.equal(talismanGoods.length, 138);
+    assert(talismanGoods.every(row => row.price >= 60 && row.price % 5 === 0));
+    assert(goods.filter(row => !talismanIds.has(row.itemId)).every(row => row.price === 0));
+    assert(goods.every(row => row.limitCount === (talismanIds.has(row.itemId) ? 10 : 1) && row.enabled));
 });
 test("六类货架覆盖全部商品、多格不重叠且九页武器全部可达", () => {
     const state = ExpeditionRules.start(config, 733, "expedition_1000_733"), seen = new Set();
@@ -187,12 +198,15 @@ test("买入再出售不恢复限购，未来改价不改变成交重放", () =>
 });
 test("全部330件可逐件购入（符箓入符箓区域、其余入背包），满耐久、出售及限购完整重放", () => {
     const { manager } = session();
+    const talismanIds = new Set(config.templates.filter(row => row.kind === "talisman").map(row => row.id));
+    // 以成交快照价 0 重放全部商品，验证改价与成交快照互不影响。
+    const replayGoods = goods.map(row => talismanIds.has(row.itemId) ? { ...row, price: 0 } : row);
     const large = goods.find(row => row.itemId === 1211), first = fit(manager.archive, large);
     manager.buyMarketGoods(large.id, goods, first.to);
     const backpack = manager.inventory.items.find(row => row.uid.includes(":market:"));
     manager.inventoryCommand(InventoryRules.containerPlan(config, manager.inventory, backpack.uid));
     const save = manager.archive;
-    for (const offer of goods.filter(row => row.id !== large.id)) {
+    for (const offer of replayGoods.filter(row => row.id !== large.id)) {
         const next = fit(save, offer), command = { type: "buyMarketGoods", offer, to: next.to };
         save.state = next.state; save.commands.push({ at: 1000, command });
         const item = save.state.items.find(row => row.uid === `${save.runId}:market:${offer.id}:1`);
@@ -213,6 +227,7 @@ test("符箓商品可指定落入符箓区域空槽，占用槽位拒绝且不�
     const { manager, create } = session();
     const offers = goods.filter(row => config.templates.find(t => t.id === row.itemId).kind === "talisman");
     assert.ok(offers.length >= 2);
+    sellWarehouse(manager);
     const before = manager.archive, to = { space: "talismanStore", storeSlot: 7 };
     manager.buyMarketGoods(offers[0].id, goods, to);
     const after = manager.archive;
@@ -227,7 +242,8 @@ test("符箓商品可指定落入符箓区域空槽，占用槽位拒绝且不�
     assert.equal(JSON.stringify(manager.archive), raw);
 });
 test("符箓商品每件限购10张，买满后第11张拒绝且不扣存档", () => {
-    const { manager, create } = session();
+    const { manager, create } = session(richConfig);
+    sellWarehouse(manager);
     const offer = goods.find(row => config.templates.find(t => t.id === row.itemId)?.kind === "talisman");
     assert.equal(offer.limitCount, 10);
     assert.equal(MarketRules.remaining(manager.inventory, offer), 10);
@@ -243,5 +259,28 @@ test("符箓商品每件限购10张，买满后第11张拒绝且不扣存档", (
     assert.deepEqual(manager.archive, before);
     const restored = create();
     assert.equal(restored.archive.state.marketPurchases.find(row => row.goodsId === offer.id).count, 10);
+});
+test("符箓售价、回收与制符配方成本按同一公式联动", () => {
+    const talismans = config.templates.filter(row => row.kind === "talisman");
+    const offers = new Map(goods.map(row => [row.itemId, row]));
+    assert.equal(config.recipes.length, talismans.length);
+    const up5 = cost => Math.floor((Math.trunc(cost * 1.45) + 4) / 5) * 5;
+    const down5 = cost => Math.floor(Math.trunc(cost * 0.55) / 5) * 5;
+    for (const recipe of config.recipes) {
+        const output = talismans.find(t => t.id === recipe.itemId);
+        assert.ok(output && recipe.makeCount === 1 && recipe.materials.length >= 1);
+        let materialCost = 0;
+        for (const m of recipe.materials) {
+            const mat = config.templates.find(t => t.id === m.itemId);
+            assert.ok(mat && mat.kind === "material" && m.count >= 1);
+            materialCost += mat.recyclePrice * m.count;
+        }
+        const cost = materialCost + recipe.wishCost;
+        const offer = offers.get(recipe.itemId);
+        assert.ok(offer, "符箓缺少坊市商品");
+        assert.equal(offer.price, up5(cost), `售价不符：${output.name}`);
+        assert.equal(output.recyclePrice, down5(cost), `回收不符：${output.name}`);
+        assert.ok(output.recyclePrice > 0 && output.recyclePrice < offer.price, `回收应低于售价：${output.name}`);
+    }
 });
 console.log(`坊市：${checks}组背包买卖、落点、限购与存档边界通过`);

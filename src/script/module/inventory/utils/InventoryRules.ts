@@ -138,6 +138,22 @@ export class InventoryRules {
         if (!config.weight || !int(config.weight.base,1) || !int(config.weight.sourcePages,1,7) ||
             config.templates.some(t => !int(t.weight,1) || t.kind === "container" && !int(t.weightLimit,1)))
             throw new Error("角色或背包承重配置无效");
+        if (!Array.isArray(config.recipes) || new Set(config.recipes.map(r => r.id)).size !== config.recipes.length) {
+            throw new Error("制符配方配置无效");
+        }
+        const recipeItems = new Set<number>();
+        for (const r of config.recipes) {
+            const output = config.templates.find(t => t.id === r.itemId);
+            if (!output || output.kind !== "talisman" || recipeItems.has(r.itemId) ||
+                !int(r.id, 1) || !int(r.wishCost, 0) || !int(r.makeCount, 1, 99) ||
+                !Array.isArray(r.materials) || !r.materials.length ||
+                r.materials.some(m => !int(m.count, 1) || !config.templates.some(t => t.id === m.itemId && t.kind === "material")) ||
+                new Set(r.materials.map(m => m.itemId)).size !== r.materials.length)
+                throw new Error("制符配方配置无效");
+            recipeItems.add(r.itemId);
+        }
+        if (config.templates.some(t => t.kind === "talisman" && !recipeItems.has(t.id)))
+            throw new Error("已投放符箓缺少制符配方");
         if (!Array.isArray(config.fixtures) || !config.fixtures.length ||
             new Set(config.fixtures.map(f => f.id)).size !== config.fixtures.length)
             throw new Error("隔离物品来源缺失");
@@ -793,6 +809,44 @@ export class InventoryRules {
                 slots[command.from] = slots[command.to];
                 slots[command.to] = current;
                 state.talismanStore = slots;
+                break;
+            }
+            case "craftTalisman": {
+                this.movable(state);
+                const recipe = config.recipes?.find(row => row.id === command.recipeId);
+                if (!recipe) throw new Error("制符配方不存在");
+                const output = config.templates.find(row => row.id === recipe.itemId);
+                if (!output || output.kind !== "talisman") throw new Error("制符配方成品无效");
+                if (!Number.isSafeInteger(recipe.wishCost) || recipe.wishCost < 0 ||
+                    !Number.isSafeInteger(recipe.makeCount) || recipe.makeCount < 1)
+                    throw new Error("制符配方无效");
+                const emptySlots = this.talismanStoreSlots(state).filter(id => id == null).length;
+                if (emptySlots < recipe.makeCount)
+                    throw new Error("符箓区域已满（最多 18 张），请先取出不用的符箓");
+                const consumeList: InventoryItem[] = [];
+                for (const row of recipe.materials) {
+                    const material = config.templates.find(t => t.id === row.itemId);
+                    if (!material || material.kind !== "material" || !Number.isSafeInteger(row.count) || row.count < 1)
+                        throw new Error("制符配方材料无效");
+                    const owned = state.items.filter(item => item.templateId === row.itemId &&
+                            ["warehouse", "bag", "safe", "battle"].includes(item.location.space))
+                        .sort((a, b) => a.uid.localeCompare(b.uid));
+                    if (owned.length < row.count)
+                        throw new Error(`制符材料不足：${material.name}`);
+                    consumeList.push(...owned.slice(0, row.count));
+                }
+                if (state.wish < recipe.wishCost)
+                    throw new Error(`愿力不足，制符需要 ${recipe.wishCost}，当前 ${state.wish}`);
+                state.wish -= recipe.wishCost;
+                consumeList.forEach(item => this.consume(state, item));
+                const ordinal = state.items.filter(item => item.uid.startsWith(`${state.runId}:craft:${recipe.id}:`)).length;
+                for (let n = 0; n < recipe.makeCount; n++) {
+                    const uid = `${state.runId}:craft:${recipe.id}:${ordinal + n + 1}`;
+                    if (state.items.some(item => item.uid === uid)) throw new Error("制符产出编号无效");
+                    const item = this.createItem(config, recipe.itemId, uid, { space: "talismanStore" }, state.revision);
+                    state.items.push(item);
+                    this.storeTalisman(state, item, recipe.itemId, n === 0 ? command.storeSlot : undefined);
+                }
                 break;
             }
             case "use": {

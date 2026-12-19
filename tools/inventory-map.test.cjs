@@ -10,6 +10,9 @@ const test=(name,fn)=>{fn();groups++;console.log("通过 "+name);};
 const start=(seed=17)=>R.start(c,seed,"inventory-map");
 const enter=s=>R.apply(c,s,{type:"enter"},1000,17).state;
 const move=(s,item,to)=>I.apply(c,s,{type:"move",move:{uid:item.uid,from:item.location,to}},1000).state;
+// 起始整备里的仓库补给可出售换愿力，供符箓售价改为非零后的购买用例使用。
+const sellWarehouse=(session)=>{for(const item of session.inventory.items.filter(i=>i.location.space==="warehouse"))
+    session.inventoryCommand({type:"sell",uid:item.uid,from:item.location});};
 test("确认重新开始一次替换整备和探索进度，保留其他设置并可重放",()=>{
     const saved=new Map([["other-setting","keep"]]);let at=1000,writes=0;
     const storage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>{writes++;saved.set(k,v);},
@@ -673,6 +676,8 @@ test("符箓匣收走实体，同名按品阶上限叠加，战斗按匣内张�
     session.prepare(c,733);
     const offer=goods.find(row=>row.itemId===attack.id);
     assert.ok(offer,"坊市配置缺少符箓商品");
+    sellWarehouse(session);
+    assert.ok(session.inventory.wish>=offer.price,"出售起始仓库补给后应足以购买一张凡阶符箓");
     assert.throws(()=>session.buyMarketGoods(offer.id,goods,{space:"bag",x:0,y:0,rotated:false}),/符箓商品请拖入符箓匣/);
     assert.throws(()=>session.buyMarketGoods(offer.id,goods,{space:"talismanStore",x:0,y:0}),/符箓区域不保留格坐标|符箓商品/);
     session.buyMarketGoods(offer.id,goods,{space:"talismanStore"});
@@ -717,6 +722,7 @@ test("旧24槽叠加与旧15槽符箓区域存档读取时按当前18槽规则�
     const storage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};
     const first=new Session(new BattleManager(),storage,()=>1000,c);
     first.prepare(c,733);
+    sellWarehouse(first);
     first.buyMarketGoods(offer.id,goods,{space:"talismanStore"});
     const legacy=JSON.parse(saved.get(Session.key));
     assert.equal(legacy.state.talismanStore.length,18);
@@ -758,5 +764,44 @@ test("符匣单格携带上限按品阶：凡6灵5玄4地3天2仙1",()=>{
         assert.throws(()=>I.apply(c,state,{type:"bindTalisman",slot:0,uid:extra.uid,from:extra.location},1000),
             new RegExp(`最多携带 ${cap} 张`));
     }
+});
+test("制符配方按材料与愿力产出符箓并进入符箓区域，不足或非法均拒绝",()=>{
+    assert.equal(c.recipes.length,138,"每张已投放符箓都应有制符配方");
+    assert.equal(new Set(c.recipes.map(r=>r.itemId)).size,138);
+    const recipe=c.recipes.find(r=>r.id===1),base=start();
+    const withMaterials=(copies,fee)=>{const s=structuredClone(base);s.wish=fee;
+        for(const m of recipe.materials)for(let i=0;i<m.count*copies;i++)
+            s.items.push(I.createItem(c,m.itemId,`craft-mat-${m.itemId}-${i}`,{space:"warehouse"},17));return s;};
+    let state=I.apply(c,withMaterials(1,100),{type:"craftTalisman",recipeId:recipe.id,storeSlot:4},1000).state;
+    assert.equal(state.wish,100-recipe.wishCost);
+    assert.equal(state.talismanStore[4],recipe.itemId);
+    const crafted=state.items.find(i=>i.uid===`${state.runId}:craft:${recipe.id}:1`);
+    assert.ok(crafted&&crafted.location.space==="talismanStore"&&crafted.templateId===recipe.itemId);
+    for(const m of recipe.materials)
+        assert.equal(state.items.filter(i=>i.templateId===m.itemId&&i.location.space==="consumed").length,m.count);
+    I.validate(c,state);
+    // 连续制作编号顺延，未指定槽位时依次占用首个空槽。
+    state=I.apply(c,withMaterials(2,recipe.wishCost*2+1),{type:"craftTalisman",recipeId:recipe.id},1000).state;
+    state=I.apply(c,state,{type:"craftTalisman",recipeId:recipe.id},1000).state;
+    assert.equal(state.wish,1);
+    assert.ok(state.items.some(i=>i.uid===`${state.runId}:craft:${recipe.id}:1`));
+    assert.ok(state.items.some(i=>i.uid===`${state.runId}:craft:${recipe.id}:2`));
+    assert.equal(state.talismanStore.filter(id=>id===recipe.itemId).length,2);
+    I.validate(c,state);
+    const empty=withMaterials(0,100),raw=JSON.stringify(empty);
+    assert.throws(()=>I.apply(c,empty,{type:"craftTalisman",recipeId:recipe.id},1000),/制符材料不足：/);
+    assert.equal(JSON.stringify(empty),raw);
+    assert.throws(()=>I.apply(c,withMaterials(1,recipe.wishCost-1),{type:"craftTalisman",recipeId:recipe.id},1000),/愿力不足/);
+    const full=withMaterials(1,100);full.talismanStore=Array(18).fill(recipe.itemId);
+    assert.throws(()=>I.apply(c,full,{type:"craftTalisman",recipeId:recipe.id},1000),/符箓区域已满/);
+    const sourced=withMaterials(0,100);
+    for(const m of recipe.materials)for(let i=0;i<m.count;i++)
+        sourced.items.push(I.createItem(c,m.itemId,`source-mat-${m.itemId}-${i}`,{space:"source",node:1},17));
+    assert.throws(()=>I.apply(c,sourced,{type:"craftTalisman",recipeId:recipe.id},1000),/制符材料不足：/);
+    assert.throws(()=>I.apply(c,withMaterials(1,100),{type:"craftTalisman",recipeId:99999},1000),/制符配方不存在/);
+    const missing=structuredClone(c);missing.recipes=missing.recipes.slice(1);
+    assert.throws(()=>I.validateConfig(missing),/已投放符箓缺少制符配方/);
+    const none=structuredClone(c);delete none.recipes;
+    assert.throws(()=>I.validateConfig(none),/制符配方配置无效/);
 });
 console.log(`储物与地图：${groups} 组通过`);

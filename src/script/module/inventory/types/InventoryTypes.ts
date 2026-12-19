@@ -20,6 +20,11 @@ export interface InventoryTemplate {
 export interface InventoryItem { uid: string; templateId: number; location: InventoryLocation; durability: number | null; equipment?: EquipmentInstance; }
 export interface InventoryWarehousePlacement { uid: string; page: number; x: number; y: number; rotated: boolean; }
 export type InventoryWarehouseTarget = Omit<InventoryWarehousePlacement,"uid">;
+export interface TalismanRecipeMaterial { itemId: number; count: number; }
+export interface TalismanRecipe {
+    id: number; itemId: number; wishCost: number; makeCount: number;
+    materials: TalismanRecipeMaterial[];
+}
 export interface InventoryConfig {
     build: BuildConfig; templates: InventoryTemplate[];
     nodeLimit: number;
@@ -27,6 +32,8 @@ export interface InventoryConfig {
     staminaMax: number;
     spaces: { battleWidth: number; battleHeight: number; safeWidth: number; safeHeight: number };
     fixtures: Array<{ id: number; templateId: number; count: number; node: number; durability: number }>;
+    /** 制符配方：材料按物品编号与数量，产出符箓进入符箓区域，并扣除愿力手工费。 */
+    recipes: TalismanRecipe[];
 }
 export interface InventoryState {
     runId: string; revision: number; phase: "preparation" | "active" | "ended";
@@ -66,6 +73,7 @@ export type InventoryAction =
         warehouseTo?: InventoryWarehouseTarget }
     | { type: "use"; uid: string; from: InventoryLocation }
     | { type: "extract" | "abandon" | "timeout" }
+    | { type: "craftTalisman"; recipeId: number; storeSlot?: number }
     | { type: "build"; command: BuildCommand };
 export type InventoryCommand = InventoryAction | { type: "reflowBag"; action: InventoryAction };
 export type InventoryWeapon = BattleWeapon;

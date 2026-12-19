@@ -339,6 +339,12 @@ async function slotView(page) {
         await click(page, "btn_close"); await click(page, "btn_market");
         await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.path.endsWith("/MarketView.lh"));
         await page.waitForTimeout(250);
+        // 符箓按品阶定价后，先出售仓库补给换愿力，再在坊市购买符箓。
+        await page.evaluate(() => {
+            const t = window.__skillBattlePreview.trial;
+            for (const item of t.inventory.items.filter(i => i.location.space === "warehouse"))
+                t.inventoryCommand({ type: "sell", uid: item.uid, from: item.location });
+        });
         await openTalisman(page);
         view = await slotView(page);
         assert.equal(view.context, "market");

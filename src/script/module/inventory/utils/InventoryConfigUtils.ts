@@ -4,7 +4,7 @@ import { configCategory, ITEM_KINDS } from "../../../config/ConfigCategories";
 import { BuildConfigUtils } from "../../build/utils/BuildConfigUtils";
 import { BASES, RULES } from "../../skillBattle/utils/CombatConfig";
 
-import type { InventoryConfig } from "../types/InventoryTypes";
+import type { InventoryConfig, InventoryTemplate, TalismanRecipe } from "../types/InventoryTypes";
 
 export class InventoryConfigUtils {
     static read(tables: Tables): InventoryConfig {
@@ -53,6 +53,24 @@ export class InventoryConfigUtils {
             if (equipped.length !== 1 || equipped[0].count !== 1)
                 throw new Error("起始装备必须各有一件武器和纳虚器");
         }
+        const templates: InventoryTemplate[] = items.filter(t => t.enabled === 1).map(t => {
+            const link = tables.equipment.get(t.id), base = link && BASES.find(b=>b.id===link.base_id), container = tables.container.get(t.id);
+            if(link && (!base || base.slot !== (t.kind===EItemKind.weapon?1:t.kind===EItemKind.armor?2:3)))
+                throw new Error(`装备底材引用或部位无效：${t.id}`);
+            return {
+                id: t.id, name: t.name, kind: configCategory(t.kind, ITEM_KINDS, "物品类别"),
+                width: t.width, height: t.height, rotate: t.rotate === 1, battle: t.battle === 1,
+                safe: t.safe === 1, stack: t.stack, bagWidth: container?.width ?? 0, bagHeight: container?.height ?? 0,
+                icon: t.icon.startsWith("ui/") ? t.icon : `ui/atlas/module/inventory/${t.icon}.png`,
+                quality: t.quality,
+                weight: t.weight, weightLimit: container?.weight_limit ?? 0,
+                staminaRestore: tables.stamina.get(t.id)?.amount ?? 0,
+                equipmentBase: base?.code ?? null,
+                weaponDurability: base ? base.durability + RULES.durabilityQuality[t.quality-1] : 0, repairAmount: tables.repair.get(t.id)?.amount ?? 0,
+                recyclePrice: t.recycle_price,
+            };
+        });
+        const recipes = this.readRecipes(tables, items, templates);
         const config: InventoryConfig = {
             nodeLimit: 65,
             weight: { base: rule.base_weight, sourcePages: rule.source_pages },
@@ -60,25 +78,52 @@ export class InventoryConfigUtils {
             build,
             spaces: { battleWidth: rule.battle_width, battleHeight: rule.battle_height,
                 safeWidth: rule.safe_width, safeHeight: rule.safe_height },
-            templates: items.filter(t => t.enabled === 1).map(t => {
-                const link = tables.equipment.get(t.id), base = link && BASES.find(b=>b.id===link.base_id), container = tables.container.get(t.id);
-                if(link && (!base || base.slot !== (t.kind===EItemKind.weapon?1:t.kind===EItemKind.armor?2:3)))
-                    throw new Error(`装备底材引用或部位无效：${t.id}`);
-                return {
-                    id: t.id, name: t.name, kind: configCategory(t.kind, ITEM_KINDS, "物品类别"),
-                    width: t.width, height: t.height, rotate: t.rotate === 1, battle: t.battle === 1,
-                    safe: t.safe === 1, stack: t.stack, bagWidth: container?.width ?? 0, bagHeight: container?.height ?? 0,
-                    icon: t.icon.startsWith("ui/") ? t.icon : `ui/atlas/module/inventory/${t.icon}.png`,
-                    quality: t.quality,
-                    weight: t.weight, weightLimit: container?.weight_limit ?? 0,
-                    staminaRestore: tables.stamina.get(t.id)?.amount ?? 0,
-                    equipmentBase: base?.code ?? null,
-                    weaponDurability: base ? base.durability + RULES.durabilityQuality[t.quality-1] : 0, repairAmount: tables.repair.get(t.id)?.amount ?? 0,
-                    recyclePrice: t.recycle_price,
-                };
-            }),
+            templates,
             fixtures,
+            recipes,
         };
         return config;
+    }
+    private static readRecipes(tables: Tables,
+        items: ReadonlyArray<{ id: number; kind: EItemKind; enabled: number }>,
+        templates: readonly InventoryTemplate[]): TalismanRecipe[] {
+        const recipeRows = byConfigId(tables.realm_talisman_recipe.getDataList(), "制符配方表");
+        const materialRows = byConfigId(tables.realm_talisman_material.getDataList(), "制符材料表");
+        const recipeIds = new Set(recipeRows.map(row => row.id));
+        const materials = new Map<number, Array<{ itemId: number; count: number }>>();
+        for (const row of materialRows) {
+            if (!recipeIds.has(row.recipe_id))
+                throw new Error(`制符材料缺少所属配方：${row.id}`);
+            const item = items.find(t => t.id === row.item_id);
+            if (!item || item.enabled !== 1 || item.kind !== EItemKind.material ||
+                !Number.isSafeInteger(row.count) || row.count <= 0)
+                throw new Error(`制符材料条目无效：${row.id}`);
+            const list = materials.get(row.recipe_id) ?? [];
+            if (list.some(m => m.itemId === row.item_id))
+                throw new Error(`制符材料重复：${row.id}`);
+            list.push({ itemId: row.item_id, count: row.count });
+            materials.set(row.recipe_id, list);
+        }
+        const recipeItems = new Set<number>();
+        const recipes = recipeRows.map(row => {
+            const template = templates.find(t => t.id === row.talisman_id);
+            if (!template || template.kind !== "talisman")
+                throw new Error(`制符配方成品无效：${row.id}`);
+            if (recipeItems.has(row.talisman_id))
+                throw new Error(`符箓存在重复配方：${row.id}`);
+            recipeItems.add(row.talisman_id);
+            if (!Number.isSafeInteger(row.wish_cost) || row.wish_cost < 0 ||
+                !Number.isSafeInteger(row.make_count) || row.make_count <= 0 || row.make_count > 99)
+                throw new Error(`制符配方手工费或产出数量无效：${row.id}`);
+            const list = materials.get(row.id);
+            if (!list?.length) throw new Error(`制符配方缺少材料：${row.id}`);
+            return { id: row.id, itemId: row.talisman_id, wishCost: row.wish_cost, makeCount: row.make_count,
+                materials: list.slice().sort((a, b) => a.itemId - b.itemId) };
+        });
+        for (const template of templates) {
+            if (template.kind === "talisman" && !recipeItems.has(template.id))
+                throw new Error(`符箓缺少制符配方：${template.id}`);
+        }
+        return recipes;
     }
 }
