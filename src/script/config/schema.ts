@@ -1623,6 +1623,45 @@ export class Irealm_cultivatorConfig {
 
 }
 
+export class Irealm_enemy_skillConfig {
+
+    constructor(_buf_: ByteBuf) {
+        this.id = _buf_.ReadInt()
+        this.enemy_code = _buf_.ReadString()
+        this.skill = _buf_.ReadString()
+        this.name = _buf_.ReadString()
+        this.seal_tier = _buf_.ReadInt()
+        this.steal_to = _buf_.ReadString()
+    }
+
+    /**
+     * 固定正整数编号
+     */
+    readonly id: number
+    /**
+     * 敌人行为码（对应 realm_enemy 的 code）
+     */
+    readonly enemy_code: string
+    /**
+     * 招式标识：符箓招用符箓编号，首领固定招用行为键
+     */
+    readonly skill: string
+    /**
+     * 招式名称（只读）
+     */
+    readonly name: string
+    /**
+     * 封印等级：0 普通 / 1 核心 / 2 规则
+     */
+    readonly seal_tier: number
+    /**
+     * 可夺映射：禁法截获后交给玩家的符箓编号；留空表示无可执行映射
+     */
+    readonly steal_to: string
+
+
+}
+
 export class Irealm_enemyConfig {
 
     constructor(_buf_: ByteBuf) {
@@ -4080,6 +4119,52 @@ export class realm_cultivator_spell {
 }
 
 /**
+ * 实时敌人招式封印分级与夺术映射
+ */
+export class realm_enemy_skill {
+    private _dataMap: Map<number, Irealm_enemy_skillConfig>
+
+    private _dataList: Irealm_enemy_skillConfig[]
+    private _loaded:boolean=false;
+    private _buf: ByteBuf;
+    constructor(_buf_: ByteBuf) {
+        this._buf = _buf_;
+        this._loaded = false;
+    }
+
+    private load():void{
+        if(this._loaded){
+            return;
+        }
+        let _buf_ = this._buf;
+        if(!_buf_){
+            console.error("_buf_ null");
+            return;
+        }
+        this._dataMap = new Map<number, Irealm_enemy_skillConfig>()
+        this._dataList = []
+
+        for(let n = _buf_.ReadInt(); n > 0; n--) {
+            let _v: Irealm_enemy_skillConfig
+            _v = new Irealm_enemy_skillConfig(_buf_)
+            this._dataList.push(_v)
+            this._dataMap.set(_v.id, _v)
+
+        }
+        this._loaded = true;
+    }
+    getDataMap(): Map<number, Irealm_enemy_skillConfig> {this.load(); return this._dataMap; }
+
+    getDataList(): Irealm_enemy_skillConfig[] { this.load();return this._dataList; }
+
+    get(key: number): Irealm_enemy_skillConfig | undefined {
+		this.load();
+        return this._dataMap.get(key);
+    }
+
+}
+
+/**
  * 实时特性
  */
 export class realm_trait {
@@ -4343,6 +4428,11 @@ export class Tables {
      * 实时修士符箓候选
      */
     get realm_cultivator_spell(): realm_cultivator_spell  { return this._realm_cultivator_spell;}
+    private _realm_enemy_skill: realm_enemy_skill
+    /**
+     * 实时敌人招式封印分级与夺术映射
+     */
+    get realm_enemy_skill(): realm_enemy_skill  { return this._realm_enemy_skill;}
     private _realm_trait: realm_trait
     /**
      * 实时特性
@@ -4403,6 +4493,7 @@ export class Tables {
         names.push('realm_cultivator_gear');
         names.push('realm_cultivator_slot');
         names.push('realm_cultivator_spell');
+        names.push('realm_enemy_skill');
         names.push('realm_trait');
         names.push('realm_gear');
         names.push('realm_gear_trait');
@@ -4452,6 +4543,7 @@ export class Tables {
         this._realm_cultivator_gear = new realm_cultivator_gear(loader('realm_cultivator_gear'))
         this._realm_cultivator_slot = new realm_cultivator_slot(loader('realm_cultivator_slot'))
         this._realm_cultivator_spell = new realm_cultivator_spell(loader('realm_cultivator_spell'))
+        this._realm_enemy_skill = new realm_enemy_skill(loader('realm_enemy_skill'))
         this._realm_trait = new realm_trait(loader('realm_trait'))
         this._realm_gear = new realm_gear(loader('realm_gear'))
         this._realm_gear_trait = new realm_gear_trait(loader('realm_gear_trait'))

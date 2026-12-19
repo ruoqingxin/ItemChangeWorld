@@ -1170,4 +1170,67 @@ test("评估剩余项：灵阶 V1.1、玄阶 P2 与术法基准 B", () => {
     assert.equal(long.player.maxHp, 800);
     assert.equal(long.player.spellBase, 500);
 });
+test("镇狱封印分级与禁法夺术映射", () => {
+    const fire = createRealmBattle({
+        player: { hp: 1200, base: { hp: 1200, atk: 18, armor: 0, speed: 0, spirit: 0 }, slots: slots(["T015"]) },
+        enemy: { templateId: "E003", base: { hp: 1200, atk: 0, armor: 0, speed: 0 }, hp: 1200 },
+        commands: [{ at: 4.5, type: "cast", slot: 0 }], autoEnemy: false,
+    });
+    for (let i = 0; i < 1400 && !fire.result; i += 1) stepRealmBattle(fire);
+    assert.ok(fire.enemy.hi.sealedSkills.includes("foxfire"));
+    assert.equal(fire.events.filter(event => event.sourceId === "妖火术").length, 0);
+    assert.ok(fire.events.some(event => event.sourceId === "T015" && event.note === "封禁妖火术"));
+
+    const core = {
+        player: { hp: 5000, base: { hp: 5000, atk: 18, armor: 0, speed: 0, spirit: 0 }, slots: slots(["T015"]) },
+        enemy: { templateId: "B001", base: { hp: 4000, atk: 0, armor: 0, speed: 0 }, hp: 4000, freezeAttack: true },
+        commands: [{ at: 0, type: "cast", slot: 0 }], autoEnemy: false,
+    };
+    const pending = runUntil(core, 33.33);
+    assert.equal(pending.enemy.charge, null);
+    assert.deepEqual(pending.enemy.hi.suppress, { key: "heavy", until: -1, weak: true });
+    assert.ok(pending.events.some(event => event.sourceId === "T015" && event.note === "镇压震怒重击·震地"));
+    const delayed = runUntil(core, 39.4);
+    const heavyHits = delayed.events.filter(event => event.sourceId === "震怒重击");
+    assert.equal(heavyHits.length, 1);
+    assert.equal(heavyHits[0].step, 3934);
+    assert.equal(heavyHits[0].raw, 70);
+    assert.equal(delayed.enemy.hi.suppress, undefined);
+
+    const spring = runUntil({
+        player: { hp: 3000, base: { hp: 3000, atk: 18, armor: 0, speed: 0, spirit: 0 }, slots: slots(["T015"]) },
+        enemy: { templateId: "B002", base: { hp: 1000, atk: 0, armor: 0, speed: 0 }, hp: 300 },
+        commands: [{ at: 0.5, type: "cast", slot: 0 }], autoEnemy: false,
+    }, 9.6);
+    assert.ok(spring.events.some(event => event.sourceId === "T015" && event.note === "镇压枯木逢春"));
+    const heals = spring.events.filter(event => event.sourceId === "枯木逢春" && event.heal > 0);
+    assert.equal(heals.length, 1);
+    assert.equal(heals[0].step, 950);
+    assert.equal(heals[0].raw, 74);
+    assert.equal(spring.enemy.hi.suppress, undefined);
+
+    const steal = createRealmBattle({
+        player: { hp: 1200, base: { hp: 1200, atk: 18, armor: 0, speed: 0, spirit: 0 }, slots: slots(["T017"]) },
+        enemy: { templateId: "E003", base: { hp: 1200, atk: 0, armor: 0, speed: 0 }, hp: 1200 },
+        commands: [{ at: 0, type: "cast", slot: 0 }], autoEnemy: false,
+    });
+    for (let i = 0; i < 1500 && !steal.result; i += 1) stepRealmBattle(steal);
+    assert.equal(steal.player.slots[1].talismanId, "F019");
+    assert.equal(steal.player.slots[1].count, 1);
+    const stolenFires = steal.events.filter(event => event.sourceId === "妖火术");
+    assert.equal(stolenFires.length, 1);
+    assert.equal(stolenFires[0].step, 1400);
+    assert.ok(steal.events.some(event => event.sourceId === "T017" && event.note === "截获妖火术"));
+
+    const noSteal = runUntil({
+        player: { hp: 2000, base: { hp: 2000, atk: 18, armor: 0, speed: 0, spirit: 0 }, slots: slots(["T017"]) },
+        enemy: { templateId: "B001", base: { hp: 4000, atk: 0, armor: 0, speed: 0 }, hp: 4000 },
+        commands: [{ at: 0, type: "cast", slot: 0 }], autoEnemy: false,
+    }, 0.1);
+    assert.equal(noSteal.player.slots[1], null);
+    const sealHits = noSteal.events.filter(event => event.sourceId === "T017" && event.note === "spell");
+    assert.equal(sealHits.length, 2);
+    assert.equal(sealHits[0].raw, 120);
+    assert.equal(sealHits[1].raw, 84);
+});
 console.log(`实时战斗内核：${passed} 项通过`);

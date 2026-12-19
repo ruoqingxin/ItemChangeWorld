@@ -1,5 +1,5 @@
 /** 凡阶实时战斗内核。0.01 秒一步，同一步里按十步顺序结算。 */
-import { B003_SETS, NAKED, REALM_RULE, applyWear, b003Slots, enemyById, emptySlots, makeGear, residentStats, rollCultivator, talismanById, wearAmount } from "./RealmCatalog";
+import { B003_SETS, NAKED, REALM_RULE, TALISMANS, applyWear, b003Slots, enemyById, enemySkillOf, enemySkillsOf, emptySlots, makeGear, residentStats, rollCultivator, talismanById, wearAmount } from "./RealmCatalog";
 import type { BattleResult, CombatStat, GearInstance, RealmCommand, RealmEvent, RealmSetup, ScheduledHit, Side, Stats, TalismanDef, TalismanSlot, UnitSetup } from "./RealmTypes";
 import { PROG_SCALE, REALM_VERSION, STRATEGY_VERSION, emptyStats, toStep } from "./RealmTypes";
 
@@ -125,7 +125,12 @@ interface HighState {
     sealGranted?: string;
     crow?: number;
     avatar?: { until: number; saved: AvatarSaved; virtual: string[]; used: boolean[] };
-    suppress?: number;
+    /** 镇狱·核心招镇压：下一次施放延后 3 秒（until<0 表示到触发时再计算）并削弱该次 30%。 */
+    suppress?: { key: string; until: number; weak: boolean };
+    /** 被镇狱普通招整场封禁的固定招式键。 */
+    sealedSkills?: string[];
+    /** 被禁法截获后取消一次的固定招式键。 */
+    stolenOnce?: string[];
 }
 
 interface AvatarSaved {
@@ -644,7 +649,8 @@ function advance(state: RealmState): void {
         }
         if (unit.templateId === "B001" && !rageHalted(state, unit)) {
             unit.rage = Math.min(10000, unit.rage + (unit.phase >= 3 ? 6 : 3));
-            if (unit.rage >= 10000 && !unit.charge && !unit.flags.dipai && !(unit.flags.exhausting && state.stepIndex <= unit.exhaustUntil)) startHeavy(state, unit);
+            if (unit.rage >= 10000 && !unit.charge && !unit.flags.dipai && !(unit.flags.exhausting && state.stepIndex <= unit.exhaustUntil) &&
+                scriptBlockedUntil(state, unit, "heavy") === 0) startHeavy(state, unit);
         }
     }
     timeline(state);
@@ -653,11 +659,109 @@ function advance(state: RealmState): void {
 function startHeavy(state: RealmState, unit: CombatUnit): void {
     const doubled = unit.phase >= 3;
     const until = state.stepIndex + (doubled ? 450 : 300);
+    // 镇狱·核心招镇压：仅该次数值降低 30%，用后清除。
+    const factor = takeSuppressWeak(unit, "heavy") ? 0.7 : 1;
+    const scaled = (raw: number) => Math.floor(raw * factor + 1e-9);
     unit.charge = { id: "heavy", untilStep: until, armorZero: false, pauseAttack: true, pauseRage: true, damageTaken: 0, kind: "heavy", started: state.stepIndex };
-    queueHit(state, { step: state.stepIndex + 300, sourceId: doubled ? "震地一" : "震怒重击", from: "enemy", to: "player", raw: doubled ? 55 : 100, kind: "spell", direct: true, pierce: 0, segment: 1, castIndex: 0, created: state.seq++, basic: false, shred: 0, sunder: false, life: 0, shield: 0, reduced: 0 });
-    if (doubled) queueHit(state, { step: state.stepIndex + 450, sourceId: "震地二", from: "enemy", to: "player", raw: 75, kind: "spell", direct: true, pierce: 0, segment: 2, castIndex: 0, created: state.seq++, basic: false, shred: 0, sunder: false, life: 0, shield: 0, reduced: 0 });
+    queueHit(state, { step: state.stepIndex + 300, sourceId: doubled ? "震地一" : "震怒重击", from: "enemy", to: "player", raw: scaled(doubled ? 55 : 100), kind: "spell", direct: true, pierce: 0, segment: 1, castIndex: 0, created: state.seq++, basic: false, shred: 0, sunder: false, life: 0, shield: 0, reduced: 0 });
+    if (doubled) queueHit(state, { step: state.stepIndex + 450, sourceId: "震地二", from: "enemy", to: "player", raw: scaled(75), kind: "spell", direct: true, pierce: 0, segment: 2, castIndex: 0, created: state.seq++, basic: false, shred: 0, sunder: false, life: 0, shield: 0, reduced: 0 });
     unit.flags.heavyEnd = until;
     unit.flags.heavyExhaust = doubled ? 300 : 500;
+}
+
+/* ---------- 敌人招式封印分级（镇狱）与夺术映射（禁法） ---------- */
+const SCRIPT_HIT_SOURCES: Record<string, string[]> = {
+    heavy: ["震怒重击", "震地一", "震地二"], rock: ["落岩"], branch: ["枯枝乱舞"], foxfire: ["妖火术"],
+};
+function activeEnemyScript(unit: CombatUnit, key: string): boolean {
+    switch (key) {
+        case "heavy": return unit.templateId === "B001";
+        case "rock": return unit.templateId === "B001" && !!unit.flags.dipaiEntered && !unit.flags.blood;
+        case "vine": case "root": return unit.templateId === "B002" && !unit.flags.final;
+        case "regen": return unit.templateId === "B002" && !unit.flags.final && unit.phase < 3;
+        case "spring": return unit.templateId === "B002" && !unit.flags.final;
+        case "branch": return unit.templateId === "B002" && !!unit.flags.final;
+        case "foxfire": return unit.templateId === "E003";
+        default: return false;
+    }
+}
+function isScriptSealed(unit: CombatUnit, key: string): boolean {
+    return !!unit.hi.sealedSkills && unit.hi.sealedSkills.includes(key);
+}
+function isChargingScript(unit: CombatUnit, key: string): boolean {
+    if (key === "heavy") return unit.charge?.kind === "heavy";
+    if (key === "regen" || key === "spring") return unit.charge?.kind === key;
+    if (key === "foxfire") return unit.charge?.kind === "fox";
+    return false;
+}
+function removeScriptHits(state: RealmState, foe: CombatUnit, key: string): void {
+    const names = SCRIPT_HIT_SOURCES[key];
+    if (!names) return;
+    state.hits = state.hits.filter(hit => !(hit.from === foe.side && names.includes(hit.sourceId)));
+}
+function interruptScript(state: RealmState, foe: CombatUnit, key: string): void {
+    if (isChargingScript(foe, key)) foe.charge = null;
+    if (key === "spring") foe.flags.springUsed = false;
+    if (key === "regen") foe.regenReady = state.stepIndex + 300;
+    removeScriptHits(state, foe, key);
+}
+/** 镇压未触发前先挂起；首次触发时再顺延 3 秒，并保留一次 30% 削弱。 */
+function scriptBlockedUntil(state: RealmState, unit: CombatUnit, key: string): number {
+    const row = unit.hi.suppress;
+    if (!row || row.key !== key || !row.weak) return 0;
+    if (row.until < 0) row.until = state.stepIndex + 300;
+    return row.until > state.stepIndex ? row.until : 0;
+}
+function takeSuppressWeak(unit: CombatUnit, key: string): boolean {
+    const row = unit.hi.suppress;
+    if (row && row.key === key && row.weak) {
+        unit.hi.suppress = undefined;
+        return true;
+    }
+    return false;
+}
+function suppressScript(state: RealmState, foe: CombatUnit, key: string): void {
+    const charging = isChargingScript(foe, key);
+    if (charging) interruptScript(state, foe, key);
+    foe.hi.suppress = { key, until: charging ? state.stepIndex + 300 : -1, weak: true };
+}
+function sealScript(state: RealmState, foe: CombatUnit, key: string): void {
+    interruptScript(state, foe, key);
+    if (!isScriptSealed(foe, key)) foe.hi.sealedSkills = [...(foe.hi.sealedSkills ?? []), key];
+    if (foe.hi.suppress?.key === key) foe.hi.suppress = undefined;
+}
+function stealBlockedOnce(unit: CombatUnit, key: string): boolean {
+    const rows = unit.hi.stolenOnce;
+    if (!rows || !rows.includes(key)) return false;
+    unit.hi.stolenOnce = rows.filter(row => row !== key);
+    return true;
+}
+interface SealCandidate {
+    key: string; label: string; tier: number; kind: "talisman" | "script";
+    charging: boolean; count: number; order: number;
+}
+function sealCandidates(foe: CombatUnit): SealCandidate[] {
+    const rows: SealCandidate[] = [];
+    foe.slots.forEach((slot, index) => {
+        if (!slot || slot.count <= 0) return;
+        const id = slot.talismanId;
+        if (!/^[FLXD]\d{3}$/.test(id) || foe.hi.sealed === id) return;
+        const meta = enemySkillOf(foe.templateId, id);
+        const tier = meta ? meta.sealTier : 0;
+        if (tier >= 2) return;
+        rows.push({ key: id, label: id, tier, kind: "talisman", charging: false, count: slot.count, order: index });
+    });
+    enemySkillsOf(foe.templateId).forEach((meta, index) => {
+        if (meta.sealTier >= 2 || !activeEnemyScript(foe, meta.skill) || isScriptSealed(foe, meta.skill)) return;
+        rows.push({
+            key: meta.skill, label: meta.name, tier: meta.sealTier, kind: "script",
+            charging: isChargingScript(foe, meta.skill), count: 0, order: 100 + index,
+        });
+    });
+    return rows;
+}
+function pickSeal(rows: SealCandidate[]): SealCandidate | undefined {
+    return rows.slice().sort((a, b) => Number(b.charging) - Number(a.charging) || b.count - a.count || a.order - b.order)[0];
 }
 
 function queueHit(state: RealmState, hit: HitInst): void { state.hits.push(hit); }
@@ -665,30 +769,75 @@ function queueHit(state: RealmState, hit: HitInst): void { state.hits.push(hit);
 function timeline(state: RealmState): void {
     const enemy = state.enemy;
     const step = state.stepIndex;
-    if (enemy.templateId === "E003") {
-        if (step >= 400 && (step - 400) % 800 === 0 && !enemy.charge) {
-            enemy.charge = { id: "fox", untilStep: step + 200, armorZero: false, pauseAttack: true, pauseRage: false, damageTaken: 0, kind: "fox", started: step };
-            queueHit(state, blankHit(step + 200, "妖火术", "enemy", "player", 32, "spell"));
+    if (enemy.templateId === "E003" && !isScriptSealed(enemy, "foxfire")) {
+        const due = step >= 400 && (step - 400) % 800 === 0;
+        if (due) {
+            const block = scriptBlockedUntil(state, enemy, "foxfire");
+            if (block > 0) enemy.flags.foxAt = block;
+        }
+        const foxAt = Number(enemy.flags.foxAt || 0);
+        const deferred = foxAt > 0 && foxAt === step;
+        if ((due && foxAt === 0) || deferred) {
+            if (deferred) enemy.flags.foxAt = 0;
+            const block = scriptBlockedUntil(state, enemy, "foxfire");
+            if (block > 0) enemy.flags.foxAt = block;
+            else if (!enemy.charge && !stealBlockedOnce(enemy, "foxfire")) {
+                enemy.charge = { id: "fox", untilStep: step + 200, armorZero: false, pauseAttack: true, pauseRage: false, damageTaken: 0, kind: "fox", started: step };
+                const raw = takeSuppressWeak(enemy, "foxfire") ? Math.floor(32 * 0.7 + 1e-9) : 32;
+                queueHit(state, blankHit(step + 200, "妖火术", "enemy", "player", raw, "spell"));
+            }
         }
     }
     if (enemy.templateId === "B001" && enemy.flags.dipaiEntered) {
         const next = Number(enemy.flags.nextRock || 0);
         if (next > 0 && step === next) {
-            for (let i = 0; i < 3; i++) queueHit(state, blankHit(step + i * 50, "落岩", "enemy", "player", 18, "spell", i + 1));
-            enemy.flags.nextRock = next + 1200;
+            if (isScriptSealed(enemy, "rock")) enemy.flags.nextRock = 0;
+            else {
+                const block = scriptBlockedUntil(state, enemy, "rock");
+                if (block > 0) enemy.flags.nextRock = block;
+                else {
+                    const raw = takeSuppressWeak(enemy, "rock") ? Math.floor(18 * 0.7 + 1e-9) : 18;
+                    for (let i = 0; i < 3; i++) queueHit(state, blankHit(step + i * 50, "落岩", "enemy", "player", raw, "spell", i + 1));
+                    enemy.flags.nextRock = next + 1200;
+                }
+            }
         }
     }
     if (enemy.templateId === "B002" && !enemy.flags.final) {
         const vineGap = enemy.phase >= 2 ? 1000 : 1200;
         const vineStart = Number(enemy.flags.vineStart || 500);
-        if (step >= vineStart && (step - vineStart) % vineGap === 0) enemy.flags.vineDue = true;
-        if (!enemy.flags.final && step >= 1000 && (step - 1000) % 1500 === 0 && enemy.phase < 3) enemy.flags.rootDue = true;
+        if (step >= vineStart && (step - vineStart) % vineGap === 0 && !isScriptSealed(enemy, "vine")) {
+            const block = scriptBlockedUntil(state, enemy, "vine");
+            if (block > 0) enemy.flags.vineAt = block;
+            else enemy.flags.vineDue = true;
+        }
+        if (!isScriptSealed(enemy, "vine") && Number(enemy.flags.vineAt || 0) > 0 && step === Number(enemy.flags.vineAt)) {
+            enemy.flags.vineAt = 0;
+            enemy.flags.vineDue = true;
+        }
+        if (step >= 1000 && (step - 1000) % 1500 === 0 && enemy.phase < 3 && !isScriptSealed(enemy, "root")) {
+            const block = scriptBlockedUntil(state, enemy, "root");
+            if (block > 0) enemy.flags.rootAt = block;
+            else enemy.flags.rootDue = true;
+        }
+        if (!isScriptSealed(enemy, "root") && Number(enemy.flags.rootAt || 0) > 0 && step === Number(enemy.flags.rootAt)) {
+            enemy.flags.rootAt = 0;
+            enemy.flags.rootDue = true;
+        }
     }
     if (enemy.templateId === "B002" && enemy.flags.final) {
         const next = Number(enemy.flags.nextBranch || 0);
         if (next > 0 && step === next) {
-            for (let i = 1; i <= 3; i++) queueHit(state, blankHit(step, "枯枝乱舞", "enemy", "player", 18, "spell", i));
-            enemy.flags.nextBranch = next + 800;
+            if (isScriptSealed(enemy, "branch")) enemy.flags.nextBranch = 0;
+            else {
+                const block = scriptBlockedUntil(state, enemy, "branch");
+                if (block > 0) enemy.flags.nextBranch = block;
+                else {
+                    const raw = takeSuppressWeak(enemy, "branch") ? Math.floor(18 * 0.7 + 1e-9) : 18;
+                    for (let i = 1; i <= 3; i++) queueHit(state, blankHit(step, "枯枝乱舞", "enemy", "player", raw, "spell", i));
+                    enemy.flags.nextBranch = next + 800;
+                }
+            }
         }
     }
     if (enemy.charge && step === enemy.charge.untilStep && enemy.charge.kind === "fox") enemy.charge = null;
@@ -1133,8 +1282,20 @@ function applyCasts(state: RealmState): void {
     }
     grantDueShields(state);
     for (const unit of [state.player, state.enemy]) if (unit.templateId === "B002" && unit.phase === 2) maybeThorn(state, unit);
-    if (state.enemy.flags.vineDue) { applyDot(state, state.player, "寄生毒藤", "poison", 8, 6, true); state.enemy.flags.vineDue = false; }
-    if (state.enemy.flags.rootDue) { putDebuff(state, state.player, "盘根错节", "speed", -5, 800, true); state.enemy.flags.rootDue = false; }
+    if (state.enemy.flags.vineDue) {
+        state.enemy.flags.vineDue = false;
+        if (!isScriptSealed(state.enemy, "vine")) {
+            const raw = takeSuppressWeak(state.enemy, "vine") ? Math.floor(8 * 0.7 + 1e-9) : 8;
+            applyDot(state, state.player, "寄生毒藤", "poison", raw, 6, true);
+        }
+    }
+    if (state.enemy.flags.rootDue) {
+        state.enemy.flags.rootDue = false;
+        if (!isScriptSealed(state.enemy, "root")) {
+            const weak = takeSuppressWeak(state.enemy, "root");
+            putDebuff(state, state.player, "盘根错节", "speed", weak ? -Math.floor(5 * 0.7 + 1e-9) : -5, 800, true);
+        }
+    }
     if (state.enemy.templateId === "E002" && state.stepIndex >= 1200 && (state.stepIndex - 1200) % 1200 === 0) {
         addShield(state, state.enemy, 40, state.stepIndex + 800, "凝岩", "ningyan");
     }
@@ -1864,13 +2025,15 @@ function finishCharge(state: RealmState, unit: CombatUnit): void {
     const charge = unit.charge;
     if (!charge || charge.kind === "heavy" || charge.kind === "fox") { if (charge?.kind !== "heavy") unit.charge = null; return; }
     const broken = charge.threshold != null && charge.damageTaken >= charge.threshold - 1e-9;
+    // 镇狱·核心招镇压：仅该次效果数值降低 30%，用后清除。
+    const weakFactor = takeSuppressWeak(unit, charge.kind) ? 0.7 : 1;
     if (charge.kind === "regen") {
         if (broken || unit.hp <= 0) state.challenges.regenInterrupted = true;
-        else if (unit.hp > 0) { heal(state, unit, unit.phase >= 2 ? 80 : 65, "回生术"); unit.flags.regenDone = Number(unit.flags.regenDone || 0) + 1; }
+        else if (unit.hp > 0) { heal(state, unit, Math.floor((unit.phase >= 2 ? 80 : 65) * weakFactor + 1e-9), "回生术"); unit.flags.regenDone = Number(unit.flags.regenDone || 0) + 1; }
         unit.regenReady = state.stepIndex + 1500;
     } else if (charge.kind === "spring") {
         if (broken || unit.hp <= 0) state.challenges.springInterrupted = true;
-        else if (unit.hp > 0) heal(state, unit, 70 + 2 * Number(unit.flags.lockedVitality || 0), "枯木逢春");
+        else if (unit.hp > 0) heal(state, unit, Math.floor((70 + 2 * Number(unit.flags.lockedVitality || 0)) * weakFactor + 1e-9), "枯木逢春");
         enterFinal(state, unit);
     }
     unit.charge = null;
@@ -1910,13 +2073,14 @@ function bossThresholds(state: RealmState, unit: CombatUnit): void {
         if (unit.flags.nourishUntil && state.stepIndex <= Number(unit.flags.nourishUntil) && state.stepIndex > 0 && state.stepIndex % 100 === 0) {
             unit.vitality = Math.min(100, unit.vitality + 6);
         }
-        if (!unit.flags.springUsed && ratio <= 0.3 && !unit.flags.final) {
+        if (!unit.flags.springUsed && ratio <= 0.3 && !unit.flags.final && scriptBlockedUntil(state, unit, "spring") === 0) {
             unit.flags.springUsed = true;
             unit.flags.lockedVitality = unit.vitality;
             unit.vitality = 0;
             unit.charge = { id: "spring", untilStep: state.stepIndex + 600, armorZero: true, pauseAttack: true, pauseRage: false, damageTaken: 0, threshold: 120, kind: "spring", started: state.stepIndex };
         }
-        if (unit.phase < 3 && !unit.charge && state.stepIndex >= unit.regenReady && unit.vitality >= 50 && ratio <= 0.85) {
+        if (unit.phase < 3 && !unit.charge && state.stepIndex >= unit.regenReady && unit.vitality >= 50 && ratio <= 0.85 &&
+            scriptBlockedUntil(state, unit, "regen") === 0) {
             unit.vitality -= 50;
             unit.charge = { id: "regen", untilStep: state.stepIndex + 300, armorZero: true, pauseAttack: true, pauseRage: false, damageTaken: 0, threshold: 60, kind: "regen", started: state.stepIndex };
             unit.flags.regenStarted = state.stepIndex;
@@ -2306,10 +2470,6 @@ function immortalDamage(state: RealmState, target: CombatUnit, amount: number, s
 
 function applyHitLife(state: RealmState, hit: HitInst, defender: CombatUnit, attacker: CombatUnit): number {
     if (hit.life <= 0) return 0;
-    if (attacker && attacker.hi.suppress && state.stepIndex <= attacker.hi.suppress) {
-        attacker.hi.suppress = undefined;
-        hit.raw = Math.floor(hit.raw * 0.7);
-    }
     const actionKey = hit.castIndex ? `c${hit.castIndex}:${hit.from}` : `b${hit.created}:${hit.from}`;
     const loss = loseLife(state, defender, hit.life, {
         direct: hit.direct && hit.kind !== "dot", source: hit.sourceId, attacker, actionKey, executed: !!hit.executed,
@@ -2849,19 +3009,22 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
     if (def.kind === "prisonSeal") {
         highHit(state, cast, bPct(unit, 55));
         addShield(state, unit, bPct(unit, 30), now + 800, def.id, "talisman");
-        const cands = foe.slots.map((slot, index) => ({ slot, index }))
-            .filter(row => row.slot && row.slot.count > 0 && /^[FLXD]\d{3}$/.test(row.slot.talismanId) && row.slot.talismanId !== foe.hi.sealed)
-            .sort((a, b) => b.slot!.count - a.slot!.count);
-        if (cands.length > 0) {
-            foe.hi.sealed = cands[0].slot!.talismanId;
-            if (foe.charge) foe.charge = null;
-            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `封禁${foe.hi.sealed}`, hp: foe.hp });
-        } else if (foe.charge) {
-            foe.charge = null;
-            foe.hi.suppress = now + 500;
-            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "镇压核心招", hp: foe.hp });
+        const cands = sealCandidates(foe);
+        const normals = cands.filter(row => row.tier === 0);
+        const cores = cands.filter(row => row.tier === 1);
+        const pick = pickSeal(normals.length ? normals : cores);
+        if (pick) {
+            if (pick.tier === 0) {
+                if (pick.kind === "talisman") foe.hi.sealed = pick.key;
+                else sealScript(state, foe, pick.key);
+                log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `封禁${pick.label}`, hp: foe.hp });
+            } else {
+                suppressScript(state, foe, pick.key);
+                log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `镇压${pick.label}`, hp: foe.hp });
+            }
         } else {
             foe.hi.noBasic = 2;
+            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "剥夺普攻", hp: foe.hp });
         }
     }
     if (def.kind === "heavenSecret") {
@@ -2874,13 +3037,31 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
     }
     if (def.kind === "forbidArt") {
         highHit(state, cast, bPct(unit, 50));
-        const index = foe.slots.findIndex(row => row && row.count > 0 && /^[FLXD]\d{3}$/.test(row.talismanId));
         const empty = unit.slots.findIndex(row => !row);
-        if (index >= 0 && empty >= 0) {
-            const stolen = foe.slots[index]!.talismanId;
-            foe.slots[index]!.count -= 1;
-            unit.slots[empty] = { talismanId: stolen, count: 1, core: true, revealed: true };
-            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `截获${stolen}`, hp: foe.hp });
+        let pick: { kind: "talisman" | "script"; key: string; target: string; index?: number; label: string } | undefined;
+        for (let index = 0; index < foe.slots.length && !pick; index += 1) {
+            const slot = foe.slots[index];
+            if (!slot || slot.count <= 0 || !/^[FLXD]\d{3}$/.test(slot.talismanId)) continue;
+            const meta = enemySkillOf(foe.templateId, slot.talismanId);
+            if ((meta ? meta.sealTier : 0) !== 0) continue; // 只夺普通主动术；核心、规则不列为可夺
+            const target = meta && meta.stealTo ? meta.stealTo : slot.talismanId;
+            if (!/^[FLXD]\d{3}$/.test(target) || !TALISMANS.some(row => row.id === target)) continue; // 无可执行映射不列为可夺
+            pick = { kind: "talisman", key: slot.talismanId, target, index, label: slot.talismanId };
+        }
+        if (!pick) {
+            for (const meta of enemySkillsOf(foe.templateId)) {
+                if (meta.sealTier !== 0 || !meta.stealTo || !activeEnemyScript(foe, meta.skill) || isScriptSealed(foe, meta.skill)) continue;
+                if (!/^[FLXD]\d{3}$/.test(meta.stealTo) || !TALISMANS.some(row => row.id === meta.stealTo)) continue;
+                pick = { kind: "script", key: meta.skill, target: meta.stealTo, label: meta.name };
+                break;
+            }
+        }
+        if (pick && empty >= 0) {
+            if (pick.kind === "talisman") foe.slots[pick.index!]!.count -= 1;
+            else if (isChargingScript(foe, pick.key)) interruptScript(state, foe, pick.key);
+            else foe.hi.stolenOnce = [...(foe.hi.stolenOnce ?? []), pick.key];
+            unit.slots[empty] = { talismanId: pick.target, count: 1, core: true, revealed: true };
+            log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `截获${pick.label}`, hp: foe.hp });
         } else {
             highHit(state, cast, bPct(unit, 35), {}, 0, 2);
             clearEnemyBuffs(foe);

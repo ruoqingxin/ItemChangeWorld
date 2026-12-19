@@ -74,6 +74,18 @@ export interface CultivatorGen {
     trial?: boolean;
 }
 
+
+export interface EnemySkillDef {
+    enemyCode: string;
+    /** 符箓招为符箓编号；首领固定招为引擎行为键。 */
+    skill: string;
+    name: string;
+    /** 封印等级：0 普通、1 核心、2 规则。 */
+    sealTier: number;
+    /** 禁法截获后的玩家符箓映射；留空表示无可执行映射。 */
+    stealTo: string;
+}
+
 export interface EnemyDef {
     id: string;
     name: string;

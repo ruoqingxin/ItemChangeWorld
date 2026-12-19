@@ -2,7 +2,7 @@
 import {
     EEnemyTier, EEquipmentSlot, ERealmRace, ERealmStat, ETalismanElement, ETalismanRole, Tables,
 } from "../../../config/schema";
-import type { CultivatorGen, EnemyDef, GearDef, GearInstance, GearSlot, StatName, Stats, TalismanDef, TalismanSlot, TraitDef } from "./RealmTypes";
+import type { CultivatorGen, EnemyDef, EnemySkillDef, GearDef, GearInstance, GearSlot, StatName, Stats, TalismanDef, TalismanSlot, TraitDef } from "./RealmTypes";
 import { emptyStats } from "./RealmTypes";
 
 export interface RealmRule {
@@ -28,6 +28,7 @@ export let GEAR: GearDef[] = [];
 export let TALISMANS: TalismanDef[] = [];
 export let ENEMIES: EnemyDef[] = [];
 export let SAMPLES: RealmSample[] = [];
+export let ENEMY_SKILLS: EnemySkillDef[] = [];
 export let B003_SETS: string[][] = [];
 
 const SLOT_NAME: Record<number, GearSlot> = {
@@ -183,9 +184,13 @@ export function loadRealmCatalog(tables: Tables): void {
         if (!talisman) throw new Error(`首领符匣引用无效：${row.id}`);
         return talisman.code;
     }));
+    ENEMY_SKILLS = tables.realm_enemy_skill.getDataList().sort((a, b) => a.id - b.id).map(row => ({
+        enemyCode: row.enemy_code, skill: row.skill, name: row.name, sealTier: row.seal_tier, stealTo: row.steal_to || "",
+    }));
     if (TRAITS.length !== 24 || GEAR.length !== 24 || TALISMANS.length !== 138 || ENEMIES.length !== 18 ||
-        SAMPLES.length !== 6 || B003_SETS.length !== 3 || TALISMANS.some(row => !row.id) ||
-        GEAR.some(row => row.traits.length !== 4)) throw new Error("实时战斗配置不完整");
+        SAMPLES.length !== 6 || B003_SETS.length !== 3 || ENEMY_SKILLS.length === 0 ||
+        TALISMANS.some(row => !row.id) || GEAR.some(row => row.traits.length !== 4) ||
+        ENEMY_SKILLS.some(row => ![0, 1, 2].includes(row.sealTier))) throw new Error("实时战斗配置不完整");
 }
 
 export const gearById = (id: string): GearDef => {
@@ -202,6 +207,12 @@ export const talismanById = (id: string): TalismanDef => {
     const row = TALISMANS.find(item => item.id === id);
     if (!row) throw new Error(`未知符箓 ${id}`);
     return row;
+};
+export const enemySkillOf = (enemyCode: string, skill: string): EnemySkillDef | undefined => {
+    return ENEMY_SKILLS.find(item => item.enemyCode === enemyCode && item.skill === skill);
+};
+export const enemySkillsOf = (enemyCode: string): EnemySkillDef[] => {
+    return ENEMY_SKILLS.filter(item => item.enemyCode === enemyCode);
 };
 export const enemyById = (id: string): EnemyDef => {
     const row = ENEMIES.find(item => item.id === id);
