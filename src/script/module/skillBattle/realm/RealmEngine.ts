@@ -155,6 +155,8 @@ export interface CombatUnit {
     hp: number;
     maxHp: number;
     startHp: number;
+    /** 术法基准值 B：境界标准生命，与装备/临时生命上限无关。 */
+    spellBase: number;
     progress: number;
     slots: Array<TalismanSlot | null>;
     sets: TalismanSlot[][] | null;
@@ -378,7 +380,7 @@ export function currentStats(state: RealmState, unit: CombatUnit): Stats {
 function blankUnit(side: Side, name: string): CombatUnit {
     return {
         side, name, templateId: side, rank: side === "player" ? "player" : "normal", race: "修士",
-        resident: emptyStats(NAKED), hp: NAKED.hp, maxHp: NAKED.hp, startHp: NAKED.hp, progress: 0,
+        resident: emptyStats(NAKED), hp: NAKED.hp, maxHp: NAKED.hp, startHp: NAKED.hp, spellBase: 0, progress: 0,
         slots: emptySlots(), sets: null, setIndex: 0, publicCd: 0, skillCd: {}, statuses: [], shields: [], rock: null,
         traits: [], revealedTraits: [], attackPaused: false, retreatLeft: -1, retreatUsed: false, retreatDone: false,
         basicCount: 0, castCount: 0, diefeng: 0, edgeUntil: -1, edgeArmed: false, emberUntil: -1, emberArmed: false,
@@ -434,6 +436,7 @@ function buildUnit(side: Side, setup: UnitSetup | undefined, fallbackName: strin
     unit.startHp = unit.hp;
     unit.minHp = unit.hp;
     unit.hi.entryMax = unit.maxHp;
+    unit.spellBase = Math.max(1, setup?.spellBase ?? (REALM_RULE.spellBase > 0 ? REALM_RULE.spellBase : unit.maxHp));
     unit.progress = Math.round((setup?.progress ?? 0) * PROG_SCALE);
     unit.attackPaused = !!setup?.freezeAttack;
     unit.diefeng = setup?.diefeng ?? 0;
@@ -585,7 +588,7 @@ function frozenTick(state: RealmState): void {
         used = true;
     }
     if (unit.hp > 0 && !skip && !used) {
-        const raw = currentStats(state, unit).atk + hPct(unit, 20);
+        const raw = currentStats(state, unit).atk + bPct(unit, 20);
         const hit = blankHit(state.stepIndex, "T008", freeze.side, other(freeze.side), raw, "attack", 1);
         hit.basic = true; hit.direct = true; hit.castIndex = state.seq++;
         hit.muteSeal = true;
@@ -1060,7 +1063,7 @@ function applyCasts(state: RealmState): void {
             cast.blocked = true;
             foe.hi.cangming = undefined;
             const raw = estimateCastRaw(state, cast);
-            const tide = Math.max(hPct(foe, 35), Math.min(hPct(foe, 100), floorStable(raw)));
+            const tide = Math.max(bPct(foe, 35), Math.min(bPct(foe, 100), floorStable(raw)));
             const hit = blankHit(state.stepIndex, "T007", foe.side, cast.side, tide, "spell", 1);
             hit.direct = true;
             hit.castIndex = state.seq++;
@@ -1368,11 +1371,14 @@ function applyMystic(state: RealmState, cast: PlannedCast): void {
         }
     }
     if (def.kind === "wash") {
+        const before = unit.statuses.length;
         for (let count = def.ticks ?? 2; count > 0; count -= 1) removeBestDebuff(state, unit);
-        heal(state, unit, mysticPower(cast, def.amount ?? 80), def.id, true);
+        const removed = Math.max(0, before - unit.statuses.length);
+        heal(state, unit, mysticPower(cast, def.amount ?? 60) + removed * (def.alt ?? 25), def.id, true);
     }
     if (def.kind === "brand") {
-        spellHit(state, cast, mysticPower(cast, def.amount ?? 46), 0, 1, { direct: true });
+        const burning = foe.statuses.some(row => row.group === "burn");
+        spellHit(state, cast, mysticPower(cast, burning ? (def.cap ?? 70) : (def.amount ?? 46)), 0, 1, { direct: true });
         applyDot(state, foe, def.name, "burn", mysticPower(cast, def.alt ?? 10), def.ticks ?? 4, true, def.id);
     }
     if (def.kind === "melt") {
@@ -1402,16 +1408,24 @@ function applyMystic(state: RealmState, cast: PlannedCast): void {
     }
     if (def.kind === "plummet") {
         const seconds = def.duration ?? 8;
-        debuff(`${def.name}·降攻`, "atk", def.amount ?? 12, seconds);
-        debuff(`${def.name}·降速`, "speed", def.alt ?? 4, seconds);
+        const boosted = foe.statuses.some(row => row.group === "debuff" && (row.stat === "atk" || row.stat === "speed"));
+        debuff(`${def.name}·降攻`, "atk", (def.amount ?? 12) + (boosted ? 6 : 0), seconds);
+        debuff(`${def.name}·降速`, "speed", (def.alt ?? 4) + (boosted ? 2 : 0), seconds);
     }
     if (def.kind === "stake") {
         addShield(state, unit, mysticPower(cast, def.amount ?? 45), until(def.duration ?? 6), def.id, "talisman");
         unit.stake = { until: until(def.delay ?? 8), amount: def.alt ?? 25, charges: def.ticks ?? 3, progress: def.shred ?? 0.2 };
     }
     if (def.kind === "mirror") {
-        for (let count = def.ticks ?? 2; count > 0; count -= 1) removeBest(foe, "buff");
-        spellHit(state, cast, mysticPower(cast, def.amount ?? 74), 0, 1, { direct: true });
+        let dispelled = 0;
+        for (let count = def.ticks ?? 2; count > 0; count -= 1) {
+            if (!bestStatus(foe, "buff")) break;
+            removeBest(foe, "buff");
+            dispelled += 1;
+        }
+        const bonus = dispelled * (def.alt ?? 12);
+        spellHit(state, cast, mysticPower(cast, def.amount ?? 62) + bonus, 0, 1, { direct: true });
+        if (bonus > 0) addShield(state, unit, bonus, until(def.duration ?? 8), def.id, "talisman");
     }
     if (def.kind === "verdict") {
         spellHit(state, cast, mysticPower(cast, def.amount ?? 52), 0, 1, { direct: true });
@@ -1538,7 +1552,7 @@ function collect(state: RealmState): void {
             defender = attacker;
         } else if (defender.hi.cangming && attacker.side !== defender.side) {
             defender.hi.cangming = undefined;
-            const tide = Math.max(hPct(defender, 35), Math.min(hPct(defender, 100), floorStable(hit.raw)));
+            const tide = Math.max(bPct(defender, 35), Math.min(bPct(defender, 100), floorStable(hit.raw)));
             const counter = blankHit(state.stepIndex, "T007", defender.side, attacker.side, tide, "spell", 1);
             counter.direct = true; counter.castIndex = state.seq++;
             queueHit(state, counter);
@@ -2078,6 +2092,10 @@ function isHighTier(id: string): boolean {
 function hPct(unit: CombatUnit, pct: number): number {
     return Math.floor((unit.hi.entryMax || unit.maxHp) * pct / 100 + 1e-9);
 }
+/** 术法基准值 B 的百分比：不随装备生命或长生等临时上限成长。 */
+function bPct(unit: CombatUnit, pct: number): number {
+    return Math.floor((unit.spellBase || unit.hi.entryMax || unit.maxHp) * pct / 100 + 1e-9);
+}
 function dpow(cast: PlannedCast, base: number): number {
     return floorStable(scale(cast, base) * (1 + (cast.banner || 0)));
 }
@@ -2178,7 +2196,7 @@ function trySoul(state: RealmState, target: CombatUnit): boolean {
     target.shields = [];
     state.basics = state.basics.filter(row => row.side !== target.side);
     state.casts = state.casts.filter(row => row.side !== target.side);
-    addShield(state, target, hPct(target, 50), state.stepIndex + 800, "S003", "talisman");
+    addShield(state, target, bPct(target, 50), state.stepIndex + 800, "S003", "talisman");
     target.progress = 0;
     target.minHp = Math.max(target.minHp, target.hp);
     state.basics.push({ side: target.side, nth: target.basicCount + 1, created: state.seq++ });
@@ -2244,7 +2262,7 @@ function loseLife(state: RealmState, target: CombatUnit, amount: number, opts: L
             target.hp = Math.floor(target.maxHp * 0.5);
             target.minHp = Math.min(target.minHp, target.hp);
             log(state, { from: target.side, to: target.side, sourceId: "S004", raw: 0, note: "道果碎", hp: target.hp });
-            if (attacker) immortalDamage(state, attacker, hPct(target, 25), "S004", target, "fruit:" + action);
+            if (attacker) immortalDamage(state, attacker, bPct(target, 25), "S004", target, "fruit:" + action);
             return 0;
         }
         if (target.hi.vermilion) {
@@ -2253,7 +2271,7 @@ function loseLife(state: RealmState, target: CombatUnit, amount: number, opts: L
             target.minHp = Math.min(target.minHp, target.hp);
             target.statuses = target.statuses.filter(row => row.group !== "poison" && row.group !== "burn");
             log(state, { from: target.side, to: target.side, sourceId: "T011", raw: 0, note: "朱雀涅槃", hp: target.hp });
-            if (attacker) immortalDamage(state, attacker, hPct(target, 40), "T011", target, "vermilion:" + action);
+            if (attacker) immortalDamage(state, attacker, bPct(target, 40), "T011", target, "vermilion:" + action);
             return 0;
         }
     }
@@ -2298,7 +2316,7 @@ function applyHitLife(state: RealmState, hit: HitInst, defender: CombatUnit, att
     });
     if (defender.charge && loss > 0) defender.charge.damageTaken += loss;
     if (hit.sevenStar && attacker && attacker.hp > 0) {
-        const gain = Math.min(hPct(attacker, 75), Math.max(0, Math.floor(hit.raw - loss)));
+        const gain = Math.min(bPct(attacker, 75), Math.max(0, Math.floor(hit.raw - loss)));
         if (gain > 0) addShield(state, attacker, gain, state.stepIndex + 800, "T018", "talisman");
     }
     if (attacker && attacker.side !== defender.side && hit.kind !== "dot" && (hit.shield > 0 || loss > 0) && !hit.sourceId.startsWith("反") && !hit.muteSeal) {
@@ -2400,7 +2418,7 @@ function settleHiScripts(state: RealmState): void {
         if (row.kind === "calamity") {
             if (unit.hp > 0 && foe.hp > 0) {
                 const missing = Math.max(0, foe.maxHp - foe.hp);
-                const dmg = Math.min(missing, hPct(unit, 150));
+                const dmg = Math.min(missing, bPct(unit, 150));
                 immortalDamage(state, foe, dmg, "S007", unit);
             }
         } else if (row.kind === "altarEnd") {
@@ -2408,7 +2426,7 @@ function settleHiScripts(state: RealmState): void {
             if (altar) {
                 unit.hi.altar = undefined;
                 if (unit.hp > 0 && foe.hp > 0) {
-                    const dmg = hPct(unit, 55) + Math.min(Math.floor(altar.amount), hPct(unit, 100));
+                    const dmg = bPct(unit, 55) + Math.min(Math.floor(altar.amount), bPct(unit, 100));
                     immortalDamage(state, foe, dmg, "S009", unit);
                 }
             }
@@ -2420,7 +2438,8 @@ function settleHiScripts(state: RealmState): void {
 
 function estimateCastRaw(state: RealmState, cast: PlannedCast): number {
     const def = cast.def;
-    const H = unitOf(state, cast.side).hi.entryMax;
+    const caster = unitOf(state, cast.side);
+    const H = caster.spellBase || caster.hi.entryMax;
     const S = (amount: number) => Math.max(0, scale(cast, amount) * (1 + (cast.banner || 0)));
     const P = (pct: number) => Math.floor(H * pct / 100);
     if (def.kind === "multi") return (def.hits ?? []).reduce((sum, hit) => sum + S(hit.amount), 0);
@@ -2521,7 +2540,7 @@ function echoCrow(state: RealmState, cast: PlannedCast): void {
     state.muteSeal += 1;
     if ((id === "D004" || id === "D005") && unit.hp >= unit.maxHp) {
         // 目标仍有效但没有合法施放条件：改打 30%H 直伤。
-        highHit(state, copy, hPct(unit, 30));
+        highHit(state, copy, bPct(unit, 30));
     } else if (isHighTier(id)) {
         resolveHighCast(state, copy);
     } else {
@@ -2534,18 +2553,19 @@ function echoCrow(state: RealmState, cast: PlannedCast): void {
 /** 蛊王夺药按对手符文的原始治疗量结算（含天阶及以上的比例治疗）。 */
 function estimateHealBase(unit: CombatUnit, def: TalismanDef, stats: Stats): number {
     const S = (amount: number) => Math.max(0, Math.floor(amount * (1 + 0.02 * stats.spirit) + 1e-9));
-    if (def.kind === "heavenRiver") return hPct(unit, 55);
-    if (def.kind === "jianmu") return hPct(unit, 55);
-    if (def.kind === "longevity") return hPct(unit, 30);
-    if (def.kind === "vermilion") return hPct(unit, 40);
+    if (def.kind === "heavenRiver") return bPct(unit, 55);
+    if (def.kind === "jianmu") return bPct(unit, 55);
+    if (def.kind === "longevity") return bPct(unit, 30);
+    if (def.kind === "vermilion") return bPct(unit, 40);
     if (def.kind === "daoFruit") return Math.max(0, unit.maxHp - unit.hp);
     if (def.kind === "springHeal") return S(90) + 45;
     if (def.kind === "toxinHeal") return S(95) + 35;
-    if (def.kind === "traceLight") return hPct(unit, 60);
-    if (def.kind === "shiftCalamity") return hPct(unit, 40);
+    if (def.kind === "traceLight") return bPct(unit, 60);
+    if (def.kind === "shiftCalamity") return bPct(unit, 40);
     if (def.kind === "calamityEnd") return 0;
-    if (def.kind === "sevenStars") return hPct(unit, 75);
+    if (def.kind === "sevenStars") return bPct(unit, 75);
     if (def.kind === "tide") return S(def.amount ?? 55);
+    if (def.kind === "wash") return S(def.amount ?? 60) + S(def.alt ?? 25) * (def.ticks ?? 2);
     if (def.kind === "lowHeal") return S(def.alt ?? def.amount ?? 0);
     if (def.kind === "hot" || def.kind === "bloom" || def.kind === "wither" || def.kind === "leech") return S((def.amount ?? 0) + (def.alt ?? 0) * Math.max(0, (def.ticks ?? 1) - 1));
     return S(def.amount ?? 0);
@@ -2573,7 +2593,7 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
     const foe = unitOf(state, other(cast.side));
     const def = cast.def;
     const now = state.stepIndex;
-    const H = hPct(unit, 100);
+    const B = bPct(unit, 100);
     /* ---------- 地阶 ---------- */
     if (def.kind === "forgeBlade") {
         const shield = shieldTotal(unit);
@@ -2732,39 +2752,39 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
     }
     /* ---------- 天阶 ---------- */
     if (def.kind === "myriadSwords") {
-        highHit(state, cast, hPct(unit, 45), {}, 0, 1);
+        highHit(state, cast, bPct(unit, 45), {}, 0, 1);
         const rawBasic = currentStats(state, unit).atk;
         const basicHit = blankHit(now, def.id, cast.side, other(cast.side), rawBasic, "attack", 2);
         basicHit.basic = true; basicHit.direct = true; basicHit.castIndex = cast.castIndex;
         queueHit(state, basicHit);
-        const copyRaw = Math.max(hPct(unit, 20), Math.min(hPct(unit, 40), rawBasic));
+        const copyRaw = Math.max(bPct(unit, 20), Math.min(bPct(unit, 40), rawBasic));
         highHit(state, cast, copyRaw, {}, 0, 3);
         highHit(state, cast, copyRaw, {}, 0, 4);
     }
     if (def.kind === "whiteTiger") {
-        highHit(state, cast, hPct(unit, 65), { pierce: 1, ignoreShield: true }, 0, 1);
-        const extra = Math.min(hPct(unit, 40), Math.floor(shieldTotal(foe)));
+        highHit(state, cast, bPct(unit, 65), { pierce: 1, ignoreShield: true }, 0, 1);
+        const extra = Math.min(bPct(unit, 40), Math.floor(shieldTotal(foe)));
         if (extra > 0) highHit(state, cast, extra, { pierce: 1, ignoreShield: true }, 0, 2);
     }
     if (def.kind === "armory") {
-        highHit(state, cast, hPct(unit, 45));
-        foe.hi.redirect = { minRaw: hPct(unit, 35), maxRaw: hPct(unit, 90) };
+        highHit(state, cast, bPct(unit, 45));
+        foe.hi.redirect = { minRaw: bPct(unit, 35), maxRaw: bPct(unit, 90) };
     }
     if (def.kind === "longevity") {
         const gain = hPct(unit, 60);
         unit.maxHp += gain;
         unit.hp = Math.min(unit.maxHp, unit.hp + gain);
-        heal(state, unit, hPct(unit, 30), def.id, true);
+        heal(state, unit, bPct(unit, 30), def.id, true);
     }
     if (def.kind === "guKing") {
-        highHit(state, cast, hPct(unit, 45));
-        applyHiDot(state, foe, def.name, "poison", Math.floor(hPct(unit, 40) / 4 + 1e-9), 4, 100, def.id, cast.side);
-        foe.hi.guMark = { by: cast.side, cap: hPct(unit, 45) };
+        highHit(state, cast, bPct(unit, 45));
+        applyHiDot(state, foe, def.name, "poison", Math.floor(bPct(unit, 40) / 4 + 1e-9), 4, 100, def.id, cast.side);
+        foe.hi.guMark = { by: cast.side, cap: bPct(unit, 45) };
     }
     if (def.kind === "jianmu") {
-        heal(state, unit, hPct(unit, 55), def.id, true);
+        heal(state, unit, bPct(unit, 55), def.id, true);
         const atkBefore = currentStats(state, unit).atk;
-        const bonus = Math.floor(Math.min(unit.hp * 0.10, atkBefore, H * 0.25) + 1e-9);
+        const bonus = Math.floor(Math.min(unit.hp * 0.10, atkBefore, B * 0.25) + 1e-9);
         unit.hi.jianmu = bonus;
         const raw = currentStats(state, unit).atk;
         const hit = blankHit(now, def.id, cast.side, other(cast.side), raw, "attack", 1);
@@ -2772,18 +2792,18 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
         queueHit(state, hit);
     }
     if (def.kind === "cangming") {
-        addShield(state, unit, hPct(unit, 55), now + 800, def.id, "talisman");
+        addShield(state, unit, bPct(unit, 55), now + 800, def.id, "talisman");
         unit.hi.cangming = true;
     }
     if (def.kind === "coldPrison") {
-        highHit(state, cast, hPct(unit, 45));
+        highHit(state, cast, bPct(unit, 45));
         // 立刻进入两次单方行动：战斗时钟停在当前步，逐个冻结步结算。
         state.freeze = { side: cast.side, left: 2, ids: unit.slots.map(row => row ? row.talismanId : null) };
         log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "时停", hp: unit.hp });
     }
     if (def.kind === "heavenRiver") {
-        heal(state, unit, hPct(unit, 55), def.id, true);
-        highHit(state, cast, hPct(unit, 35));
+        heal(state, unit, bPct(unit, 55), def.id, true);
+        highHit(state, cast, bPct(unit, 35));
         cleanseNegatives(state, unit);
         clearEnemyBuffs(foe);
     }
@@ -2793,42 +2813,42 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
         if (foe.hi.xuanwu || foe.hi.buzhu || foe.flatGuard || foe.overGuard) { cats += 1; foe.hi.xuanwu = undefined; foe.hi.buzhu = undefined; foe.flatGuard = null; foe.overGuard = null; }
         if (foe.rock || foe.parry || foe.stake) { cats += 1; foe.rock = null; foe.parry = null; foe.stake = null; }
         if (foe.hi.vermilion) { cats += 1; foe.hi.vermilion = false; }
-        highHit(state, cast, hPct(unit, 70) + Math.min(4, cats) * hPct(unit, 10));
+        highHit(state, cast, bPct(unit, 70) + Math.min(4, cats) * bPct(unit, 10));
     }
     if (def.kind === "vermilion") {
-        heal(state, unit, hPct(unit, 40), def.id, true);
+        heal(state, unit, bPct(unit, 40), def.id, true);
         unit.hi.vermilionUsed = true;
         unit.hi.vermilion = true;
     }
     if (def.kind === "prairieFire") {
-        highHit(state, cast, hPct(unit, 55));
+        highHit(state, cast, bPct(unit, 55));
         const kinds = new Set<string>();
         for (const row of foe.statuses) {
             if (row.group === "poison" || row.group === "burn") kinds.add(row.group);
             else if (row.group === "debuff" && row.cleansable) kinds.add("d:" + (row.stat ?? row.name));
         }
         const count = Math.min(6, kinds.size + 3);
-        for (let i = 0; i < count; i += 1) applyHiDot(state, foe, def.name, "burn", hPct(unit, 12), 2, 100, def.id, cast.side, true);
+        for (let i = 0; i < count; i += 1) applyHiDot(state, foe, def.name, "burn", bPct(unit, 12), 2, 100, def.id, cast.side, true);
     }
     if (def.kind === "buzhou") {
-        addShield(state, unit, hPct(unit, 40), now + 800, def.id, "talisman");
-        unit.hi.buzhu = { charges: 3, cap: hPct(unit, 10), used: 0 };
+        addShield(state, unit, bPct(unit, 40), now + 800, def.id, "talisman");
+        unit.hi.buzhu = { charges: 3, cap: bPct(unit, 10), used: 0 };
     }
     if (def.kind === "earthVein") {
         if (foe.hi.earthOnce) {
-            highHit(state, cast, hPct(unit, 60));
+            highHit(state, cast, bPct(unit, 60));
         } else {
             const armor = Math.max(0, currentStats(state, foe).armor);
             const steal = Math.min(30, Math.floor(armor + 1e-9));
             if (steal > 0) foe.resident.armor = Math.max(0, foe.resident.armor - steal);
             unit.hi.earthArmor = Math.max(15, steal);
             foe.hi.earthOnce = true;
-            highHit(state, cast, hPct(unit, 60) + steal * 3, { pierce: 1 });
+            highHit(state, cast, bPct(unit, 60) + steal * 3, { pierce: 1 });
         }
     }
     if (def.kind === "prisonSeal") {
-        highHit(state, cast, hPct(unit, 55));
-        addShield(state, unit, hPct(unit, 30), now + 800, def.id, "talisman");
+        highHit(state, cast, bPct(unit, 55));
+        addShield(state, unit, bPct(unit, 30), now + 800, def.id, "talisman");
         const cands = foe.slots.map((slot, index) => ({ slot, index }))
             .filter(row => row.slot && row.slot.count > 0 && /^[FLXD]\d{3}$/.test(row.slot.talismanId) && row.slot.talismanId !== foe.hi.sealed)
             .sort((a, b) => b.slot!.count - a.slot!.count);
@@ -2845,7 +2865,7 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
         }
     }
     if (def.kind === "heavenSecret") {
-        addShield(state, unit, hPct(unit, 50), now + 800, def.id, "talisman");
+        addShield(state, unit, bPct(unit, 50), now + 800, def.id, "talisman");
         const selfRatio = unit.maxHp > 0 ? unit.hp / unit.maxHp : 1;
         const foeRatio = foe.maxHp > 0 ? foe.hp / foe.maxHp : 1;
         const ids = selfRatio <= 0.5 ? ["X010", "D007"] : foeRatio <= 0.6 ? ["X001", "D001"] : ["D014", "D012"];
@@ -2853,7 +2873,7 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
         log(state, { from: unit.side, sourceId: def.id, note: ids[0] === "X010" ? "救命" : ids[0] === "X001" ? "破阵" : "抢攻", hp: unit.hp });
     }
     if (def.kind === "forbidArt") {
-        highHit(state, cast, hPct(unit, 50));
+        highHit(state, cast, bPct(unit, 50));
         const index = foe.slots.findIndex(row => row && row.count > 0 && /^[FLXD]\d{3}$/.test(row.talismanId));
         const empty = unit.slots.findIndex(row => !row);
         if (index >= 0 && empty >= 0) {
@@ -2862,35 +2882,35 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
             unit.slots[empty] = { talismanId: stolen, count: 1, core: true, revealed: true };
             log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: `截获${stolen}`, hp: foe.hp });
         } else {
-            highHit(state, cast, hPct(unit, 35), {}, 0, 2);
+            highHit(state, cast, bPct(unit, 35), {}, 0, 2);
             clearEnemyBuffs(foe);
         }
     }
     if (def.kind === "sevenStars") {
         const missing = unit.maxHp - unit.hp;
         if (missing >= unit.maxHp * 0.3) {
-            const amount = hPct(unit, 75);
+            const amount = bPct(unit, 75);
             const actual = heal(state, unit, amount, def.id, true);
             const overflow = Math.max(0, amount - actual);
             if (overflow > 0) highHit(state, cast, Math.min(overflow, amount), { pierce: 1 });
             log(state, { from: unit.side, sourceId: def.id, note: "天权", hp: unit.hp });
         } else {
-            highHit(state, cast, hPct(unit, 75), { sevenStar: true });
+            highHit(state, cast, bPct(unit, 75), { sevenStar: true });
             log(state, { from: unit.side, to: foe.side, sourceId: def.id, note: "天枢", hp: foe.hp });
         }
     }
     /* ---------- 仙阶 ---------- */
     if (def.kind === "immortalSlash") {
-        const line = Math.floor(Math.min(0.35 * foe.maxHp, H) + 1e-9);
+        const line = Math.floor(Math.min(0.35 * foe.maxHp, B) + 1e-9);
         if (foe.hp <= line) {
             executeTarget(state, foe, def.id);
         } else {
-            immortalDamage(state, foe, hPct(unit, 50), def.id, unit);
+            immortalDamage(state, foe, bPct(unit, 50), def.id, unit);
             if (foe.hp > 0) foe.hi.mark = { until: now + 400, threshold: line };
         }
     }
     if (def.kind === "openHeaven") {
-        const cut = Math.min(Math.floor(foe.maxHp * 0.4 + 1e-9), hPct(unit, 120));
+        const cut = Math.min(Math.floor(foe.maxHp * 0.4 + 1e-9), bPct(unit, 120));
         const actual = Math.min(Math.max(0, foe.maxHp - 1), cut);
         if (actual > 0) {
             foe.maxHp -= actual;
@@ -2927,7 +2947,7 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
                     if (row.nextTick != null) copy.nextTick = now + Math.max(100, row.nextTick - best!.step);
                     return copy;
                 });
-            addShield(state, unit, hPct(unit, 60), now + 800, def.id, "talisman");
+            addShield(state, unit, bPct(unit, 60), now + 800, def.id, "talisman");
             state.basics.push({ side: unit.side, nth: unit.basicCount + 1, created: state.seq++ });
             log(state, { from: unit.side, to: unit.side, sourceId: def.id, note: "溯光", hp: unit.hp });
         }
@@ -2935,17 +2955,17 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
     if (def.kind === "shiftCalamity") {
         const logRows = (unit.hi.lifeLog || []).filter(row => row.step >= now - 400);
         unit.hi.lifeLog = logRows;
-        const L = Math.min(Math.floor(logRows.reduce((sum, row) => sum + row.amount, 0) + 1e-9), H);
-        heal(state, unit, L + hPct(unit, 40), def.id, true);
-        immortalDamage(state, foe, L + hPct(unit, 55), def.id, unit);
+        const L = Math.min(Math.floor(logRows.reduce((sum, row) => sum + row.amount, 0) + 1e-9), B);
+        heal(state, unit, L + bPct(unit, 40), def.id, true);
+        immortalDamage(state, foe, L + bPct(unit, 55), def.id, unit);
     }
     if (def.kind === "calamityEnd") {
-        immortalDamage(state, foe, hPct(unit, 65), def.id, unit);
+        immortalDamage(state, foe, bPct(unit, 65), def.id, unit);
         state.hiScripts.push({ step: now + 400, kind: "calamity", side: cast.side });
     }
     if (def.kind === "goldenCrow") {
-        highHit(state, cast, hPct(unit, 35), {}, 0, 1);
-        highHit(state, cast, hPct(unit, 35), {}, 0, 2);
+        highHit(state, cast, bPct(unit, 35), {}, 0, 1);
+        highHit(state, cast, bPct(unit, 35), {}, 0, 2);
         unit.hi.crow = 5;
     }
     if (def.kind === "stateAltar") {
@@ -2953,7 +2973,7 @@ function resolveHighCast(state: RealmState, cast: PlannedCast): void {
         state.hiScripts.push({ step: now + 600, kind: "altarEnd", side: cast.side });
     }
     if (def.kind === "fengshan") {
-        addShield(state, unit, hPct(unit, 60), now + 800, def.id, "talisman");
+        addShield(state, unit, bPct(unit, 60), now + 800, def.id, "talisman");
         unit.hi.seals = 1;
         unit.hi.sealProgress = 0;
         unit.hi.sealLast = now;

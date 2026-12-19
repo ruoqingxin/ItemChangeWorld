@@ -132,6 +132,8 @@ export interface UnitSetup {
     progress?: number;
     /** 开局攻击进度暂停。撤退、蓄力和首领窗口也走同一暂停。 */
     freezeAttack?: boolean;
+    /** 术法基准值 B；缺省取 realm_rule.spell_base。 */
+    spellBase?: number;
     phase?: string;
     /** 探针或快照里的额外特性。正式穿戴仍从装备读取。 */
     traits?: string[];

@@ -403,6 +403,14 @@ export class InventoryRules {
     static talismanCount(state: InventoryState, templateId: number): number {
         return state.items.filter(item => item.location.space === "talisman" && item.templateId === templateId).length;
     }
+    /** 方案 B：符匣单格同种符箓携带上限按品阶递减（凡6/灵5/玄4/地3/天2/仙1）。 */
+    private static readonly TALISMAN_CARRY_CAP: Record<string, number> = { F: 6, L: 5, X: 4, D: 3, T: 2, S: 1 };
+    static talismanCarryCap(code: string): number {
+        return this.TALISMAN_CARRY_CAP[code.charAt(0)] ?? 1;
+    }
+    static talismanCarryCapFor(template: InventoryTemplate): number {
+        return this.talismanCarryCap(this.talismanCode(template));
+    }
     /** 给界面和开战用的五格名单。数量只算已经拖入符箓匣的实体。 */
     static talismanLoadout(config: InventoryConfig, state: InventoryState): Array<{ templateId: number; code: string; name: string; count: number } | null> {
         return (state.talismanSlots ?? [null, null, null, null, null]).map(id => {
@@ -728,12 +736,15 @@ export class InventoryRules {
                     state.talismanSlots = slots;
                     break;
                 }
-                // 同名符箓只叠加到已有符槽，张数不设上限；没有实体的空绑定可以被另一张符替换。
+                // 同名符箓叠加到已有符槽，但受品阶单格上限约束；没有实体的空绑定可以被另一张符替换。
                 let slot = command.slot;
                 if (existing >= 0) {
                     if (slots[slot] != null && slots[slot] !== template.id &&
                         state.items.some(row => row.location.space === "talisman" && row.templateId === slots[slot]))
                         throw new Error("这个符槽已有其他符箓");
+                    const cap = this.talismanCarryCapFor(template);
+                    if (this.talismanCount(state, template.id) >= cap)
+                        throw new Error(`符匣每格最多携带 ${cap} 张该品阶符箓`);
                     slot = existing;
                 } else if (slots[slot] != null &&
                     state.items.some(row => row.location.space === "talisman" && row.templateId === slots[slot])) {
@@ -907,7 +918,10 @@ export class InventoryRules {
                 seen.add(id);
                 const template = config.templates.find(row => row.id === id);
                 if (!template || template.kind !== "talisman") throw new Error("符匣装配无效");
-                talismanById(this.talismanCode(template));
+                const code = this.talismanCode(template);
+                talismanById(code);
+                if (this.talismanCount(state, id) > this.talismanCarryCap(code))
+                    throw new Error("符匣装配超过携带上限");
             }
         }
         if (state.talismanStore !== undefined) {

@@ -1785,6 +1785,7 @@ export class Irealm_ruleConfig {
         this.guard_seconds = _buf_.ReadInt()
         this.drink_percent = _buf_.ReadInt()
         this.nurture = _buf_.ReadInt()
+        this.spell_base = _buf_.ReadInt()
     }
 
     /**
@@ -1835,6 +1836,10 @@ export class Irealm_ruleConfig {
      * 养元在正常击杀时回复的生命
      */
     readonly nurture: number
+    /**
+     * 术法基准值B：境界标准生命，用于符箓直接术法攻击、治疗、普通护盾等成长数值；不随装备生命变化
+     */
+    readonly spell_base: number
 
 
 }

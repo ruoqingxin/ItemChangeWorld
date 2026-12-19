@@ -523,7 +523,7 @@ test("128 个种子的地图预算、连通性、确定性和首领出口",()=>{
     }
 });
 
-test("符箓匣收走实体，同名不限张数叠加，战斗按匣内张数扣符",()=>{
+test("符箓匣收走实体，同名按品阶上限叠加，战斗按匣内张数扣符",()=>{
     const {tables}=require("./config-fixture.cjs");
     const {MarketConfigUtils}=load("module/market/utils/MarketConfigUtils.js");
     const {talismanById}=load("module/skillBattle/realm/RealmCatalog.js");
@@ -737,5 +737,26 @@ test("旧24槽叠加与旧15槽符箓区域存档读取时按当前18槽规则�
     assert.equal(reloaded.inventory.talismanStore.length,18);
     assert.deepEqual(reloaded.inventory.talismanStore.slice(0,2),[tal.id,null]);
     assert.equal(reloaded.inventory.marketPurchases.find(row=>row.goodsId===offer.id).count,1);
+});
+test("符匣单格携带上限按品阶：凡6灵5玄4地3天2仙1",()=>{
+    const caps={F:6,L:5,X:4,D:3,T:2,S:1};
+    for(const [prefix,cap] of Object.entries(caps)){
+        const t=c.templates.find(row=>row.kind==="talisman"&&row.icon.includes("/talisman/"+prefix));
+        assert.ok(t,prefix);
+        let state=start();
+        const items=[];
+        for(let i=0;i<cap+1;i++){
+            const item=I.createItem(c,t.id,`cap-${prefix}-${i}`,{space:"warehouse"},17);
+            items.push(item);state.items.push(item);
+        }
+        for(let i=0;i<cap;i++){
+            const item=items[i];
+            state=I.apply(c,state,{type:"bindTalisman",slot:0,uid:item.uid,from:item.location},1000).state;
+        }
+        assert.equal(I.talismanCount(state,t.id),cap);
+        const extra=items[cap];
+        assert.throws(()=>I.apply(c,state,{type:"bindTalisman",slot:0,uid:extra.uid,from:extra.location},1000),
+            new RegExp(`最多携带 ${cap} 张`));
+    }
 });
 console.log(`储物与地图：${groups} 组通过`);

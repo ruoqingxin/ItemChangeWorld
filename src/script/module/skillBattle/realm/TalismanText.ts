@@ -8,14 +8,14 @@ const HIGH_SHORT: Record<string, string> = {
     frostSeal: "盾95·旧盾冰封", kindleBurn: "伤90·双倍引爆", burnContract: "借增益伤92+", sunStrike: "额外普攻+65穿甲",
     ridgeGuard: "盾100·叠至140", moveMountain: "攻+20~30·即出手", sinkEarth: "破盾100·伤85", misfortune: "伤80·转毒火60",
     stealArt: "伤85·夺法或加灵", invert: "回85·反转或盾",
-    myriadSwords: "剑击45%H·复制两遍", whiteTiger: "穿盾65%H+盾伤40%H", armory: "伤45%H·敌普攻反噬", longevity: "上限+60%H·回90%H",
-    guKing: "伤45%H·毒40%H·夺药", jianmu: "回55%H·血化攻", cangming: "盾55%H·吞下一招", coldPrison: "伤45%H·时停两次行动",
-    heavenRiver: "回55%H·伤35%H·清负", burnHeaven: "破防70%H+最多40%H", vermilion: "回40%H·立命契", prairieFire: "伤55%H·六团灼烧",
-    buzhou: "盾40%H·三招各限10%H", earthVein: "伤60%H·夺甲化攻", prisonSeal: "伤55%H·盾30%H·封招", heavenSecret: "盾50%H·三选一组合",
-    forbidArt: "伤50%H·截获敌术", sevenStars: "伤75%H 或 治疗75%H",
-    immortalSlash: "50%H伤·残血斩决", openHeaven: "切上限40%M~120%H", returnSoul: "阵亡后满血再战", daoFruit: "三枚道果替命",
-    traceLight: "回60%H+盾·满血", shiftCalamity: "回L+40%H·伤L+55%H", calamityEnd: "伤65%H·四息追债", goldenCrow: "两次35%H·五次复制",
-    stateAltar: "六息代死·伤归己", fengshan: "60%H盾·三印定胜负", avatar: "满血接手·三张虚符", returnVoid: "舍战携物归宗",
+    myriadSwords: "剑击45%B·复制两遍", whiteTiger: "穿盾65%B+盾伤40%B", armory: "伤45%B·敌普攻反噬", longevity: "上限+60%H·回30%B",
+    guKing: "伤45%B·毒40%B·夺药", jianmu: "回55%B·血化攻", cangming: "盾55%B·吞下一招", coldPrison: "伤45%B·时停两次行动",
+    heavenRiver: "回55%B·伤35%B·清负", burnHeaven: "破防70%B+最多40%B", vermilion: "回40%B·立命契", prairieFire: "伤55%B·六团灼烧",
+    buzhou: "盾40%B·三招各限10%B", earthVein: "伤60%B·夺甲化攻", prisonSeal: "伤55%B·盾30%B·封招", heavenSecret: "盾50%B·三选一组合",
+    forbidArt: "伤50%B·截获敌术", sevenStars: "伤/疗75%B·按血自动择一",
+    immortalSlash: "50%B伤·残血斩决", openHeaven: "切上限40%M~120%B", returnSoul: "阵亡后满血再战", daoFruit: "三枚道果替命",
+    traceLight: "回60%B+盾·满血", shiftCalamity: "回L+40%B·伤L+55%B", calamityEnd: "伤65%B·四息追债", goldenCrow: "两次35%B·五次复制",
+    stateAltar: "六息代死·伤归己", fengshan: "60%B盾·三印定胜负", avatar: "满血接手·三张虚符", returnVoid: "舍战携物归宗",
 };
 
 const HIGH_DESC: Record<string, string> = {
@@ -37,34 +37,34 @@ const HIGH_DESC: Record<string, string> = {
     misfortune: "造成80伤害并清除自身全部普通毒火，将其未结算伤害按原时序转给敌方，最多60，超额清除。",
     stealArt: "造成85伤害；夺取敌方剩余时间最长的一项普通属性增益，持续至少6秒、最多10秒；无可夺目标则自身灵性加15持续8秒。",
     invert: "清除自身全部普通属性减益并立即回复85；将其中绝对值最大的一项翻为等额增益持续8秒；无减益则获得60盾持续6秒。",
-    myriadSwords: "立即打出45%H剑击，再发动一次不耗进度的本体普攻；将这次普攻命中时本体及友方附击的防御前伤害合为剑谱并复制两遍，每遍保底20%H、上限40%H。",
-    whiteTiger: "本击跳过普通盾、护甲和单次格挡，造成65%H伤害；再按敌当前普通盾总量追加等量伤害，最多40%H，同样穿透，敌盾原封不动。",
-    armory: "造成45%H伤害；敌方下一次本体普攻改为打向自己，该击防御前伤害至少35%H、最多90%H；敌无普攻模块则当场追加45%H。",
-    longevity: "本战最大生命上限提高60%H，同时当前生命增加60%H，再治疗30%H；战后恢复原上限，只截断超额生命。",
-    guKing: "造成45%H直伤并植入总量40%H的四跳普通蛊毒；夺走敌方下一次主动治疗整单，按其原始治疗量反向扣敌生命并等量治疗己方，各最多45%H。",
-    jianmu: "立即恢复55%H；把min(当前生命×10%，施放前基础物攻×100%，25%H)写入本场基础物攻，不扣生命；立即发动一次本体普攻。",
-    cangming: "先给55%H盾；下一次敌方直接攻击按整招收走，取消该招全部伤害段及敌对附效，再将整招防御前伤害合为一道潮击返还，最低35%H、最高100%H。",
-    coldPrison: "造成45%H伤害；立刻进入两次单方行动：每步选一次本体普攻（附加20%H），或消耗一张施放时已在符匣的凡至地阶实物符；期间战斗时钟、公共间隔、进度、持续伤害与治疗、限时状态等全部暂停。",
-    heavenRiver: "自身回复55%H、敌受35%H伤害；清除自身全部可清负面，并驱散敌方全部攻击向普通正面（属性增益、限次强化、待发反击），不再清除敌盾与防御向增益。",
-    burnHeaven: "先焚毁敌方全部普通盾、可破独立法障、普通减伤和本阶段可破保命契约，再造成70%H直伤；每焚毁一种防御类别追加10%H，最多四类。",
-    vermilion: "立即回复40%H并立下命契；本场下一次生命将归零时截住整次致命扣血，生命设为当前上限的60%，清除普通毒火，造成40%H神火反击；可被焚天破除。",
-    prairieFire: "立即斩出55%H伤害；把敌身上每一类普通负面各复制为一团12%H的独立灼烧，额外自带三团，总计最多六团，每团两秒两跳；被提前净化则在净化者身上立即结算余伤。",
-    buzhou: "立即获得40%H盾；本场接下来三招敌方直接攻击，每一整招最多扣除10%H生命，单段与多段共享额度，超额消失。",
-    earthVein: "立即造成60%H伤害；将敌方当前正护甲挖走并凝成己方本场基础护甲，最多30点，不足15点时补到15点；夺来的每点护甲另造3点穿甲伤害。",
-    prisonSeal: "造成55%H伤害、给自身30%H盾；施放前从敌方已公开的主动招式中选一招按封印等级结算：普通招本场禁发，核心招打断蓄力并令下一次延后3秒且数值降低30%；无可选则剥夺敌方接下来两次本体普攻。",
-    heavenSecret: "立即给50%H盾；从三条双符组合中选一条同刻按顺序完整施放（五雷→铸锋 / 回澜→玄武 / 移山→借阳），不扣实物、不占额外符位、不产生封禅法印。",
-    forbidArt: "立即造成50%H伤害；截获敌方下一招可夺普通主动术，敌方照付代价、原术取消，原符位暂变为该术由玩家免费施放一次；无可夺则获得破法印：追加35%H伤害并清除全部敌方普通增益。",
-    sevenStars: "施放时预演两份完整结果并择一：天枢打75%H直伤，未造成的生命伤害按差额转为己盾；天权治疗75%H，溢出治疗转为穿甲直伤；差额最多75%H。",
-    immortalSlash: "目标生命不高于min(35%M，100%H)时立即斩决，越过道果、朱雀、还魂及普通保命；否则造成50%H仙法扣血并留剑痕4秒，剑痕期间目标受任意直接伤害后入线即斩决。",
-    openHeaven: "从敌方当前阶段生命上限中永久切走min(40%M，120%H)，保留至少1点上限，并按实际切走量扣除当前生命，按仙法扣血；此后治疗与复生都受新上限约束，转阶段后恢复。",
-    returnSoul: "携入符匣待命，阵亡且本次仙阶机会仍在时可耗符还魂：重建角色，生命回满至当前有效上限，清除自身普通状态和本方待发攻击，获得50%H普通盾，普攻进度设为100%。",
-    daoFruit: "立即回满并凝成三枚道果；同一根动作至多碎一果，首个致死段改为生命上限的50%，敌人再受25%H仙法扣血；道果先于朱雀触发。",
-    traceLight: "回看本阶段最近5秒快照，恢复生命与普通盾最高的一刻（可手选），清除普通负面，再给60%H普通盾和一次不耗进度的普攻；敌方已受伤害照留。",
-    shiftCalamity: "累计本阶段最近4秒由敌人造成的实际生命损失L；先恢复min(L，100%H)＋40%H生命，再令敌方承受min(L，100%H)＋55%H仙法扣血。",
-    calamityEnd: "立即造成65%H仙法扣血并点燃四息劫香；第4秒按敌方当前有效上限减当前生命的缺口额外造成等量仙法扣血，上限150%H；提前转阶段则香灭。",
-    goldenCrow: "立即发出两道各35%H直伤；随后本场每次自然本体普攻或玩家主动使用凡至地阶实物符时，完整再施一次，最多兑现5次；复制不耗库存、不占公共间隔、不产生法印。",
-    stateAltar: "立一方山河持续6秒；期间一切针对自身的敌方伤害改由山河承受，己方生命与盾不扣；到时敌人承受55%H＋min(R，100%H)仙法扣血，R为转走的原应扣血与扣盾总额。",
-    fengshan: "把本阶段剩余战斗改为三印争夺：立即给己方60%H盾并占一印；双方各自每累计max(30%H，15%M)有效战果取一印，取印间隔至少2秒；先集齐三印者令对手本阶段生命归零。",
+    myriadSwords: "立即打出45%B剑击，再发动一次不耗进度的本体普攻；将这次普攻命中时本体及友方附击的防御前伤害合为剑谱并复制两遍，每遍保底20%B、上限40%B。",
+    whiteTiger: "本击跳过普通盾、护甲和单次格挡，造成65%B伤害；再按敌当前普通盾总量追加等量伤害，最多40%B，同样穿透，敌盾原封不动。",
+    armory: "造成45%B伤害；敌方下一次本体普攻改为打向自己，该击防御前伤害至少35%B、最多90%B；敌无普攻模块则当场追加45%B。",
+    longevity: "本战最大生命上限提高60%H，同时当前生命增加60%H，再治疗30%B；战后恢复原上限，只截断超额生命。",
+    guKing: "造成45%B直伤并植入总量40%B的四跳普通蛊毒；夺走敌方下一次主动治疗整单，按其原始治疗量反向扣敌生命并等量治疗己方，各最多45%B。",
+    jianmu: "立即恢复55%B；把min(当前生命×10%，施放前基础物攻×100%，25%B)写入本场基础物攻，不扣生命；立即发动一次本体普攻。",
+    cangming: "先给55%B盾；下一次敌方直接攻击按整招收走，取消该招全部伤害段及敌对附效，再将整招防御前伤害合为一道潮击返还，最低35%B、最高100%B。",
+    coldPrison: "造成45%B伤害；立刻进入两次单方行动：每步选一次本体普攻（附加20%B），或消耗一张施放时已在符匣的凡至地阶实物符；期间战斗时钟、公共间隔、进度、持续伤害与治疗、限时状态等全部暂停。",
+    heavenRiver: "自身回复55%B、敌受35%B伤害；清除自身全部可清负面，并驱散敌方全部攻击向普通正面（属性增益、限次强化、待发反击），不再清除敌盾与防御向增益。",
+    burnHeaven: "先焚毁敌方全部普通盾、可破独立法障、普通减伤和本阶段可破保命契约，再造成70%B直伤；每焚毁一种防御类别追加10%B，最多四类。",
+    vermilion: "立即回复40%B并立下命契；本场下一次生命将归零时截住整次致命扣血，生命设为当前上限的60%，清除普通毒火，造成40%B神火反击；可被焚天破除。",
+    prairieFire: "立即斩出55%B伤害；把敌身上每一类普通负面各复制为一团12%B的独立灼烧，额外自带三团，总计最多六团，每团两秒两跳；被提前净化则在净化者身上立即结算余伤。",
+    buzhou: "立即获得40%B盾；本场接下来三招敌方直接攻击，每一整招最多扣除10%B生命，单段与多段共享额度，超额消失。",
+    earthVein: "立即造成60%B伤害；将敌方当前正护甲挖走并凝成己方本场基础护甲，最多30点，不足15点时补到15点；夺来的每点护甲另造3点穿甲伤害。",
+    prisonSeal: "造成55%B伤害、给自身30%B盾；施放前从敌方已公开的主动招式中选一招按封印等级结算：普通招本场禁发，核心招打断蓄力并令下一次延后3秒且数值降低30%；无可选则剥夺敌方接下来两次本体普攻。",
+    heavenSecret: "立即给50%B盾；从三条双符组合中选一条同刻按顺序完整施放（五雷→铸锋 / 回澜→玄武 / 移山→借阳），不扣实物、不占额外符位、不产生封禅法印。",
+    forbidArt: "立即造成50%B伤害；截获敌方下一招可夺普通主动术，敌方照付代价、原术取消，原符位暂变为该术由玩家免费施放一次；无可夺则获得破法印：追加35%B伤害并清除全部敌方普通增益。",
+    sevenStars: "施放时按当前状态自动择一：自身已损失生命达到30%B时行天权，治疗75%B，溢出治疗转为穿甲直伤；否则行天枢，打75%B直伤，未造成的生命伤害按差额转为己盾；差额最多75%B。界面只显示本次将走的分支与数值，不做双分支预演。",
+    immortalSlash: "目标生命不高于min(35%M，100%B)时立即斩决，越过道果、朱雀、还魂及普通保命；否则造成50%B仙法扣血并留剑痕4秒，剑痕期间目标受任意直接伤害后入线即斩决。",
+    openHeaven: "从敌方当前阶段生命上限中永久切走min(40%M，120%B)，保留至少1点上限，并按实际切走量扣除当前生命，按仙法扣血；此后治疗与复生都受新上限约束，转阶段后恢复。",
+    returnSoul: "携入符匣待命，阵亡且本次仙阶机会仍在时可耗符还魂：重建角色，生命回满至当前有效上限，清除自身普通状态和本方待发攻击，获得50%B普通盾，普攻进度设为100%。",
+    daoFruit: "立即回满并凝成三枚道果；同一根动作至多碎一果，首个致死段改为生命上限的50%，敌人再受25%B仙法扣血；道果先于朱雀触发。",
+    traceLight: "回看本阶段最近5秒快照，恢复生命与普通盾最高的一刻（可手选），清除普通负面，再给60%B普通盾和一次不耗进度的普攻；敌方已受伤害照留。",
+    shiftCalamity: "累计本阶段最近4秒由敌人造成的实际生命损失L；先恢复min(L，100%B)＋40%B生命，再令敌方承受min(L，100%B)＋55%B仙法扣血。",
+    calamityEnd: "立即造成65%B仙法扣血并点燃四息劫香；第4秒按敌方当前有效上限减当前生命的缺口额外造成等量仙法扣血，上限150%B；提前转阶段则香灭。",
+    goldenCrow: "立即发出两道各35%B直伤；随后本场每次自然本体普攻或玩家主动使用凡至地阶实物符时，完整再施一次，最多兑现5次；复制不耗库存、不占公共间隔、不产生法印。",
+    stateAltar: "立一方山河持续6秒；期间一切针对自身的敌方伤害改由山河承受，己方生命与盾不扣；到时敌人承受55%B＋min(R，100%B)仙法扣血，R为转走的原应扣血与扣盾总额。",
+    fengshan: "把本阶段剩余战斗改为三印争夺：立即给己方60%B盾并占一印；双方各自每累计max(30%H，15%M)有效战果取一印，取印间隔至少2秒；先集齐三印者令对手本阶段生命归零。",
     avatar: "本体封存，化身以H生命和本体基础属性接战8秒；化身自带三枚一次性虚符（借阳、玄武、劫火）并立即额外普攻一次；化身离开时伤势与负面消失。",
     returnVoid: "放弃当前遭遇，按特殊撤离结束本次探索：保留已穿戴装备和已入包物品，消耗本符，不获得正常撤离额外奖励；每次探索限成功一次，封锁区域与首领战不可发动。",
 };
@@ -143,16 +143,16 @@ export function describeTalisman(def: TalismanDef): string {
     if (def.kind === "frost") return `造成 ${number(def.amount ?? 0)}，敌速度降低 ${number(def.cap ?? 0)}，持续 ${number(def.duration ?? 0)} 秒`;
     if (def.kind === "tide") return `回复 ${number(def.amount ?? 0)} 并获得 ${number(def.alt ?? 0)} 点护盾，持续 ${number(def.duration ?? 0)} 秒。满血可用`;
     if (def.kind === "clepsydra") return `自身进度增加 ${number((def.amount ?? 0) * 100)} 个百分点，敌普攻暂停 ${second(def.duration ?? 0)} 秒`;
-    if (def.kind === "wash") return `清除最多 ${def.ticks ?? 0} 项普通减益，再回复 ${number(def.amount ?? 0)}`;
-    if (def.kind === "brand") return `造成 ${number(def.amount ?? 0)}，每秒灼烧 ${number(def.alt ?? 0)} 共 ${def.ticks ?? 0} 次`;
+    if (def.kind === "wash") return `清除最多 ${def.ticks ?? 0} 项普通减益，再回复 ${number(def.amount ?? 0)}；每清除 1 项额外回复 ${number(def.alt ?? 0)}`;
+    if (def.kind === "brand") return `造成 ${number(def.amount ?? 0)}；目标灼烧时改为 ${number(def.cap ?? 70)}，再每秒灼烧 ${number(def.alt ?? 0)} 共 ${def.ticks ?? 0} 次`;
     if (def.kind === "melt") return `造成 ${number(def.amount ?? 0)}。${number(def.duration ?? 0)} 秒内敌接下来 ${def.ticks ?? 0} 次普攻物攻降低 ${number((def.shred ?? 0) * 100)}%`;
     if (def.kind === "beacon") return `速度提高 ${number(def.amount ?? 0)}，持续 ${number(def.duration ?? 0)} 秒。期间首次普攻命中施加每秒 ${number(def.alt ?? 0)} 的灼烧，共 ${def.ticks ?? 0} 次`;
     if (def.kind === "emberDash") return `造成 ${number(def.amount ?? 0)}，${second(def.delay ?? 0)} 秒后再造成 ${number(def.alt ?? 0)}，并推进自身 ${number((def.shred ?? 0) * 100)} 个百分点`;
     if (def.kind === "quake") return `造成 ${number(def.amount ?? 0)}，敌普攻进度回退 ${number((def.shred ?? 0) * 100)} 个百分点`;
     if (def.kind === "rampart") return `获得 ${number(def.amount ?? 0)} 点护盾，持续 ${number(def.duration ?? 0)} 秒，并提高护甲 ${number(def.alt ?? 0)}，持续 ${number(def.delay ?? 0)} 秒`;
-    if (def.kind === "plummet") return `敌物攻降低 ${number(def.amount ?? 0)}、速度降低 ${number(def.alt ?? 0)}，均持续 ${number(def.duration ?? 0)} 秒，两项可分别净化`;
+    if (def.kind === "plummet") return `敌物攻降低 ${number(def.amount ?? 0)}、速度降低 ${number(def.alt ?? 0)}，持续 ${number(def.duration ?? 0)} 秒；目标已带降攻或降速时改为降低 ${number((def.amount ?? 12) + 6)} 与 ${number((def.alt ?? 4) + 2)}；两项可分别净化`;
     if (def.kind === "stake") return `获得 ${number(def.amount ?? 0)} 点护盾，持续 ${number(def.duration ?? 0)} 秒。${number(def.delay ?? 0)} 秒内前 ${def.ticks ?? 0} 次直接攻击各抵 ${number(def.alt ?? 0)}，每次成功抵挡推进 ${number((def.shred ?? 0) * 100)} 个百分点`;
-    if (def.kind === "mirror") return `驱散最多 ${def.ticks ?? 0} 项普通增益，再造成 ${number(def.amount ?? 0)}`;
+    if (def.kind === "mirror") return `驱散最多 ${def.ticks ?? 0} 项普通增益，每驱散 1 项使本次伤害与自身护盾各加 ${number(def.alt ?? 12)}，再造成 ${number(def.amount ?? 62)}`;
     if (def.kind === "verdict") return `造成 ${number(def.amount ?? 0)}。${number(def.delay ?? 0)} 秒后再造成 ${number(def.alt ?? 0)}；若此时敌生命不高于 ${number((def.shred ?? 0) * 100)}%，改为先削盾 ${number(def.pierce ?? 0)} 再造成 ${number(def.ratio ?? 0)}`;
     if (def.kind === "stepStar") return `灵性提高 ${number(def.amount ?? 0)}，持续 ${number(def.duration ?? 0)} 秒，再推进自身 ${number((def.shred ?? 0) * 100)} 个百分点`;
     if (def.kind === "ward") return `清除全部普通毒火，再获得 ${number(def.amount ?? 0)} 点护盾，持续 ${number(def.duration ?? 0)} 秒`;

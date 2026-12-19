@@ -586,8 +586,8 @@ test("灵阶目录与设计稿边界", () => {
     }, 0);
     const low = healAt(72).events.find(event => event.sourceId === "L009" && event.note === "治疗");
     const high = healAt(73).events.find(event => event.sourceId === "L009" && event.note === "治疗");
-    assert.equal(low.heal, 85);
-    assert.equal(high.heal, 40);
+    assert.equal(low.heal, 90);
+    assert.equal(high.heal, 45);
 
     const convert = runUntil({
         ...quiet,
@@ -691,8 +691,9 @@ test("玄阶目录与设计稿边界", () => {
 /* ---------- 地 / 天 / 仙 三阶符箓 ---------- */
 
 const hi = {
-    player: { base: { hp: 500, atk: 18, armor: 0, speed: 0, spirit: 0 }, hp: 500, freezeAttack: true },
-    enemy: { templateId: "M001", base: { hp: 2000, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 2000, freezeAttack: true },
+    // 术法基准值 B 独立于装备生命；高阶百分比测试统一把 B 固定为 500，与旧 H=500 基线一致。
+    player: { base: { hp: 500, atk: 18, armor: 0, speed: 0, spirit: 0 }, hp: 500, spellBase: 500, freezeAttack: true },
+    enemy: { templateId: "M001", base: { hp: 2000, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 2000, spellBase: 500, freezeAttack: true },
     autoEnemy: false,
 };
 const P = over => ({ ...hi.player, ...over });
@@ -1116,5 +1117,57 @@ test("仙阶符箓与公共规则：斩仙、开天、还魂、道果、溯光�
     assert.equal(leaveReport.chargeReturnMove, true);
     const blocked = createRealmBattle({ ...hi, player: P({ hp: 260, slots: slots(["S012"]) }), enemy: { templateId: "B001", freezeAttack: true } });
     assert.equal(castAllowed(blocked, "player", 0).reason, "封锁区域无法归墟");
+});
+test("评估剩余项：灵阶 V1.1、玄阶 P2 与术法基准 B", () => {
+    const base = {
+        player: { base: { hp: 500, atk: 18, armor: 0, speed: 0, spirit: 0 }, hp: 500, freezeAttack: true },
+        enemy: { templateId: "M001", base: { hp: 2000, atk: 0, armor: 0, speed: 0, spirit: 0 }, hp: 2000, freezeAttack: true },
+        autoEnemy: false,
+    };
+    const p = over => ({ ...base.player, ...over });
+    const e = over => ({ ...base.enemy, ...over });
+
+    // 灵阶 V1.1：藏锋初始 25；焚骨 46/82；血掌 40+6×已损档；石拳 38+护甲 100% 上限 40；寒蛇有盾 74。
+    const charge = runUntil({ ...base, player: p({ slots: slots(["L004"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(charge.player.chargeEdge.base, 25);
+    const fire = runUntil({ ...base, player: p({ slots: slots(["L017"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(fire.events.find(event => event.sourceId === "L017" && event.note === "spell").raw, 46);
+    const fireUp = runUntil({ ...base, player: p({ slots: slots(["F021", "L017"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.55);
+    assert.equal(fireUp.events.find(event => event.sourceId === "L017" && event.note === "spell").raw, 82);
+    const blood = runUntil({ ...base, player: p({ hp: 250, slots: slots(["L018"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(blood.events.find(event => event.sourceId === "L018" && event.note === "spell").raw, 70);
+    const fist = runUntil({ ...base, player: p({ base: { hp: 500, atk: 18, armor: 21, speed: 0, spirit: 0 }, slots: slots(["L021"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(fist.events.find(event => event.sourceId === "L021" && event.note === "spell").raw, 59);
+    const snake = runUntil({ ...base, player: p({ shield: 20, slots: slots(["L011"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(snake.events.find(event => event.sourceId === "L011" && event.note === "spell").raw, 74);
+
+    // 玄阶 P2：洗髓 60+25×净化项；烙心灼烧时直伤 70；坠铅遇已有降攻/降速改为 18/6；照妖每驱散 1 项 +12 伤害与护盾。
+    const wash = runUntil({ ...base, player: p({ hp: 100, slots: slots(["X012"]) }), enemy: e({ slots: slots(["F005", "F016"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 2, side: "enemy", type: "cast", slot: 1 }, { at: 2.5, type: "cast", slot: 0 }] }, 2.55);
+    assert.equal(wash.events.find(event => event.sourceId === "X012" && event.note === "治疗").heal, 110);
+    assert.ok(wash.player.statuses.every(row => row.group !== "debuff"));
+    const brand = runUntil({ ...base, player: p({ slots: slots(["F021", "X013"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.55);
+    assert.equal(brand.events.find(event => event.sourceId === "X013" && event.note === "spell").raw, 70);
+    const brandPlain = runUntil({ ...base, player: p({ slots: slots(["X013"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(brandPlain.events.find(event => event.sourceId === "X013" && event.note === "spell").raw, 46);
+    const lead = runUntil({ ...base, player: p({ slots: slots(["X019"]) }), commands: [{ at: 1.5, type: "cast", slot: 0 }] }, 1.55);
+    assert.equal(lead.enemy.statuses.find(row => row.name === "坠铅符·降攻").value, -12);
+    assert.equal(lead.enemy.statuses.find(row => row.name === "坠铅符·降速").value, -4);
+    const leadUp = runUntil({ ...base, player: p({ slots: slots(["F016", "X019"]) }), commands: [{ at: 0, type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 1 }] }, 1.55);
+    assert.equal(leadUp.enemy.statuses.find(row => row.name === "坠铅符·降攻").value, -18);
+    assert.equal(leadUp.enemy.statuses.find(row => row.name === "坠铅符·降速").value, -6);
+    const mirror = runUntil({ ...base, player: p({ slots: slots(["X021"]) }), enemy: e({ slots: slots(["F033"]) }), commands: [{ at: 0, side: "enemy", type: "cast", slot: 0 }, { at: 1.5, type: "cast", slot: 0 }] }, 1.55);
+    assert.equal(mirror.events.find(event => event.sourceId === "X021" && event.note === "spell").raw, 74);
+    assert.equal(shieldSum(mirror.player), 12);
+    assert.ok(!mirror.enemy.statuses.some(row => row.group === "buff"));
+    const mirrorPlain = runUntil({ ...base, player: p({ slots: slots(["X021"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(mirrorPlain.events.find(event => event.sourceId === "X021" && event.note === "spell").raw, 62);
+    assert.equal(shieldSum(mirrorPlain.player), 0);
+
+    // 术法基准 B：装备/基础生命提高不影响高阶百分比，B 由境界基准给定；长生只改生命上限不改 B。
+    const tiger = runUntil({ ...hi, player: P({ hp: 1000, base: { hp: 1000, atk: 18, armor: 0, speed: 0, spirit: 0 }, spellBase: 240, slots: slots(["T002"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(tiger.events.find(event => event.sourceId === "T002" && event.note === "spell").raw, 156);
+    const long = runUntil({ ...hi, player: P({ slots: slots(["T004"]) }), commands: [{ at: 0, type: "cast", slot: 0 }] }, 0.05);
+    assert.equal(long.player.maxHp, 800);
+    assert.equal(long.player.spellBase, 500);
 });
 console.log(`实时战斗内核：${passed} 项通过`);

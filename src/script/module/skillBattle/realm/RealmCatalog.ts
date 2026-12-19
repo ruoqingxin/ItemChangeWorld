@@ -7,6 +7,8 @@ import { emptyStats } from "./RealmTypes";
 
 export interface RealmRule {
     version: string;
+    /** 术法基准值 B：境界标准生命，不随装备与临时生命上限变化。 */
+    spellBase: number;
     guardPercent: number;
     guardSeconds: number;
     drinkPercent: number;
@@ -19,7 +21,7 @@ export interface RealmSample {
     panel: number[];
 }
 
-export let REALM_RULE: RealmRule = { version: "", guardPercent: 0, guardSeconds: 0, drinkPercent: 0, nurture: 0 };
+export let REALM_RULE: RealmRule = { version: "", spellBase: 0, guardPercent: 0, guardSeconds: 0, drinkPercent: 0, nurture: 0 };
 export let NAKED: Stats = { hp: 0, atk: 0, armor: 0, speed: 0, spirit: 0, luck: 0 };
 export let TRAITS: TraitDef[] = [];
 export let GEAR: GearDef[] = [];
@@ -74,7 +76,7 @@ export function loadRealmCatalog(tables: Tables): void {
     const rule = tables.realm_rule.get(1);
     if (!rule || rule.version !== "V1.0.1") throw new Error("实时战斗规则版本无效");
     REALM_RULE = {
-        version: rule.version, guardPercent: rule.guard_percent, guardSeconds: rule.guard_seconds,
+        version: rule.version, spellBase: rule.spell_base, guardPercent: rule.guard_percent, guardSeconds: rule.guard_seconds,
         drinkPercent: rule.drink_percent, nurture: rule.nurture,
     };
     NAKED = {
