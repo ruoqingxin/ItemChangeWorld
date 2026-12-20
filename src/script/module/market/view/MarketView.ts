@@ -32,6 +32,7 @@ export class MarketView extends UIBaseView {
     private panel: WarehouseController;
     private category = 0;
     private title: Laya.GTextField;
+    private tag: Laya.GTextField;
     private empty: Laya.GTextField;
     private readonly tabs: Array<{ skin: Laya.GImage; text: Laya.GTextField }> = [];
     private goods: MarketGoods[] = [];
@@ -49,6 +50,7 @@ export class MarketView extends UIBaseView {
     protected onConstruct(): void {
         WarehouseSkinUtils.configure(this.view);
         this.title = this.getElement("invSourceTitle");
+        this.tag = this.getElement("txt_source_tag");
         this.empty = this.getElement("txt_market_empty");
         this.source = this.getElement("sourceItemsArea");
         this.previous=this.getElement("btn_market_prev");
@@ -115,6 +117,7 @@ export class MarketView extends UIBaseView {
         for(const ctrl of this.items.values())ctrl.rootNode.visible=false;
         if(!save)return;
         const shelf=MarketRules.shelf(save.config,save.state,this.goods,CATEGORIES[this.category].code,save.seed);
+        this.tag.text=`在售 ${shelf.length} 件`;
         this.pageCount=Math.max(1,...shelf.map(row=>row.slot.page+1));
         this.page=Math.max(0,Math.min(this.page,this.pageCount-1));
         this.empty.visible=shelf.length===0;

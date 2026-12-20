@@ -57,6 +57,19 @@ export function realmGearText(config: ExpeditionConfig, state: ExpeditionState):
     ].join("\n");
 }
 
+/** 流程弹窗身份条用的批次读数：与地图页同一套 5 列一批的切分规则（SkillBattleMapView 的 MAP_BATCH_SPAN）。 */
+export function realmBatchMeta(state: ExpeditionState | null): string {
+    const nodes = state?.map?.nodes ?? [];
+    if (!nodes.length) return "尚未入境";
+    const xs = nodes.map(node => node.x).sort((a, b) => a - b);
+    let batches = 0;
+    for (let cursor = 0; cursor < xs.length; batches++) {
+        const end = xs[cursor] + 4;
+        while (cursor < xs.length && xs[cursor] <= end) cursor++;
+    }
+    return `第 1 / ${batches} 批 · ${nodes.length} 个节点`;
+}
+
 export function realmTrial(): { config: ExpeditionConfig; state: ExpeditionState } | { error: string } {
     try {
         const trial = GameplayManager.getMapTrial();

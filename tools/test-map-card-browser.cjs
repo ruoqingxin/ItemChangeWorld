@@ -56,18 +56,27 @@ async function main() {
             page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
             page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
             await page.goto(url); await confirmStartup(page);
-            await click(page, 'btn_realm');
-            await page.waitForFunction(() => window.__skillBattlePreview.panel?.pageRole === 'start');
-            // 独立浏览器上下文固定种子，使用正式命令生成地图，不改用户浏览器中的存档。
+            // 独立浏览器上下文固定种子 12：1-2-3(普通敌人)-4(过道)-5(过道)-6(过道)，覆盖「开战」底栏与跨批翻页。
             await page.evaluate(() => {
                 const v = window.__skillBattlePreview;
-                v.trial.restartConfirmed(v.trial.config, 4); v.panel.refresh();
+                v.trial.restartConfirmed(v.trial.config, 12);
             });
-            await click(page, 'invPrimary');
+            await click(page, 'btn_realm');
+            await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.path?.endsWith('/RealmEntryView.lh'));
+            await click(page, 'btn_primary');
+            await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.path?.endsWith('/RealmMapSelectView.lh'));
+            await click(page, 'btn_primary');
+            await page.waitForFunction(() => window.__skillBattlePreview.panel?.pageRole === 'map');
             await page.waitForFunction(() => window.__skillBattlePreview.view.isOpened &&
                 window.__skillBattlePreview.panel?.pageRole === 'map');
             await page.waitForTimeout(150);
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.buttons.btn_map_next.visible), false);
+            // 批次读数升级为九宫格 HUD 胶囊，右上对齐页头。
+            assert.deepEqual(await page.evaluate(() => {
+                const p = window.__skillBattlePreview.panel, skin = p.expeditionNodes.mapBatchSkin;
+                return { text: p.labels.txt_map_batch.text, visible: p.mapAreas.mapBatchArea.visible,
+                    size: [Math.round(skin.width), Math.round(skin.height)], grid: skin.texture?._sizeGrid?.join(',') };
+            }), { text: '第 1 / 6 批 · 6 个节点', visible: true, size: [264, 30], grid: '10,10,10,10,0' });
             const layoutFailures = await page.evaluate(maps => {
                 const p = window.__skillBattlePreview.panel, failures = [];
                 for (const s of maps) {
@@ -80,13 +89,13 @@ async function main() {
                         const nodes = b.nodeIds.map(id => ({ id, ...positions.get(id) }));
                         for (const n of nodes) {
                             if (n.x - 104 < 0 || n.x + 104 > p.expeditionNodes.expViewport.width ||
-                                n.y - 48 < 0 || n.y + 48 > p.mapAreas.mapActionsArea.y - 22)
+                                n.y - 36 < 0 || n.y + 36 > p.mapAreas.mapActionsArea.y - 22)
                                 failures.push(`${s.runId}：第${b.index}批节点${n.id}越界`);
                             const hud = p.mapAreas.mapPlayerArea;
-                            if (n.x - 104 < hud.x + hud.width && n.y - 48 < hud.y + hud.height)
+                            if (n.x - 104 < hud.x + hud.width && n.y - 36 < hud.y + hud.height)
                                 failures.push(`${s.runId}：节点${n.id}遮挡头像栏`);
-                            for (const other of nodes) if (n.id < other.id && Math.abs(n.x - other.x) < 208 && Math.abs(n.y - other.y) < 96)
-                                failures.push(`${s.runId}：节点${n.id}与${other.id}重叠`);
+                            for (const other of nodes) if (n.id < other.id && Math.abs(n.x - other.x) < 220 - 0.01 && Math.abs(n.y - other.y) < 84 - 0.01)
+                                failures.push(`${s.runId}：节点${n.id}与${other.id}重叠 dx=${(n.x - other.x).toFixed(1)} dy=${(n.y - other.y).toFixed(1)} y=${n.y.toFixed(1)}/${other.y.toFixed(1)}`);
                         }
                     }
                 }
@@ -104,14 +113,12 @@ async function main() {
                 ];
                 s.map.edges = [[1, 2], [2, 3], [2, 4], [3, 5], [4, 5]];
                 s.map.used = []; s.map.cleared = []; s.map.sources = []; s.node = 3;
-                s.flow.pending = null;
                 const batches = p.mapBatches(s), check = () => p.canViewNextBatch(c, s, batches[0], batches);
                 const checks = [!check()];
                 s.map.sources.push({ node: 3, entries: [{}], revealed: 0 }); checks.push(!check());
                 s.map.sources[0].revealed = 1; checks.push(check());
                 s.map.nodes[2].kind = 'normal'; checks.push(!check());
                 s.map.cleared.push(3); checks.push(check());
-                s.flow.pending = {}; checks.push(!check()); s.flow.pending = null;
                 s.node = 2; checks.push(!check());
                 s.node = 3; s.map.nodes[2].kind = 'recovery'; checks.push(check());
                 s.hp = 1; checks.push(!check()); s.map.used.push(3); checks.push(check());
@@ -123,11 +130,24 @@ async function main() {
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.mapAreas.nodeActionArea.visible), true);
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.part('expUse', 'Text').text), '开战');
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.buttons.btn_map_next.visible), false);
+            // 节点卡：94% 底图、16 加粗卡名 + 12 语义状态色（当前位置用暖金）。
+            assert.deepEqual(await page.evaluate(() => {
+                const p = window.__skillBattlePreview.panel;
+                return { name: p.labels.expNode3Text.text, size: p.labels.expNode3Text.fontSize, bold: p.labels.expNode3Text.bold,
+                    alpha: p.expeditionNodes.expNode3Skin.alpha, type: p.labels.expNode3Type.text,
+                    typeSize: p.labels.expNode3Type.fontSize, typeColor: p.labels.expNode3Type.color };
+            }), { name: '疾风狼', size: 16, bold: true, alpha: 0.94, type: '当前位置', typeSize: 12, typeColor: '#ecc08a' });
             await page.screenshot({ path: path.join(output, `selected-${viewport.width}.png`) });
-            await click(page, 'expEnemyBlocking');
+            // 底栏已去掉调试复选框，测试夹具直接走内核命令放行拦路判定。
+            await page.evaluate(() => {
+                const v = window.__skillBattlePreview;
+                v.trial.mapCommand({ type: 'debugEnemyBlocking', enabled: false });
+                v.panel.refresh();
+            });
             await page.waitForFunction(() => window.__skillBattlePreview.trial.inventory.map.debugEnemyBlocking === false);
-            await travel(page, 4); await travel(page, 5);
+            await travel(page, 4);
             const before = await snapshot(page);
+            // 当前批次（x 0..4）到节点 4 为止；下一批从 x=5 的节点 5 开始，先翻批再前进。
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.buttons.btn_map_next.visible), true);
             await click(page, 'btn_map_next'); await page.waitForTimeout(80);
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.mapBatchTransition), true);
@@ -136,15 +156,20 @@ async function main() {
             assert.equal(await snapshot(page), before);
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.mapBatchIndex), 1);
             assert(await page.evaluate(() => window.__skillBattlePreview.panel.expeditionNodes.expLines.graphics.cmds.length > 0));
-            await travel(page, 6);
+            await travel(page, 5); await travel(page, 6);
             const afterTravel = await snapshot(page);
             await click(page, 'btn_map_prev'); await settled(page);
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.mapBatchIndex), 0);
             assert.equal(await snapshot(page), afterTravel);
-            await click(page, 'expNode5');
+            assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.labels.txt_map_batch.text),
+                '第 1 / 6 批 · 6 个节点 · 回看中');
+            // 回看旧批次时卡片只读，点击其中的节点不会移动或改档。
+            await click(page, 'expNode3');
             assert.equal(await snapshot(page), afterTravel);
             await click(page, 'btn_map_next'); await settled(page);
             assert.equal(await snapshot(page), afterTravel);
+            assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.labels.txt_map_batch.text),
+                '第 2 / 6 批 · 11 个节点');
             // 滚轮、鼠标拖动和触摸拖动均不能移动地图。
             await page.mouse.move(viewport.width / 2, viewport.height / 2);
             await page.mouse.wheel(800, 300);

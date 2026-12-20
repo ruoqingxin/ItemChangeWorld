@@ -26,10 +26,14 @@ const PROG_ENEMY_RIGHT = 1057;
 const SHARED_CD_MAX = 358;
 const CARD_CD_MAX = 117;
 
+/** 飘字初始位置：整块文本盒 220×48 始终落在安全区内（x∈[40,1240]、顶栏 y=140 以下）。
+ * 上飘最高 38，因此起点 y 至少 178；这里取 184，终点落在 146。 */
 const FLOAT = {
-    player: { x: 170, y: 150, noteY: 198 },
-    enemy: { x: 948, y: 132, noteY: 180 },
+    player: { x: 170, y: 184, noteY: 232 },
+    enemy: { x: 948, y: 184, noteY: 232 },
 };
+/** 飘字安全区：避开顶栏状态牌（y<140）与屏幕左右边缘。 */
+const FLOAT_SAFE = { left: 40, right: 1240, top: 140, width: 220, rise: 38, noteRise: 30 };
 
 const ASPECT: Record<string, number> = {
     "card-player.png": 409 / 680,
@@ -66,6 +70,8 @@ export class RealmCombatRenderer {
     private model: IBattleCardModel | null = null;
     private hitUntil = { player: 0, enemy: 0 };
     private breathUntil = 0;
+    /** 符牌名文本的原始位置；空符槽需要把「未装配」居中到空框里。 */
+    private readonly cardNameHome: { x: number; y: number }[] = [];
     /** 上一帧气血比例。下降时残影停在旧宽度再收到新血量，回血或换人则直接对齐。 */
     private readonly hpTrack: Record<"player" | "enemy", { name: string; ratio: number }> = {
         player: { name: "", ratio: -1 },
@@ -94,6 +100,8 @@ export class RealmCombatRenderer {
             });
             card?.on(Laya.Event.MOUSE_UP, this, () => this.release(name));
             card?.on(Laya.Event.MOUSE_OUT, this, () => this.release(name));
+            const cardName = this.field(`txt_cardName${i}`);
+            this.cardNameHome.push(cardName ? { x: cardName.x, y: cardName.y } : { x: 93, y: 16 });
         }
         for (let i = 0; i < 4; i++) {
             const press = () => {
@@ -148,7 +156,7 @@ export class RealmCombatRenderer {
         if (flash) flash.src = magic ? FLASH_MAGIC : FLASH;
         const label = this.field(side === "player" ? "txt_floatPlayer" : "txt_floatEnemy");
         const sub = this.field(side === "player" ? "txt_floatPlayerNote" : "txt_floatEnemyNote");
-        const origin = FLOAT[side];
+        const origin = floatOrigin(side);
         if (!label) {
             this.paintPortraitState();
             return;
@@ -166,7 +174,7 @@ export class RealmCombatRenderer {
         label.alpha = 1;
         label.pos(origin.x, origin.y);
         Laya.Tween.clearAll(label);
-        Laya.Tween.to(label, { y: origin.y - 38, alpha: 0 }, 560, null,
+        Laya.Tween.to(label, { y: origin.y - FLOAT_SAFE.rise, alpha: 0 }, 560, null,
             Laya.Handler.create(this, () => { label.visible = false; }));
         if (sub) {
             sub.text = note;
@@ -175,7 +183,7 @@ export class RealmCombatRenderer {
             sub.pos(origin.x, origin.noteY);
             Laya.Tween.clearAll(sub);
             if (note) {
-                Laya.Tween.to(sub, { y: origin.noteY - 30, alpha: 0 }, 560, null,
+                Laya.Tween.to(sub, { y: origin.noteY - FLOAT_SAFE.noteRise, alpha: 0 }, 560, null,
                     Laya.Handler.create(this, () => { sub.visible = false; }));
             }
         }
@@ -187,7 +195,7 @@ export class RealmCombatRenderer {
         if (amount <= 0) return;
         const label = this.field(side === "player" ? "txt_floatPlayer" : "txt_floatEnemy");
         const sub = this.field(side === "player" ? "txt_floatPlayerNote" : "txt_floatEnemyNote");
-        const origin = FLOAT[side];
+        const origin = floatOrigin(side);
         if (!label) return;
         if (sub) {
             Laya.Tween.clearAll(sub);
@@ -357,7 +365,8 @@ export class RealmCombatRenderer {
         for (let i = 0; i < 5; i++) this.paintCard(i, skills[i]);
     }
 
-    /** 单格符牌：插画窗、五行朱印、符名、库存、类型签、效果数值、状态行与冷却遮罩。 */
+    /** 单格符牌：已装配时画插画窗、五行朱印、符名、库存、类型签、效果数值、状态行与冷却遮罩；
+     * 空符槽只保留简洁空框与居中的「未装配」，不再重复淡化插画、库存「×0」与状态小字。 */
     private paintCard(index: number, skill: IBattleCardSkill | undefined): void {
         const name = `btn_card${index}`;
         const box = this.node(name);
@@ -365,20 +374,25 @@ export class RealmCombatRenderer {
             box.visible = true;
             box.alpha = this.pressed.has(name) ? 0.82 : 1;
         }
-        const empty = !skill || !skill.name || skill.name === "空符槽";
-        const cooling = !!skill && (skill.coolRatio ?? 0) > 0;
-        const unavailable = !!skill && !skill.enabled && !cooling;
+        const empty = !skill || !skill.name || skill.name === "空符槽" || skill.name === "未装配";
+        const cooling = !empty && (skill?.coolRatio ?? 0) > 0;
+        const unavailable = !empty && !skill?.enabled && !cooling;
         const element = skill?.element ?? "";
         const artKey = elementArtKey(element, skill?.roleText ?? "");
 
         this.src(`img_cardFace${index}`, cooling ? CARD_SLOT_COOL : CARD_SLOT);
-        // 已装备的凡阶符用自己的切图；空槽仍用淡化的共用火系图。
-        const ownArt = !empty && /^[FLXDTS]\d{3}$/.test(skill?.code ?? "");
-        this.src(`img_cardArt${index}`, ownArt
-            ? `${REALM_ROOT}talisman/${skill?.code}.png`
-            : `${REALM_ROOT}art-${empty ? "fire" : artKey}.png`);
         const art = this.image(`img_cardArt${index}`);
-        if (art) art.alpha = empty ? 0.35 : unavailable ? 0.72 : 1;
+        if (art) {
+            art.visible = !empty;
+            if (!empty) {
+                // 已装备的凡阶符用自己的切图；其余回落共用插画。
+                const ownArt = /^[FLXDTS]\d{3}$/.test(skill?.code ?? "");
+                this.src(`img_cardArt${index}`, ownArt
+                    ? `${REALM_ROOT}talisman/${skill?.code}.png`
+                    : `${REALM_ROOT}art-${artKey}.png`);
+                art.alpha = unavailable ? 0.72 : 1;
+            }
+        }
 
         const showSeal = !empty;
         const sealBg = this.image(`img_cardSealBg${index}`);
@@ -392,9 +406,27 @@ export class RealmCombatRenderer {
             sealText.text = showSeal ? (ELEMENT_CHAR[element] ?? "无") : "";
         }
 
-        this.text(`txt_cardName${index}`, skill?.name ?? "空符槽");
-        this.text(`txt_cardCount${index}`, skill ? `×${skill.cost}` : "×0");
-        const role = skill?.roleText ?? "";
+        const title = this.field(`txt_cardName${index}`);
+        if (title) {
+            const home = this.cardNameHome[index] ?? { x: title.x, y: title.y };
+            title.text = empty ? "未装配" : (skill?.name ?? "");
+            if (empty) {
+                // 空框没有插画与朱印，把「未装配」放到框心。
+                const face = this.image(`img_cardFace${index}`);
+                title.pos(
+                    face ? Math.round((face.width - title.width) / 2) : home.x,
+                    face ? Math.round((face.height - title.height) / 2) : home.y,
+                );
+            } else {
+                title.pos(home.x, home.y);
+            }
+        }
+        const count = this.field(`txt_cardCount${index}`);
+        if (count) {
+            count.visible = !empty;
+            count.text = empty ? "" : `×${skill?.cost ?? 0}`;
+        }
+        const role = empty ? "" : (skill?.roleText ?? "");
         this.text(`txt_cardRole${index}`, role);
         const chipBg = this.image(`img_cardChipBg${index}`);
         const chipText = this.field(`txt_cardRole${index}`);
@@ -403,7 +435,10 @@ export class RealmCombatRenderer {
             this.src(`img_cardChipBg${index}`, cooling ? CHIP_COOL : CHIP);
         }
         if (chipText) chipText.visible = !!role;
-        this.text(`txt_cardEffect${index}`, skill?.effectText ?? "");
+        const effectText = empty ? "" : (skill?.effectText ?? "");
+        this.text(`txt_cardEffect${index}`, effectText);
+        const effect = this.field(`txt_cardEffect${index}`);
+        if (effect) effect.visible = !!effectText;
         const stateText = empty ? "" : (skill?.stateText ?? (skill?.enabled ? "可用" : "不可用"));
         this.text(`txt_cardState${index}`, stateText);
 
@@ -417,7 +452,7 @@ export class RealmCombatRenderer {
         const roleColor = cooling ? "#ecc08a" : "#a3978a";
         const coolingText = (skill?.stateText ?? "").includes("冷却");
         const stateColor = cooling ? "#ecc08a" : coolingText ? "#ecc08a" : (skill && !skill.enabled ? "#d0907f" : "#a3978a");
-        this.color(`txt_cardName${index}`, cooling ? "#f4ecdf" : "#f4ecdf");
+        this.color(`txt_cardName${index}`, empty ? "#a3978a" : "#f4ecdf");
         this.color(`txt_cardCount${index}`, cooling ? "#ecc08a" : "#c8ad8f");
         this.color(`txt_cardRole${index}`, roleColor);
         this.color(`txt_cardEffect${index}`, cooling ? "#ecc08a" : "#a3978a");
@@ -559,6 +594,17 @@ export class RealmCombatRenderer {
     private field(name: string): Laya.GTextField | null {
         return this.node(name) as Laya.GTextField | null;
     }
+}
+
+/** 把飘字起点收进安全区：横向不越左右留白，纵向连同上飘终点都在顶栏下沿以下。 */
+function floatOrigin(side: "player" | "enemy"): { x: number; y: number; noteY: number } {
+    const base = FLOAT[side];
+    const x = Math.min(FLOAT_SAFE.right - FLOAT_SAFE.width, Math.max(FLOAT_SAFE.left, base.x));
+    return {
+        x,
+        y: Math.max(FLOAT_SAFE.top + FLOAT_SAFE.rise, base.y),
+        noteY: Math.max(FLOAT_SAFE.top + FLOAT_SAFE.noteRise, base.noteY),
+    };
 }
 
 /** 敌人名称到圆头像文件名。 */

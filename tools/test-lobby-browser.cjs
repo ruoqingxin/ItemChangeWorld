@@ -114,7 +114,8 @@ async function assertBuildingPixels(page) {
 async function screenshot(page, name) {
     const bytes = await page.screenshot({ path: path.join(out, name + ".png") });
     const stats = await sharp(bytes).stats();
-    assert.ok(stats.channels.slice(0, 3).some(channel => channel.stdev > 12), "场景画布非空");
+    // 设置/发现存档等暗色弹窗整体亮度低但画面清晰；仅排除空白画布（stdev 接近 0）。
+    assert.ok(stats.channels.slice(0, 3).some(channel => channel.stdev > 8), "场景画布非空");
 }
 
 async function assertLayout(page) {
@@ -181,7 +182,9 @@ async function assertLayout(page) {
 (async () => {
     await fs.mkdir(out, { recursive: true });
     await checkEditorSnapshot();
-    const browser = await chromium.launch({ headless: true, channel: "chromium" });
+    const browser = await chromium.launch({ headless: true,
+        executablePath: process.env.SKILL_BATTLE_BROWSER,
+        channel: process.env.SKILL_BATTLE_BROWSER ? undefined : "chromium" });
     try {
         for (const [name, width, height, touch] of [
             ["desktop", 1280, 720, false], ["wide", 1560, 720, false], ["mobile", 844, 390, true],

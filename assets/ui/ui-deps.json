@@ -184,9 +184,18 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
+    "ui/atlas/module/warehouse/graphite/arrow-left.png",
+    "ui/atlas/module/warehouse/graphite/arrow-right.png",
     "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
     "ui/texture/common/hub_background.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/avatar-player.png",
+    "ui/texture/skillBattle/realm/portrait-ring.png",
+    "ui/texture/skillBattle/realm/prog-fill-ally.png",
+    "ui/texture/skillBattle/realm/prog-track.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/expedition/RealmEntryView.lh": [
     "ui/atlas/module/expedition/handpainted/inventory-search-spinner.png",
@@ -220,9 +229,18 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
+    "ui/atlas/module/warehouse/graphite/arrow-left.png",
+    "ui/atlas/module/warehouse/graphite/arrow-right.png",
     "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
     "ui/texture/common/hub_background.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/avatar-player.png",
+    "ui/texture/skillBattle/realm/portrait-ring.png",
+    "ui/texture/skillBattle/realm/prog-fill-ally.png",
+    "ui/texture/skillBattle/realm/prog-track.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/expedition/RealmMapSelectView.lh": [
     "ui/atlas/module/expedition/handpainted/inventory-search-spinner.png",
@@ -256,9 +274,18 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
+    "ui/atlas/module/warehouse/graphite/arrow-left.png",
+    "ui/atlas/module/warehouse/graphite/arrow-right.png",
     "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
     "ui/texture/common/hub_background.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/avatar-player.png",
+    "ui/texture/skillBattle/realm/portrait-ring.png",
+    "ui/texture/skillBattle/realm/prog-fill-ally.png",
+    "ui/texture/skillBattle/realm/prog-track.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/expedition/RealmRunResultView.lh": [
     "ui/atlas/module/expedition/handpainted/inventory-search-spinner.png",
@@ -292,9 +319,18 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
+    "ui/atlas/module/warehouse/graphite/arrow-left.png",
+    "ui/atlas/module/warehouse/graphite/arrow-right.png",
     "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
     "ui/texture/common/hub_background.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/avatar-player.png",
+    "ui/texture/skillBattle/realm/portrait-ring.png",
+    "ui/texture/skillBattle/realm/prog-fill-ally.png",
+    "ui/texture/skillBattle/realm/prog-track.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/expedition/SkillBattleMapView.lh": [
     "ui/atlas/module/expedition/handpainted/inventory-search-spinner.png",
@@ -328,6 +364,7 @@
     "ui/atlas/module/expedition/handpainted/map-toolbar-normal.png",
     "ui/atlas/module/expedition/handpainted/map-toolbar-pressed.png",
     "ui/atlas/module/expedition/handpainted/map-transit-stone-muted.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
     "ui/image/expeditionNodes/clean/node-alchemy.png",
     "ui/image/expeditionNodes/clean/node-battle-loot.png",
     "ui/image/expeditionNodes/clean/node-beast.png",
@@ -494,6 +531,10 @@
     "ui/atlas/module/inventory/repair-tool.png",
     "ui/atlas/module/inventory/spirit-fruit.png",
     "ui/atlas/module/inventory/sword-book.png",
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/dim.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
     "ui/image/expeditionNodes/clean/node-alchemy.png",
     "ui/image/expeditionNodes/clean/node-battle-loot.png",
     "ui/image/expeditionNodes/clean/node-beast.png",
@@ -554,7 +595,8 @@
     "ui/image/naxu/naxu-seal-q4.png",
     "ui/texture/inventory/tooltip.png",
     "ui/texture/inventory/topbar.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/inventory/ItemDetailView.lh": [
     "ui/atlas/module/equipment/axe.png",
@@ -857,7 +899,7 @@
     "ui/atlas/module/inventory/repair-tool.png",
     "ui/atlas/module/inventory/spirit-fruit.png",
     "ui/atlas/module/inventory/sword-book.png",
-    "ui/atlas/module/lobby/player-portrait.png",
+    "ui/atlas/module/lobby/wish.png",
     "ui/atlas/module/warehouse/graphite/arrow-left.png",
     "ui/atlas/module/warehouse/graphite/arrow-right.png",
     "ui/atlas/module/warehouse/graphite/avatar-frame.png",
@@ -954,9 +996,16 @@
     "ui/image/naxu/naxu-seal-q4.png",
     "ui/prefab/common/inventory/InventoryGridCell.lh",
     "ui/prefab/common/inventory/InventoryItem.lh",
+    "ui/texture/expedition/ancient-sect-ground-final.png",
     "ui/texture/inventory/tooltip.png",
     "ui/texture/inventory/topbar.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/avatar-player.png",
+    "ui/texture/skillBattle/realm/hp-fill-ally.png",
+    "ui/texture/skillBattle/realm/portrait-ring.png",
+    "ui/texture/skillBattle/realm/prog-fill-ally.png",
+    "ui/texture/skillBattle/realm/prog-track.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/inventory/TalismanAreaView.lh": [
     "ui/atlas/module/equipment/axe.png",
@@ -1076,6 +1125,7 @@
     "ui/atlas/module/inventory/repair-tool.png",
     "ui/atlas/module/inventory/spirit-fruit.png",
     "ui/atlas/module/inventory/sword-book.png",
+    "ui/atlas/module/lobby/wish.png",
     "ui/atlas/module/warehouse/graphite/arrow-left.png",
     "ui/atlas/module/warehouse/graphite/arrow-right.png",
     "ui/atlas/module/warehouse/graphite/avatar-frame.png",
@@ -1171,9 +1221,12 @@
     "ui/image/naxu/naxu-ring-q4.png",
     "ui/image/naxu/naxu-seal-q4.png",
     "ui/prefab/common/inventory/InventoryGridCell.lh",
+    "ui/prefab/common/inventory/InventoryItem.lh",
+    "ui/texture/expedition/ancient-sect-ground-final.png",
     "ui/texture/inventory/tooltip.png",
     "ui/texture/inventory/topbar.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/inventory/TalismanCraftView.lh": [
     "ui/atlas/module/equipment/axe.png",
@@ -1293,7 +1346,11 @@
     "ui/atlas/module/inventory/repair-tool.png",
     "ui/atlas/module/inventory/spirit-fruit.png",
     "ui/atlas/module/inventory/sword-book.png",
+    "ui/atlas/module/warehouse/graphite/arrow-left.png",
     "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
+    "ui/atlas/module/warehouse/graphite/panel.png",
     "ui/image/expeditionNodes/clean/node-alchemy.png",
     "ui/image/expeditionNodes/clean/node-battle-loot.png",
     "ui/image/expeditionNodes/clean/node-beast.png",
@@ -1494,7 +1551,8 @@
     "ui/texture/skillBattle/realm/talisman/X021.png",
     "ui/texture/skillBattle/realm/talisman/X022.png",
     "ui/texture/skillBattle/realm/talisman/X023.png",
-    "ui/texture/skillBattle/realm/talisman/X024.png"
+    "ui/texture/skillBattle/realm/talisman/X024.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/inventory/TalismanRecipeItem.lh": [
     "ui/atlas/module/equipment/axe.png",
@@ -1679,8 +1737,10 @@
   ],
   "ui/prefab/module/lobby/LobbySaveView.lh": [
     "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
     "ui/texture/lobby/lobby-courtyard.png",
-    "ui/texture/lobby/settings-panel.png"
+    "ui/texture/lobby/settings-panel.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/lobby/LobbySettingsView.lh": [
     "ui/atlas/module/lobby/check.png",
@@ -1688,7 +1748,8 @@
     "ui/atlas/module/lobby/icon-button.png",
     "ui/atlas/module/lobby/music.png",
     "ui/atlas/module/lobby/sound.png",
-    "ui/texture/lobby/settings-panel.png"
+    "ui/texture/lobby/settings-panel.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/lobby/LobbySkinItem.lh": [
     "ui/atlas/module/warehouse/graphite/page-normal.png"
@@ -1705,7 +1766,6 @@
     "ui/atlas/module/lobby/currency-strip.png",
     "ui/atlas/module/lobby/facility-nameplate.png",
     "ui/atlas/module/lobby/icon-button.png",
-    "ui/atlas/module/lobby/notice-strip.png",
     "ui/atlas/module/lobby/player-info-strip.png",
     "ui/atlas/module/lobby/player-portrait.png",
     "ui/atlas/module/lobby/settings.png",
@@ -1836,7 +1896,7 @@
     "ui/atlas/module/inventory/repair-tool.png",
     "ui/atlas/module/inventory/spirit-fruit.png",
     "ui/atlas/module/inventory/sword-book.png",
-    "ui/atlas/module/lobby/player-portrait.png",
+    "ui/atlas/module/lobby/wish.png",
     "ui/atlas/module/warehouse/graphite/arrow-left.png",
     "ui/atlas/module/warehouse/graphite/arrow-right.png",
     "ui/atlas/module/warehouse/graphite/avatar-frame.png",
@@ -1933,9 +1993,16 @@
     "ui/image/naxu/naxu-seal-q4.png",
     "ui/prefab/common/inventory/InventoryGridCell.lh",
     "ui/prefab/common/inventory/InventoryItem.lh",
+    "ui/texture/expedition/ancient-sect-ground-final.png",
     "ui/texture/inventory/tooltip.png",
     "ui/texture/inventory/topbar.png",
-    "ui/texture/inventory/warehouse-body.png"
+    "ui/texture/inventory/warehouse-body.png",
+    "ui/texture/skillBattle/realm/avatar-player.png",
+    "ui/texture/skillBattle/realm/hp-fill-ally.png",
+    "ui/texture/skillBattle/realm/portrait-ring.png",
+    "ui/texture/skillBattle/realm/prog-fill-ally.png",
+    "ui/texture/skillBattle/realm/prog-track.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/skillBattle/RealmCombatTestView.lh": [
     "ui/atlas/module/equipment/axe.png",
@@ -2525,5 +2592,7 @@
     "ui/texture/skillBattle/cards/ui/slash.png",
     "ui/texture/skillBattle/cards/ui/veil.png"
   ],
-  "ui/prefab/module/tips/UIMessageTipView.lh": []
+  "ui/prefab/module/tips/UIMessageTipView.lh": [
+    "ui/atlas/module/expedition/handpainted/map-notice-panel.png"
+  ]
 }

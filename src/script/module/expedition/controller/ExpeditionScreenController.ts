@@ -18,9 +18,10 @@ const PLAYER_MARKER_OFFSET = 72;
 const MAP_ART = "ui/atlas/module/expedition/handpainted/";
 const MAP_BATCH_SPAN = 5;
 const MAP_CARD_WIDTH = 208;
-const MAP_CARD_HEIGHT = 96;
-const MAP_CARD_IMAGE_SIZE = 72;
+const MAP_CARD_HEIGHT = 72;
+const MAP_CARD_IMAGE_SIZE = 56;
 const MAP_CARD_PITCH = 242;
+const MAP_CARD_PANEL = "ui/atlas/module/warehouse/graphite/panel.png";
 
 export class ExpeditionScreenController extends InventoryScreenController {
     private mapOpen = true;
@@ -74,7 +75,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.expeditionNodes.expViewport = root.getChildByName("expViewport") as Laya.GWidget;
         this.expeditionNodes.expMapContent = this.expeditionNodes.expViewport?.getChildByName("expMapContent") as Laya.GWidget;
         for (const name of ["mapHeaderArea", "mapClockArea", "mapKillsArea", "mapStaminaArea", "mapWeightArea",
-            "mapPlayerArea", "mapActionsArea", "mapExitArea", "nodeActionArea"])
+            "mapPlayerArea", "mapBatchArea", "mapActionsArea", "mapExitArea", "nodeActionArea"])
             this.mapAreas[name] = view.getElement<Laya.GWidget>(name);
         if (this.mapAreas.mapActionsArea) {
             this.mapAreas.mapActionsArea.mouseThrough = true;
@@ -107,7 +108,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
             const name = `img_expDone${i}`;
             this.expeditionNodes[name] = view.getElement<Laya.GWidget>(name);
         }
-        this.labels.txt_expEnemyBlocking = view.getElement("txt_expEnemyBlocking");
         const viewport = this.expeditionNodes.expViewport as Laya.GPanel;
         this.scroller = new Laya.Scroller();
         this.scroller.direction = Laya.ScrollDirection.Horizontal;
@@ -121,9 +121,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.elements.mapGroundTexture.on(Laya.Event.LOADED, this, this.updateMapBackground);
         this.expeditionNodes.mapRouteTexture.on(Laya.Event.LOADED, this, this.mapArtLoaded);
         this.elements.screenBackground.filters = null;
-        const blocking = view.getElement<Laya.GButton>("expEnemyBlocking");
-        this.buttons[blocking.name] = blocking; this.expeditionNodes[blocking.name] = blocking;
-        blocking.on(Laya.Event.CLICK, this, () => this.command(blocking.name));
     }
     openHubScreen(): void {
         // 首次进入、战斗结算返回或读档回到地图时默认选中当前节点，直接显示搜索 / 参悟 / 开战 / 撤离操作区。
@@ -216,7 +213,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             if (!this.movement) this.switchMapBatch(key === "btn_map_next" ? 1 : -1);
             return;
         }
-        if (this.movement && /^(?:exp(?:Node|Use|Storage|Build|EnemyBlocking)|invToggle|invPrimary)/.test(key)) return;
+        if (this.movement && /^(?:exp(?:Node|Use|Storage|Build)|invToggle|invPrimary)/.test(key)) return;
         if (this.held && /^expLootPage/.test(key)) return;
         if (/^inv(?:List\d+|Item\d+|Use|Drop|Extract|Abandon)$/.test(key))
             this.run(() => this.expedition.pauseSearch(), false);
@@ -256,10 +253,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
             this.run(() => {
                 const s = this.expedition.inventory;
                 if (!s) return;
-                if (key === "expEnemyBlocking") {
-                    this.expedition.mapCommand({ type: "debugEnemyBlocking", enabled: s.map.debugEnemyBlocking === false });
-                    return;
-                }
                 const page = /^expLootPage([1-7])$/.exec(key);
                 if (page) {
                     this.expedition.pauseSearch(); this.inventoryPage = +page[1] - 1; return;
@@ -510,23 +503,9 @@ export class ExpeditionScreenController extends InventoryScreenController {
             this.mapLabel(`exp${key}Value`, `${key === "Hp" ? "生命" : "灵力"}  ${this.format(value)} / ${this.format(max)}`);
             this.labels[`exp${key}Value`].color = key === "Hp" && value <= max * 0.3 ? "#d0907f" : "#f4ecdf";
         }
-        const blocking = this.buttons.expEnemyBlocking as Laya.GButton, build = this.buttons.expBuild;
+        // 构筑入口在地图中隐藏，底栏由行囊、当前节点卡、放弃本局三块等高构成。
+        const build = this.buttons.expBuild;
         if (build) build.visible = false;
-        blocking.visible = true;
-        blocking.selected = s.map.debugEnemyBlocking !== false;
-        blocking.size(this.compactMap ? 264 : 234, 44);
-        blocking.pos(build.x + build.width + 20, build.y + build.height - blocking.height);
-        const label = this.labels.txt_expEnemyBlocking;
-        label.visible = true;
-        label.pos(38, 0); label.size(blocking.width - 38, blocking.height);
-        label.fontSize = this.compactMap ? 17 : 15;
-        label.color = blocking.selected ? "#f4ecdf" : "#d0c4b4";
-        blocking.graphics.clear();
-        blocking.graphics.drawRect(4, 10, 24, 24, "#171412", "#c8ad8f", 2);
-        if (blocking.selected) {
-            blocking.graphics.drawLine(9, 22, 15, 28, "#ecc08a", 3);
-            blocking.graphics.drawLine(15, 28, 24, 16, "#ecc08a", 3);
-        }
     }
     private mapMeter(key: string, value: number, max: number): void {
         const fill = this.expeditionNodes[`map${key}Fill`];
@@ -756,7 +735,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
             s.map.warning === 300000 ? "剩余时间不足五分钟" : s.map.warning === 600000 ? "剩余时间不足十分钟" : ""));
         this.expeditionNodes.mapNoticeSkin.visible = !!this.labels.expNotice.text;
         this.mapAction("expStorage", "行囊", !this.movement);
-        this.buttons.expEnemyBlocking.mouseEnabled = !this.movement;
         this.renderMapBatchControls(c, s, batch, batches);
         if (!this.movement && this.selectedNode === s.node && current.kind !== "transit" && points.has(s.node)) {
             const n = current, used = s.map.used.includes(n.id);
@@ -786,7 +764,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 source ? searched ? uncollected ? "已搜完 · 有物品" : "已搜索完毕" : source.opened ? "搜索已暂停" : "尚未搜索" :
                     used ? "已使用" : n.kind === "recovery" ? recovered.hp || recovered.mp ?
                         `生命+${this.format(recovered.hp)}  灵力+${this.format(recovered.mp)}` : "生命灵力已满" :
-                        n.kind === "extract" ? "携带物品可带出" : n.kind === "start" ? "入境处" : "尚未使用");
+                        n.kind === "extract" ? "携带物品可带出" : n.kind === "start" ? "秘境起点" : "尚未使用");
             this.labels.expContextStatus.color = tired ? "#d0907f" : used || searched ? "#8fa591" :
                 n.kind === "extract" ? "#ecc08a" : "#d0c4b4";
             this.mapAction("expUse", action, reach.has(n.id) && !used && !tired && (
@@ -804,34 +782,60 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const explored = !!source && source.revealed === source.entries.length;
         const selected = n.id === s.node || n.id === this.selectedNode;
         const disabled = !reach.has(n.id) && n.id !== s.node;
-        const border = selected ? "#ecc08a" : n.kind === "boss" ? "#d0907f" : n.kind === "elite" ? "#d58a52" : "#95806b";
-        const fill = selected ? "#443e39" : disabled ? "#171412" : "#2c2825";
+        const border = selected ? "#ecc08a"
+            : n.kind === "boss" ? "#d0907f"
+            : n.kind === "elite" ? "#d58a52"
+            : isBattleNode(n) ? "#b8846a"
+            : ["search", "borrow", "insight", "recovery"].includes(n.kind) ? "#bca07c"
+            : "#95806b";
         const viewingPast = this.mapBatchIndex < this.mapBatchForNode(s, s.node);
         this.button(key, n.name, point.x - MAP_CARD_WIDTH / 2, point.y - MAP_CARD_HEIGHT / 2,
             MAP_CARD_WIDTH, MAP_CARD_HEIGHT, !disabled && !viewingPast && !this.movement, selected);
+        // 节点卡统一 208×72：panel.png 底图 94% 不透明 + 分类描边；当前/目标卡暖金描边与浅染。
         root.graphics.clear();
-        root.graphics.drawRect(0, 0, MAP_CARD_WIDTH, MAP_CARD_HEIGHT, fill, border, selected ? 4 : 2);
-        root.graphics.drawRect(6, 6, MAP_CARD_IMAGE_SIZE + 8, MAP_CARD_HEIGHT - 12, "rgba(18,16,14,0.78)");
-        if (skin) skin.visible = false;
+        root.graphics.drawRect(0, 0, MAP_CARD_WIDTH, MAP_CARD_HEIGHT,
+            selected ? "rgba(236,192,138,0.12)" : "rgba(0,0,0,0)", border, selected ? 3 : 2);
+        if (skin) {
+            skin.visible = true; skin.src = MAP_CARD_PANEL;
+            skin.pos(0, 0); skin.size(MAP_CARD_WIDTH, MAP_CARD_HEIGHT);
+            skin.alpha = disabled ? 0.46 : 0.94;
+        }
         if (image) {
             const art = n.kind === "search" ? n.icon! : ({
                 normal: "enemy-normal", elite: "enemy-elite", boss: "enemy-boss", borrow: "borrow", insight: "insight",
                 extract: "extract", recovery: "recovery", start: "start", transit: "transit"
             } as Record<string, string>)[n.kind];
             image.src = `ui/image/expeditionNodes/node-${art}.png`;
-            image.visible = true; image.pos(10, 12); image.size(MAP_CARD_IMAGE_SIZE, MAP_CARD_IMAGE_SIZE);
+            image.visible = true; image.pos(10, 8); image.size(MAP_CARD_IMAGE_SIZE, MAP_CARD_IMAGE_SIZE);
             this.styleNodeIcon(image, cleared, explored);
             image.alpha = disabled ? 0.55 : 1;
         }
+        // 名称 16 加粗 + 状态/类型 12 分两行，卡片内只写一次节点名；状态色按可读语义分档。
+        const type = this.labels[`${key}Type`] as Laya.GTextField | undefined;
         if (label) {
-            label.visible = true; label.pos(90, 10);
-            label.size(MAP_CARD_WIDTH - 100, MAP_CARD_HEIGHT - 20);
-            label.fontSize = 15; label.color = selected ? "#ecc08a" : disabled ? "#a3978a" : "#d0c4b4";
-            label.align = "center"; label.valign = "middle"; label.wordWrap = true; label.overflow = "shrink";
-            label.text = `${n.name}\n\n${this.mapCardStatus(n, s)}`;
+            label.visible = true; label.pos(74, 10);
+            label.size(MAP_CARD_WIDTH - 84, 24);
+            label.fontSize = 16; label.bold = true;
+            label.color = selected ? "#fdf6e9" : disabled ? "#a3978a" : "#f0e7d8";
+            label.align = "left"; label.valign = "middle"; label.wordWrap = false; label.overflow = "shrink";
+            label.text = n.name;
+        }
+        const status = this.mapCardStatus(n, s);
+        if (type) {
+            type.visible = true; type.pos(74, 36);
+            type.size(MAP_CARD_WIDTH - 84, 18);
+            type.fontSize = 12;
+            type.color = selected && !disabled ? "#ecc08a"
+                : disabled ? "#7d7368"
+                : status === "战斗节点" ? "#d0907f"
+                : status === "可搜索" || status === "尚未搜索" || status === "撤离点" ? "#e0c090"
+                : status === "已击败" || status === "已处理" || status === "已通过" ? "#8fa591"
+                : "#a3978a";
+            type.align = "left"; type.valign = "middle"; type.overflow = "shrink";
+            type.text = status;
         }
         const done = this.expeditionNodes[`img_expDone${n.id}`];
-        if (done) { done.visible = cleared || explored || s.map.used.includes(n.id); done.pos(62, 4); }
+        if (done) { done.visible = cleared || explored || s.map.used.includes(n.id); done.pos(MAP_CARD_WIDTH - 36, 2); }
     }
     private mapCardStatus(n: ExpeditionState["map"]["nodes"][number], s: ExpeditionState): string {
         const source = s.map.sources.find(box => box.node === n.id);
@@ -848,7 +852,10 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.mapAction("btn_map_next", "下一批", !this.movement);
         this.buttons.btn_map_prev.visible = batch.index > 0;
         this.buttons.btn_map_next.visible = this.canViewNextBatch(c, s, batch, batches);
-        this.mapLabel("txt_map_batch", `第 ${batch.index + 1} / ${batches.length} 批 · ${batch.nodeIds.length} 个节点`);
+        const viewingPast = batch.index < this.mapBatchForNode(s, s.node);
+        this.mapLabel("txt_map_batch",
+            `第 ${batch.index + 1} / ${batches.length} 批 · ${batch.nodeIds.length} 个节点` + (viewingPast ? " · 回看中" : ""));
+        this.labels.txt_map_batch.color = viewingPast ? "#ecc08a" : "#e8dfd1";
     }
     private beginMovement(path: number[], points: Map<number, MapPoint>): void {
         const route: MapPoint[] = [points.get(path[0])!];
@@ -971,8 +978,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
                     const draw = (height: number, alpha: number, color: string) =>
                         graphics.drawTexture(texture, -span * 0.14, -height / 2, span * 1.28, height, matrix, alpha, color);
 
-                    draw(active ? 28 : 28, active ? 1 : 1, active ? "#f4ecdfff" : "#a3978a");
-                    draw(active ? 18 : 18, active ? 1 : 1, active ? "#ecc08aff" : "#95806bff");
+                    draw(active ? 30 : 24, active ? 1 : 0.78, active ? "#f4ecdfff" : "#a3978a");
+                    draw(active ? 20 : 14, active ? 1 : 0.78, active ? "#ecc08aff" : "#95806bff");
                 }
                 offset += step;
             }

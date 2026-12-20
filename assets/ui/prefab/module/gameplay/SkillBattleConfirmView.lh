@@ -5,212 +5,6 @@
   "name": "SkillBattleConfirmView",
   "width": 1280,
   "height": 720,
-  "_$child": [
-    {
-      "_$id": "region_94",
-      "_$type": "GWidget",
-      "name": "adapter",
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 720,
-      "mouseThrough": true,
-      "_$child": [
-        {
-          "_$id": "region_93",
-          "_$type": "GWidget",
-          "name": "dialogArea",
-          "relations": [
-            {
-              "_$type": "Relation",
-              "target": {
-                "_$ref": "region_94"
-              },
-              "data": [
-                6,
-                0,
-                13,
-                0
-              ]
-            }
-          ],
-          "x": 320,
-          "y": 180,
-          "width": 640,
-          "height": 360,
-          "mouseThrough": false,
-          "_$child": [
-            {
-              "_$id": "dialog_82",
-              "_$type": "GImage",
-              "name": "dialogBackground",
-              "x": 0,
-              "y": 0,
-              "width": 640,
-              "height": 360,
-              "src": "ui/texture/inventory/warehouse-body.png",
-              "autoSize": false,
-              "mouseEnabled": false
-            },
-            {
-              "_$id": "dialog_83",
-              "_$type": "GTextField",
-              "name": "dialogTitle",
-              "x": 32,
-              "y": 24,
-              "width": 576,
-              "height": 44,
-              "text": "确认",
-              "fontSize": 29,
-              "color": "#f4ecdf",
-              "wordWrap": true,
-              "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
-            },
-            {
-              "_$id": "dialog_84",
-              "_$type": "GTextField",
-              "name": "dialogDetail",
-              "x": 32,
-              "y": 88,
-              "width": 576,
-              "height": 104,
-              "text": "",
-              "fontSize": 15,
-              "color": "#d0c4b4",
-              "wordWrap": true,
-              "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
-            },
-            {
-              "_$id": "dialog_85",
-              "_$type": "GTextField",
-              "name": "dialogError",
-              "x": 32,
-              "y": 200,
-              "width": 576,
-              "height": 54,
-              "text": "",
-              "fontSize": 15,
-              "color": "#d0c4b4",
-              "wordWrap": true,
-              "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
-            },
-            {
-              "_$id": "region_92",
-              "_$type": "GWidget",
-              "name": "dialogActionsArea",
-              "x": 32,
-              "y": 276,
-              "width": 576,
-              "height": 54,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "dialog_87",
-                  "_$type": "GWidget",
-                  "name": "dialogCancel",
-                  "x": 48,
-                  "y": 0,
-                  "width": 200,
-                  "height": 54,
-                  "mouseEnabled": true,
-                  "_$child": [
-                    {
-                      "_$id": "dialog_88",
-                      "_$type": "GImage",
-                      "name": "dialogCancelSkin",
-                      "width": 200,
-                      "height": 54,
-                      "src": "ui/texture/inventory/tooltip.png",
-                      "autoSize": false,
-                      "mouseEnabled": false
-                    },
-                    {
-                      "_$id": "dialog_86",
-                      "_$type": "GTextField",
-                      "name": "dialogCancelText",
-                      "x": 8,
-                      "y": 4,
-                      "width": 184,
-                      "height": 46,
-                      "text": "取消",
-                      "fontSize": 15,
-                      "color": "#d0c4b4",
-                      "wordWrap": true,
-                      "mouseEnabled": false,
-                      "align": "center",
-                      "valign": "middle",
-                      "overflow": "shrink",
-                      "font": "Microsoft YaHei"
-                    }
-                  ]
-                },
-                {
-                  "_$id": "dialog_90",
-                  "_$type": "GWidget",
-                  "name": "dialogConfirm",
-                  "x": 328,
-                  "y": 0,
-                  "width": 200,
-                  "height": 54,
-                  "mouseEnabled": true,
-                  "_$child": [
-                    {
-                      "_$id": "dialog_91",
-                      "_$type": "GImage",
-                      "name": "dialogConfirmSkin",
-                      "width": 200,
-                      "height": 54,
-                      "src": "ui/texture/inventory/tooltip.png",
-                      "autoSize": false,
-                      "mouseEnabled": false
-                    },
-                    {
-                      "_$id": "dialog_89",
-                      "_$type": "GTextField",
-                      "name": "dialogConfirmText",
-                      "x": 8,
-                      "y": 4,
-                      "width": 184,
-                      "height": 46,
-                      "text": "确认",
-                      "fontSize": 15,
-                      "color": "#d0c4b4",
-                      "wordWrap": true,
-                      "mouseEnabled": false,
-                      "align": "center",
-                      "valign": "middle",
-                      "overflow": "shrink",
-                      "font": "Microsoft YaHei"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "relations": [
-        {
-          "_$type": "Relation",
-          "target": {
-            "_$ref": "page_SkillBattleConfirmView"
-          },
-          "data": [
-            1,
-            0,
-            2,
-            0
-          ]
-        }
-      ]
-    }
-  ],
   "_$comp": [
     {
       "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
@@ -223,10 +17,16 @@
           "_$ref": "region_94"
         },
         {
+          "_$ref": "dialog_dim"
+        },
+        {
           "_$ref": "region_93"
         },
         {
           "_$ref": "dialog_82"
+        },
+        {
+          "_$ref": "dialog_rule"
         },
         {
           "_$ref": "dialog_83"
@@ -236,9 +36,6 @@
         },
         {
           "_$ref": "dialog_85"
-        },
-        {
-          "_$ref": "region_92"
         },
         {
           "_$ref": "dialog_87"
@@ -260,6 +57,249 @@
         }
       ],
       "mapperType": 2
+    }
+  ],
+  "_$child": [
+    {
+      "_$id": "region_94",
+      "_$type": "GWidget",
+      "name": "adapter",
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720,
+      "mouseThrough": true,
+      "relations": [
+        {
+          "_$type": "Relation",
+          "target": {
+            "_$ref": "page_SkillBattleConfirmView"
+          },
+          "data": [
+            1,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "_$child": [
+        {
+          "_$id": "dialog_dim",
+          "_$type": "GImage",
+          "name": "dialogDim",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "src": "ui/atlas/module/warehouse/graphite/dim.png",
+          "autoSize": false,
+          "mouseEnabled": true,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "region_94"
+              },
+              "data": [
+                1,
+                0,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "_$id": "region_93",
+          "_$type": "GWidget",
+          "name": "dialogArea",
+          "x": 360,
+          "y": 212,
+          "width": 560,
+          "height": 296,
+          "mouseThrough": false,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "region_94"
+              },
+              "data": [
+                6,
+                0,
+                13,
+                0
+              ]
+            }
+          ],
+          "_$child": [
+            {
+              "_$id": "dialog_82",
+              "_$type": "GImage",
+              "name": "dialogBackground",
+              "x": 0,
+              "y": 0,
+              "width": 560,
+              "height": 296,
+              "src": "ui/atlas/module/warehouse/graphite/panel.png",
+              "autoSize": false,
+              "mouseEnabled": false
+            },
+            {
+              "_$id": "dialog_rule",
+              "_$type": "GImage",
+              "name": "dialogRule",
+              "x": 36,
+              "y": 68,
+              "width": 488,
+              "height": 2,
+              "src": "ui/texture/skillBattle/realm/title-line-r.png",
+              "autoSize": false,
+              "mouseEnabled": false,
+              "alpha": 0.55
+            },
+            {
+              "_$id": "dialog_83",
+              "_$type": "GTextField",
+              "name": "dialogTitle",
+              "x": 36,
+              "y": 22,
+              "width": 488,
+              "height": 40,
+              "text": "确认",
+              "font": "KaiTi",
+              "fontSize": 29,
+              "color": "#f4ecdf",
+              "align": "left",
+              "valign": "middle",
+              "mouseEnabled": false,
+              "wordWrap": false,
+              "overflow": "shrink"
+            },
+            {
+              "_$id": "dialog_84",
+              "_$type": "GTextField",
+              "name": "dialogDetail",
+              "x": 36,
+              "y": 86,
+              "width": 488,
+              "height": 88,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 15,
+              "color": "#d0c4b4",
+              "align": "left",
+              "valign": "top",
+              "mouseEnabled": false,
+              "wordWrap": true,
+              "overflow": "shrink",
+              "leading": 7
+            },
+            {
+              "_$id": "dialog_85",
+              "_$type": "GTextField",
+              "name": "dialogError",
+              "x": 36,
+              "y": 178,
+              "width": 488,
+              "height": 38,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 13,
+              "color": "#d0907f",
+              "align": "left",
+              "valign": "middle",
+              "mouseEnabled": false,
+              "wordWrap": true,
+              "overflow": "shrink"
+            },
+            {
+              "_$id": "dialog_87",
+              "_$type": "GWidget",
+              "name": "dialogCancel",
+              "x": 212,
+              "y": 230,
+              "width": 140,
+              "height": 44,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "dialog_88",
+                  "_$type": "GImage",
+                  "name": "dialogCancelSkin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 140,
+                  "height": 44,
+                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "dialog_86",
+                  "_$type": "GTextField",
+                  "name": "dialogCancelText",
+                  "x": 12,
+                  "y": 11,
+                  "width": 116,
+                  "height": 22,
+                  "text": "取消",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 14,
+                  "color": "#d0c4b4",
+                  "align": "center",
+                  "valign": "middle",
+                  "mouseEnabled": false,
+                  "overflow": "shrink"
+                }
+              ]
+            },
+            {
+              "_$id": "dialog_90",
+              "_$type": "GWidget",
+              "name": "dialogConfirm",
+              "x": 368,
+              "y": 230,
+              "width": 156,
+              "height": 44,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "dialog_91",
+                  "_$type": "GImage",
+                  "name": "dialogConfirmSkin",
+                  "x": 0,
+                  "y": 0,
+                  "width": 156,
+                  "height": 44,
+                  "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+                  "autoSize": false,
+                  "mouseEnabled": false
+                },
+                {
+                  "_$id": "dialog_89",
+                  "_$type": "GTextField",
+                  "name": "dialogConfirmText",
+                  "x": 10,
+                  "y": 11,
+                  "width": 136,
+                  "height": 22,
+                  "text": "确认",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 14,
+                  "color": "#f4ecdf",
+                  "align": "center",
+                  "valign": "middle",
+                  "mouseEnabled": false,
+                  "bold": true,
+                  "overflow": "shrink"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

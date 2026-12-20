@@ -1,6 +1,7 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
+import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
 
 export interface SkillBattleConfirmation {
     title: string;
@@ -21,6 +22,7 @@ export class SkillBattleConfirmView extends UIBaseView {
     private confirmText: Laya.GTextField;
 
     protected onConstruct(): void {
+        WarehouseSkinUtils.configure(this.view);
         this.title = this.getElement("dialogTitle");
         this.detail = this.getElement("dialogDetail");
         this.error = this.getElement("dialogError");

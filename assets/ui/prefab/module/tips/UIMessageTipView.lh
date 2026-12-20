@@ -28,9 +28,9 @@
       "_$type": "GImage",
       "name": "img_bg",
       "x": 640,
-      "y": 360,
+      "y": 92,
       "width": 280,
-      "height": 67,
+      "height": 44,
       "anchorX": 0.5,
       "anchorY": 0.5,
       "relations": [
@@ -41,13 +41,11 @@
           },
           "data": [
             6,
-            0,
-            13,
             0
           ]
         }
       ],
-      "src": "res://2a2fb28a-e821-4e9e-8ea7-307bf9a9aad1",
+      "src": "ui/atlas/module/expedition/handpainted/map-notice-panel.png",
       "autoSize": false,
       "_$child": [
         {
@@ -55,9 +53,9 @@
           "_$type": "GTextField",
           "name": "txt_content",
           "x": 140,
-          "y": 31,
-          "width": 678,
-          "height": 80,
+          "y": 22,
+          "width": 240,
+          "height": 24,
           "anchorX": 0.5,
           "anchorY": 0.5,
           "relations": [
@@ -73,16 +71,19 @@
             }
           ],
           "text": "",
-          "fontSize": 29,
-          "color": "#ffffff",
-          "html": true,
+          "fontSize": 15,
+          "color": "#f4ecdf",
+          "html": false,
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
-          "maxWidth": 600,
-          "font": "Microsoft YaHei"
+          "font": "Microsoft YaHei",
+          "wordWrap": false
         }
-      ]
+      ],
+      "alpha": 0.97,
+      "mouseEnabled": false,
+      "sizeGrid": "10,10,10,10,0"
     }
   ]
 }

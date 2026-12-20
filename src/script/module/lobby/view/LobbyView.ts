@@ -6,6 +6,11 @@ import { openMarketScreen, openRealmGate, openSkillBattleScreen } from "../../ga
 import { LobbySettingsView } from "./LobbySettingsView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 
+type Facility = {
+    node: Laya.GWidget; artwork: Laya.GWidget; plate: Laya.GImage; label: Laya.GTextField;
+    scale: number; centerOffset: number; bottomRatio: number;
+};
+
 export class LobbyView extends UIBaseView {
     get layer(): UILayer { return UILayer.Base; }
     get path(): string { return "ui/prefab/module/lobby/LobbyView.lh"; }
@@ -13,11 +18,11 @@ export class LobbyView extends UIBaseView {
     private background: Laya.GImage;
     private wishText: Laya.GTextField;
     private opening = false;
-    private readonly nameplates: Laya.GImage[] = [];
-    private readonly facilities: {
-        node: Laya.GWidget; artwork: Laya.GWidget; plate: Laya.GImage; label: Laya.GTextField;
-        scale: number; centerOffset: number; bottomRatio: number;
-    }[] = [];
+    private layoutScale = 1;
+    private settingsIcon: Laya.GImage;
+    private settingsIconX = 0;
+    private settingsIconY = 0;
+    private readonly facilities: Facility[] = [];
 
     protected onConstruct(): void {
         this.scene = this.getElement("box_courtyard");
@@ -42,7 +47,14 @@ export class LobbyView extends UIBaseView {
         this.addClickListener(library, () => this.showNotice("功法查阅与升级尚未开放"));
         this.addClickListener(realm, this.onClickRealm);
         this.addClickListener(market, this.onClickMarket);
-        this.addClickListener(this.getElement("btn_settings"), this.onClickSettings);
+        // 设置钮：齿轮轻微放大，给出可点的悬停反馈。
+        const settingsButton = this.getElement<Laya.GWidget>("btn_settings");
+        this.addClickListener(settingsButton, this.onClickSettings);
+        this.settingsIcon = this.getElement<Laya.GImage>("img_settings");
+        this.settingsIconX = this.settingsIcon.x;
+        this.settingsIconY = this.settingsIcon.y;
+        settingsButton.on(Laya.Event.MOUSE_OVER, this, () => this.setSettingsHover(true));
+        settingsButton.on(Laya.Event.MOUSE_OUT, this, () => this.setSettingsHover(false));
         const facilities = [
             { node: alchemy, artwork: this.getElement<Laya.GWidget>("box_alchemy_art"),
                 plate: this.getElement<Laya.GImage>("img_alchemy_plate"), label: this.getElement<Laya.GTextField>("txt_alchemy") },
@@ -59,22 +71,38 @@ export class LobbyView extends UIBaseView {
         ];
         // 预制体保存建筑比例和落脚位置，名称牌与文字独立于建筑缩放。
         facilities.forEach(item => {
-            const { node: button, plate } = item;
-            this.facilities.push({
+            const { node: button } = item;
+            const entry: Facility = {
                 ...item, scale: item.artwork.scaleX,
                 centerOffset: button.x + button.width / 2 - 640,
                 bottomRatio: (button.y + button.height) / 720,
-            });
-            this.nameplates.push(plate);
-            button.on(Laya.Event.MOUSE_OVER, this, () => { plate.color = "#f4ecdf"; });
-            button.on(Laya.Event.MOUSE_OUT, this, () => { plate.color = "#ffffff"; });
+            };
+            this.facilities.push(entry);
+            button.on(Laya.Event.MOUSE_OVER, this, () => this.setFacilityHover(entry, true));
+            button.on(Laya.Event.MOUSE_OUT, this, () => this.setFacilityHover(entry, false));
         });
         this.view.on(Laya.Event.RESIZE, this, this.updateLayout);
     }
 
+    /** 悬停反馈：建筑绕中心放大 3.5%，名称牌转暖金、文字提亮，热区不变。 */
+    private setFacilityHover(item: Facility, hover: boolean): void {
+        const base = item.scale * this.layoutScale;
+        const scale = hover ? base * 1.035 : base;
+        item.artwork.scale(scale, scale);
+        item.artwork.pos(item.artwork.width * (base - scale) / 2, item.artwork.height * (base - scale) / 2);
+        item.plate.color = hover ? "#ffe2b5" : "#ffffff";
+        item.label.color = hover ? "#fff8ea" : "#f4ecdf";
+    }
+
+    /** 设置钮悬停：齿轮绕中心放大 8%，返回界面或重排时由 updateLayout 复位。 */
+    private setSettingsHover(hover: boolean): void {
+        const scale = hover ? 1.08 : 1, offset = this.settingsIcon.width * (scale - 1) / 2;
+        this.settingsIcon.scale(scale, scale);
+        this.settingsIcon.pos(this.settingsIconX - offset, this.settingsIconY - offset);
+    }
+
     onOpen(): void {
         this.opening = false;
-        this.nameplates.forEach(plate => { plate.color = "#ffffff"; });
         LobbySettingsView.applySavedAudio();
         this.updateLayout();
         this.refreshWish();
@@ -101,11 +129,17 @@ export class LobbyView extends UIBaseView {
         // 宽屏适度拉开庭院间距，保留近大远小的比例和建筑之间的通路。
         const scale = Math.min(1.08, (width - 96) / 1184, (height - 112) / 608);
         const spread = Math.min((width - 96) / 1184, height / 720 * 1.15);
+        this.layoutScale = scale;
+        this.setSettingsHover(false);
         for (const item of this.facilities) {
             const center = width / 2 + item.centerOffset * spread;
             const bottom = height * item.bottomRatio;
             const buildingScale = item.scale * scale;
+            // 回到未悬停基准（缩放、位移与高亮），再按当前视口重排。
+            item.artwork.pos(0, 0);
             item.artwork.scale(buildingScale, buildingScale);
+            item.plate.color = "#ffffff";
+            item.label.color = "#f4ecdf";
             item.node.size(item.artwork.width * buildingScale, item.artwork.height * buildingScale + item.plate.height + 2);
             item.node.pos(center - item.node.width / 2, bottom - item.node.height);
             item.plate.pos((item.node.width - item.plate.width) / 2, item.node.height - item.plate.height);

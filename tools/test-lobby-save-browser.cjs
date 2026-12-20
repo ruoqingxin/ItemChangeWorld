@@ -60,7 +60,9 @@ async function shot(page, name, confirmation=false) {
 
 (async () => {
     await fs.mkdir(out, { recursive: true });
-    const browser = await chromium.launch({ headless: true, channel: "chromium" });
+    const browser = await chromium.launch({ headless: true,
+        executablePath: process.env.SKILL_BATTLE_BROWSER,
+        channel: process.env.SKILL_BATTLE_BROWSER ? undefined : "chromium" });
     try {
         for (const [name, width, height, touch] of [
             ["desktop",1280,720,false], ["mobile",844,390,true],

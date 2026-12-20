@@ -5,6 +5,288 @@
   "name": "RealmEntryView",
   "width": 1280,
   "height": 720,
+  "_$comp": [
+    {
+      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
+      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
+      "adapter": {
+        "_$ref": "RealmEntryView_adapter"
+      },
+      "mapperType": 2,
+      "elements": [
+        {
+          "_$ref": "RealmEntryView_bg"
+        },
+        {
+          "_$ref": "RealmEntryView_adapter"
+        },
+        {
+          "_$ref": "RealmEntryView_kicker"
+        },
+        {
+          "_$ref": "RealmEntryView_title"
+        },
+        {
+          "_$ref": "RealmEntryView_rule"
+        },
+        {
+          "_$ref": "RealmEntryView_id_ring"
+        },
+        {
+          "_$ref": "RealmEntryView_id_avatar"
+        },
+        {
+          "_$ref": "RealmEntryView_id_name"
+        },
+        {
+          "_$ref": "RealmEntryView_id_meta"
+        },
+        {
+          "_$ref": "RealmEntryView_left_title"
+        },
+        {
+          "_$ref": "RealmEntryView_stat1_bg"
+        },
+        {
+          "_$ref": "RealmEntryView_stat1_label"
+        },
+        {
+          "_$ref": "RealmEntryView_stat1_value"
+        },
+        {
+          "_$ref": "RealmEntryView_stat1_sub"
+        },
+        {
+          "_$ref": "RealmEntryView_stat1_cap"
+        },
+        {
+          "_$ref": "RealmEntryView_stat1_track"
+        },
+        {
+          "_$ref": "RealmEntryView_stat1_fill"
+        },
+        {
+          "_$ref": "RealmEntryView_box_stat1"
+        },
+        {
+          "_$ref": "RealmEntryView_stat2_bg"
+        },
+        {
+          "_$ref": "RealmEntryView_stat2_label"
+        },
+        {
+          "_$ref": "RealmEntryView_stat2_value"
+        },
+        {
+          "_$ref": "RealmEntryView_stat2_sub"
+        },
+        {
+          "_$ref": "RealmEntryView_stat2_cap"
+        },
+        {
+          "_$ref": "RealmEntryView_stat2_track"
+        },
+        {
+          "_$ref": "RealmEntryView_stat2_fill"
+        },
+        {
+          "_$ref": "RealmEntryView_box_stat2"
+        },
+        {
+          "_$ref": "RealmEntryView_stat3_bg"
+        },
+        {
+          "_$ref": "RealmEntryView_stat3_label"
+        },
+        {
+          "_$ref": "RealmEntryView_stat3_value"
+        },
+        {
+          "_$ref": "RealmEntryView_stat3_sub"
+        },
+        {
+          "_$ref": "RealmEntryView_stat3_cap"
+        },
+        {
+          "_$ref": "RealmEntryView_stat3_track"
+        },
+        {
+          "_$ref": "RealmEntryView_stat3_fill"
+        },
+        {
+          "_$ref": "RealmEntryView_box_stat3"
+        },
+        {
+          "_$ref": "RealmEntryView_stat4_bg"
+        },
+        {
+          "_$ref": "RealmEntryView_stat4_label"
+        },
+        {
+          "_$ref": "RealmEntryView_stat4_value"
+        },
+        {
+          "_$ref": "RealmEntryView_stat4_sub"
+        },
+        {
+          "_$ref": "RealmEntryView_stat4_cap"
+        },
+        {
+          "_$ref": "RealmEntryView_stat4_track"
+        },
+        {
+          "_$ref": "RealmEntryView_stat4_fill"
+        },
+        {
+          "_$ref": "RealmEntryView_box_stat4"
+        },
+        {
+          "_$ref": "RealmEntryView_kv1_rule"
+        },
+        {
+          "_$ref": "RealmEntryView_kv1_label"
+        },
+        {
+          "_$ref": "RealmEntryView_kv1_value"
+        },
+        {
+          "_$ref": "RealmEntryView_box_kv1"
+        },
+        {
+          "_$ref": "RealmEntryView_kv2_rule"
+        },
+        {
+          "_$ref": "RealmEntryView_kv2_label"
+        },
+        {
+          "_$ref": "RealmEntryView_kv2_value"
+        },
+        {
+          "_$ref": "RealmEntryView_box_kv2"
+        },
+        {
+          "_$ref": "RealmEntryView_kv3_rule"
+        },
+        {
+          "_$ref": "RealmEntryView_kv3_label"
+        },
+        {
+          "_$ref": "RealmEntryView_kv3_value"
+        },
+        {
+          "_$ref": "RealmEntryView_box_kv3"
+        },
+        {
+          "_$ref": "RealmEntryView_kv4_rule"
+        },
+        {
+          "_$ref": "RealmEntryView_kv4_label"
+        },
+        {
+          "_$ref": "RealmEntryView_kv4_value"
+        },
+        {
+          "_$ref": "RealmEntryView_box_kv4"
+        },
+        {
+          "_$ref": "RealmEntryView_kv_end"
+        },
+        {
+          "_$ref": "RealmEntryView_right_title"
+        },
+        {
+          "_$ref": "RealmEntryView_notes_bg"
+        },
+        {
+          "_$ref": "RealmEntryView_note1_no"
+        },
+        {
+          "_$ref": "RealmEntryView_note1_title"
+        },
+        {
+          "_$ref": "RealmEntryView_note1_desc"
+        },
+        {
+          "_$ref": "RealmEntryView_box_note1"
+        },
+        {
+          "_$ref": "RealmEntryView_note2_no"
+        },
+        {
+          "_$ref": "RealmEntryView_note2_title"
+        },
+        {
+          "_$ref": "RealmEntryView_note2_desc"
+        },
+        {
+          "_$ref": "RealmEntryView_box_note2"
+        },
+        {
+          "_$ref": "RealmEntryView_note3_no"
+        },
+        {
+          "_$ref": "RealmEntryView_note3_title"
+        },
+        {
+          "_$ref": "RealmEntryView_note3_desc"
+        },
+        {
+          "_$ref": "RealmEntryView_box_note3"
+        },
+        {
+          "_$ref": "RealmEntryView_error"
+        },
+        {
+          "_$ref": "RealmEntryView_foot_rule"
+        },
+        {
+          "_$ref": "RealmEntryView_back_skin"
+        },
+        {
+          "_$ref": "RealmEntryView_back_icon"
+        },
+        {
+          "_$ref": "RealmEntryView_back_text"
+        },
+        {
+          "_$ref": "RealmEntryView_back"
+        },
+        {
+          "_$ref": "RealmEntryView_secondary_skin"
+        },
+        {
+          "_$ref": "RealmEntryView_secondary_text"
+        },
+        {
+          "_$ref": "RealmEntryView_secondary"
+        },
+        {
+          "_$ref": "RealmEntryView_craft_skin"
+        },
+        {
+          "_$ref": "RealmEntryView_craft_text"
+        },
+        {
+          "_$ref": "RealmEntryView_craft"
+        },
+        {
+          "_$ref": "RealmEntryView_primary_skin"
+        },
+        {
+          "_$ref": "RealmEntryView_primary_text"
+        },
+        {
+          "_$ref": "RealmEntryView_primary_icon"
+        },
+        {
+          "_$ref": "RealmEntryView_primary"
+        },
+        {
+          "_$ref": "RealmEntryView_panel_img"
+        }
+      ]
+    }
+  ],
   "_$child": [
     {
       "_$id": "RealmEntryView_bg",
@@ -54,211 +336,1190 @@
               "name": "img_panel",
               "width": 1000,
               "height": 624,
+              "mouseEnabled": false,
               "src": "ui/texture/inventory/warehouse-body.png",
-              "autoSize": false,
-              "mouseEnabled": false
+              "autoSize": false
             },
             {
               "_$id": "RealmEntryView_kicker",
               "_$type": "GTextField",
               "name": "txt_kicker",
-              "x": 48,
-              "y": 36,
-              "width": 904,
-              "height": 24,
-              "text": "末法寻仙",
+              "x": 44,
+              "y": 30,
+              "width": 460,
+              "height": 16,
+              "mouseEnabled": false,
+              "text": "秘境 · 出发前",
               "font": "Microsoft YaHei",
-              "fontSize": 13,
-              "color": "#a3978a",
+              "fontSize": 11,
+              "color": "#c8ad8f",
               "align": "left",
               "valign": "top",
-              "wordWrap": true,
               "overflow": "shrink",
-              "mouseEnabled": false
+              "letterSpacing": 2
             },
             {
               "_$id": "RealmEntryView_title",
               "_$type": "GTextField",
               "name": "txt_title",
-              "x": 48,
-              "y": 64,
-              "width": 904,
-              "height": 52,
-              "text": "进入秘境",
+              "x": 42,
+              "y": 46,
+              "width": 560,
+              "height": 44,
+              "mouseEnabled": false,
+              "text": "标题",
               "font": "KaiTi",
               "fontSize": 29,
               "color": "#f4ecdf",
               "align": "left",
               "valign": "top",
-              "wordWrap": true,
               "overflow": "shrink",
-              "mouseEnabled": false
+              "bold": true,
+              "letterSpacing": 4
+            },
+            {
+              "_$id": "RealmEntryView_rule",
+              "_$type": "GImage",
+              "name": "img_head_rule",
+              "x": 44,
+              "y": 112,
+              "width": 912,
+              "height": 2,
+              "mouseEnabled": false,
+              "src": "ui/texture/skillBattle/realm/title-line-r.png",
+              "autoSize": false,
+              "alpha": 0.6
+            },
+            {
+              "_$id": "RealmEntryView_id_ring",
+              "_$type": "GImage",
+              "name": "img_id_ring",
+              "x": 700,
+              "y": 26,
+              "width": 42,
+              "height": 42,
+              "mouseEnabled": false,
+              "src": "ui/texture/skillBattle/realm/portrait-ring.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "RealmEntryView_id_avatar",
+              "_$type": "GImage",
+              "name": "img_id_avatar",
+              "x": 704,
+              "y": 30,
+              "width": 34,
+              "height": 34,
+              "mouseEnabled": false,
+              "src": "ui/texture/skillBattle/realm/avatar-player.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "RealmEntryView_id_name",
+              "_$type": "GTextField",
+              "name": "txt_id_name",
+              "x": 750,
+              "y": 31,
+              "width": 64,
+              "height": 26,
+              "mouseEnabled": false,
+              "text": "散修",
+              "font": "KaiTi",
+              "fontSize": 17,
+              "color": "#f4ecdf",
+              "align": "left",
+              "valign": "top",
+              "overflow": "shrink"
+            },
+            {
+              "_$id": "RealmEntryView_id_meta",
+              "_$type": "GTextField",
+              "name": "txt_id_meta",
+              "x": 812,
+              "y": 38,
+              "width": 144,
+              "height": 16,
+              "mouseEnabled": false,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 11,
+              "color": "#a3978a",
+              "align": "right",
+              "valign": "top",
+              "overflow": "shrink"
             },
             {
               "_$id": "RealmEntryView_left_title",
               "_$type": "GTextField",
               "name": "txt_left_title",
-              "x": 48,
-              "y": 140,
-              "width": 430,
-              "height": 28,
-              "text": "",
+              "x": 44,
+              "y": 134,
+              "width": 470,
+              "height": 18,
+              "mouseEnabled": false,
+              "text": "— 当前行囊",
               "font": "Microsoft YaHei",
-              "fontSize": 15,
+              "fontSize": 12,
               "color": "#c8ad8f",
               "align": "left",
               "valign": "top",
-              "wordWrap": true,
               "overflow": "shrink",
-              "mouseEnabled": false
+              "letterSpacing": 1
             },
             {
-              "_$id": "RealmEntryView_left",
-              "_$type": "GTextField",
-              "name": "txt_left",
-              "x": 48,
-              "y": 176,
-              "width": 430,
-              "height": 300,
-              "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 15,
-              "color": "#d0c4b4",
-              "align": "left",
-              "valign": "top",
-              "wordWrap": true,
-              "overflow": "shrink",
-              "mouseEnabled": false
+              "_$id": "RealmEntryView_box_stat1",
+              "_$type": "GWidget",
+              "name": "box_stat1",
+              "x": 44,
+              "y": 160,
+              "width": 231,
+              "height": 74,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_stat1_bg",
+                  "_$type": "GImage",
+                  "name": "img_stat1_bg",
+                  "width": 231,
+                  "height": 74,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat1_label",
+                  "_$type": "GTextField",
+                  "name": "txt_stat1_label",
+                  "x": 14,
+                  "y": 7,
+                  "width": 170,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_stat1_value",
+                  "_$type": "GTextField",
+                  "name": "txt_stat1_value",
+                  "x": 14,
+                  "y": 23,
+                  "width": 130,
+                  "height": 28,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 21,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true
+                },
+                {
+                  "_$id": "RealmEntryView_stat1_sub",
+                  "_$type": "GTextField",
+                  "name": "txt_stat1_sub",
+                  "x": 76,
+                  "y": 32,
+                  "width": 110,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat1_cap",
+                  "_$type": "GTextField",
+                  "name": "txt_stat1_cap",
+                  "x": 14,
+                  "y": 50,
+                  "width": 203,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat1_track",
+                  "_$type": "GImage",
+                  "name": "img_stat1_track",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-track.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat1_fill",
+                  "_$type": "GImage",
+                  "name": "img_stat1_fill",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_stat2",
+              "_$type": "GWidget",
+              "name": "box_stat2",
+              "x": 283,
+              "y": 160,
+              "width": 231,
+              "height": 74,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_stat2_bg",
+                  "_$type": "GImage",
+                  "name": "img_stat2_bg",
+                  "width": 231,
+                  "height": 74,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat2_label",
+                  "_$type": "GTextField",
+                  "name": "txt_stat2_label",
+                  "x": 14,
+                  "y": 7,
+                  "width": 170,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_stat2_value",
+                  "_$type": "GTextField",
+                  "name": "txt_stat2_value",
+                  "x": 14,
+                  "y": 23,
+                  "width": 130,
+                  "height": 28,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 21,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true
+                },
+                {
+                  "_$id": "RealmEntryView_stat2_sub",
+                  "_$type": "GTextField",
+                  "name": "txt_stat2_sub",
+                  "x": 76,
+                  "y": 32,
+                  "width": 110,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat2_cap",
+                  "_$type": "GTextField",
+                  "name": "txt_stat2_cap",
+                  "x": 14,
+                  "y": 50,
+                  "width": 203,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat2_track",
+                  "_$type": "GImage",
+                  "name": "img_stat2_track",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-track.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat2_fill",
+                  "_$type": "GImage",
+                  "name": "img_stat2_fill",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_stat3",
+              "_$type": "GWidget",
+              "name": "box_stat3",
+              "x": 44,
+              "y": 240,
+              "width": 231,
+              "height": 74,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_stat3_bg",
+                  "_$type": "GImage",
+                  "name": "img_stat3_bg",
+                  "width": 231,
+                  "height": 74,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat3_label",
+                  "_$type": "GTextField",
+                  "name": "txt_stat3_label",
+                  "x": 14,
+                  "y": 7,
+                  "width": 170,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_stat3_value",
+                  "_$type": "GTextField",
+                  "name": "txt_stat3_value",
+                  "x": 14,
+                  "y": 23,
+                  "width": 130,
+                  "height": 28,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 21,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true
+                },
+                {
+                  "_$id": "RealmEntryView_stat3_sub",
+                  "_$type": "GTextField",
+                  "name": "txt_stat3_sub",
+                  "x": 76,
+                  "y": 32,
+                  "width": 110,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat3_cap",
+                  "_$type": "GTextField",
+                  "name": "txt_stat3_cap",
+                  "x": 14,
+                  "y": 50,
+                  "width": 203,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat3_track",
+                  "_$type": "GImage",
+                  "name": "img_stat3_track",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-track.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat3_fill",
+                  "_$type": "GImage",
+                  "name": "img_stat3_fill",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_stat4",
+              "_$type": "GWidget",
+              "name": "box_stat4",
+              "x": 283,
+              "y": 240,
+              "width": 231,
+              "height": 74,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_stat4_bg",
+                  "_$type": "GImage",
+                  "name": "img_stat4_bg",
+                  "width": 231,
+                  "height": 74,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat4_label",
+                  "_$type": "GTextField",
+                  "name": "txt_stat4_label",
+                  "x": 14,
+                  "y": 7,
+                  "width": 170,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_stat4_value",
+                  "_$type": "GTextField",
+                  "name": "txt_stat4_value",
+                  "x": 14,
+                  "y": 23,
+                  "width": 130,
+                  "height": 28,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 21,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true
+                },
+                {
+                  "_$id": "RealmEntryView_stat4_sub",
+                  "_$type": "GTextField",
+                  "name": "txt_stat4_sub",
+                  "x": 76,
+                  "y": 32,
+                  "width": 110,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat4_cap",
+                  "_$type": "GTextField",
+                  "name": "txt_stat4_cap",
+                  "x": 14,
+                  "y": 50,
+                  "width": 203,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_stat4_track",
+                  "_$type": "GImage",
+                  "name": "img_stat4_track",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-track.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_stat4_fill",
+                  "_$type": "GImage",
+                  "name": "img_stat4_fill",
+                  "x": 14,
+                  "y": 59,
+                  "width": 203,
+                  "height": 5,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_kv1",
+              "_$type": "GWidget",
+              "name": "box_kv1",
+              "x": 44,
+              "y": 330,
+              "width": 470,
+              "height": 38,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_kv1_rule",
+                  "_$type": "GImage",
+                  "name": "img_kv1_rule",
+                  "width": 470,
+                  "height": 2,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
+                  "autoSize": false,
+                  "alpha": 0.42
+                },
+                {
+                  "_$id": "RealmEntryView_kv1_label",
+                  "_$type": "GTextField",
+                  "name": "txt_kv1_label",
+                  "y": 10,
+                  "width": 150,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_kv1_value",
+                  "_$type": "GTextField",
+                  "name": "txt_kv1_value",
+                  "x": 120,
+                  "y": 8,
+                  "width": 350,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 14,
+                  "color": "#d0c4b4",
+                  "align": "right",
+                  "valign": "top",
+                  "overflow": "shrink"
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_kv2",
+              "_$type": "GWidget",
+              "name": "box_kv2",
+              "x": 44,
+              "y": 368,
+              "width": 470,
+              "height": 38,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_kv2_rule",
+                  "_$type": "GImage",
+                  "name": "img_kv2_rule",
+                  "width": 470,
+                  "height": 2,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
+                  "autoSize": false,
+                  "alpha": 0.42
+                },
+                {
+                  "_$id": "RealmEntryView_kv2_label",
+                  "_$type": "GTextField",
+                  "name": "txt_kv2_label",
+                  "y": 10,
+                  "width": 150,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_kv2_value",
+                  "_$type": "GTextField",
+                  "name": "txt_kv2_value",
+                  "x": 120,
+                  "y": 8,
+                  "width": 350,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 14,
+                  "color": "#d0c4b4",
+                  "align": "right",
+                  "valign": "top",
+                  "overflow": "shrink"
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_kv3",
+              "_$type": "GWidget",
+              "name": "box_kv3",
+              "x": 44,
+              "y": 406,
+              "width": 470,
+              "height": 38,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_kv3_rule",
+                  "_$type": "GImage",
+                  "name": "img_kv3_rule",
+                  "width": 470,
+                  "height": 2,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
+                  "autoSize": false,
+                  "alpha": 0.42
+                },
+                {
+                  "_$id": "RealmEntryView_kv3_label",
+                  "_$type": "GTextField",
+                  "name": "txt_kv3_label",
+                  "y": 10,
+                  "width": 150,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_kv3_value",
+                  "_$type": "GTextField",
+                  "name": "txt_kv3_value",
+                  "x": 120,
+                  "y": 8,
+                  "width": 350,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 14,
+                  "color": "#d0c4b4",
+                  "align": "right",
+                  "valign": "top",
+                  "overflow": "shrink"
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_kv4",
+              "_$type": "GWidget",
+              "name": "box_kv4",
+              "x": 44,
+              "y": 444,
+              "width": 470,
+              "height": 38,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_kv4_rule",
+                  "_$type": "GImage",
+                  "name": "img_kv4_rule",
+                  "width": 470,
+                  "height": 2,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
+                  "autoSize": false,
+                  "alpha": 0.42
+                },
+                {
+                  "_$id": "RealmEntryView_kv4_label",
+                  "_$type": "GTextField",
+                  "name": "txt_kv4_label",
+                  "y": 10,
+                  "width": 150,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#a3978a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_kv4_value",
+                  "_$type": "GTextField",
+                  "name": "txt_kv4_value",
+                  "x": 120,
+                  "y": 8,
+                  "width": 350,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 14,
+                  "color": "#d0c4b4",
+                  "align": "right",
+                  "valign": "top",
+                  "overflow": "shrink"
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_kv_end",
+              "_$type": "GImage",
+              "name": "img_kv_end",
+              "x": 44,
+              "y": 482,
+              "width": 470,
+              "height": 2,
+              "mouseEnabled": false,
+              "src": "ui/texture/skillBattle/realm/title-line-r.png",
+              "autoSize": false,
+              "alpha": 0.42
             },
             {
               "_$id": "RealmEntryView_right_title",
               "_$type": "GTextField",
               "name": "txt_right_title",
-              "x": 522,
-              "y": 140,
-              "width": 430,
-              "height": 28,
-              "text": "",
+              "x": 554,
+              "y": 134,
+              "width": 402,
+              "height": 18,
+              "mouseEnabled": false,
+              "text": "— 出发之前",
               "font": "Microsoft YaHei",
-              "fontSize": 15,
+              "fontSize": 12,
               "color": "#c8ad8f",
               "align": "left",
               "valign": "top",
-              "wordWrap": true,
               "overflow": "shrink",
-              "mouseEnabled": false
+              "letterSpacing": 1
             },
             {
-              "_$id": "RealmEntryView_right",
-              "_$type": "GTextField",
-              "name": "txt_right",
-              "x": 522,
-              "y": 176,
-              "width": 430,
-              "height": 160,
-              "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 15,
-              "color": "#d0c4b4",
-              "align": "left",
-              "valign": "top",
-              "wordWrap": true,
-              "overflow": "shrink",
-              "mouseEnabled": false
+              "_$id": "RealmEntryView_notes_bg",
+              "_$type": "GImage",
+              "name": "img_notes_bg",
+              "x": 554,
+              "y": 160,
+              "width": 402,
+              "height": 236,
+              "mouseEnabled": false,
+              "src": "ui/atlas/module/warehouse/graphite/panel.png",
+              "autoSize": false
             },
             {
-              "_$id": "RealmEntryView_extra_title",
-              "_$type": "GTextField",
-              "name": "txt_extra_title",
-              "x": 522,
-              "y": 348,
-              "width": 430,
-              "height": 28,
-              "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 15,
-              "color": "#f4ecdf",
-              "align": "left",
-              "valign": "top",
-              "wordWrap": true,
-              "overflow": "shrink",
-              "mouseEnabled": false
+              "_$id": "RealmEntryView_box_note1",
+              "_$type": "GWidget",
+              "name": "box_note1",
+              "x": 554,
+              "y": 172,
+              "width": 402,
+              "height": 70,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_note1_no",
+                  "_$type": "GTextField",
+                  "name": "txt_note1_no",
+                  "x": 18,
+                  "y": 7,
+                  "width": 24,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "01",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#ecc08a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_note1_title",
+                  "_$type": "GTextField",
+                  "name": "txt_note1_title",
+                  "x": 46,
+                  "y": 2,
+                  "width": 340,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true,
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_note1_desc",
+                  "_$type": "GTextField",
+                  "name": "txt_note1_desc",
+                  "x": 46,
+                  "y": 26,
+                  "width": 340,
+                  "height": 40,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#d0c4b4",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "leading": 3
+                }
+              ]
             },
             {
-              "_$id": "RealmEntryView_extra",
-              "_$type": "GTextField",
-              "name": "txt_extra",
-              "x": 522,
-              "y": 384,
-              "width": 430,
-              "height": 92,
-              "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 15,
-              "color": "#d0c4b4",
-              "align": "left",
-              "valign": "top",
-              "wordWrap": true,
-              "overflow": "shrink",
-              "mouseEnabled": false
+              "_$id": "RealmEntryView_box_note2",
+              "_$type": "GWidget",
+              "name": "box_note2",
+              "x": 554,
+              "y": 244,
+              "width": 402,
+              "height": 70,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_note2_no",
+                  "_$type": "GTextField",
+                  "name": "txt_note2_no",
+                  "x": 18,
+                  "y": 7,
+                  "width": 24,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "02",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#ecc08a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_note2_title",
+                  "_$type": "GTextField",
+                  "name": "txt_note2_title",
+                  "x": 46,
+                  "y": 2,
+                  "width": 340,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true,
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_note2_desc",
+                  "_$type": "GTextField",
+                  "name": "txt_note2_desc",
+                  "x": 46,
+                  "y": 26,
+                  "width": 340,
+                  "height": 40,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#d0c4b4",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "leading": 3
+                }
+              ]
+            },
+            {
+              "_$id": "RealmEntryView_box_note3",
+              "_$type": "GWidget",
+              "name": "box_note3",
+              "x": 554,
+              "y": 316,
+              "width": 402,
+              "height": 70,
+              "mouseThrough": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_note3_no",
+                  "_$type": "GTextField",
+                  "name": "txt_note3_no",
+                  "x": 18,
+                  "y": 7,
+                  "width": 24,
+                  "height": 16,
+                  "mouseEnabled": false,
+                  "text": "03",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 11,
+                  "color": "#ecc08a",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmEntryView_note3_title",
+                  "_$type": "GTextField",
+                  "name": "txt_note3_title",
+                  "x": 46,
+                  "y": 2,
+                  "width": 340,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 15,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true,
+                  "letterSpacing": 1
+                },
+                {
+                  "_$id": "RealmEntryView_note3_desc",
+                  "_$type": "GTextField",
+                  "name": "txt_note3_desc",
+                  "x": 46,
+                  "y": 26,
+                  "width": 340,
+                  "height": 40,
+                  "mouseEnabled": false,
+                  "text": "",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 13,
+                  "color": "#d0c4b4",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "leading": 3
+                }
+              ]
             },
             {
               "_$id": "RealmEntryView_error",
               "_$type": "GTextField",
               "name": "txt_error",
-              "x": 48,
-              "y": 492,
-              "width": 904,
-              "height": 28,
+              "x": 44,
+              "y": 494,
+              "width": 912,
+              "height": 22,
+              "mouseEnabled": false,
               "text": "",
               "font": "Microsoft YaHei",
-              "fontSize": 15,
+              "fontSize": 13,
               "color": "#d0907f",
               "align": "left",
               "valign": "top",
-              "wordWrap": true,
-              "overflow": "shrink",
-              "mouseEnabled": false
+              "overflow": "shrink"
+            },
+            {
+              "_$id": "RealmEntryView_foot_rule",
+              "_$type": "GImage",
+              "name": "img_foot_rule",
+              "x": 44,
+              "y": 524,
+              "width": 912,
+              "height": 2,
+              "mouseEnabled": false,
+              "src": "ui/texture/skillBattle/realm/title-line-r.png",
+              "autoSize": false,
+              "alpha": 0.6
+            },
+            {
+              "_$id": "RealmEntryView_back",
+              "_$type": "GWidget",
+              "name": "btn_back",
+              "x": 44,
+              "y": 544,
+              "width": 128,
+              "height": 44,
+              "mouseThrough": false,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmEntryView_back_skin",
+                  "_$type": "GImage",
+                  "name": "btn_back_skin",
+                  "width": 128,
+                  "height": 44,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_back_icon",
+                  "_$type": "GImage",
+                  "name": "img_btn_back_icon",
+                  "x": 15,
+                  "y": 15,
+                  "width": 13,
+                  "height": 13,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/arrow-left.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmEntryView_back_text",
+                  "_$type": "GTextField",
+                  "name": "txt_back",
+                  "x": 32,
+                  "y": 11,
+                  "width": 82,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "返回大厅",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 14,
+                  "color": "#e7ddce",
+                  "align": "center",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": false
+                }
+              ]
             },
             {
               "_$id": "RealmEntryView_secondary",
               "_$type": "GWidget",
               "name": "btn_secondary",
-              "x": 48,
-              "y": 536,
-              "width": 200,
-              "height": 46,
+              "x": 180,
+              "y": 544,
+              "width": 132,
+              "height": 44,
+              "mouseThrough": false,
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "RealmEntryView_secondary_img",
+                  "_$id": "RealmEntryView_secondary_skin",
                   "_$type": "GImage",
                   "name": "btn_secondary_skin",
-                  "x": 0,
-                  "y": 0,
-                  "width": 200,
-                  "height": 46,
+                  "width": 132,
+                  "height": 44,
+                  "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
-                  "autoSize": false,
-                  "mouseEnabled": false
+                  "autoSize": false
                 },
                 {
                   "_$id": "RealmEntryView_secondary_text",
                   "_$type": "GTextField",
                   "name": "txt_secondary",
                   "x": 8,
-                  "y": 8,
-                  "width": 184,
-                  "height": 30,
-                  "text": "返回",
+                  "y": 11,
+                  "width": 116,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "整理行囊",
                   "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#f4ecdf",
+                  "fontSize": 14,
+                  "color": "#e7ddce",
                   "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
+                  "valign": "top",
                   "overflow": "shrink",
-                  "mouseEnabled": false
+                  "bold": false
                 }
               ]
             },
@@ -266,83 +1527,40 @@
               "_$id": "RealmEntryView_craft",
               "_$type": "GWidget",
               "name": "btn_craft",
-              "x": 268,
-              "y": 536,
-              "width": 200,
-              "height": 46,
+              "x": 320,
+              "y": 544,
+              "width": 104,
+              "height": 44,
+              "mouseThrough": false,
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "RealmEntryView_craft_img",
+                  "_$id": "RealmEntryView_craft_skin",
                   "_$type": "GImage",
                   "name": "btn_craft_skin",
-                  "x": 0,
-                  "y": 0,
-                  "width": 200,
-                  "height": 46,
+                  "width": 104,
+                  "height": 44,
+                  "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
-                  "autoSize": false,
-                  "mouseEnabled": false
+                  "autoSize": false
                 },
                 {
                   "_$id": "RealmEntryView_craft_text",
                   "_$type": "GTextField",
                   "name": "txt_craft",
                   "x": 8,
-                  "y": 8,
-                  "width": 184,
-                  "height": 30,
+                  "y": 11,
+                  "width": 88,
+                  "height": 22,
+                  "mouseEnabled": false,
                   "text": "制符",
                   "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#ecc08a",
+                  "fontSize": 14,
+                  "color": "#e7ddce",
                   "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
+                  "valign": "top",
                   "overflow": "shrink",
-                  "mouseEnabled": false
-                }
-              ]
-            },
-            {
-              "_$id": "RealmEntryView_back",
-              "_$type": "GWidget",
-              "name": "btn_back",
-              "x": 488,
-              "y": 536,
-              "width": 200,
-              "height": 46,
-              "mouseEnabled": true,
-              "_$child": [
-                {
-                  "_$id": "RealmEntryView_back_img",
-                  "_$type": "GImage",
-                  "name": "btn_back_skin",
-                  "x": 0,
-                  "y": 0,
-                  "width": 200,
-                  "height": 46,
-                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
-                  "autoSize": false,
-                  "mouseEnabled": false
-                },
-                {
-                  "_$id": "RealmEntryView_back_text",
-                  "_$type": "GTextField",
-                  "name": "txt_back",
-                  "x": 8,
-                  "y": 8,
-                  "width": 184,
-                  "height": 30,
-                  "text": "返回大厅",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#f4ecdf",
-                  "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
-                  "overflow": "shrink",
-                  "mouseEnabled": false
+                  "bold": false
                 }
               ]
             },
@@ -350,120 +1568,56 @@
               "_$id": "RealmEntryView_primary",
               "_$type": "GWidget",
               "name": "btn_primary",
-              "x": 752,
-              "y": 536,
-              "width": 200,
-              "height": 46,
+              "x": 760,
+              "y": 544,
+              "width": 196,
+              "height": 44,
+              "mouseThrough": false,
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "RealmEntryView_primary_img",
+                  "_$id": "RealmEntryView_primary_skin",
                   "_$type": "GImage",
                   "name": "btn_primary_skin",
-                  "x": 0,
-                  "y": 0,
-                  "width": 200,
-                  "height": 46,
-                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
-                  "autoSize": false,
-                  "mouseEnabled": false
+                  "width": 196,
+                  "height": 44,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+                  "autoSize": false
                 },
                 {
                   "_$id": "RealmEntryView_primary_text",
                   "_$type": "GTextField",
                   "name": "txt_primary",
-                  "x": 8,
-                  "y": 8,
-                  "width": 184,
-                  "height": 30,
-                  "text": "确认",
+                  "x": 14,
+                  "y": 11,
+                  "width": 150,
+                  "height": 22,
+                  "mouseEnabled": false,
+                  "text": "选择地图",
                   "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#ecc08a",
+                  "fontSize": 14,
+                  "color": "#f4ecdf",
                   "align": "center",
-                  "valign": "middle",
-                  "wordWrap": true,
+                  "valign": "top",
                   "overflow": "shrink",
-                  "mouseEnabled": false
+                  "bold": true
+                },
+                {
+                  "_$id": "RealmEntryView_primary_icon",
+                  "_$type": "GImage",
+                  "name": "img_btn_primary_icon",
+                  "x": 168,
+                  "y": 15,
+                  "width": 13,
+                  "height": 13,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/arrow-right.png",
+                  "autoSize": false
                 }
               ]
             }
           ]
-        }
-      ]
-    }
-  ],
-  "_$comp": [
-    {
-      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
-      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
-      "adapter": {
-        "_$ref": "RealmEntryView_adapter"
-      },
-      "mapperType": 2,
-      "elements": [
-        {
-          "_$ref": "RealmEntryView_bg"
-        },
-        {
-          "_$ref": "RealmEntryView_adapter"
-        },
-        {
-          "_$ref": "RealmEntryView_panel"
-        },
-        {
-          "_$ref": "RealmEntryView_panel_img"
-        },
-        {
-          "_$ref": "RealmEntryView_kicker"
-        },
-        {
-          "_$ref": "RealmEntryView_title"
-        },
-        {
-          "_$ref": "RealmEntryView_left_title"
-        },
-        {
-          "_$ref": "RealmEntryView_left"
-        },
-        {
-          "_$ref": "RealmEntryView_right_title"
-        },
-        {
-          "_$ref": "RealmEntryView_right"
-        },
-        {
-          "_$ref": "RealmEntryView_extra_title"
-        },
-        {
-          "_$ref": "RealmEntryView_extra"
-        },
-        {
-          "_$ref": "RealmEntryView_error"
-        },
-        {
-          "_$ref": "RealmEntryView_primary"
-        },
-        {
-          "_$ref": "RealmEntryView_primary_text"
-        },
-        {
-          "_$ref": "RealmEntryView_secondary"
-        },
-        {
-          "_$ref": "RealmEntryView_secondary_text"
-        },
-        {
-          "_$ref": "RealmEntryView_back"
-        },
-        {
-          "_$ref": "RealmEntryView_back_text"
-        },
-        {
-          "_$ref": "RealmEntryView_craft"
-        },
-        {
-          "_$ref": "RealmEntryView_craft_text"
         }
       ]
     }

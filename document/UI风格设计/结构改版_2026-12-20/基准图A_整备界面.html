@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>末法寻仙 · 整备界面改版基准图 A</title>
+<style>
+:root{
+  --ink:#171412; --ink-deep:#12100e; --panel:#383431; --panel-raised:#443e39; --panel-inset:#2c2825;
+  --copper:#95806b; --copper-light:#c8ad8f; --copper-line:rgba(190,164,134,.16);
+  --paper:#f4ecdf; --paper-soft:#e7ddce; --paper-dim:#b8ab9b; --paper-mute:#9c9082;
+  --ember:#d58a52; --ember-light:#ecc08a; --ally:#8fa591; --foe:#b3655a; --bone:#efe3cf;
+  --kai:"KaiTi","STKaiti","SimKai","楷体",serif;
+  --ui:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  --num:"Bahnschrift","Microsoft YaHei","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#14110f;color:var(--paper);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden;isolation:isolate;background:#1a1715}
+
+/* ---------- 场景层：地图底图压暗虚化，只托住操作层 ---------- */
+.bg{position:absolute;left:-16px;top:-16px;width:1312px;height:752px;object-fit:cover;filter:saturate(.58) brightness(.56) blur(1.2px)}
+.grade{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 40%, rgba(150,124,96,.10) 0%, transparent 58%),
+  linear-gradient(180deg, rgba(14,12,11,.55) 0%, rgba(16,14,12,.28) 22%, rgba(16,14,12,.24) 70%, rgba(12,10,9,.62) 100%);}
+.grade::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%, transparent 46%, rgba(8,7,6,.48) 100%)}
+
+/* ---------- 面板切角与双层线 ---------- */
+.frame{--cut:10px;position:relative;filter:drop-shadow(0 10px 18px rgba(6,5,4,.36))}
+.frame>.in{position:relative;width:100%;height:100%;padding:1px;background:linear-gradient(180deg,rgba(202,176,144,.62),rgba(122,102,83,.40));
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.frame>.in>.bd{position:relative;width:100%;height:100%;overflow:hidden;
+  background:radial-gradient(circle at 12% 0%,rgba(128,110,91,.14),transparent 42%),linear-gradient(158deg,#3b3632 0%,#35302c 46%,#2c2824 100%);
+  clip-path:inherit}
+.frame>.in>.bd::after{content:"";position:absolute;inset:4px;border:1px solid rgba(200,175,145,.085);clip-path:inherit;pointer-events:none}
+
+/* ---------- 页头 ---------- */
+.topbar{position:absolute;left:20px;top:12px;width:1240px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:6}
+.brand{display:flex;align-items:center;gap:14px}
+.brand h1{font-family:var(--kai);font-size:29px;font-weight:700;letter-spacing:5px;line-height:1;color:var(--paper);padding-bottom:2px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.brand .ctx{font-size:12px;letter-spacing:1.6px;color:var(--paper-mute);padding-left:14px;border-left:1px solid rgba(190,164,134,.30);line-height:14px}
+.top-right{display:flex;align-items:center;gap:10px}
+.res{height:38px;padding:0 14px 0 12px;display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,rgba(46,42,38,.92),rgba(30,27,24,.92));box-shadow:inset 0 0 0 1px rgba(190,164,134,.26);font-size:12px;color:var(--paper-mute);letter-spacing:1px}
+.res i{width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,#f0c891,#c87a44);box-shadow:0 0 0 1px rgba(30,20,12,.5),0 0 8px rgba(213,138,82,.35)}
+.res b{font-family:var(--num);font-size:16px;font-weight:700;color:var(--paper);letter-spacing:.5px}
+
+/* ---------- 按钮（哑铜细边 + 深炭面；主操作提亮描边） ---------- */
+.btn{--cut:5px;position:relative;padding:1px;background:linear-gradient(180deg,rgba(176,150,120,.58),rgba(104,86,70,.42));
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.btn>.b{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:100%;background:linear-gradient(180deg,#38332f,#2c2825);clip-path:inherit;font-size:13.5px;letter-spacing:1.2px;color:var(--paper-soft)}
+.btn.primary{background:linear-gradient(180deg,rgba(232,203,164,.95),rgba(158,130,100,.78));filter:drop-shadow(0 4px 8px rgba(6,5,4,.30))}
+.btn.primary>.b{background:linear-gradient(180deg,#4d463f,#3a342f);color:var(--paper);font-weight:600}
+.btn img{width:13px;height:13px;display:block;flex:none}
+.btn.ghost img{opacity:.85}
+.w92{width:92px;height:38px}
+.w104{width:104px;height:40px}
+.w140{width:140px;height:40px}
+
+/* ---------- 工作区三栏 ---------- */
+.ws{position:absolute;left:20px;top:70px;width:1240px;height:636px}
+.col-l{position:absolute;left:0;top:0;width:252px;height:636px}
+.col-m{position:absolute;left:264px;top:0;width:496px;height:636px}
+.col-r{position:absolute;left:772px;top:0;width:468px;height:636px}
+
+/* 分区标题 */
+.p-title{position:absolute;left:14px;top:9px;font-family:var(--kai);font-size:21px;font-weight:700;letter-spacing:3px;line-height:24px;color:var(--paper)}
+.p-sub{position:absolute;right:14px;top:15px;font-size:11px;letter-spacing:1px;color:var(--paper-mute);line-height:14px}
+.p-sub b{font-family:var(--num);font-size:12.5px;color:var(--paper-dim);font-weight:600}
+.p-label{position:absolute;font-size:11px;letter-spacing:1.4px;color:var(--paper-mute);line-height:14px}
+
+/* ---------- 左栏：角色牌 ---------- */
+.card-role{position:absolute;left:0;top:0;width:252px;height:104px}
+.ring{position:absolute;left:14px;top:20px;width:64px;height:64px;padding:3px;border-radius:50%;
+  background:conic-gradient(from 210deg,#77644f,#c9af92,#74604d,#b69b7e,#77644f);box-shadow:0 3px 10px rgba(0,0,0,.36)}
+.ring img{display:block;width:58px;height:58px;border-radius:50%;border:1px solid rgba(22,19,17,.85);object-fit:cover;background:radial-gradient(circle at 50% 34%,#5d5247 0%,#2b2622 78%)}
+.role-name{position:absolute;left:92px;top:13px;font-family:var(--kai);font-size:21px;font-weight:700;letter-spacing:3px;line-height:24px;color:var(--paper)}
+.role-stats{position:absolute;left:92px;top:41px;display:flex;gap:11px;font-size:11px;color:var(--paper-mute);line-height:14px}
+.role-stats b{font-family:var(--num);font-size:12.5px;font-weight:600;color:var(--paper-soft);margin-left:2px}
+.bar-row{position:absolute;left:92px;width:146px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--paper-mute);line-height:12px}
+.bar-row .track{flex:1;height:5px;background:#12100e;box-shadow:inset 0 0 0 1px rgba(190,164,134,.12)}
+.bar-row .fill{display:block;height:100%}
+.bar-row em{font-style:normal;font-family:var(--num);font-size:11.5px;font-weight:600;color:var(--paper-dim);letter-spacing:.2px;min-width:46px;text-align:right}
+.fill-jade{background:linear-gradient(90deg,#5d7364,#8fa591 70%,#c3cdb6)}
+.fill-copper{background:linear-gradient(90deg,#7d6a57,#b39a7d 70%,#d9c4a5)}
+.fill-ember{background:linear-gradient(90deg,#9c5c34,#d58a52 70%,#ecc08a)}
+
+/* ---------- 左栏：装备 ---------- */
+.card-equip{position:absolute;left:0;top:114px;width:252px;height:360px}
+.slot{position:absolute;background:radial-gradient(circle at 30% 12%,rgba(120,102,84,.16),transparent 46%),linear-gradient(160deg,#2f2b27,#272320);
+  box-shadow:inset 0 0 0 1px rgba(175,148,118,.26), inset 0 10px 16px rgba(8,7,6,.32);overflow:hidden;
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.slot .qf{position:absolute;display:block;object-fit:fill}
+.slot .it{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.slot .hint{position:absolute;display:block;object-fit:contain;opacity:.24;filter:saturate(.7)}
+.slot .nm{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:12px;letter-spacing:1px;color:var(--paper-soft);line-height:14px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.slot.empty .nm{color:var(--paper-mute);font-size:11px;letter-spacing:2px}
+.slot.filled{box-shadow:inset 0 0 0 1px rgba(175,148,118,.30), inset 0 10px 16px rgba(8,7,6,.20)}
+
+/* 归真匣（2 格 + 翻转箭头） */
+.safe-cells{position:absolute;width:110px;height:54px}
+.cell{position:relative;width:54px;height:54px;background:linear-gradient(180deg,#2d2925,#252120);box-shadow:inset 0 0 0 1px rgba(170,145,115,.16)}
+.cell .qf{position:absolute;display:block}
+.cell .it{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.mini-arrow{position:absolute;width:13px;height:13px;display:block;opacity:.78}
+.steps{position:absolute;left:192px;top:229px;display:flex;gap:2px}
+.steps img{width:14px;height:14px;display:block;opacity:.82}
+
+/* 容器 + 负重 */
+.card-carry{position:absolute;left:0;top:484px;width:252px;height:152px}
+.weight-label{position:absolute;left:136px;top:28px;font-size:11px;letter-spacing:1.6px;color:var(--paper-mute);line-height:14px}
+.weight-value{position:absolute;left:136px;top:44px;display:flex;align-items:baseline;gap:3px;line-height:24px}
+.weight-value b{font-family:var(--num);font-size:22px;font-weight:700;color:var(--paper)}
+.weight-value span{font-family:var(--num);font-size:13px;color:var(--paper-mute)}
+.weight-track{position:absolute;left:136px;top:78px;width:102px;height:6px;background:#12100e;box-shadow:inset 0 0 0 1px rgba(190,164,134,.14)}
+.weight-track i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#7d6a57,#b39a7d 70%,#d9c4a5)}
+.weight-cap{position:absolute;left:136px;top:92px;width:108px;font-size:11px;line-height:16px;color:var(--paper-mute);letter-spacing:.4px}
+.weight-cap b{color:var(--paper-dim);font-weight:400}
+
+/* ---------- 中栏：符箓匣 ---------- */
+.card-talisman{position:absolute;left:0;top:0;width:496px;height:160px}
+/* 符箓匣五格：整卡沿用实机符箓切图 talisman/*.png（296×370，4:5 原比例 88×110），徽印与名牌为界面叠加层 */
+.tal-row{position:absolute;left:12px;top:36px;display:flex;gap:8px}
+.tal{position:relative;width:88px;height:110px}
+.tal-card{position:relative;width:88px;height:110px;filter:drop-shadow(0 5px 8px rgba(6,5,4,.46))}
+.tal-card img{display:block;width:88px;height:110px;filter:saturate(.97) brightness(.98)}
+.seal{position:absolute;z-index:2;top:3px;left:3px;width:18px;height:18px;display:grid;place-items:center;border-radius:2px;border:1px solid rgba(246,236,220,.34);
+  font-family:var(--kai);font-size:11px;font-weight:700;line-height:1;color:#fbf2e2;text-shadow:0 1px 1px rgba(40,20,12,.6);box-shadow:inset 0 0 0 1px rgba(30,20,14,.34),0 2px 4px rgba(0,0,0,.42)}
+.seal-metal{background:linear-gradient(150deg,#b38f5d,#80623b)}
+.seal-wood{background:linear-gradient(150deg,#76906a,#4f6648)}
+.seal-water{background:linear-gradient(150deg,#6f919e,#4c6874)}
+.seal-fire{background:linear-gradient(150deg,#bd6246,#8b3f2e)}
+.seal-earth{background:linear-gradient(150deg,#a67e50,#775838)}
+.tal-nm{position:absolute;z-index:3;left:50%;bottom:-9px;transform:translateX(-50%);height:18px;padding:0 7px;display:flex;align-items:center;white-space:nowrap;
+  background:linear-gradient(180deg,#2f2a26,#1e1a17);box-shadow:inset 0 0 0 1px rgba(200,175,145,.32),0 2px 4px rgba(0,0,0,.5);
+  font-size:11px;line-height:1;letter-spacing:1.2px;color:var(--paper-soft)}
+
+/* ---------- 中栏：行囊 ---------- */
+.card-bag{position:absolute;left:0;top:170px;width:496px;height:466px}
+.grid{position:absolute;display:grid;gap:2px}
+.cell.sel::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--copper-light),0 0 0 1px rgba(20,17,14,.7);z-index:6;pointer-events:none}
+.cell.sel{background:linear-gradient(180deg,#3b3631,#322d29)}
+.scroll{position:absolute;left:462px;top:44px;width:4px;height:390px;background:rgba(12,11,10,.6)}
+.scroll i{position:absolute;left:-1px;top:0;width:6px;height:150px;background:linear-gradient(180deg,rgba(160,138,114,.6),rgba(120,100,82,.42))}
+.foot-hint{position:absolute;left:14px;top:446px;font-size:11px;letter-spacing:.6px;color:var(--paper-mute);line-height:15px}
+
+/* ---------- 右栏：仓库 ---------- */
+.card-source{position:absolute;left:0;top:0;width:468px;height:636px}
+.tag{position:absolute;right:12px;top:13px;height:22px;padding:0 9px;display:flex;align-items:center;font-size:11px;letter-spacing:1.2px;color:var(--copper-light);background:rgba(20,17,15,.5);box-shadow:inset 0 0 0 1px rgba(200,173,143,.34)}
+.tabs{position:absolute;left:12px;top:42px;display:flex;gap:4px}
+.tab{position:relative;width:60px;height:36px;display:flex;align-items:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#35302c,#2b2724);box-shadow:inset 0 0 0 1px rgba(190,164,134,.22);font-family:var(--num);font-size:14px;font-weight:600;color:var(--paper-dim)}
+.tab.on{background:linear-gradient(180deg,#5c4030,#3c2d22);box-shadow:inset 0 0 0 1px rgba(236,192,138,.72),inset 0 1px 0 rgba(255,230,196,.10);color:var(--paper)}
+.tab.lock{background:linear-gradient(180deg,#2b2724,#252120);box-shadow:inset 0 0 0 1px rgba(150,130,110,.14);color:var(--paper-mute);gap:5px}
+.tab.lock img{width:11px;height:12px;display:block;opacity:.55}
+.tab.lock span{font-size:12px;font-weight:400;opacity:.7}
+.src-scroll{position:absolute;left:462px;top:90px;width:4px;height:0}
+.hair{position:absolute;left:12px;right:12px;top:534px;height:1px;background:linear-gradient(90deg,rgba(200,175,145,.26),rgba(200,175,145,.10) 70%,transparent)}
+.actions{position:absolute;left:14px;right:14px;top:554px;height:40px;display:flex;align-items:center;justify-content:space-between}
+.src-feedback{position:absolute;left:14px;top:498px;font-size:11.5px;letter-spacing:.5px;color:var(--paper-mute);line-height:15px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="bg" src="../../../assets/ui/texture/expedition/ancient-sect-ground-final.png" alt="">
+  <div class="grade"></div>
+
+  <!-- 页头：标题 + 场景上下文 + 愿力 + 关闭（关闭固定右上，不再落左下） -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>行囊</h1>
+      <span class="ctx">秘境中 · 第 1 / 6 批</span>
+    </div>
+    <div class="top-right">
+      <span class="res"><i></i><span>愿力</span><b>8</b></span>
+      <span class="btn w92"><span class="b"><img src="../../../assets/ui/atlas/module/warehouse/graphite/close.png" alt="">关闭</span></span>
+    </div>
+  </header>
+
+  <main class="ws">
+    <!-- 左栏：角色 → 装备 → 容器 -->
+    <aside class="col-l">
+      <section class="frame card-role"><div class="in"><div class="bd">
+        <span class="ring"><img src="../../../assets/ui/texture/skillBattle/realm/avatar-player.png" alt=""></span>
+        <div class="role-name">散修</div>
+        <div class="role-stats"><span>攻<b>24</b></span><span>甲<b>14</b></span><span>速<b>10</b></span></div>
+        <div class="bar-row" style="top:66px"><span>生命</span><span class="track"><i class="fill fill-jade" style="width:100%"></i></span><em>240/240</em></div>
+        <div class="bar-row" style="top:83px"><span>灵力</span><span class="track"><i class="fill fill-copper" style="width:100%"></i></span><em>36/36</em></div>
+      </div></div></section>
+
+      <section class="frame card-equip"><div class="in"><div class="bd">
+        <div class="p-title">装备</div>
+        <div class="p-sub"><b>1</b> / 3</div>
+
+        <div class="p-label" style="left:14px;top:38px">武器</div>
+        <div class="p-label" style="left:132px;top:38px">护甲</div>
+
+        <!-- 武器：已装备（品质框 + 图标 76 + 名称） -->
+        <div class="slot filled" style="left:12px;top:54px;width:110px;height:166px">
+          <img class="qf" style="left:11px;top:22px;width:88px;height:88px" src="../../../assets/ui/atlas/module/inventory/quality-3.png" alt="">
+          <img class="it" style="left:20px;top:31px;width:70px;height:70px" src="../../../assets/ui/atlas/module/inventory/item-102.png" alt="">
+          <div class="nm">轻翎剑</div>
+        </div>
+        <!-- 护甲：空槽（统一浅剪影 + 空字） -->
+        <div class="slot empty" style="left:130px;top:54px;width:110px;height:166px">
+          <img class="hint" style="left:27px;top:29px;width:56px;height:56px" src="../../../assets/ui/atlas/module/warehouse/graphite/hint-armor.png" alt="">
+          <div class="nm">空</div>
+        </div>
+
+        <div class="p-label" style="left:14px;top:230px">饰品</div>
+        <div class="p-label" style="left:132px;top:230px">归真匣</div>
+        <div class="steps"><img src="../../../assets/ui/atlas/module/warehouse/graphite/arrow-left.png" alt=""><img src="../../../assets/ui/atlas/module/warehouse/graphite/arrow-right.png" alt=""></div>
+
+        <div class="slot empty" style="left:12px;top:246px;width:110px;height:110px">
+          <img class="hint" style="left:29px;top:27px;width:52px;height:52px" src="../../../assets/ui/atlas/module/warehouse/graphite/hint-accessory.png" alt="">
+          <div class="nm">空</div>
+        </div>
+        <div class="safe-cells" style="left:130px;top:274px">
+          <div class="cell" style="position:absolute;left:0;top:0"></div>
+          <div class="cell" style="position:absolute;left:56px;top:0"></div>
+        </div>
+      </div></div></section>
+
+      <section class="frame card-carry"><div class="in"><div class="bd">
+        <div class="p-label" style="left:14px;top:10px">容器</div>
+        <div class="slot filled" style="left:12px;top:26px;width:110px;height:110px">
+          <img class="qf" style="left:12px;top:11px;width:86px;height:86px" src="../../../assets/ui/atlas/module/inventory/quality-2.png" alt="">
+          <img class="it" style="left:22px;top:21px;width:66px;height:66px" src="../../../assets/ui/atlas/module/inventory/item-1201.png" alt="">
+          <div class="nm">素麻囊</div>
+        </div>
+        <div class="weight-label">负重</div>
+        <div class="weight-value"><b>7</b><span>/ 20</span></div>
+        <div class="weight-track"><i></i></div>
+        <div class="weight-cap">素麻囊 <b>容量 20</b></div>
+      </div></div></section>
+    </aside>
+
+    <!-- 中栏：符箓匣 → 行囊 -->
+    <section class="col-m">
+      <section class="frame card-talisman"><div class="in"><div class="bd">
+        <div class="p-title">符箓匣</div>
+        <div class="p-sub">装配 <b>5</b> / 5 · 战中不可补符</div>
+        <div class="tal-row">
+          <div class="tal"><div class="tal-card"><img src="../../../assets/ui/texture/skillBattle/realm/talisman/F004.png" alt=""><span class="seal seal-metal">金</span></div><div class="tal-nm">飞剑符</div></div>
+          <div class="tal"><div class="tal-card"><img src="../../../assets/ui/texture/skillBattle/realm/talisman/F027.png" alt=""><span class="seal seal-earth">土</span></div><div class="tal-nm">护体符</div></div>
+          <div class="tal"><div class="tal-card"><img src="../../../assets/ui/texture/skillBattle/realm/talisman/F019.png" alt=""><span class="seal seal-fire">火</span></div><div class="tal-nm">火球符</div></div>
+          <div class="tal"><div class="tal-card"><img src="../../../assets/ui/texture/skillBattle/realm/talisman/F016.png" alt=""><span class="seal seal-water">水</span></div><div class="tal-nm">寒气符</div></div>
+          <div class="tal"><div class="tal-card"><img src="../../../assets/ui/texture/skillBattle/realm/talisman/F009.png" alt=""><span class="seal seal-wood">木</span></div><div class="tal-nm">回春符</div></div>
+        </div>
+      </div></div></section>
+
+      <section class="frame card-bag"><div class="in"><div class="bd">
+        <div class="p-title">行囊</div>
+        <div class="p-sub">已选 <b style="color:var(--copper-light)">回春丹</b></div>
+        <div class="grid" id="bagGrid" style="left:14px;top:44px"></div>
+        <div class="scroll" style="left:464px"><i></i></div>
+        <div class="foot-hint">选择物品后可拖拽至符箓匣 / 仓库，或双击使用</div>
+      </div></div></section>
+    </section>
+
+    <!-- 右栏：仓库 -->
+    <section class="col-r">
+      <section class="frame card-source"><div class="in"><div class="bd">
+        <div class="p-title">仓库</div>
+        <div class="tag">第 1 批</div>
+        <div class="tabs" id="tabs"></div>
+        <div class="grid" id="srcGrid" style="left:11px;top:90px"></div>
+        <div class="src-feedback">选中物品后点「全部取出」，或直接拖入行囊</div>
+        <div class="hair"></div>
+        <div class="actions">
+          <span class="btn w104"><span class="b">整理</span></span>
+          <span class="btn primary w140"><span class="b"><img src="../../../assets/ui/atlas/module/warehouse/graphite/arrow-left.png" alt="">全部取出</span></span>
+        </div>
+      </div></div></section>
+    </section>
+  </main>
+</div>
+
+<script>
+const ITEM = {
+  "回春丹": { icon: "item-301.png", q: 1 },
+  "聚灵丹": { icon: "item-302.png", q: 1 },
+  "砥锋石": { icon: "item-908.png", q: 2 },
+};
+const INV = "../../../assets/ui/atlas/module/inventory/";
+const SRC = "../../../assets/ui/atlas/module/warehouse/graphite/";
+
+function cell(name, selected) {
+  const d = document.createElement("div");
+  d.className = "cell" + (selected ? " sel" : "");
+  if (name) {
+    const it = ITEM[name];
+    d.innerHTML =
+      `<img class="qf" style="left:2px;top:2px;width:50px;height:50px" src="${INV}quality-${it.q}.png" alt="">` +
+      `<img class="it" style="left:7px;top:7px;width:40px;height:40px" src="${INV}${it.icon}" alt="">`;
+  }
+  return d;
+}
+
+// 行囊 8 列 × 7 行（56 格），示例物品 6 件，首格选中
+const bag = document.getElementById("bagGrid");
+bag.style.gridTemplateColumns = "repeat(8,54px)";
+bag.style.gridAutoRows = "54px";
+const bagItems = {
+  "0,0": ["回春丹", true], "1,0": ["聚灵丹"], "2,0": ["砥锋石"], "3,0": ["回春丹"],
+  "1,1": ["聚灵丹"], "4,1": ["砥锋石"]
+};
+for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++) {
+  const slot = bagItems[`${c},${r}`] || [];
+  bag.appendChild(cell(slot[0], slot[1]));
+}
+
+// 仓库 8 列 × 7 行（56 格）
+const src = document.getElementById("srcGrid");
+src.style.gridTemplateColumns = "repeat(8,54px)";
+src.style.gridAutoRows = "54px";
+const srcItems = {
+  "0,0": "回春丹", "1,0": "聚灵丹", "2,0": "砥锋石", "3,0": "聚灵丹", "4,0": "回春丹",
+  "0,1": "砥锋石", "1,1": "回春丹", "3,1": "聚灵丹", "5,1": "砥锋石"
+};
+for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++) {
+  src.appendChild(cell(srcItems[`${c},${r}`]));
+}
+
+// 仓库页签 1–7：1 选中、2 常态、3–7 未解锁
+const tabs = document.getElementById("tabs");
+for (let i = 1; i <= 7; i++) {
+  const t = document.createElement("div");
+  if (i === 1) { t.className = "tab on"; t.textContent = "1"; }
+  else if (i === 2) { t.className = "tab"; t.textContent = "2"; }
+  else { t.className = "tab lock"; t.innerHTML = `<img src="${SRC}lock.png" alt=""><span>${i}</span>`; }
+  tabs.appendChild(t);
+}
+</script>
+</body>
+</html>

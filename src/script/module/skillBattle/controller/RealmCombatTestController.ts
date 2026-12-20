@@ -340,7 +340,7 @@ export class RealmCombatTestController {
             const reason = ended ? "本场已结束" : allowed.reason;
             let stateText = "可用";
             if (ended) stateText = "本场已结束";
-            else if (!def || !bound) stateText = "空符槽";
+            else if (!def || !bound) stateText = "";
             else if (sameCd > 0) stateText = "同符冷却中";
             else if (!allowed.ok) {
                 if (reason.includes("冷却")) stateText = publicCd > 0 ? "共用冷却中" : "同符冷却中";
@@ -365,13 +365,16 @@ export class RealmCombatTestController {
             }
             // 符牌级冷却态只表现同符冷却；共用冷却由符匣下方独立进度条呈现。
             const coolRatio = sameCd > 0 ? Math.min(1, sameCd / 6) : 0;
+            const tag = !def || !bound
+                ? ""
+                : reason ? this.shortReason(reason) : cd > 0 ? `冷 ${this.cooldown(cd)}` : `${bound.count} 张`;
             return {
                 key: `slot${slot}`,
-                name: def?.name ?? "空符槽",
+                name: def?.name ?? "未装配",
                 cost: bound?.count ?? 0,
                 code: def?.id,
                 mark: def ? def.role.slice(0, 1) : "空",
-                tag: reason ? this.shortReason(reason) : cd > 0 ? `冷 ${this.cooldown(cd)}` : `${bound?.count ?? 0} 张`,
+                tag,
                 enabled: allowed.ok,
                 disabledReason: reason,
                 description: def ? describeTalisman(def) : "此槽未绑定符箓",

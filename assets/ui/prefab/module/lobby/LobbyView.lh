@@ -152,13 +152,7 @@
           "_$ref": "settings_icon"
         },
         {
-          "_$ref": "lobby_notice"
-        },
-        {
-          "_$ref": "notice_skin"
-        },
-        {
-          "_$ref": "notice_text"
+          "_$ref": "wish_label"
         }
       ],
       "prefabs": null,
@@ -663,7 +657,7 @@
           "_$type": "GWidget",
           "name": "box_player",
           "x": 16,
-          "y": 11,
+          "y": 13,
           "width": 242,
           "height": 78,
           "_mouseState": 1,
@@ -739,10 +733,10 @@
               "width": 130,
               "height": 24,
               "_mouseState": 1,
-              "text": "境界  —",
+              "text": "散修 · 未入境",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#a3978a",
+              "color": "#c8b8a3",
               "valign": "middle",
               "overflow": "shrink"
             }
@@ -752,7 +746,7 @@
           "_$id": "lobby_wish",
           "_$type": "GWidget",
           "name": "box_wish",
-          "x": 453,
+          "x": 536,
           "y": 24,
           "width": 208,
           "height": 48,
@@ -764,6 +758,8 @@
                 "_$ref": "lobby_adapter"
               },
               "data": [
+                6,
+                0,
                 10,
                 0
               ]
@@ -794,18 +790,34 @@
               "autoSize": false
             },
             {
+              "_$id": "wish_label",
+              "_$type": "GTextField",
+              "name": "txt_wish_label",
+              "x": 76,
+              "y": 16,
+              "width": 28,
+              "height": 18,
+              "_mouseState": 1,
+              "text": "愿力",
+              "font": "Microsoft YaHei",
+              "fontSize": 12,
+              "color": "#c2b19b",
+              "valign": "middle",
+              "overflow": "shrink"
+            },
+            {
               "_$id": "wish_amount",
               "_$type": "GTextField",
               "name": "txt_wish_amount",
-              "x": 69,
-              "y": 7,
-              "width": 110,
-              "height": 34,
+              "x": 104,
+              "y": 6,
+              "width": 58,
+              "height": 36,
               "_mouseState": 1,
               "text": "0",
               "font": "Microsoft YaHei",
-              "fontSize": 21,
-              "color": "#ecc08a",
+              "fontSize": 22,
+              "color": "#f2ce97",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink"
@@ -816,7 +828,7 @@
           "_$id": "lobby_settings",
           "_$type": "GWidget",
           "name": "btn_settings",
-          "x": 1193,
+          "x": 1216,
           "y": 24,
           "width": 48,
           "height": 48,
@@ -848,68 +860,13 @@
               "_$id": "settings_icon",
               "_$type": "GImage",
               "name": "img_settings",
-              "x": 11,
-              "y": 11,
-              "width": 26,
-              "height": 26,
+              "x": 10,
+              "y": 10,
+              "width": 28,
+              "height": 28,
               "_mouseState": 1,
               "src": "ui/atlas/module/lobby/settings.png",
               "autoSize": false
-            }
-          ]
-        },
-        {
-          "_$id": "lobby_notice",
-          "_$type": "GWidget",
-          "name": "box_notice",
-          "x": 410,
-          "y": 672,
-          "width": 460,
-          "height": 40,
-          "visible": false,
-          "_mouseState": 1,
-          "relations": [
-            {
-              "_$type": "Relation",
-              "target": {
-                "_$ref": "lobby_adapter"
-              },
-              "data": [
-                6,
-                0,
-                16,
-                0
-              ]
-            }
-          ],
-          "_$child": [
-            {
-              "_$id": "notice_skin",
-              "_$type": "GImage",
-              "name": "img_notice_skin",
-              "width": 460,
-              "height": 40,
-              "_mouseState": 1,
-              "src": "ui/atlas/module/lobby/notice-strip.png",
-              "autoSize": false
-            },
-            {
-              "_$id": "notice_text",
-              "_$type": "GTextField",
-              "name": "txt_notice",
-              "x": 20,
-              "y": 4,
-              "width": 420,
-              "height": 32,
-              "_mouseState": 1,
-              "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 15,
-              "color": "#f4ecdf",
-              "align": "center",
-              "valign": "middle",
-              "overflow": "shrink",
-              "wordWrap": true
             }
           ]
         }

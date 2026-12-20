@@ -6,7 +6,6 @@ import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { openLobbyScreen } from "../../gameplay/utils/GameplayNavigation";
 import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
-import { LobbySkinPreviewView } from "./LobbySkinPreviewView";
 import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
 
 export class LobbySaveView extends UIBaseView {
@@ -34,9 +33,6 @@ export class LobbySaveView extends UIBaseView {
         UIViewportLayout.coverBackground(this.getElement("img_save_background"), this.view);
         this.addClickListener(this.confirmButton, this.onClickConfirm);
         this.addClickListener(this.resetButton, this.onClickReset);
-        this.addClickListener(this.getElement("btn_skin_preview"), () => {
-            UIManager.ins().openForm(LobbySkinPreviewView);
-        });
     }
 
     onOpen(): void {
@@ -48,7 +44,7 @@ export class LobbySaveView extends UIBaseView {
     private refreshSave(): void {
         const trial = GameplayManager.getActive(), state = trial.inventory;
         this.resetButton.visible = !!state || !!trial.error;
-        this.confirmButton.x = this.resetButton.visible ? 268 : 150;
+        this.confirmButton.x = this.resetButton.visible ? 266 : 184;
         this.confirmButton.visible = true;
         if (trial.error) {
             this.title.text = "存档需要清除";
@@ -56,7 +52,7 @@ export class LobbySaveView extends UIBaseView {
             this.status.text = "";
             this.errorText.text = trial.error;
             this.confirmButton.visible = false;
-            this.resetButton.x = 150;
+            this.resetButton.x = 184;
         } else if (state) {
             this.title.text = "发现存档";
             this.detail.text = "已读取本地存档。\n确认后继续上次的进度。";

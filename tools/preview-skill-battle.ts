@@ -1,6 +1,6 @@
 import { UIManager } from "../src/script/games/ui/UIManager";
 import { GameplayManager } from "../src/script/module/gameplay/manager/GameplayManager";
-import { closeSkillBattleScreens, currentSkillBattleView, openLobbyScreen, openSkillBattleScreen } from "../src/script/module/gameplay/utils/GameplayNavigation";
+import { closeSkillBattleScreens, currentSkillBattleView, openLobbyScreen, openRealmBattleResult, openRealmEntry, openRealmMapSelect, openRealmRunResult, openSkillBattleScreen } from "../src/script/module/gameplay/utils/GameplayNavigation";
 import { SkillBattleManager } from "../src/script/module/skillBattle/manager/SkillBattleManager";
 import { GameStart } from "../src/script/GameStart";
 
@@ -43,6 +43,10 @@ async function main(): Promise<void> {
             openSkillBattleScreen(trial.screen);
         },
         openLobby: () => openLobbyScreen(),
+        openEntry: () => openRealmEntry(),
+        openMapSelect: () => openRealmMapSelect(),
+        openBattleResult: () => openRealmBattleResult(),
+        openRunResult: () => openRealmRunResult(),
     };
     (window as any).__skillBattlePreview = preview;
 }

@@ -8,9 +8,11 @@ const url = process.env.SKILL_BATTLE_URL || "http://127.0.0.1:18095";
 const out = path.resolve(__dirname, "../tmp/market/browser");
 const categories = [["weapon", "武器"], ["armor", "防具"], ["accessory", "饰品"],
     ["container", "纳虚"], ["material", "材料"], ["talisman", "符箓"]];
-// 左侧区域与仓库共用同一版式；btn_sell 为坊市独有按钮，不参与跨界面几何比较。
-const left = ["equipmentArea", "safeItemsArea", "battleItemsArea", "bagArea", "backpackEquipmentArea",
-    "invWeapon", "invArmor", "invAccessory", "invContainer", "txt_bagWeightLimit"];
+// 左侧与仓库共用同一版式；btn_sell 为坊市独有按钮（落位行囊页脚），不参与跨界面几何比较。
+const left = ["card_role", "card_equip", "card_carry", "card_talisman", "battleItemsArea",
+    "bagArea", "bagItemsArea", "invWeapon", "invArmor", "invAccessory", "invContainer",
+    "img_equip_panel", "invBagPanel", "txt_weight_value", "txt_weight_limit",
+    "txt_equip_title", "txt_bag_title", "txt_equip_readout", "txt_bag_readout"];
 
 async function point(page, key) {
     return page.evaluate(key => {
@@ -51,9 +53,10 @@ async function layout(page) {
         for (const name of ["btn_take_all", "btn_store_all", "btn_sort"])
             if (find(view.view, name)) issues.push(name + "未移除");
         for(let i=1;i<=7;i++)if(find(view.view,"btn_market_page_"+i))issues.push("旧数字分页未移除");
-        const grid = view.getElement("sourceItemsArea"), pages = view.getElement("sourcePagesArea");
+        const grid = view.getElement("sourceItemsArea");
+        const pages = view.getElement("marketPagesArea", false) || view.getElement("sourcePagesArea");
         const tabs = view.getElement("box_market_categories");
-        if (tabs.y !== 51 || pages.y !== 101 || grid.y !== 161) issues.push("右侧下移位置不符");
+        if (tabs.y !== 44 || pages.y !== 88 || grid.y !== 132) issues.push("右侧下移位置不符");
         if (tabs.x !== grid.x || tabs.width !== grid.width || pages.width !== grid.width) issues.push("右侧未对齐");
         const source = window.__skillBattlePreview.panel;
         if (source.visibleItems.length || source.lists.source.arrayLen !== 56) issues.push("货架混入仓库物品");
@@ -66,7 +69,7 @@ async function layout(page) {
         if (source.nodes.invSourceTitle.text !== "坊市") issues.push("标题错误");
         for(const name of ["btn_market_prev","btn_market_next"]){
             const button=view.getElement(name);
-            if(!button.tooltips||button.width!==40||button.height!==40)issues.push("翻页按钮样式错误");
+            if(!button.tooltips||button.width!==36||button.height!==36)issues.push("翻页按钮样式错误");
         }
         for (const name of ["btn_category_weapon", "btn_category_armor", "btn_category_accessory",
             "btn_category_container", "btn_category_material", "btn_category_talisman", "sourceItemsArea", "btn_close"]) {
@@ -258,6 +261,7 @@ async function purchase(page,name) {
             await waitView(page, "SkillBattleInventoryView");
             const originalLeft = await geometry(page, left);
             const originalClose = (await geometry(page, ["btn_close"]))[0];
+            const originalStore = (await geometry(page, ["btn_store_all"]))[0];
             const originalRight = await geometry(page, ["sourceItemsArea", "sourcePagesArea"]);
             await click(page, "btn_close");
             const saved = await page.evaluate(() => localStorage.getItem("nowchange.expedition.v1"));
@@ -265,25 +269,29 @@ async function purchase(page,name) {
             await waitView(page, "MarketView");
             await page.waitForFunction(() => window.__skillBattlePreview.panel?.opened);
             await layout(page);
-            // 坊市弹窗比仓库高 16 像素放下出售/关闭双按钮并整体居中，左侧相对布局不变，整体上移 8 像素。
-            const marketLeft = await geometry(page, left);
-            marketLeft.forEach((node, index) => assert.deepEqual(node, {
-                ...originalLeft[index], y: originalLeft[index].y - 8,
-            }, "坊市左侧应与仓库同版式"));
+            // 坊市与仓库共用同一全屏三栏骨架：页头、左中两栏与分页基线完全一致。
+            assert.deepEqual(await geometry(page, left), originalLeft, "坊市左侧应与仓库同版式");
             const [popup] = await geometry(page, ["box_inventory_popup"]);
-            const [weightBar] = await geometry(page, ["txt_bagWeightLimit"]);
+            const [bagArea] = await geometry(page, ["bagArea"]);
             const [sell, close] = await geometry(page, ["btn_sell", "btn_close"]);
-            assert.equal(sell.x, originalClose.x, "出售按钮应与仓库关闭按钮同列");
-            assert.equal(close.x, originalClose.x);
-            assert.deepEqual([sell.width, sell.height, close.width, close.height, close.y - sell.y],
-                [originalClose.width, originalClose.height, originalClose.width, originalClose.height, 38], "出售与关闭按钮应同宽同列排布");
-            assert.ok(sell.y >= weightBar.y + weightBar.height && close.y + close.height <= popup.y + popup.height + 0.5,
-                "双按钮应在左下角负重条下方且不超出面板");
-            const marketRight = await geometry(page, ["sourceItemsArea", "sourcePagesArea"]);
-            // 坊市右侧为分类页签让出 50 像素，弹窗整体上移 8 像素，净下移 42 像素。
-            marketRight.forEach((node, index) => assert.deepEqual(node, {
-                ...originalRight[index], y: originalRight[index].y + 42,
-            }));
+            assert.deepEqual(sell, { ...originalStore, name: "btn_sell" },
+                "出售按钮应落在行囊页脚并与仓库全部存入同位置");
+            assert.ok(sell.x >= bagArea.x && sell.x + sell.width <= bagArea.x + bagArea.width &&
+                sell.y + sell.height <= bagArea.y + bagArea.height, "出售按钮应在行囊面板内");
+            assert.equal(close.x, originalClose.x, "关闭按钮应与仓库同列");
+            assert.equal(close.y, originalClose.y, "关闭按钮应在页头右上");
+            assert.ok(close.x + close.width <= popup.x + popup.width + 0.5 && close.y <= popup.y + 60,
+                "关闭按钮应在页头右上角且不越出弹窗");
+            const marketGrid = (await geometry(page, ["sourceItemsArea"]))[0];
+            const marketPages = (await geometry(page, ["marketPagesArea"]))[0];
+            const marketTabs = (await geometry(page, ["box_market_categories"]))[0];
+            // 坊市右栏：类目页签占 44 高，分页与仓库页签同基线，商品网格整体下移 40。
+            assert.deepEqual(marketGrid, { ...originalRight[0], y: originalRight[0].y + 40 },
+                "坊市商品网格应在类目与分页下方");
+            assert.deepEqual({ ...marketPages, name: originalRight[1].name },
+                { ...originalRight[1], y: originalRight[1].y + 44 },
+                "坊市分页应与仓库页签同高错开一行");
+            assert.equal(marketTabs.y, marketPages.y - 44, "类目页签应贴在分页上方");
             for (const [code, text] of categories) {
                 await click(page, "btn_category_" + code);
                 assert.deepEqual(await page.evaluate(({ code }) => {

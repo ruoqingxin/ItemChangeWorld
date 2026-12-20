@@ -136,7 +136,7 @@ async function talismanLayout(page) {
                 out.push("装配符槽越出符箓匣 " + slot.index);
             if (slot.text.mouseEnabled || !slot.text.visible && slot.view.alpha !== 1) out.push("符槽数量提示状态 " + slot.index);
         }
-        const grid = bounds(p.nodes.talismanStoreArea), left = bounds(p.nodes.invLeftPanel), right = bounds(p.nodes.sourceArea);
+        const grid = bounds(p.nodes.talismanStoreArea), left = bounds(p.nodes.card_store), right = bounds(p.nodes.sourceArea);
         if (grid.x < left.x || grid.r > left.r || grid.b > left.b + 0.5) out.push("符箓区域越出左面板");
         if (left.r > right.x + 0.5) out.push("左右面板重叠");
         if (p.context === "market") {
@@ -152,6 +152,8 @@ async function talismanLayout(page) {
         const visible = n => { for (let v = n; v; v = v.parent) if (!v.visible) return false; return true; };
         for (const n of Object.values(p.nodes)) {
             if (!n.parent || !visible(n)) continue;
+            // 全屏场景底图与压暗层按舞台等比铺满，不参与节点溢出检查。
+            if (n.name === "screenBackground" || n.name === "img_dim") continue;
             const b = bounds(n);
             if (b.x < -0.5 || b.y < -0.5 || b.r > Laya.stage.width + 0.5 || b.b > Laya.stage.height + 0.5)
                 out.push(n.name + "越出视口");

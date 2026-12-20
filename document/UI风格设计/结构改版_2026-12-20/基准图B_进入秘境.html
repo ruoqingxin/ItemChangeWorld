@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>末法寻仙 · 进入秘境改版基准图 B</title>
+<style>
+:root{
+  --ink:#171412; --ink-deep:#12100e; --panel:#383431; --panel-raised:#443e39; --panel-inset:#2c2825;
+  --copper:#95806b; --copper-light:#c8ad8f; --copper-line:rgba(190,164,134,.16);
+  --paper:#f4ecdf; --paper-soft:#e7ddce; --paper-dim:#b8ab9b; --paper-mute:#9c9082;
+  --ember:#d58a52; --ember-light:#ecc08a; --ally:#8fa591; --bone:#efe3cf;
+  --kai:"KaiTi","STKaiti","SimKai","楷体",serif;
+  --ui:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  --num:"Bahnschrift","Microsoft YaHei","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#14110f;color:var(--paper);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden;isolation:isolate;background:#1a1715}
+
+/* ---------- 场景层 ---------- */
+.bg{position:absolute;left:-16px;top:-16px;width:1312px;height:752px;object-fit:cover;filter:saturate(.70) brightness(.56)}
+.grade{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 42%, rgba(150,124,96,.10) 0%, transparent 56%),
+  linear-gradient(180deg, rgba(13,11,10,.56) 0%, rgba(16,14,12,.30) 26%, rgba(14,12,11,.34) 70%, rgba(10,9,8,.66) 100%);}
+.grade::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(8,7,6,.52) 100%)}
+
+/* ---------- 弹窗面板（沿用既有仓库底板 1000×600，仅重排内部信息） ---------- */
+.dialog{position:absolute;left:140px;top:60px;width:1000px;height:600px;
+  background:url("../../../assets/ui/texture/inventory/warehouse-body.png") center/100% 100% no-repeat;
+  filter:drop-shadow(0 26px 50px rgba(0,0,0,.58))}
+
+/* ---------- 页头 ---------- */
+.eyebrow{position:absolute;left:46px;top:36px;font-size:11px;letter-spacing:3px;color:var(--copper-light);line-height:14px}
+.d-title{position:absolute;left:43px;top:54px;font-family:var(--kai);font-size:29px;font-weight:700;letter-spacing:4px;line-height:40px;color:var(--paper);text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.d-id{position:absolute;right:44px;top:44px;height:40px;display:flex;align-items:center;gap:11px}
+.ring{width:38px;height:38px;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#77644f,#c9af92,#74604d,#b69b7e,#77644f);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.ring img{display:block;width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid rgba(22,19,17,.85);background:radial-gradient(circle at 50% 34%,#5d5247 0%,#2b2622 78%)}
+.d-id .who{font-family:var(--kai);font-size:17px;letter-spacing:2px;color:var(--paper-soft);padding-right:11px;border-right:1px solid rgba(190,164,134,.28)}
+.d-id .batch{font-size:12px;letter-spacing:1.4px;color:var(--paper-mute);font-family:var(--num)}
+.rule{position:absolute;left:44px;right:44px;top:116px;height:1px;background:linear-gradient(90deg,rgba(200,175,145,.36),rgba(200,175,145,.14) 62%,rgba(200,175,145,.04))}
+
+/* ---------- 分区小标题 ---------- */
+.sec{position:absolute;font-size:12px;letter-spacing:2.4px;color:var(--copper-light);line-height:16px}
+.sec::before{content:"";display:inline-block;width:10px;height:1px;background:var(--copper-light);vertical-align:middle;margin-right:8px;opacity:.8}
+
+/* ---------- 左列：当前行囊 ---------- */
+.left{position:absolute;left:44px;top:138px;width:470px}
+.tiles{position:absolute;left:0;top:26px;width:470px;display:grid;grid-template-columns:231px 231px;gap:8px}
+.tile{--cut:8px;position:relative;padding:1px;background:linear-gradient(180deg,rgba(190,164,134,.36),rgba(120,100,80,.18));height:74px;
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.tile-in{position:relative;width:100%;height:100%;padding:10px 14px 0;background:linear-gradient(180deg,#34302c,#292522);clip-path:inherit}
+.tile-in::after{content:"";position:absolute;inset:3px;border:1px solid rgba(200,175,145,.07);clip-path:inherit;pointer-events:none}
+.tile .lbl{font-size:12px;letter-spacing:1.8px;color:var(--paper-mute);line-height:14px}
+.tile .num{position:absolute;left:14px;top:28px;display:flex;align-items:baseline;gap:4px;line-height:24px}
+.tile .num b{font-family:var(--num);font-size:21px;font-weight:700;color:var(--paper);letter-spacing:.3px}
+.tile .num span{font-family:var(--num);font-size:13px;color:var(--paper-mute)}
+.tile .track{position:absolute;left:14px;right:14px;bottom:11px;height:5px;background:#12100e;box-shadow:inset 0 0 0 1px rgba(190,164,134,.12)}
+.tile .track i{display:block;height:100%}
+.tile .cap{position:absolute;left:14px;bottom:9px;font-size:11px;color:var(--paper-mute);letter-spacing:.4px;line-height:15px}
+.fill-jade{background:linear-gradient(90deg,#5d7364,#8fa591 70%,#c3cdb6)}
+.fill-copper{background:linear-gradient(90deg,#7d6a57,#b39a7d 70%,#d9c4a5)}
+.fill-ember{background:linear-gradient(90deg,#9c5c34,#d58a52 70%,#ecc08a)}
+.gem{display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,#f0c891,#c87a44);margin-left:6px;box-shadow:0 0 0 1px rgba(30,20,12,.5)}
+
+.kv{position:absolute;left:0;width:470px}
+.kv-row{display:flex;align-items:center;justify-content:space-between;height:38px;border-bottom:1px solid rgba(190,164,134,.13)}
+.kv-row:first-child{border-top:1px solid rgba(190,164,134,.13)}
+.kv-row .k{font-size:13px;letter-spacing:1.4px;color:var(--paper-mute)}
+.kv-row .v{font-size:14px;letter-spacing:.4px;color:var(--paper-soft)}
+.kv-row .v b{font-weight:400;color:var(--paper)}
+.kv-row .v .n{font-family:var(--num);font-size:15px;font-weight:600;color:var(--paper)}
+
+/* ---------- 右列：出发之前 ---------- */
+.right{position:absolute;left:554px;top:138px;width:402px}
+.note{--cut:8px;position:absolute;left:0;top:26px;width:402px;padding:1px;background:linear-gradient(180deg,rgba(190,164,134,.30),rgba(120,100,80,.14));
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.note-in{position:relative;padding:18px 20px 16px;background:linear-gradient(180deg,rgba(30,27,24,.72),rgba(24,21,19,.72));clip-path:inherit}
+.note-item{position:relative;padding-left:30px}
+.note-item + .note-item{margin-top:15px;padding-top:15px;border-top:1px dashed rgba(190,164,134,.16)}
+.note-item .idx{position:absolute;left:0;top:1px;font-family:var(--num);font-size:11px;font-weight:600;letter-spacing:.6px;color:var(--ember-light);line-height:18px}
+.note-item h3{font-size:15px;font-weight:600;letter-spacing:1px;color:var(--paper);line-height:20px}
+.note-item p{margin-top:4px;font-size:12.5px;line-height:19px;letter-spacing:.2px;color:var(--paper-dim)}
+.note-item p em{font-style:normal;color:var(--copper-light)}
+
+/* ---------- 页脚按钮带：次操作居左、主操作居右 ---------- */
+.foot-rule{position:absolute;left:44px;right:44px;top:500px;height:1px;background:linear-gradient(90deg,rgba(200,175,145,.30),rgba(200,175,145,.12) 70%,transparent)}
+.foot{position:absolute;left:44px;right:44px;top:520px;height:44px;display:flex;align-items:center;justify-content:space-between}
+.foot .grp{display:flex;gap:10px;align-items:center}
+.btn{--cut:6px;position:relative;padding:1px;background:linear-gradient(180deg,rgba(176,150,120,.58),rgba(104,86,70,.42));
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.btn>.b{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:100%;background:linear-gradient(180deg,#38332f,#2c2825);clip-path:inherit;font-size:14px;letter-spacing:1.4px;color:var(--paper-soft)}
+.btn img{display:block;flex:none}
+.btn.ghost img{width:12px;height:12px;opacity:.7;filter:brightness(1.15)}
+.btn.primary{background:linear-gradient(180deg,rgba(236,207,168,.95),rgba(162,134,104,.8));filter:drop-shadow(0 5px 10px rgba(6,5,4,.4))}
+.btn.primary>.b{background:linear-gradient(180deg,#4f4840,#3a342f);color:var(--paper);font-weight:600;letter-spacing:2px}
+.btn.primary img{width:13px;height:13px;filter:brightness(1.2)}
+.w128{width:128px;height:44px}
+.w132{width:132px;height:44px}
+.w104{width:104px;height:44px}
+.w196{width:196px;height:44px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="bg" src="../../../assets/ui/texture/common/hub_background.png" alt="">
+  <div class="grade"></div>
+
+  <section class="dialog">
+    <div class="eyebrow">秘境 · 出发前</div>
+    <h1 class="d-title">进入秘境</h1>
+    <div class="d-id">
+      <span class="ring"><img src="../../../assets/ui/texture/skillBattle/realm/avatar-player.png" alt=""></span>
+      <span class="who">散修</span>
+      <span class="batch">第 1 / 6 批 · 6 个节点</span>
+    </div>
+    <div class="rule"></div>
+
+    <!-- 左：当前行囊（数值块 + 键值行） -->
+    <div class="left">
+      <div class="sec">当前行囊</div>
+      <div class="tiles">
+        <div class="tile"><div class="tile-in">
+          <div class="lbl">生命</div>
+          <div class="num"><b>240</b><span>/ 240</span></div>
+          <div class="track"><i class="fill-jade" style="width:100%"></i></div>
+        </div></div>
+        <div class="tile"><div class="tile-in">
+          <div class="lbl">灵力</div>
+          <div class="num"><b>36</b><span>/ 36</span></div>
+          <div class="track"><i class="fill-copper" style="width:100%"></i></div>
+        </div></div>
+        <div class="tile"><div class="tile-in">
+          <div class="lbl">体力</div>
+          <div class="num"><b>1000</b><span>/ 1000</span></div>
+          <div class="track"><i class="fill-ember" style="width:100%"></i></div>
+        </div></div>
+        <div class="tile"><div class="tile-in">
+          <div class="lbl">愿力<i class="gem"></i></div>
+          <div class="num"><b>8</b></div>
+          <div class="cap">用于坊市与制符</div>
+        </div></div>
+      </div>
+
+      <div class="kv" style="top:196px">
+        <div class="kv-row"><span class="k">装备</span><span class="v">轻翎剑、素麻囊</span></div>
+        <div class="kv-row"><span class="k">符箓</span><span class="v">符匣已装配 <b>5</b> 张 · 符箓区域 <b>0</b> 张</span></div>
+        <div class="kv-row"><span class="k">累计参悟</span><span class="v"><span class="n">0</span> 次</span></div>
+      </div>
+    </div>
+
+    <!-- 右：出发之前（编号步骤 + 说明） -->
+    <div class="right">
+      <div class="sec">出发之前</div>
+      <div class="note"><div class="note-in">
+        <div class="note-item"><span class="idx">01</span><h3>整理装备与符箓</h3><p>穿戴装备、备好药品，装配要带入的符箓。</p></div>
+        <div class="note-item"><span class="idx">02</span><h3>选择地图</h3><p>确认进入地图后才开始计时，<em>整备与选图都不计入</em>。</p></div>
+        <div class="note-item"><span class="idx">03</span><h3>战败须知</h3><p>在秘境中战败，带入秘境的物品会掉落。</p></div>
+      </div></div>
+    </div>
+
+    <div class="foot-rule"></div>
+    <div class="foot">
+      <div class="grp">
+        <span class="btn ghost w128"><span class="b"><img src="../../../assets/ui/atlas/module/warehouse/graphite/arrow-left.png" alt="">返回大厅</span></span>
+        <span class="btn ghost w132"><span class="b">整理行囊</span></span>
+        <span class="btn ghost w104"><span class="b">制符</span></span>
+      </div>
+      <span class="btn primary w196"><span class="b">选择地图<img src="../../../assets/ui/atlas/module/warehouse/graphite/arrow-right.png" alt=""></span></span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

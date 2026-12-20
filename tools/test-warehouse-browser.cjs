@@ -60,14 +60,22 @@ async function presentation(page){
             if(n.name===name)return n;
             for(let i=0;i<n.numChildren;i++){const found=find(n.getChildAt(i),name);if(found)return found;}
         };
-        const errors=[];
+        const errors=[],st=p.state;
         if(find(p.root,"sourceFiltersArea"))errors.push("顶部筛选仍存在");
-        for(const [name,skin] of [["invLeftPanel","panel-main"],["invBagPanel","panel"]]){
+        for(const [name,skin] of [["img_equip_panel","panel"],["invBagPanel","panel"],
+            ["invRightPanel","panel-main"],["img_talisman_panel","panel"],["img_role_bg","panel"]]){
             const n=find(p.root,name);
             if(!n?.src.endsWith(`warehouse/graphite/${skin}.png`))errors.push(name+"未用定版暖炭灰底图");
         }
         if(find(p.root,"img_backpack_well"))errors.push("背包装备仍使用独立底板");
-        for(const name of ["btn_take_all","btn_store_all"])
+        // 页头：标题 + 上下文 + 愿力 chip + 右上关闭。
+        if(p.nodes.txt_page_title.text!=="行囊")errors.push("页头标题错误");
+        if(!p.nodes.txt_page_context.text)errors.push("页头缺少上下文");
+        if(p.nodes.txt_wish_amount.text!==String(st.wish))errors.push("愿力读数未同步");
+        const close=p.nodes.btn_close,ca=p.position(close),rootW=p.root.width;
+        if(ca.x+close.width>rootW+0.5||ca.y>60)errors.push("关闭按钮未在页头右上");
+        // 页脚整批按钮：图标方向与用途提示。
+        for(const name of ["btn_take_all","btn_store_all","btn_sort","btn_safe_open","btn_safe_close"])
             if(!p.nodes[name]?.tooltips)errors.push(name+"缺少用途提示");
         const take=p.nodes.btn_take_all,store=p.nodes.btn_store_all;
         if(take.getChildAt(1).rotation!==0||store.getChildAt(1).rotation!==0)
@@ -80,15 +88,36 @@ async function presentation(page){
             if(cells&&cells.parent.getChildIndex(cells)>=hint.parent.getChildIndex(hint))errors.push(kind+"图标未叠在格子上");
         }
         for(const [kind,space]of [["weapon","weapon"],["armor","armor"],["accessory","accessory"],["container","container"]]){
-            const hint=find(p.root,"img_"+kind+"_hint");
-            if(hint.visible===p.state.items.some(i=>i.location.space===space))errors.push(kind+"空位提示显隐错误");
+            const hint=find(p.root,"img_"+kind+"_hint"),empty=find(p.root,"txt_"+kind+"_empty");
+            const occupied=st.items.some(i=>i.location.space===space);
+            if(hint.visible===occupied||empty.visible===occupied)errors.push(kind+"空位提示显隐错误");
         }
-        const hasBag=p.state.items.some(i=>i.location.space==="container");
-        if(p.nodes.img_bag_empty.visible===hasBag||p.nodes.bagItemsArea.visible!==hasBag)
-            errors.push("纳虚器内容与空态显隐错误");
-        const weight=p.state.items.filter(i=>["weapon","armor","accessory","container","bag"].includes(i.location.space))
+        // 行囊与纳虚器：容量来自纳虚器档位，空态与容量联动。
+        const capacity=p.lists.bag.arrayLen;
+        if(capacity>0){
+            if(!p.nodes.bagItemsArea.visible||p.nodes.img_bag_empty.visible)errors.push("行囊非空态显隐错误");
+        }else if(p.nodes.bagItemsArea.visible||!p.nodes.img_bag_empty.visible)errors.push("行囊空态显隐错误");
+        const weight=st.items.filter(i=>["weapon","armor","accessory","container","bag"].includes(i.location.space))
             .reduce((sum,i)=>sum+p.config.templates.find(t=>t.id===i.templateId).weight,0);
-        if(!p.nodes.txt_bagWeightLimit.text.startsWith("负重："+weight+"/"))errors.push("负重未同步实际物品");
+        if(p.nodes.txt_weight_value.text!==String(weight))errors.push("负重未同步实际物品");
+        if(!/^\/ \d+$/.test(p.nodes.txt_weight_limit.text))errors.push("负重上限读数错误");
+        const container=st.items.find(i=>i.location.space==="container");
+        if(container){
+            const limit=Number(p.nodes.txt_weight_limit.text.slice(2));
+            if(!p.nodes.txt_weight_cap.text.endsWith(`容量 ${capacity}`))errors.push("纳虚器容量读数错误");
+            if(p.nodes.img_weight_fill.width!==Math.round(102*Math.max(0,Math.min(1,limit>0?weight/limit:0))))
+                errors.push("负重条比例错误");
+        }else if(p.nodes.txt_weight_cap.text!=="未装备纳虚器")errors.push("未装备纳虚器提示错误");
+        // 各分区读数。
+        const equipped=st.items.filter(i=>["weapon","armor","accessory"].includes(i.location.space)).length;
+        if(p.nodes.txt_equip_readout.text!==`${equipped} / 3`)errors.push("装备读数错误");
+        if(!/^装配 \d \/ 5 · 战中不可补符$/.test(p.nodes.txt_talisman_readout.text))errors.push("符箓匣读数错误");
+        if(!/^(?:已选 .+|容量 \d+ \/ \d+)$/.test(p.nodes.txt_bag_readout.text))errors.push("行囊读数错误");
+        if(!/^共 \d+ 批$/.test(p.nodes.txt_source_tag.text))errors.push("仓库批数读数错误");
+        if(!/^(?:秘境中|整备中)(?: · 第 \d+ \/ \d+ 批)?$/.test(p.nodes.txt_page_context.text))errors.push("上下文文案错误");
+        // 归真匣为具名入口按钮，抽屉默认收起。
+        if(p.nodes.box_safe_drawer.visible)errors.push("归真匣抽屉默认应收起");
+        if(p.nodes.txt_btn_safe_open.text!=="普通 2×1")errors.push("归真匣入口按钮文案错误");
         return errors;
     }),[]);
 }
@@ -110,20 +139,26 @@ async function layout(page){
         const talismanArea=find(p.root,"battleItemsArea");
         if(!talismanArea)result.push("符箓匣缺失");
         else{walk(talismanArea);boxes.sort((a,b)=>a.x-b.x);
-            if(boxes.length!==5||boxes.some((n,i)=>Math.abs(n.x-i*120)>0.5||n.width!==110))result.push("符箓匣排列");}
-        const bagSlot=bounds(p.nodes.invContainer),bagFrame=bounds(p.nodes.bagArea);
-        const bagGrid=bounds(p.nodes.bagItemsArea);
-        if(bagSlot.r>bagFrame.x||bagSlot.b>bagFrame.b)result.push("纳虚器本体未放在独立装备区域");
-        const source=bounds(p.nodes.sourceItemsArea),pages=bounds(p.nodes.sourcePagesArea);
+            if(boxes.length!==5||boxes.some((n,i)=>Math.abs(n.x-i*96)>0.5||n.width!==88||n.height!==110))
+                result.push("符箓匣排列");}
+        // 三栏：左栏（角色/装备/容器）→ 中栏（符箓匣/行囊）→ 右栏（仓库）。
+        const carry=bounds(p.nodes.card_carry),bagFrame=bounds(p.nodes.bagArea);
+        const bagSlot=bounds(p.nodes.invContainer),bagGrid=bounds(p.nodes.bagItemsArea);
+        if(bagSlot.r>carry.r||bagSlot.b>carry.b)result.push("纳虚器本体越出容器面板");
+        if(carry.r>bagFrame.x)result.push("左栏与行囊重叠");
+        const source=bounds(p.nodes.sourceItemsArea),pages=bounds(p.nodes.sourcePagesArea),sourceArea=bounds(p.nodes.sourceArea);
         if(Math.abs(pages.x-source.x)>0.5||Math.abs(pages.r-source.r)>0.5||
-            Math.abs(source.y-pages.b-20)>0.5)result.push("仓库分页未贴齐网格上方");
-        const take=bounds(p.nodes.btn_take_all),store=bounds(p.nodes.btn_store_all);
-        if(take.x<bagFrame.r||store.r>source.x)result.push("转移按钮未放在双侧区域之间");
-        for(const name of ["btn_close"]){
-            const n=bounds(p.nodes[name]);
-            if(n.x<popup.x||n.r>bagFrame.x||n.y<bagSlot.b||n.b>bagFrame.b)
-                result.push(name+"未放在左下方");
-        }
+            Math.abs(source.y-pages.b-12)>0.5)result.push("仓库分页未贴齐网格上方");
+        if(bagFrame.r>sourceArea.x)result.push("行囊与仓库重叠");
+        const take=bounds(p.nodes.btn_take_all),store=bounds(p.nodes.btn_store_all),sort=bounds(p.nodes.btn_sort);
+        if(take.x<sourceArea.x||take.r>sourceArea.r||take.y<source.b||take.b>sourceArea.b)
+            result.push("全部取出未在仓库页脚");
+        if(sort.x<sourceArea.x||sort.r>sourceArea.r||sort.y<source.b||sort.b>sourceArea.b)
+            result.push("整理未在仓库页脚");
+        if(store.x<bagFrame.x||store.r>bagFrame.r||store.b>bagFrame.b)
+            result.push("全部存入未在行囊页脚");
+        const close=bounds(p.nodes.btn_close);
+        if(close.r>popup.r||close.x<popup.x+popup.width*0.75||close.y>popup.y+70)result.push("关闭按钮未在页头右上");
         for(const [name,list]of Object.entries(p.lists)){
             for(let i=0;i<list.arrayLen;i++){
                 const n=list.rootNode.getChildAt(i),cols=name==="source"?8:name==="bag"?8:name==="battle"?5:p.safeSpecs[p.safeIndex].cols;
@@ -139,6 +174,8 @@ async function layout(page){
         const visible=n=>{for(let v=n;v;v=v.parent)if(!v.visible)return false;return true};
         for(const n of Object.values(p.nodes)){
             if(!n.parent||!visible(n))continue;
+            // 全屏场景底图与压暗层按舞台等比铺满，localToGlobal 含舞台缩放，不参与溢出检查。
+            if(n.name==="screenBackground"||n.name==="img_dim")continue;
             let clipped=false;for(let v=n.parent;v;v=v.parent)if(v===p.nodes.bagItemsArea)clipped=true;
             if(clipped)continue;
             const a=bounds(n);
@@ -154,6 +191,9 @@ async function layout(page){
 }
 async function shapes(page,name){
     const saved=await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1"));
+    // 归真匣为装备面板内的具名按钮，点击后在左栏滑出抽屉；档位切换在抽屉内。
+    await click(page,"btn_safe_open");
+    assert.equal(await page.evaluate(()=>window.__skillBattlePreview.panel.nodes.box_safe_drawer.visible),true);
     for(const [index,[w,h]]of [[2,1],[2,2],[3,2],[3,3]].entries()){
             if(index)await click(page,"btn_safe_right");
             await layout(page);
@@ -164,8 +204,10 @@ async function shapes(page,name){
                 const hit=p.hitDrag(pos,{uid:item.uid,rotated:false,grabX:0.5,grabY:0.5});
                 return [p.lists.safe.arrayLen,p.nodes.img_safe_lock.visible,hit?.space||null,
                     p.nodes.btn_safe_left.mouseEnabled,p.nodes.btn_safe_right.mouseEnabled,
+                    p.nodes.txt_safe_page.text,p.nodes.txt_safe_size.text,p.nodes.txt_btn_safe_open.text,
                     p.gridItems.some(i=>i.location.space==="safe")];
-            }),[w*h,index>0,index?null:"safe",index>0,index<3,false]);
+            }),[w*h,index>0,index?null:"safe",index>0,index<3,`${index+1} / 4`,`${w} × ${h}`,
+                `${["普通","优秀","精良","稀有"][index]} ${w}×${h}`,false]);
             if(index===1){
                 const source=await page.evaluate(()=>window.__skillBattlePreview.panel.visibleItems.findIndex(i=>i.templateId===309));
                 await drag(page,"invList"+source,"invCell_safe_0",{expectInvalid:true});
@@ -175,6 +217,12 @@ async function shapes(page,name){
             assert.ok(stats.channels.slice(0,3).some(c=>c.stdev>12),"归真匣画布应有有效内容");
     }
     for(let i=0;i<3;i++)await click(page,"btn_safe_left");
+    assert.deepEqual(await page.evaluate(()=>{
+        const p=window.__skillBattlePreview.panel;
+        return [p.nodes.txt_safe_page.text,p.nodes.txt_btn_safe_open.text,p.nodes.img_safe_lock.visible];
+    }),["1 / 4","普通 2×1",false]);
+    await click(page,"btn_safe_close");
+    assert.equal(await page.evaluate(()=>window.__skillBattlePreview.panel.nodes.box_safe_drawer.visible),false);
     assert.equal(await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1")),saved);
     assert.equal(await page.evaluate(()=>window.__skillBattlePreview.panel.gridItems.some(i=>i.location.space==="safe")),false);
 }
@@ -187,42 +235,20 @@ async function scrolling(page,name){
         s.items.find(i=>i.location.space==="bag").location={space:"bag",x:5,y:5,rotated:false};v.panel.refresh();
     });
     try{
-        await scrollBag(page,1);
+        // 八列行囊：须弥珠 8×6=48 格（6 行 334 高）完全落在 390 高视口内，末行（第 6 行）末格可直接命中。
         assert.deepEqual(await page.evaluate(()=>{
             const p=window.__skillBattlePreview.panel,n=p.getNode("invCell_bag_47");
             const point=p.root.globalToLocal(n.localToGlobal(new Laya.Point(27,27)));
             const item=p.visibleItems.find(i=>i.templateId===309),hit=p.hitDrag(point,{uid:item.uid,rotated:false,grabX:0.5,grabY:0.5});
-            return [p.bagScroller.posY,p.bagScroller.contentHeight,hit.space,hit.x+0,hit.y+0];
-        }),[120,334,"bag",7,5]);
+            return [p.lists.bag.arrayLen,p.bagScroller.posY,Math.round(p.bagScroller.contentHeight),
+                p.bagScroller.viewHeight,p.nodes.box_bag_scrollbar.mouseEnabled,hit.space,hit.x+0,hit.y+0];
+        }),[48,0,390,390,false,"bag",7,5]);
         await layout(page);await page.screenshot({path:path.join(out,`${name}-scroll.png`)});
     }finally{
         await page.evaluate(()=>{const v=window.__skillBattlePreview;v.panel.bagScroller.posY=0;
             v.trial.data.save=window.__warehouseFixture;delete window.__warehouseFixture;v.panel.refresh();});
     }
     assert.equal(await page.evaluate(()=>localStorage.getItem("nowchange.expedition.v1")),saved);
-}
-async function scrollBag(page,percent){
-    await page.waitForTimeout(120);
-    const points=await page.evaluate(percent=>{
-        const p=window.__skillBattlePreview.panel,bar=p.nodes.box_bag_scrollbar,grip=bar._gripButton;
-        const canvas=document.querySelector("canvas").getBoundingClientRect();
-        const client=point=>({x:canvas.left+point.x*canvas.width/Laya.stage.width,
-            y:canvas.top+point.y*canvas.height/Laya.stage.height});
-        return {a:client(grip.localToGlobal(new Laya.Point(grip.width/2,grip.height/2))),
-            b:client(bar.localToGlobal(new Laya.Point(bar.width/2,
-                bar._bar.y+(bar._bar.height-grip.height)*percent+grip.height/2)))};
-    },percent);
-    if(page.touchMode){
-        const cdp=await page.context().newCDPSession(page);
-        await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{...points.a,id:1}]});
-        for(let i=1;i<=12;i++)await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{
-            x:points.a.x+(points.b.x-points.a.x)*i/12,y:points.a.y+(points.b.y-points.a.y)*i/12,id:1}]});
-        await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();
-    }else{
-        await page.mouse.move(points.a.x,points.a.y);await page.mouse.down();
-        await page.mouse.move(points.b.x,points.b.y,{steps:12});await page.mouse.up();
-    }
-    await page.waitForTimeout(150);
 }
 async function bulkTransfer(page){
     const before=await page.evaluate(()=>window.__skillBattlePreview.trial.archive);

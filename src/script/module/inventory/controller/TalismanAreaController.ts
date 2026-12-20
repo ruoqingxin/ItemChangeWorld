@@ -166,7 +166,7 @@ export class TalismanAreaController {
             };
             rename("invTalismanBg", `${name}Bg`);
             rename("invTalismanIcon", `${name}Icon`);
-            rename("invTalismanelection", `${name}Selection`);
+            rename("invTalismanSelection", `${name}Selection`);
             viewNode.name = name;
             const ctrl = new InventoryItemCtrl();
             ctrl.setComponents(viewNode, 0);
@@ -174,9 +174,9 @@ export class TalismanAreaController {
             const hint = this.findDescendant(root, "img_talisman_hint");
             if (hint) hint.mouseEnabled = false;
             text.mouseEnabled = false;
-            text.align = "right"; text.valign = "bottom"; text.fontSize = 16; text.color = UIColors.gold;
-            text.pos(viewNode.width - 42, viewNode.height - 24);
-            text.size(34, 20);
+            text.align = "right"; text.valign = "bottom"; text.fontSize = 13; text.color = UIColors.gold;
+            text.pos(viewNode.width - 28, viewNode.height - 20);
+            text.size(22, 16);
             this.nodes[name] = viewNode;
             this.talismanBoxes.push({ index, root, view: viewNode, text, ctrl });
             this.bindSlotNode(viewNode, () => {
@@ -271,6 +271,11 @@ export class TalismanAreaController {
         const market = this.context === "market";
         const sourceTitle = this.nodes.invSourceTitle as Laya.GTextField | undefined;
         if (sourceTitle) sourceTitle.text = market ? "坊市" : this.state.phase === "active" ? "来源仓库" : "仓库";
+        const stored = Rules.talismanStoreSlots(this.state).filter(id => id != null).length;
+        this.label("txt_page_context", `已存符箓 ${stored} / ${Rules.TALISMAN_STORE_SLOTS} 张`);
+        this.label("txt_wish_amount", String(this.state.wish));
+        const equipped = (this.state.talismanSlots ?? []).filter(id => id != null).length;
+        this.label("txt_talisman_readout", `装配 ${equipped} / 5 · 战中不可补符`);
         this.nodes.sourcePagesArea.visible = !market;
         this.nodes.btn_sort.visible = !market;
         this.nodes.marketPagesArea.visible = market;
@@ -298,7 +303,7 @@ export class TalismanAreaController {
                 continue;
             }
             const template = this.config.templates.find(entry => entry.id === row.templateId)!;
-            slot.ctrl.update({ template, width: 110, height: 110, rotated: false,
+            slot.ctrl.update({ template, width: slot.root.width, height: slot.root.height, rotated: false,
                 selected: !!item && this.selected === item.uid }, 0);
             slot.view.setChildIndex(slot.text, slot.view.numChildren - 1);
             slot.text.visible = true;
@@ -340,6 +345,7 @@ export class TalismanAreaController {
         const pages = active ? this.config.weight.sourcePages : Math.max(1, ...slots.map(s => s.page + 1));
         this.availablePages = pages;
         this.inventoryPage = Math.min(this.inventoryPage, pages - 1);
+        this.label("txt_source_tag", `共 ${pages} 批`);
         const parent = this.nodes.sourceItemsArea;
         const byUid = new Map(state.items.map(i => [i.uid, i]));
         const visible = slots.filter(s => s.page === this.inventoryPage).sort((a, b) => a.y - b.y || a.x - b.x);
@@ -377,6 +383,7 @@ export class TalismanAreaController {
         const shelf = MarketRules.shelf(this.config, state, this.goods, "talisman", this.seed);
         this.marketPageCount = Math.max(1, ...shelf.map(row => row.slot.page + 1));
         this.marketPage = Math.max(0, Math.min(this.marketPage, this.marketPageCount - 1));
+        this.label("txt_source_tag", `在售 ${shelf.length} 件`);
         const rows = shelf.filter(row => row.slot.page === this.marketPage);
         const parent = this.nodes.sourceItemsArea;
         for (const row of rows) {

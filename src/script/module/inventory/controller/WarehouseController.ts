@@ -14,7 +14,7 @@ import { openSkillBattleScreen, openTalismanAreaScreen } from "../../gameplay/ut
 import { UIManager } from "../../../games/ui/UIManager";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { ItemDetailView } from "../view/ItemDetailView";
-import { UIColors, UIGrid, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
+import { UIAssets, UIColors, UIGrid, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
 
 type GridName = "safe" | "battle" | "bag" | "source";
 type DropTarget = InventoryLocation & {page?: number; talismanSlot?: number};
@@ -76,6 +76,7 @@ export class WarehouseController {
         {name:"稀有归真匣",cols:3,rows:3},
     ];
     private safeIndex = 0;
+    private safeDrawerOpen = false;
     constructor(view: UIBaseView, readonly inventorySession: ExpeditionRunManager,
         private readonly lists: {safe: List<InventoryGridItemCtrl>; bag: List<InventoryGridItemCtrl>; source: List<InventoryGridItemCtrl>; battle?: List<InventoryGridItemCtrl>},
         private readonly externalSource?: IWarehouseExternalSource) {
@@ -88,7 +89,7 @@ export class WarehouseController {
             release:()=>this.releaseDrag(),cancel:()=>this.cancelDrag(),rotate:()=>this.rotateDrag(),
         });
         for(const name of ["btn_take_all","btn_store_all","btn_sell","btn_sort","btn_safe_left","btn_safe_right",
-            "btn_repair_all",
+            "btn_safe_open","btn_safe_close","btn_repair_all",
             ...Array.from({length:7},(_,i)=>"expLootPage"+(i+1))]) {
             const node=this.nodes[name];
             if(!node)continue;
@@ -119,17 +120,12 @@ export class WarehouseController {
         bag.scroller=this.bagScroller;bag.layout.foldInvisibles=true;
         this.bagScrollBar=this.nodes.box_bag_scrollbar as Laya.GScrollBar;
         this.bagScrollBar.setOwner(this.bagScroller,true);
-        for(const name of ["btn_close","btn_sell","btn_sort","btn_repair_all","btn_safe_left","btn_safe_right","btn_take_all","btn_store_all"]){
+        for(const name of ["btn_close","btn_sell","btn_sort","btn_repair_all","btn_safe_left","btn_safe_right","btn_safe_open","btn_safe_close","btn_take_all","btn_store_all"]){
             const node=this.nodes[name];
             if(!node)continue;
-            const skinName = name === "btn_safe_left" ? "img_safe_left_skin" :
-                name === "btn_safe_right" ? "img_safe_right_skin" :
-                name === "btn_take_all" ? "img_btn_take_all_skin" :
-                name === "btn_store_all" ? "img_btn_store_all_skin" :
-                    name === "btn_sell" ? "img_sell_skin" : name === "btn_sort" ? "img_sort_skin" :
-                        name === "btn_repair_all" ? "img_repair_skin" : "img_btn_lobby_back_skin";
-            this.bindControlSkin(node,view.getElement<Laya.GImage>(skinName, false),
-                name==="btn_take_all"||name==="btn_store_all"||name.startsWith("btn_safe_")?"square":"button");
+            const family: "button" | "square" | "primary" = name==="btn_safe_left"||name==="btn_safe_right"?"square":
+                name==="btn_take_all"||name==="btn_sell"?"primary":"button";
+            this.bindControlSkin(node,view.getElement<Laya.GImage>(`img_${name}_skin`, false),family);
         }
         this.bindControlSkin(this.bagScrollBar._gripButton,this.bagScrollBar._gripButton as Laya.GImage,"scroll");
         this.bagScroller.step=UIGrid.cell;
@@ -137,7 +133,7 @@ export class WarehouseController {
         this.root.on(Laya.Event.RESIZE,this,this.onResize);
         view.view.on(Laya.Event.RESIZE,this,this.onResize);
         this.bindTalismanBoxes();
-        const talismanArea = this.nodes.battleItemsArea;
+        const talismanArea = this.nodes.card_talisman || this.nodes.battleItemsArea;
         if (talismanArea) talismanArea.on(Laya.Event.CLICK, this, this.onTalismanBoxClick);
         this.config=inventorySession.config;
     }
@@ -152,7 +148,7 @@ export class WarehouseController {
         this.notice="";
         const runId=this.inventorySession.inventory?.runId || "";
         if(runId!==this.presentedRunId){
-            this.presentedRunId=runId;this.inventoryPage=0;this.selected="";this.safeIndex=0;
+            this.presentedRunId=runId;this.inventoryPage=0;this.selected="";this.safeIndex=0;this.safeDrawerOpen=false;
             for(const ctrl of this.itemCtrls.values())ctrl.rootNode.destroy();
             this.itemCtrls.clear();
         }
@@ -218,7 +214,11 @@ export class WarehouseController {
         if(!control)return;
         const state=control.family!=="scroll"&&!node.mouseEnabled?"disabled":
             this.pressedControl===node?"pressed":"normal";
-        control.image.src=`ui/atlas/module/warehouse/graphite/${control.family}-${state}.png`;
+        control.image.src=control.family==="primary"
+            ? state==="normal" ? `${UIAssets.warehouseRoot}page-selected.png`
+                : state==="pressed" ? `${UIAssets.warehouseRoot}page-normal.png`
+                    : `${UIAssets.warehouseRoot}button-disabled.png`
+            : `${UIAssets.warehouseRoot}${control.family}-${state}.png`;
     }
     private onClick(name: string): void {
         if(this.held||this.drag.suppressClick())return;
@@ -228,6 +228,8 @@ export class WarehouseController {
             this.closeDetail();
             if(name==="btn_take_all"||name==="btn_store_all")this.transferAll(name==="btn_take_all");
             else if(name==="btn_sort")this.sortStorage();
+            else if(name==="btn_safe_open"){this.safeDrawerOpen=true;}
+            else if(name==="btn_safe_close"){this.safeDrawerOpen=false;}
             else if(name==="btn_safe_left"||name==="btn_safe_right"){
                 this.safeIndex=Math.max(0,Math.min(this.safeSpecs.length-1,this.safeIndex+(name==="btn_safe_right"?1:-1)));
                 this.selected="";
@@ -311,18 +313,32 @@ export class WarehouseController {
         safeLock.visible=this.safeIndex!==0;
         safeLock.pos((safe.width-safeLock.width)/2,(safe.height-safeLock.height)/2);
         this.label("invSafeTitle",safeSpec.name);
+        this.label("txt_safe_size",`${safeSpec.cols} × ${safeSpec.rows}`);
+        this.label("txt_safe_page",`${this.safeIndex+1} / ${this.safeSpecs.length}`);
+        this.label("txt_btn_safe_open",`${safeSpec.name.replace("归真匣","")} ${safeSpec.cols}×${safeSpec.rows}`);
+        if(this.nodes.box_safe_drawer)this.nodes.box_safe_drawer.visible=this.safeDrawerOpen;
+        this.enabled(this.nodes.btn_safe_open,this.safeDrawerOpen||!this.held);
         this.enabled(this.nodes.btn_safe_left,this.safeIndex>0&&!this.held);
         this.enabled(this.nodes.btn_safe_right,this.safeIndex<this.safeSpecs.length-1&&!this.held);
+        this.refreshHeader();
+        this.refreshRole();
         if(this.lists.battle&&this.nodes.box_battle_content){
             const battle=this.nodes.box_battle_content,battleList=this.lists.battle.rootNode;
             battleList.pos((battle.width-battleList.width)/2,(battle.height-battleList.height)/2);
             this.label("invBattleTitle","斗法匣");
         }
-        const weight=this.state?Rules.weight(this.config,this.state):null;
-        this.label("txt_bagWeightLimit",weight?`负重：${weight.current}/${weight.limit}`:"负重：0/0");
+        this.refreshWeight();
         this.nodes.img_bag_empty.visible=capacity===0;
         this.nodes.bagItemsArea.visible=capacity>0;
         this.label("invSourceTitle",this.state?.phase==="active"?"来源仓库":"仓库");
+        const equippedCount=this.state?.items.filter(i=>["weapon","armor","accessory"].includes(i.location.space)).length??0;
+        this.label("txt_equip_readout",`${equippedCount} / 3`);
+        const loadout=this.state?Rules.talismanLoadout(this.config,this.state):[null,null,null,null,null];
+        const talismanCount=loadout.filter(row=>!!row).length;
+        this.label("txt_talisman_readout",`装配 ${talismanCount} / 5 · 战中不可补符`);
+        const bagUsed=this.state?.items.filter(i=>i.location.space==="bag").length??0;
+        const selectedItem=this.selected&&this.state?this.state.items.find(i=>i.uid===this.selected):undefined;
+        this.label("txt_bag_readout",selectedItem?`已选 ${Rules.template(this.config,selectedItem).name}`:`容量 ${bagUsed} / ${capacity}`);
         for(const key of Object.keys(this.nodes))if(/^inv(?:Item|List)\d+$/.test(key)){
             delete this.nodes[key];delete this.buttons[key];
         }
@@ -341,11 +357,60 @@ export class WarehouseController {
         if(this.held)this.renderHeld();
         this.renderedRevision=this.inventorySession.token.revision;
     }
+    private refreshHeader(): void {
+        const state=this.state,wish=state?.wish??0;
+        this.label("txt_wish_amount",String(wish));
+        this.label("txt_page_context",this.externalSource?`持有愿力 ${wish}`:this.batchContext(state));
+    }
+    /** 页头上下文：与地图 5 列一批同规则，显示当前节点所在批次。 */
+    private batchContext(state: InventoryState | null): string {
+        const map=(state as ExpeditionState|null)?.map;
+        const nodes=map?.nodes??[];
+        if(!state||!nodes.length)return state?.phase==="active"?"秘境中":"整备中";
+        const xs=[...new Set(nodes.map(n=>n.x))].sort((a,b)=>a-b);
+        const batches: number[][]=[];
+        for(let cursor=0;cursor<xs.length;){
+            const end=xs[cursor]+4,group:number[]=[];
+            while(cursor<xs.length&&xs[cursor]<=end)group.push(xs[cursor++]);
+            batches.push(group);
+        }
+        const node=nodes.find(n=>n.id===state.node)??nodes[0];
+        const index=Math.max(0,batches.findIndex(group=>group.includes(node.x)));
+        return `${state.phase==="active"?"秘境中":"整备中"} · 第 ${index+1} / ${batches.length} 批`;
+    }
+    private refreshRole(): void {
+        if(!this.state)return;
+        const stats=Rules.stats(this.config,this.state),state=this.state;
+        this.label("txt_role_atk",`攻 ${stats.a}`);
+        this.label("txt_role_armor",`甲 ${stats.armor}`);
+        this.label("txt_role_speed",`速 ${stats.speed}`);
+        this.label("txt_role_hp",`${state.hp}/${stats.hp}`);
+        this.label("txt_role_mp",`${state.mp}/${stats.mp}`);
+        const hpFill=this.nodes.img_role_hp_fill,mpFill=this.nodes.img_role_mp_fill;
+        if(hpFill)hpFill.width=Math.round(76*Math.max(0,Math.min(1,stats.hp>0?state.hp/stats.hp:0)));
+        if(mpFill)mpFill.width=Math.round(76*Math.max(0,Math.min(1,stats.mp>0?state.mp/stats.mp:0)));
+    }
+    private refreshWeight(): void {
+        const weight=this.state?Rules.weight(this.config,this.state):null;
+        this.label("txt_weight_value",weight?String(weight.current):"0");
+        this.label("txt_weight_limit",weight?`/ ${weight.limit}`:"/ 0");
+        const fill=this.nodes.img_weight_fill;
+        if(fill){
+            const ratio=weight&&weight.limit>0?Math.max(0,Math.min(1,weight.current/weight.limit)):0;
+            fill.width=Math.round(102*ratio);fill.visible=ratio>0;
+        }
+        const container=this.state?.items.find(i=>i.location.space==="container");
+        if(!container){this.label("txt_weight_cap","未装备纳虚器");return;}
+        const t=Rules.template(this.config,container),capacity=this.state?Rules.bagCapacity(this.config,this.state):0;
+        this.label("txt_weight_cap",`${t.name} · 容量 ${capacity}`);
+    }
     private renderEquipment(): void {
         for(const [space,name] of [["weapon","invWeapon"],["armor","invArmor"],["accessory","invAccessory"],["container","invContainer"]] as const){
             const item=this.state?.items.find(i=>i.location.space===space),ctrl=this.equipment.get(name)!;
             const hint = this.equipmentHints.get(name);
             if (hint) hint.visible=!item;
+            const empty=this.nodes[`txt_${name[3].toLowerCase()}${name.slice(4)}_empty`];
+            if (empty) empty.visible=!item;
             if(!item){ctrl.clear();continue;}
             const t=Rules.template(this.config,item);
             ctrl.update({template:t,width:110,height:space==="weapon"||space==="armor"?166:110,rotated:false,selected:this.selected===item.uid},0);
@@ -390,6 +455,7 @@ export class WarehouseController {
         const byUid=new Map(items.map(i=>[i.uid,i]));
         const visible=slots.filter(s=>s.page===this.inventoryPage&&byUid.has(s.uid)&&(!active||state.interactionSource===state.node));
         this.visibleItems=visible.map(s=>byUid.get(s.uid)!);
+        this.label("txt_source_tag",`共 ${pages} 批`);
         visible.forEach((slot,index)=>this.renderItem(byUid.get(slot.uid)!,"invList"+index,this.nodes.sourceItemsArea,
             slot.x*UIGrid.cell,slot.y*UIGrid.cell,slot.rotated));
         for(let i=1;i<=7;i++){
@@ -418,7 +484,7 @@ export class WarehouseController {
     }
     private updateNotice(): void {
         this.label("txt_inventory_feedback",this.inventorySession.error||this.notice||this.searchStatusText()||
-            (this.overflow.length?`${this.overflow.length} 件物品需要先取出，再完成八列整理`:`愿力 ${this.state?.wish??0}`));
+            (this.overflow.length?`${this.overflow.length} 件物品需要先取出，再完成八列整理`:""));
         const button=this.nodes.btn_repair_all,price=this.state?Rules.repairCost(this.state):0;
         const repairText=this.nodes.txt_repair_all as Laya.GTextField;
         if(repairText)repairText.text=`修理 · ${price} 愿力`;
@@ -458,6 +524,7 @@ export class WarehouseController {
             !!this.state&&Rules.bagCapacity(this.config,this.state)>0);
         if(this.nodes.btn_store_all)this.enabled(this.nodes.btn_store_all,!!editable&&!!this.state?.items.some(i=>i.location.space==="bag"));
         if(this.nodes.btn_sort)this.enabled(this.nodes.btn_sort,!!editable&&this.visibleItems.length>0);
+        if(this.nodes.btn_sell)this.enabled(this.nodes.btn_sell,!!editable&&!!this.selected);
     }
     private onBagScroll(): void {
         this.closeDetail();
@@ -553,7 +620,7 @@ export class WarehouseController {
         }
         for(const space of ["safe","battle","bag","source"] as const){
             if(space==="battle"&&!this.lists.battle)continue;
-            if(space==="safe"&&this.safeIndex!==0)continue;
+            if(space==="safe"&&(!this.safeDrawerOpen||this.safeIndex!==0))continue;
             if(space==="bag"){
                 const p=this.position(this.nodes.bagItemsArea),v=this.nodes.bagItemsArea;
                 if(point.x<p.x||point.x>=p.x+v.width||point.y<p.y||point.y>=p.y+v.height)continue;
@@ -564,6 +631,11 @@ export class WarehouseController {
                 ...(space==="source"?{page:this.inventoryPage,...(this.state!.phase==="active"?{node:this.state!.node}:{})}:{}),
                 x:Math.round((point.x-g.x-h.grabX*w*UIGrid.cell)/UIGrid.cell),
                 y:Math.round((point.y-g.y-h.grabY*height*UIGrid.cell)/UIGrid.cell),rotated:h.rotated};
+        }
+        // 归真匣抽屉展开时，抽屉区域只接受落进匣格的拖放，不再穿透到被遮住的装备槽。
+        if(this.safeDrawerOpen&&this.nodes.box_safe_drawer){
+            const drawer=this.nodes.box_safe_drawer,p=this.position(drawer);
+            if(point.x>=p.x&&point.x<p.x+drawer.width&&point.y>=p.y&&point.y<p.y+drawer.height)return null;
         }
         for(const [space,name] of [["weapon","invWeapon"],["armor","invArmor"],["accessory","invAccessory"],["container","invContainer"]] as const){
             const node=this.nodes[name],p=this.position(node);
@@ -736,21 +808,21 @@ export class WarehouseController {
             };
             rename("invTalismanBg",`${name}Bg`);
             rename("invTalismanIcon",`${name}Icon`);
-            rename("invTalismanelection",`${name}Selection`);
+            rename("invTalismanSelection",`${name}Selection`);
             view.name=name;
             const ctrl=new InventoryItemCtrl();
             ctrl.setComponents(view,0);
             ctrl.clear();
-            // 符纸提示一直留在格子下面，放入后由符箓挡住，不随槽位隐藏。
+            // 符纸提示一直留在格子下面，放入后由整卡挡住，不随槽位隐藏。
             const hint=this.findDescendant(root,"img_talisman_hint");
             if(hint)hint.mouseEnabled=false;
             text.mouseEnabled=false;
             text.align="right";
             text.valign="bottom";
-            text.fontSize=16;
+            text.fontSize=13;
             text.color=UIColors.gold;
-            text.pos(view.width-42,view.height-24);
-            text.size(34,20);
+            text.pos(view.width-28,view.height-20);
+            text.size(22,16);
             this.nodes[name]=view;
             // 符槽仍可拖出装配/卸下，但点击不再只弹详情，而是由符箓匣区域统一进入符箓区域。
             this.bindSourceItem(view);
@@ -776,7 +848,7 @@ export class WarehouseController {
                 continue;
             }
             const template=this.config.templates.find(entry=>entry.id===row.templateId)!;
-            slot.ctrl.update({template,width:110,height:110,rotated:false,selected:!!item&&this.selected===item.uid},0);
+            slot.ctrl.update({template,width:slot.root.width,height:slot.root.height,rotated:false,selected:!!item&&this.selected===item.uid},0);
             slot.view.setChildIndex(slot.text,slot.view.numChildren-1);
             slot.text.visible=true;
             slot.text.text=String(row.count);

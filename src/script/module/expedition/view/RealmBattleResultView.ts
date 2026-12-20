@@ -1,68 +1,66 @@
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openRealmRunResult, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
-import { realmBattleBrief } from "../utils/RealmFlow";
 import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
+import { realmBattleBrief } from "../utils/RealmFlow";
+import { RealmFlowUi, type RealmFlowModel } from "../utils/RealmFlowUi";
 
 /** 一场秘境战斗结束后的结算，不复用战斗操作条。 */
 export class RealmBattleResultView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/expedition/RealmBattleResultView.lh"; }
-    private title: Laya.GTextField;
-    private leftTitle: Laya.GTextField;
-    private left: Laya.GTextField;
-    private rightTitle: Laya.GTextField;
-    private right: Laya.GTextField;
-    private extraTitle: Laya.GTextField;
-    private extra: Laya.GTextField;
-    private error: Laya.GTextField;
-    private primaryText: Laya.GTextField;
-    private secondary: Laya.GWidget;
-    private back: Laya.GWidget;
+    private flow: RealmFlowUi;
     private runEnded = false;
 
     protected onConstruct(): void {
         WarehouseSkinUtils.configure(this.view);
-        this.title = this.getElement("txt_title");
-        this.leftTitle = this.getElement("txt_left_title");
-        this.left = this.getElement("txt_left");
-        this.rightTitle = this.getElement("txt_right_title");
-        this.right = this.getElement("txt_right");
-        this.extraTitle = this.getElement("txt_extra_title");
-        this.extra = this.getElement("txt_extra");
-        this.error = this.getElement("txt_error");
-        this.primaryText = this.getElement("txt_primary");
-        this.secondary = this.getElement("btn_secondary");
-        this.back = this.getElement("btn_back");
-        this.addClickListener(this.getElement("btn_primary"), this.onClickNext);
+        this.flow = new RealmFlowUi(this);
+        this.addClickListener(this.flow.primary, this.onClickNext);
     }
 
     onOpen(): void { this.refreshResult(); }
 
     private refreshResult(): void {
         const brief = realmBattleBrief.current;
-        this.secondary.visible = false;
-        this.back.visible = false;
-        this.error.text = "";
-        this.leftTitle.text = "本场";
-        this.rightTitle.text = "掉落";
-        this.extraTitle.text = "接下来";
         if (!brief) {
-            this.title.text = "本场结算";
-            this.left.text = "没有可查看的战斗结果。";
-            this.right.text = "无";
-            this.extra.text = "返回地图继续探索。";
-            this.primaryText.text = "返回地图";
             this.runEnded = false;
+            const model: RealmFlowModel = {
+                kicker: "战斗 · 结算", title: "本场结算", idName: "散修", idMeta: "",
+                leftTitle: "— 本场结果", rightTitle: "— 接下来",
+                tiles: [null, null, null, null],
+                rows: [{ label: "结果", value: "没有可查看的战斗结果。" }, null, null, null],
+                notes: [{ title: "继续探索", desc: "返回地图后可继续探索或搜索。" }],
+                error: "",
+                buttons: { primary: "返回地图" },
+            };
+            this.flow.apply(model);
             return;
         }
         this.runEnded = brief.runEnded;
-        this.title.text = brief.outcome;
-        this.title.color = brief.runEnded ? "#d0907f" : "#f4ecdf";
-        this.left.text = `对手 ${brief.enemyName}\n剩余生命 ${brief.hpText}`;
-        this.right.text = brief.lootText;
-        this.extra.text = brief.nextText;
-        this.primaryText.text = brief.runEnded ? "查看探索结算" : "返回地图";
+        const [hpText, maxText] = brief.hpText.split("/").map(part => part.trim());
+        const hp = Number(hpText), maxHp = Number(maxText);
+        const numeric = hpText !== "" && maxText !== "" && Number.isFinite(hp) && Number.isFinite(maxHp) && maxHp > 0;
+        const model: RealmFlowModel = {
+            kicker: "战斗 · 结算", title: brief.outcome, titleColor: brief.runEnded ? "#d0907f" : undefined,
+            idName: "散修", idMeta: "",
+            leftTitle: "— 本场结果", rightTitle: "— 接下来",
+            tiles: [
+                { label: "对手", value: brief.enemyName },
+                numeric
+                    ? { label: "剩余生命", value: `${hp}`, sub: `/ ${maxHp}`, ratio: Math.max(0, Math.min(1, hp / maxHp)), jade: true }
+                    : { label: "剩余生命", value: brief.hpText },
+                null, null,
+            ],
+            rows: [
+                { label: "战果", value: brief.outcome },
+                { label: "掉落", value: brief.lootText.replace(/\n/g, "、") },
+                null, null,
+            ],
+            notes: [{ title: "接下来", desc: brief.nextText }],
+            error: "",
+            buttons: { primary: brief.runEnded ? "查看探索结算" : "返回地图" },
+        };
+        this.flow.apply(model);
     }
 
     private onClickNext(): void {

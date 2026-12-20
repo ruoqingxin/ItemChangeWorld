@@ -30,6 +30,7 @@ const BLOCK_TEXT: Record<"locked" | "space" | "material" | "wish", string> = {
     locked: "未解锁", space: "符箓区域已满", material: "材料不足", wish: "愿力不足",
 };
 const COLOR_READY = "#8fa591", COLOR_BLOCKED = "#ecc08a", COLOR_LOCKED = "#a3978a", COLOR_HINT = "#a3978a";
+const GRAPHITE_SKIN = "ui/atlas/module/warehouse/graphite/";
 
 /** 制符界面：左侧筛选与配方列表（含解锁/可制状态），右侧成品说明、所需材料、愿力与制符按钮。 */
 export class TalismanCraftView extends UIBaseView {
@@ -44,9 +45,11 @@ export class TalismanCraftView extends UIBaseView {
     private detailUnlock: Laya.GTextField;
     private feedback: Laya.GTextField;
     private craftButton: Laya.GWidget;
+    private craftSkin: Laya.GImage;
     private craftText: Laya.GTextField;
     private recipeList: List<TalismanRecipeItemCtrl>;
     private readonly filterButtons: Partial<Record<RecipeFilter, Laya.GWidget>> = {};
+    private readonly filterSkins: Partial<Record<RecipeFilter, Laya.GImage>> = {};
     private readonly filterTexts: Partial<Record<RecipeFilter, Laya.GTextField>> = {};
     private config: ExpeditionConfig | null = null;
     private state: ExpeditionState | null = null;
@@ -70,6 +73,7 @@ export class TalismanCraftView extends UIBaseView {
         this.detailUnlock = this.getElement("txt_detail_unlock");
         this.feedback = this.getElement("txt_feedback");
         this.craftButton = this.getElement("btn_craft");
+        this.craftSkin = this.getElement("btn_craft_skin");
         this.craftText = this.getElement("txt_craft");
         this.recipeList = this.elems.getList<TalismanRecipeItemCtrl>("list_recipes");
         this.recipeList.itemCtrl = TalismanRecipeItemCtrl;
@@ -88,6 +92,7 @@ export class TalismanCraftView extends UIBaseView {
         for (const filter of Object.keys(FILTER_BUTTONS) as RecipeFilter[]) {
             const button = this.getElement<Laya.GWidget>(FILTER_BUTTONS[filter]);
             this.filterButtons[filter] = button;
+            this.filterSkins[filter] = this.getElement<Laya.GImage>(`${FILTER_BUTTONS[filter]}_skin`);
             this.filterTexts[filter] = this.getElement<Laya.GTextField>(FILTER_TEXTS[filter]);
             this.addClickListener(button, () => this.onClickFilter(filter));
         }
@@ -180,8 +185,10 @@ export class TalismanCraftView extends UIBaseView {
         for (const filter of Object.keys(FILTER_BUTTONS) as RecipeFilter[]) {
             const active = filter === this.filter;
             const button = this.filterButtons[filter], text = this.filterTexts[filter];
-            if (text) { text.text = labels[filter]; text.color = active ? "#ecc08a" : "#a3978a"; text.bold = active; }
-            if (button) button.alpha = active ? 1 : 0.72;
+            const skin = this.filterSkins[filter];
+            if (text) { text.text = labels[filter]; text.color = active ? "#f4ecdf" : "#a3978a"; text.bold = active; }
+            if (skin) skin.src = `${GRAPHITE_SKIN}page-${active ? "selected" : "normal"}.png`;
+            if (button) button.alpha = 1;
         }
     }
 
@@ -228,11 +235,17 @@ export class TalismanCraftView extends UIBaseView {
         const unlocked = block !== "locked";
         this.detailUnlock.text = `配方状态：${InventoryRules.unlockStatusText(config, state, recipe.id)}`;
         this.detailUnlock.color = unlocked ? COLOR_READY : COLOR_BLOCKED;
-        const ready = block === null;
+        this.setCraftEnabled(block === null);
+        this.craftText.text = unlocked ? "制符" : "尚未解锁";
+    }
+
+    /** 可制符时用余烬亮面主按钮；不可制时换 disabled 底与哑字，仍保留原因可读。 */
+    private setCraftEnabled(ready: boolean): void {
         this.craftEnabled = ready;
         this.craftButton.mouseEnabled = ready;
-        this.craftButton.alpha = ready ? 1 : 0.45;
-        this.craftText.text = unlocked ? "制符" : "尚未解锁";
+        this.craftButton.alpha = 1;
+        this.craftSkin.src = `${GRAPHITE_SKIN}${ready ? "page-selected" : "button-disabled"}.png`;
+        this.craftText.color = ready ? "#f4ecdf" : "#a3978a";
     }
 
     private showEmptyDetail(message: string): void {
@@ -242,9 +255,7 @@ export class TalismanCraftView extends UIBaseView {
         this.detailMaterials.text = "";
         this.detailCost.text = "";
         this.detailUnlock.text = "";
-        this.craftEnabled = false;
-        this.craftButton.mouseEnabled = false;
-        this.craftButton.alpha = 0.45;
+        this.setCraftEnabled(false);
         this.craftText.text = "制符";
     }
 
