@@ -6,6 +6,7 @@ export class WarehouseSkinUtils {
             "graphite/panel-strip": [7, 7, 7, 7, 0],
             "graphite/detail-frame": [10, 10, 10, 10, 0],
             "graphite/cell": [4, 4, 4, 4, 0],
+            "graphite/cell-locked": [4, 4, 4, 4, 0],
             "graphite/scroll-track": [2, 2, 2, 2, 0],
         };
         for (const state of ["normal", "pressed", "disabled"]) {

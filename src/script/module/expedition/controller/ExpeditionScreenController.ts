@@ -37,6 +37,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
     private mapBatchIndex = 0;
     private mapBatchTransition = false;
     private mapRoutes = new Map<string, MapPoint[]>();
+    private hoveredNode: number | null = null;
+    private cardFrames = new Map<number, { root: Laya.GWidget; border: string; selected: boolean; clickable: boolean }>();
     private movement: {
         points: MapPoint[]; lengths: number[]; total: number; startedAt: number;
         duration: number
@@ -91,16 +93,20 @@ export class ExpeditionScreenController extends InventoryScreenController {
             else if (/^(?:exp(?:Node\d+|Storage|Build|Use|Abandon)|btn_map_(?:prev|next))$/.test(n.name)) {
                 this.buttons[n.name] = n;
                 n.on(Laya.Event.CLICK, this, () => this.command(n.name));
-                if (!/^expNode/.test(n.name)) {
-                    this.prepareMapImage(this.part(n.name, "Skin") as Laya.GImage);
-                    n.on(Laya.Event.MOUSE_OVER, this, () => this.mapButtonState(n, "hover"));
-                    n.on(Laya.Event.MOUSE_DOWN, this, () => this.mapButtonState(n, "pressed"));
-                    n.on(Laya.Event.MOUSE_UP, this, () => this.mapButtonState(n,
-                        !Laya.Browser.onMobile && n.mouseX >= 0 && n.mouseX < n.width &&
-                            n.mouseY >= 0 && n.mouseY < n.height ? "hover" : "normal"));
-                    n.on(Laya.Event.MOUSE_OUT, this, () => this.mapButtonState(n, "normal"));
+                if (/^expNode/.test(n.name)) {
+                    const id = +n.name.slice(7);
+                    n.on(Laya.Event.MOUSE_OVER, this, () => this.setMapCardHover(id));
+                    n.on(Laya.Event.MOUSE_OUT, this, () => this.setMapCardHover(null));
+                    return true;
                 }
-                return /^expNode/.test(n.name);
+                this.prepareMapImage(this.part(n.name, "Skin") as Laya.GImage);
+                n.on(Laya.Event.MOUSE_OVER, this, () => this.mapButtonState(n, "hover"));
+                n.on(Laya.Event.MOUSE_DOWN, this, () => this.mapButtonState(n, "pressed"));
+                n.on(Laya.Event.MOUSE_UP, this, () => this.mapButtonState(n,
+                    !Laya.Browser.onMobile && n.mouseX >= 0 && n.mouseX < n.width &&
+                        n.mouseY >= 0 && n.mouseY < n.height ? "hover" : "normal"));
+                n.on(Laya.Event.MOUSE_OUT, this, () => this.mapButtonState(n, "normal"));
+                return false;
             }
             if (n instanceof Laya.GImage && n.src?.startsWith(MAP_ART))
                 this.prepareMapImage(n);
@@ -157,6 +163,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         }
         this.mapBatchTransition = false;
         this.movement = null; this.pendingPath = null;
+        this.hoveredNode = null; this.cardFrames.clear();
         super.suspend();
     }
     private dismissContext(event: Laya.Event): void {
@@ -482,7 +489,8 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const stats = Inventory.stats(c, s);
         for (const [name, area] of Object.entries(this.mapAreas)) area.visible = name !== "nodeActionArea";
         this.expeditionNodes.expeditionRoot.setPage("mapLayout", this.compactMap ? "compact" : "desktop");
-        for (const name of ["mapHeaderPanel", "mapClockGlyph",
+        // mapBatchSkin 是批次胶囊底图，refresh 会统一隐藏节点，这里必须和面板一起恢复，否则批次读数只剩悬空文字。
+        for (const name of ["mapHeaderPanel", "mapClockGlyph", "mapBatchSkin",
             "mapPlayerPanel", "mapAvatarFrame", "mapAvatarPlaceholder", "mapHpIcon", "mapMpIcon",
             "mapHpSlot", "mapHpTrack", "mapMpSlot", "mapMpTrack"])
             this.expeditionNodes[name].visible = true;
@@ -627,17 +635,15 @@ export class ExpeditionScreenController extends InventoryScreenController {
         }
         return s.map.used.includes(nodeId);
     }
-    /** 按当前路线的真实跨批连线解锁翻页，不以页面最右列作为路线终点。 */
+    /** 当前节点有通往后续批次的相邻连线且内容已完成时显示下一批。同批其他分支不挡住跨批连线。回看更早批次时可以继续往后翻。 */
     private canViewNextBatch(c: ExpeditionConfig, s: ExpeditionState, batch: MapBatch, batches: MapBatch[]): boolean {
         if (this.movement || batch.index >= batches.length - 1) return false;
-        const playerBatch = this.mapBatchForNode(s, s.node);
+        const playerBatch = batches.find(item => item.nodeIds.includes(s.node))?.index ?? 0;
         if (batch.index < playerBatch) return true;
-        const current = Rules.node(c, s.node, s), ownBatch = batches[playerBatch];
         const neighbours = s.map.edges.flatMap(([a, b]) => a === s.node ? [b] : b === s.node ? [a] : [])
             .map(id => Rules.node(c, id, s));
-        return this.nodeHandled(c, s, s.node) &&
-            !neighbours.some(n => n.x > current.x && ownBatch.nodeIds.includes(n.id)) &&
-            neighbours.some(n => n.x > current.x && this.mapBatchForNode(s, n.id) > batch.index);
+        return this.nodeHandled(c, s, s.node) && neighbours.some(n =>
+            (batches.find(item => item.nodeIds.includes(n.id))?.index ?? -1) > batch.index);
     }
     private switchMapBatch(direction: -1 | 1): void {
         const s = this.expedition.inventory, c = this.expedition.archive?.config;
@@ -657,6 +663,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         Laya.Tween.to(content, { alpha: 0 }, 220, Laya.Ease.quadIn, Laya.Handler.create(this, () => {
             this.mapBatchIndex = next;
             this.selectedNode = null;
+            this.hoveredNode = null;
             this.mapBatchTransition = false;
             this.refresh();
             this.mapBatchTransition = true;
@@ -699,6 +706,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const batch = batches[this.mapBatchIndex] || { index: 0, startX: 0, endX: MAP_BATCH_SPAN, nodeIds: [] };
         this.expeditionNodes.expeditionRoot.visible = true;
         this.renderMapHud();
+        this.cardFrames.clear();
         const reach = Rules.reachable(c, s), positions = this.mapPositions(s, batch.startX), points = new Map<number, MapPoint>();
         const viewport = this.expeditionNodes.expViewport as Laya.GPanel;
         this.expeditionNodes.expViewport.visible = true;
@@ -789,24 +797,27 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const source = s.map.sources.find(box => box.node === n.id);
         const explored = !!source && source.revealed === source.entries.length;
         const selected = n.id === s.node || n.id === this.selectedNode;
+        const viewingPast = this.mapBatchIndex < this.mapBatchForNode(s, s.node);
         const disabled = !reach.has(n.id) && n.id !== s.node;
+        const clickable = !disabled && !viewingPast && !this.movement;
+        // 不可前往与回看只读的卡片统一降噪：暗棕描边、底图 58%、文字提亮一档，读得清但不抢可前往节点。
+        const muted = disabled || viewingPast;
         const border = selected ? "#ecc08a"
+            : muted ? "#6d6154"
             : n.kind === "boss" ? "#d0907f"
             : n.kind === "elite" ? "#d58a52"
             : isBattleNode(n) ? "#b8846a"
             : ["search", "borrow", "insight", "recovery"].includes(n.kind) ? "#bca07c"
             : "#95806b";
-        const viewingPast = this.mapBatchIndex < this.mapBatchForNode(s, s.node);
         this.button(key, n.name, point.x - MAP_CARD_WIDTH / 2, point.y - MAP_CARD_HEIGHT / 2,
-            MAP_CARD_WIDTH, MAP_CARD_HEIGHT, !disabled && !viewingPast && !this.movement, selected);
-        // 节点卡统一 208×72：panel.png 底图 94% 不透明 + 分类描边；当前/目标卡暖金描边与浅染。
-        root.graphics.clear();
-        root.graphics.drawRect(0, 0, MAP_CARD_WIDTH, MAP_CARD_HEIGHT,
-            selected ? "rgba(236,192,138,0.12)" : "rgba(0,0,0,0)", border, selected ? 3 : 2);
+            MAP_CARD_WIDTH, MAP_CARD_HEIGHT, clickable, selected);
+        // 节点卡统一 208×72：panel.png 底图 + 语义描边；当前/选中卡暖金描边与浅染，可前往卡悬停时由 paintMapCardFrame 提亮。
+        this.cardFrames.set(n.id, { root, border, selected, clickable });
+        this.paintMapCardFrame(n.id);
         if (skin) {
             skin.visible = true; skin.src = MAP_CARD_PANEL;
             skin.pos(0, 0); skin.size(MAP_CARD_WIDTH, MAP_CARD_HEIGHT);
-            skin.alpha = disabled ? 0.46 : 0.94;
+            skin.alpha = muted ? 0.58 : 0.94;
         }
         if (image) {
             const art = n.kind === "search" ? n.icon! : ({
@@ -816,7 +827,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             image.src = `ui/image/expeditionNodes/node-${art}.png`;
             image.visible = true; image.pos(10, 8); image.size(MAP_CARD_IMAGE_SIZE, MAP_CARD_IMAGE_SIZE);
             this.styleNodeIcon(image, cleared, explored);
-            image.alpha = disabled ? 0.55 : 1;
+            image.alpha = muted ? 0.68 : 1;
         }
         // 名称 16 加粗 + 状态/类型 12 分两行，卡片内只写一次节点名；状态色按可读语义分档。
         const type = this.labels[`${key}Type`] as Laya.GTextField | undefined;
@@ -824,7 +835,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             label.visible = true; label.pos(74, 10);
             label.size(MAP_CARD_WIDTH - 84, 24);
             label.fontSize = 16; label.bold = true;
-            label.color = selected ? "#fdf6e9" : disabled ? "#a3978a" : "#f0e7d8";
+            label.color = selected ? "#fdf6e9" : muted ? "#b5aa9b" : "#f0e7d8";
             label.align = "left"; label.valign = "middle"; label.wordWrap = false; label.overflow = "shrink";
             label.text = n.name;
         }
@@ -834,7 +845,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             type.size(MAP_CARD_WIDTH - 84, 18);
             type.fontSize = 12;
             type.color = selected && !disabled ? "#ecc08a"
-                : disabled ? "#7d7368"
+                : muted ? "#94897c"
                 : status === "战斗节点" ? "#d0907f"
                 : status === "可搜索" || status === "尚未搜索" || status === "撤离点" ? "#e0c090"
                 : status === "已击败" || status === "已处理" || status === "已通过" ? "#8fa591"
@@ -844,6 +855,23 @@ export class ExpeditionScreenController extends InventoryScreenController {
         }
         const done = this.expeditionNodes[`img_expDone${n.id}`];
         if (done) { done.visible = cleared || explored || s.map.used.includes(n.id); done.pos(MAP_CARD_WIDTH - 36, 2); }
+    }
+    /** 鼠标悬停在可前往的节点卡上时提亮描边，离开恢复；只重画该卡描边，不触发整图刷新。 */
+    private setMapCardHover(id: number | null): void {
+        if (this.hoveredNode === id) return;
+        const previous = this.hoveredNode;
+        this.hoveredNode = id;
+        if (previous !== null) this.paintMapCardFrame(previous);
+        if (id !== null) this.paintMapCardFrame(id);
+    }
+    private paintMapCardFrame(id: number): void {
+        const frame = this.cardFrames.get(id);
+        if (!frame) return;
+        const hovered = frame.clickable && !frame.selected && this.hoveredNode === id;
+        frame.root.graphics.clear();
+        frame.root.graphics.drawRect(0, 0, MAP_CARD_WIDTH, MAP_CARD_HEIGHT,
+            frame.selected ? "rgba(236,192,138,0.12)" : hovered ? "rgba(236,192,138,0.09)" : "rgba(0,0,0,0)",
+            hovered ? "#f4d6a2" : frame.border, frame.selected ? 3 : 2);
     }
     private mapCardStatus(n: ExpeditionState["map"]["nodes"][number], s: ExpeditionState): string {
         const source = s.map.sources.find(box => box.node === n.id);
@@ -856,13 +884,20 @@ export class ExpeditionScreenController extends InventoryScreenController {
         return n.kind === "transit" ? "通路" : n.kind === "search" ? "尚未搜索" : "待处理";
     }
     private renderMapBatchControls(c: ExpeditionConfig, s: ExpeditionState, batch: MapBatch, batches: MapBatch[]): void {
-        this.mapAction("btn_map_prev", "上一批 · 查看", !this.movement);
-        this.mapAction("btn_map_next", "下一批", !this.movement);
-        this.buttons.btn_map_prev.visible = batch.index > 0;
-        this.buttons.btn_map_next.visible = this.canViewNextBatch(c, s, batch, batches);
+        const prev = this.buttons.btn_map_prev, next = this.buttons.btn_map_next;
+        this.mapAction("btn_map_prev", "‹ 上一批", !this.movement);
+        this.mapAction("btn_map_next", "下一批 ›", !this.movement);
+        const prevShown = batch.index > 0, nextShown = this.canViewNextBatch(c, s, batch, batches);
+        prev.visible = prevShown; next.visible = nextShown;
+        // 翻页与批次读数收成右上角一组：上一批 | 批次胶囊 | 下一批，按可见项整体右对齐到页头右缘 1272。
+        const pill = this.mapAreas.mapBatchArea, gap = 6, buttonWidth = prev.width, top = this.compactMap ? 96 : 80;
+        const total = pill.width + (prevShown ? buttonWidth + gap : 0) + (nextShown ? buttonWidth + gap : 0);
+        let x = 1272 - total;
+        if (prevShown) { prev.pos(x, top); x += buttonWidth + gap; }
+        pill.pos(x, top + 4); x += pill.width + gap;
+        if (nextShown) next.pos(x, top);
         const viewingPast = batch.index < this.mapBatchForNode(s, s.node);
-        this.mapLabel("txt_map_batch",
-            `第 ${batch.index + 1} / ${batches.length} 批 · ${batch.nodeIds.length} 个节点` + (viewingPast ? " · 回看中" : ""));
+        this.mapLabel("txt_map_batch", `第 ${batch.index + 1} / ${batches.length} 批` + (viewingPast ? " · 回看中" : ""));
         this.labels.txt_map_batch.color = viewingPast ? "#ecc08a" : "#e8dfd1";
     }
     private beginMovement(path: number[], points: Map<number, MapPoint>): void {

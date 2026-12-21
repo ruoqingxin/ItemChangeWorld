@@ -76,7 +76,7 @@ async function main() {
                 const p = window.__skillBattlePreview.panel, skin = p.expeditionNodes.mapBatchSkin;
                 return { text: p.labels.txt_map_batch.text, visible: p.mapAreas.mapBatchArea.visible,
                     size: [Math.round(skin.width), Math.round(skin.height)], grid: skin.texture?._sizeGrid?.join(',') };
-            }), { text: '第 1 / 6 批 · 6 个节点', visible: true, size: [264, 30], grid: '10,10,10,10,0' });
+            }), { text: '第 1 / 6 批', visible: true, size: [264, 30], grid: '10,10,10,10,0' });
             const layoutFailures = await page.evaluate(maps => {
                 const p = window.__skillBattlePreview.panel, failures = [];
                 for (const s of maps) {
@@ -123,6 +123,19 @@ async function main() {
                 s.node = 3; s.map.nodes[2].kind = 'recovery'; checks.push(check());
                 s.hp = 1; checks.push(!check()); s.map.used.push(3); checks.push(check());
                 s.map.nodes[2].kind = 'extract'; checks.push(check());
+                // 本批半列分支还在，主路下一步已经跨批：完成后仍要显示下一批。
+                s.map.nodes = [
+                    { id: 1, kind: 'start', x: 0, y: 0 }, { id: 2, kind: 'transit', x: 4.5, y: 0 },
+                    { id: 3, kind: 'transit', x: 8, y: 0 }, { id: 4, kind: 'transit', x: 8.5, y: 1 },
+                    { id: 5, kind: 'transit', x: 9, y: 0 }
+                ];
+                s.map.edges = [[1, 2], [2, 3], [3, 4], [3, 5]];
+                s.map.used = []; s.map.cleared = []; s.map.sources = []; s.node = 3;
+                const forkBatches = p.mapBatches(s);
+                const fork = forkBatches.find(b => b.nodeIds.includes(3));
+                checks.push(fork.index > 0 && fork.nodeIds.includes(4) && !fork.nodeIds.includes(5));
+                checks.push(p.canViewNextBatch(c, s, fork, forkBatches));
+                s.node = 4; checks.push(!p.canViewNextBatch(c, s, fork, forkBatches));
                 return checks;
             });
             assert(boundaryChecks.every(Boolean), JSON.stringify(boundaryChecks));
@@ -162,14 +175,14 @@ async function main() {
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.mapBatchIndex), 0);
             assert.equal(await snapshot(page), afterTravel);
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.labels.txt_map_batch.text),
-                '第 1 / 6 批 · 6 个节点 · 回看中');
+                '第 1 / 6 批 · 回看中');
             // 回看旧批次时卡片只读，点击其中的节点不会移动或改档。
             await click(page, 'expNode3');
             assert.equal(await snapshot(page), afterTravel);
             await click(page, 'btn_map_next'); await settled(page);
             assert.equal(await snapshot(page), afterTravel);
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.labels.txt_map_batch.text),
-                '第 2 / 6 批 · 11 个节点');
+                '第 2 / 6 批');
             // 滚轮、鼠标拖动和触摸拖动均不能移动地图。
             await page.mouse.move(viewport.width / 2, viewport.height / 2);
             await page.mouse.wheel(800, 300);

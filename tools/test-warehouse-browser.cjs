@@ -97,6 +97,9 @@ async function presentation(page){
         if(capacity>0){
             if(!p.nodes.bagItemsArea.visible||p.nodes.img_bag_empty.visible)errors.push("行囊非空态显隐错误");
         }else if(p.nodes.bagItemsArea.visible||!p.nodes.img_bag_empty.visible)errors.push("行囊空态显隐错误");
+        // 行囊未解锁格必须用锁定皮肤，否则与列表生成的已解锁格混成一片。
+        if(!find(p.root,"img_bag_bg_0")?.src.endsWith("warehouse/graphite/cell-locked.png"))
+            errors.push("行囊未解锁格未用锁定皮肤");
         const weight=st.items.filter(i=>["weapon","armor","accessory","container","bag"].includes(i.location.space))
             .reduce((sum,i)=>sum+p.config.templates.find(t=>t.id===i.templateId).weight,0);
         if(p.nodes.txt_weight_value.text!==String(weight))errors.push("负重未同步实际物品");

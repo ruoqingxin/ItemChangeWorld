@@ -407,7 +407,7 @@ def bag_card(b, hint_text, footer_button):
         b.txt("bag_title", "txt_bag_title", 14, 9, 120, 28, "行囊", 21, PAPER, font=KAI, bold=True, letterSpacing=2),
         b.txt("bag_readout", "txt_bag_readout", 306, 16, 176, 16, "", 11, MUTED, align="right"),
         b.panel("bagItemsArea", "bagItemsArea", 14, 44, 446, 390, [
-            *[b.img(f"bag_bg_{i}", f"img_bag_bg_{i}", (i % 8) * 56, (i // 8) * 56, 54, 54, GRAPHITE + "cell.png", bind=False)
+            *[b.img(f"bag_bg_{i}", f"img_bag_bg_{i}", (i % 8) * 56, (i // 8) * 56, 54, 54, GRAPHITE + "cell-locked.png", bind=False)
               for i in range(56)],
             b.glist("list_bag", "list_bag_cells", 0, 0, 446, 390, 8),
         ], mouseThrough=True),
