@@ -45,211 +45,85 @@
           "_$ref": "RealmMapSelectView_left_title"
         },
         {
-          "_$ref": "RealmMapSelectView_stat1_bg"
+          "_$ref": "RealmMapSelectView_region1_art"
         },
         {
-          "_$ref": "RealmMapSelectView_stat1_label"
+          "_$ref": "RealmMapSelectView_region1_plate"
         },
         {
-          "_$ref": "RealmMapSelectView_stat1_value"
+          "_$ref": "RealmMapSelectView_region1_name"
         },
         {
-          "_$ref": "RealmMapSelectView_stat1_sub"
+          "_$ref": "RealmMapSelectView_region1_diff"
         },
         {
-          "_$ref": "RealmMapSelectView_stat1_cap"
+          "_$ref": "RealmMapSelectView_region1_sel"
         },
         {
-          "_$ref": "RealmMapSelectView_stat1_track"
+          "_$ref": "RealmMapSelectView_box_region1"
         },
         {
-          "_$ref": "RealmMapSelectView_stat1_fill"
+          "_$ref": "RealmMapSelectView_region2_art"
         },
         {
-          "_$ref": "RealmMapSelectView_box_stat1"
+          "_$ref": "RealmMapSelectView_region2_plate"
         },
         {
-          "_$ref": "RealmMapSelectView_stat2_bg"
+          "_$ref": "RealmMapSelectView_region2_name"
         },
         {
-          "_$ref": "RealmMapSelectView_stat2_label"
+          "_$ref": "RealmMapSelectView_region2_diff"
         },
         {
-          "_$ref": "RealmMapSelectView_stat2_value"
+          "_$ref": "RealmMapSelectView_region2_sel"
         },
         {
-          "_$ref": "RealmMapSelectView_stat2_sub"
+          "_$ref": "RealmMapSelectView_box_region2"
         },
         {
-          "_$ref": "RealmMapSelectView_stat2_cap"
+          "_$ref": "RealmMapSelectView_region3_art"
         },
         {
-          "_$ref": "RealmMapSelectView_stat2_track"
+          "_$ref": "RealmMapSelectView_region3_plate"
         },
         {
-          "_$ref": "RealmMapSelectView_stat2_fill"
+          "_$ref": "RealmMapSelectView_region3_name"
         },
         {
-          "_$ref": "RealmMapSelectView_box_stat2"
+          "_$ref": "RealmMapSelectView_region3_diff"
         },
         {
-          "_$ref": "RealmMapSelectView_stat3_bg"
+          "_$ref": "RealmMapSelectView_region3_sel"
         },
         {
-          "_$ref": "RealmMapSelectView_stat3_label"
+          "_$ref": "RealmMapSelectView_box_region3"
         },
         {
-          "_$ref": "RealmMapSelectView_stat3_value"
+          "_$ref": "RealmMapSelectView_detail_title"
         },
         {
-          "_$ref": "RealmMapSelectView_stat3_sub"
+          "_$ref": "RealmMapSelectView_detail_meta"
         },
         {
-          "_$ref": "RealmMapSelectView_stat3_cap"
+          "_$ref": "RealmMapSelectView_detail_rule"
         },
         {
-          "_$ref": "RealmMapSelectView_stat3_track"
+          "_$ref": "RealmMapSelectView_detail_desc"
         },
         {
-          "_$ref": "RealmMapSelectView_stat3_fill"
+          "_$ref": "RealmMapSelectView_detail_info"
         },
         {
-          "_$ref": "RealmMapSelectView_box_stat3"
+          "_$ref": "RealmMapSelectView_detail_cost"
         },
         {
-          "_$ref": "RealmMapSelectView_stat4_bg"
-        },
-        {
-          "_$ref": "RealmMapSelectView_stat4_label"
-        },
-        {
-          "_$ref": "RealmMapSelectView_stat4_value"
-        },
-        {
-          "_$ref": "RealmMapSelectView_stat4_sub"
-        },
-        {
-          "_$ref": "RealmMapSelectView_stat4_cap"
-        },
-        {
-          "_$ref": "RealmMapSelectView_stat4_track"
-        },
-        {
-          "_$ref": "RealmMapSelectView_stat4_fill"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_stat4"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv1_rule"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv1_label"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv1_value"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_kv1"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv2_rule"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv2_label"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv2_value"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_kv2"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv3_rule"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv3_label"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv3_value"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_kv3"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv4_rule"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv4_label"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv4_value"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_kv4"
-        },
-        {
-          "_$ref": "RealmMapSelectView_kv_end"
-        },
-        {
-          "_$ref": "RealmMapSelectView_right_title"
-        },
-        {
-          "_$ref": "RealmMapSelectView_notes_bg"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note1_no"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note1_title"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note1_desc"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_note1"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note2_no"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note2_title"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note2_desc"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_note2"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note3_no"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note3_title"
-        },
-        {
-          "_$ref": "RealmMapSelectView_note3_desc"
-        },
-        {
-          "_$ref": "RealmMapSelectView_box_note3"
+          "_$ref": "RealmMapSelectView_detail_notes"
         },
         {
           "_$ref": "RealmMapSelectView_error"
         },
         {
           "_$ref": "RealmMapSelectView_foot_rule"
-        },
-        {
-          "_$ref": "RealmMapSelectView_back_skin"
-        },
-        {
-          "_$ref": "RealmMapSelectView_back_icon"
-        },
-        {
-          "_$ref": "RealmMapSelectView_back_text"
-        },
-        {
-          "_$ref": "RealmMapSelectView_back"
         },
         {
           "_$ref": "RealmMapSelectView_secondary_skin"
@@ -259,15 +133,6 @@
         },
         {
           "_$ref": "RealmMapSelectView_secondary"
-        },
-        {
-          "_$ref": "RealmMapSelectView_craft_skin"
-        },
-        {
-          "_$ref": "RealmMapSelectView_craft_text"
-        },
-        {
-          "_$ref": "RealmMapSelectView_craft"
         },
         {
           "_$ref": "RealmMapSelectView_primary_skin"
@@ -294,7 +159,7 @@
       "name": "screenBackground",
       "width": 1280,
       "height": 720,
-      "src": "ui/texture/common/hub_background.png",
+      "src": "ui/texture/expedition/ancient-sect-outer-bg.png",
       "autoSize": false,
       "mouseEnabled": false
     },
@@ -367,7 +232,7 @@
               "width": 560,
               "height": 44,
               "mouseEnabled": false,
-              "text": "标题",
+              "text": "选择地图",
               "font": "KaiTi",
               "fontSize": 29,
               "color": "#f4ecdf",
@@ -457,7 +322,7 @@
               "width": 470,
               "height": 18,
               "mouseEnabled": false,
-              "text": "— 当前行囊",
+              "text": "— 选择古宗区域",
               "font": "Microsoft YaHei",
               "fontSize": 12,
               "color": "#c8ad8f",
@@ -467,704 +332,298 @@
               "letterSpacing": 1
             },
             {
-              "_$id": "RealmMapSelectView_box_stat1",
+              "_$id": "RealmMapSelectView_box_region1",
               "_$type": "GWidget",
-              "name": "box_stat1",
+              "name": "box_region1",
               "x": 44,
-              "y": 160,
-              "width": 231,
-              "height": 74,
-              "mouseThrough": true,
+              "y": 158,
+              "width": 288,
+              "height": 204,
+              "mouseThrough": false,
+              "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "RealmMapSelectView_stat1_bg",
+                  "_$id": "RealmMapSelectView_region1_art",
                   "_$type": "GImage",
-                  "name": "img_stat1_bg",
-                  "width": 231,
-                  "height": 74,
+                  "name": "img_region1_art",
+                  "width": 288,
+                  "height": 162,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/expedition/ancient-sect-outer-bg.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmMapSelectView_region1_plate",
+                  "_$type": "GImage",
+                  "name": "img_region1_plate",
+                  "y": 162,
+                  "width": 288,
+                  "height": 42,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
                   "autoSize": false
                 },
                 {
-                  "_$id": "RealmMapSelectView_stat1_label",
+                  "_$id": "RealmMapSelectView_region1_name",
                   "_$type": "GTextField",
-                  "name": "txt_stat1_label",
+                  "name": "txt_region1_name",
                   "x": 14,
-                  "y": 7,
-                  "width": 170,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat1_value",
-                  "_$type": "GTextField",
-                  "name": "txt_stat1_value",
-                  "x": 14,
-                  "y": 23,
-                  "width": 130,
+                  "y": 168,
+                  "width": 158,
                   "height": 28,
                   "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
+                  "text": "外围",
+                  "font": "KaiTi",
                   "fontSize": 21,
                   "color": "#f4ecdf",
                   "align": "left",
                   "valign": "top",
                   "overflow": "shrink",
-                  "bold": true
+                  "bold": true,
+                  "letterSpacing": 2
                 },
                 {
-                  "_$id": "RealmMapSelectView_stat1_sub",
+                  "_$id": "RealmMapSelectView_region1_diff",
                   "_$type": "GTextField",
-                  "name": "txt_stat1_sub",
-                  "x": 76,
-                  "y": 32,
-                  "width": 110,
+                  "name": "txt_region1_diff",
+                  "x": 168,
+                  "y": 174,
+                  "width": 106,
                   "height": 18,
                   "mouseEnabled": false,
-                  "text": "",
+                  "text": "云雾山门",
                   "font": "Microsoft YaHei",
-                  "fontSize": 13,
+                  "fontSize": 12,
                   "color": "#a3978a",
-                  "align": "left",
+                  "align": "right",
                   "valign": "top",
                   "overflow": "shrink"
                 },
                 {
-                  "_$id": "RealmMapSelectView_stat1_cap",
-                  "_$type": "GTextField",
-                  "name": "txt_stat1_cap",
-                  "x": 14,
-                  "y": 50,
-                  "width": 203,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat1_track",
+                  "_$id": "RealmMapSelectView_region1_sel",
                   "_$type": "GImage",
-                  "name": "img_stat1_track",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-track.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat1_fill",
-                  "_$type": "GImage",
-                  "name": "img_stat1_fill",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
-                  "autoSize": false
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_box_stat2",
-              "_$type": "GWidget",
-              "name": "box_stat2",
-              "x": 283,
-              "y": 160,
-              "width": 231,
-              "height": 74,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_stat2_bg",
-                  "_$type": "GImage",
-                  "name": "img_stat2_bg",
-                  "width": 231,
-                  "height": 74,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat2_label",
-                  "_$type": "GTextField",
-                  "name": "txt_stat2_label",
-                  "x": 14,
-                  "y": 7,
-                  "width": 170,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat2_value",
-                  "_$type": "GTextField",
-                  "name": "txt_stat2_value",
-                  "x": 14,
-                  "y": 23,
-                  "width": 130,
-                  "height": 28,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": true
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat2_sub",
-                  "_$type": "GTextField",
-                  "name": "txt_stat2_sub",
-                  "x": 76,
-                  "y": 32,
-                  "width": 110,
-                  "height": 18,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat2_cap",
-                  "_$type": "GTextField",
-                  "name": "txt_stat2_cap",
-                  "x": 14,
-                  "y": 50,
-                  "width": 203,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat2_track",
-                  "_$type": "GImage",
-                  "name": "img_stat2_track",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-track.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat2_fill",
-                  "_$type": "GImage",
-                  "name": "img_stat2_fill",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
-                  "autoSize": false
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_box_stat3",
-              "_$type": "GWidget",
-              "name": "box_stat3",
-              "x": 44,
-              "y": 240,
-              "width": 231,
-              "height": 74,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_stat3_bg",
-                  "_$type": "GImage",
-                  "name": "img_stat3_bg",
-                  "width": 231,
-                  "height": 74,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat3_label",
-                  "_$type": "GTextField",
-                  "name": "txt_stat3_label",
-                  "x": 14,
-                  "y": 7,
-                  "width": 170,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat3_value",
-                  "_$type": "GTextField",
-                  "name": "txt_stat3_value",
-                  "x": 14,
-                  "y": 23,
-                  "width": 130,
-                  "height": 28,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": true
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat3_sub",
-                  "_$type": "GTextField",
-                  "name": "txt_stat3_sub",
-                  "x": 76,
-                  "y": 32,
-                  "width": 110,
-                  "height": 18,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat3_cap",
-                  "_$type": "GTextField",
-                  "name": "txt_stat3_cap",
-                  "x": 14,
-                  "y": 50,
-                  "width": 203,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat3_track",
-                  "_$type": "GImage",
-                  "name": "img_stat3_track",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-track.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat3_fill",
-                  "_$type": "GImage",
-                  "name": "img_stat3_fill",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
-                  "autoSize": false
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_box_stat4",
-              "_$type": "GWidget",
-              "name": "box_stat4",
-              "x": 283,
-              "y": 240,
-              "width": 231,
-              "height": 74,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_stat4_bg",
-                  "_$type": "GImage",
-                  "name": "img_stat4_bg",
-                  "width": 231,
-                  "height": 74,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat4_label",
-                  "_$type": "GTextField",
-                  "name": "txt_stat4_label",
-                  "x": 14,
-                  "y": 7,
-                  "width": 170,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat4_value",
-                  "_$type": "GTextField",
-                  "name": "txt_stat4_value",
-                  "x": 14,
-                  "y": 23,
-                  "width": 130,
-                  "height": 28,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": true
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat4_sub",
-                  "_$type": "GTextField",
-                  "name": "txt_stat4_sub",
-                  "x": 76,
-                  "y": 32,
-                  "width": 110,
-                  "height": 18,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat4_cap",
-                  "_$type": "GTextField",
-                  "name": "txt_stat4_cap",
-                  "x": 14,
-                  "y": 50,
-                  "width": 203,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat4_track",
-                  "_$type": "GImage",
-                  "name": "img_stat4_track",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-track.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_stat4_fill",
-                  "_$type": "GImage",
-                  "name": "img_stat4_fill",
-                  "x": 14,
-                  "y": 59,
-                  "width": 203,
-                  "height": 5,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/prog-fill-ally.png",
-                  "autoSize": false
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_box_kv1",
-              "_$type": "GWidget",
-              "name": "box_kv1",
-              "x": 44,
-              "y": 330,
-              "width": 470,
-              "height": 38,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_kv1_rule",
-                  "_$type": "GImage",
-                  "name": "img_kv1_rule",
-                  "width": 470,
+                  "name": "img_region1_sel",
+                  "y": 202,
+                  "width": 288,
                   "height": 2,
                   "mouseEnabled": false,
                   "src": "ui/texture/skillBattle/realm/title-line-r.png",
                   "autoSize": false,
-                  "alpha": 0.42
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv1_label",
-                  "_$type": "GTextField",
-                  "name": "txt_kv1_label",
-                  "y": 10,
-                  "width": 150,
-                  "height": 18,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv1_value",
-                  "_$type": "GTextField",
-                  "name": "txt_kv1_value",
-                  "x": 120,
-                  "y": 8,
-                  "width": 350,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#d0c4b4",
-                  "align": "right",
-                  "valign": "top",
-                  "overflow": "shrink"
+                  "alpha": 0.95,
+                  "visible": false
                 }
               ]
             },
             {
-              "_$id": "RealmMapSelectView_box_kv2",
+              "_$id": "RealmMapSelectView_box_region2",
               "_$type": "GWidget",
-              "name": "box_kv2",
-              "x": 44,
-              "y": 368,
-              "width": 470,
-              "height": 38,
-              "mouseThrough": true,
+              "name": "box_region2",
+              "x": 356,
+              "y": 158,
+              "width": 288,
+              "height": 204,
+              "mouseThrough": false,
+              "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "RealmMapSelectView_kv2_rule",
+                  "_$id": "RealmMapSelectView_region2_art",
                   "_$type": "GImage",
-                  "name": "img_kv2_rule",
-                  "width": 470,
+                  "name": "img_region2_art",
+                  "width": 288,
+                  "height": 162,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/expedition/ancient-sect-inner-bg.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmMapSelectView_region2_plate",
+                  "_$type": "GImage",
+                  "name": "img_region2_plate",
+                  "y": 162,
+                  "width": 288,
+                  "height": 42,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmMapSelectView_region2_name",
+                  "_$type": "GTextField",
+                  "name": "txt_region2_name",
+                  "x": 14,
+                  "y": 168,
+                  "width": 158,
+                  "height": 28,
+                  "mouseEnabled": false,
+                  "text": "内部",
+                  "font": "KaiTi",
+                  "fontSize": 21,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true,
+                  "letterSpacing": 2
+                },
+                {
+                  "_$id": "RealmMapSelectView_region2_diff",
+                  "_$type": "GTextField",
+                  "name": "txt_region2_diff",
+                  "x": 168,
+                  "y": 174,
+                  "width": 106,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "湖畔殿群",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 12,
+                  "color": "#a3978a",
+                  "align": "right",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmMapSelectView_region2_sel",
+                  "_$type": "GImage",
+                  "name": "img_region2_sel",
+                  "y": 202,
+                  "width": 288,
                   "height": 2,
                   "mouseEnabled": false,
                   "src": "ui/texture/skillBattle/realm/title-line-r.png",
                   "autoSize": false,
-                  "alpha": 0.42
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv2_label",
-                  "_$type": "GTextField",
-                  "name": "txt_kv2_label",
-                  "y": 10,
-                  "width": 150,
-                  "height": 18,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv2_value",
-                  "_$type": "GTextField",
-                  "name": "txt_kv2_value",
-                  "x": 120,
-                  "y": 8,
-                  "width": 350,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#d0c4b4",
-                  "align": "right",
-                  "valign": "top",
-                  "overflow": "shrink"
+                  "alpha": 0.95,
+                  "visible": false
                 }
               ]
             },
             {
-              "_$id": "RealmMapSelectView_box_kv3",
+              "_$id": "RealmMapSelectView_box_region3",
               "_$type": "GWidget",
-              "name": "box_kv3",
+              "name": "box_region3",
+              "x": 668,
+              "y": 158,
+              "width": 288,
+              "height": 204,
+              "mouseThrough": false,
+              "mouseEnabled": true,
+              "_$child": [
+                {
+                  "_$id": "RealmMapSelectView_region3_art",
+                  "_$type": "GImage",
+                  "name": "img_region3_art",
+                  "width": 288,
+                  "height": 162,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/expedition/ancient-sect-core-bg.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmMapSelectView_region3_plate",
+                  "_$type": "GImage",
+                  "name": "img_region3_plate",
+                  "y": 162,
+                  "width": 288,
+                  "height": 42,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/panel.png",
+                  "autoSize": false
+                },
+                {
+                  "_$id": "RealmMapSelectView_region3_name",
+                  "_$type": "GTextField",
+                  "name": "txt_region3_name",
+                  "x": 14,
+                  "y": 168,
+                  "width": 158,
+                  "height": 28,
+                  "mouseEnabled": false,
+                  "text": "核心",
+                  "font": "KaiTi",
+                  "fontSize": 21,
+                  "color": "#f4ecdf",
+                  "align": "left",
+                  "valign": "top",
+                  "overflow": "shrink",
+                  "bold": true,
+                  "letterSpacing": 2
+                },
+                {
+                  "_$id": "RealmMapSelectView_region3_diff",
+                  "_$type": "GTextField",
+                  "name": "txt_region3_diff",
+                  "x": 168,
+                  "y": 174,
+                  "width": 106,
+                  "height": 18,
+                  "mouseEnabled": false,
+                  "text": "暮色主峰",
+                  "font": "Microsoft YaHei",
+                  "fontSize": 12,
+                  "color": "#a3978a",
+                  "align": "right",
+                  "valign": "top",
+                  "overflow": "shrink"
+                },
+                {
+                  "_$id": "RealmMapSelectView_region3_sel",
+                  "_$type": "GImage",
+                  "name": "img_region3_sel",
+                  "y": 202,
+                  "width": 288,
+                  "height": 2,
+                  "mouseEnabled": false,
+                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
+                  "autoSize": false,
+                  "alpha": 0.95,
+                  "visible": false
+                }
+              ]
+            },
+            {
+              "_$id": "RealmMapSelectView_detail_title",
+              "_$type": "GTextField",
+              "name": "txt_detail_title",
+              "x": 44,
+              "y": 374,
+              "width": 560,
+              "height": 28,
+              "mouseEnabled": false,
+              "text": "外围 · 云雾山门",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "left",
+              "valign": "top",
+              "overflow": "shrink",
+              "bold": true,
+              "letterSpacing": 2
+            },
+            {
+              "_$id": "RealmMapSelectView_detail_meta",
+              "_$type": "GTextField",
+              "name": "txt_detail_meta",
+              "x": 650,
+              "y": 380,
+              "width": 306,
+              "height": 18,
+              "mouseEnabled": false,
+              "text": "难度 · 外围",
+              "font": "Microsoft YaHei",
+              "fontSize": 12,
+              "color": "#c8ad8f",
+              "align": "right",
+              "valign": "top",
+              "overflow": "shrink",
+              "letterSpacing": 1
+            },
+            {
+              "_$id": "RealmMapSelectView_detail_rule",
+              "_$type": "GImage",
+              "name": "img_detail_rule",
               "x": 44,
               "y": 406,
-              "width": 470,
-              "height": 38,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_kv3_rule",
-                  "_$type": "GImage",
-                  "name": "img_kv3_rule",
-                  "width": 470,
-                  "height": 2,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
-                  "autoSize": false,
-                  "alpha": 0.42
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv3_label",
-                  "_$type": "GTextField",
-                  "name": "txt_kv3_label",
-                  "y": 10,
-                  "width": 150,
-                  "height": 18,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv3_value",
-                  "_$type": "GTextField",
-                  "name": "txt_kv3_value",
-                  "x": 120,
-                  "y": 8,
-                  "width": 350,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#d0c4b4",
-                  "align": "right",
-                  "valign": "top",
-                  "overflow": "shrink"
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_box_kv4",
-              "_$type": "GWidget",
-              "name": "box_kv4",
-              "x": 44,
-              "y": 444,
-              "width": 470,
-              "height": 38,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_kv4_rule",
-                  "_$type": "GImage",
-                  "name": "img_kv4_rule",
-                  "width": 470,
-                  "height": 2,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
-                  "autoSize": false,
-                  "alpha": 0.42
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv4_label",
-                  "_$type": "GTextField",
-                  "name": "txt_kv4_label",
-                  "y": 10,
-                  "width": 150,
-                  "height": 18,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#a3978a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_kv4_value",
-                  "_$type": "GTextField",
-                  "name": "txt_kv4_value",
-                  "x": 120,
-                  "y": 8,
-                  "width": 350,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#d0c4b4",
-                  "align": "right",
-                  "valign": "top",
-                  "overflow": "shrink"
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_kv_end",
-              "_$type": "GImage",
-              "name": "img_kv_end",
-              "x": 44,
-              "y": 482,
-              "width": 470,
+              "width": 912,
               "height": 2,
               "mouseEnabled": false,
               "src": "ui/texture/skillBattle/realm/title-line-r.png",
@@ -1172,241 +631,82 @@
               "alpha": 0.42
             },
             {
-              "_$id": "RealmMapSelectView_right_title",
+              "_$id": "RealmMapSelectView_detail_desc",
               "_$type": "GTextField",
-              "name": "txt_right_title",
-              "x": 554,
-              "y": 134,
-              "width": 402,
-              "height": 18,
+              "name": "txt_detail_desc",
+              "x": 44,
+              "y": 412,
+              "width": 912,
+              "height": 34,
               "mouseEnabled": false,
-              "text": "— 出发之前",
+              "text": "",
               "font": "Microsoft YaHei",
-              "fontSize": 12,
-              "color": "#c8ad8f",
+              "fontSize": 13,
+              "color": "#d0c4b4",
               "align": "left",
               "valign": "top",
               "overflow": "shrink",
-              "letterSpacing": 1
+              "leading": 4
             },
             {
-              "_$id": "RealmMapSelectView_notes_bg",
-              "_$type": "GImage",
-              "name": "img_notes_bg",
-              "x": 554,
-              "y": 160,
-              "width": 402,
-              "height": 236,
+              "_$id": "RealmMapSelectView_detail_info",
+              "_$type": "GTextField",
+              "name": "txt_detail_info",
+              "x": 44,
+              "y": 448,
+              "width": 912,
+              "height": 18,
               "mouseEnabled": false,
-              "src": "ui/atlas/module/warehouse/graphite/panel.png",
-              "autoSize": false
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 12,
+              "color": "#e7ddce",
+              "align": "left",
+              "valign": "top",
+              "overflow": "shrink"
             },
             {
-              "_$id": "RealmMapSelectView_box_note1",
-              "_$type": "GWidget",
-              "name": "box_note1",
-              "x": 554,
-              "y": 172,
-              "width": 402,
-              "height": 70,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_note1_no",
-                  "_$type": "GTextField",
-                  "name": "txt_note1_no",
-                  "x": 18,
-                  "y": 7,
-                  "width": 24,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "01",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#ecc08a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_note1_title",
-                  "_$type": "GTextField",
-                  "name": "txt_note1_title",
-                  "x": 46,
-                  "y": 2,
-                  "width": 340,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#f4ecdf",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": true,
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_note1_desc",
-                  "_$type": "GTextField",
-                  "name": "txt_note1_desc",
-                  "x": 46,
-                  "y": 26,
-                  "width": 340,
-                  "height": 40,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#d0c4b4",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "leading": 3
-                }
-              ]
+              "_$id": "RealmMapSelectView_detail_cost",
+              "_$type": "GTextField",
+              "name": "txt_detail_cost",
+              "x": 44,
+              "y": 466,
+              "width": 912,
+              "height": 18,
+              "mouseEnabled": false,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 12,
+              "color": "#d0c4b4",
+              "align": "left",
+              "valign": "top",
+              "overflow": "shrink"
             },
             {
-              "_$id": "RealmMapSelectView_box_note2",
-              "_$type": "GWidget",
-              "name": "box_note2",
-              "x": 554,
-              "y": 244,
-              "width": 402,
-              "height": 70,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_note2_no",
-                  "_$type": "GTextField",
-                  "name": "txt_note2_no",
-                  "x": 18,
-                  "y": 7,
-                  "width": 24,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "02",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#ecc08a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_note2_title",
-                  "_$type": "GTextField",
-                  "name": "txt_note2_title",
-                  "x": 46,
-                  "y": 2,
-                  "width": 340,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#f4ecdf",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": true,
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_note2_desc",
-                  "_$type": "GTextField",
-                  "name": "txt_note2_desc",
-                  "x": 46,
-                  "y": 26,
-                  "width": 340,
-                  "height": 40,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#d0c4b4",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "leading": 3
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_box_note3",
-              "_$type": "GWidget",
-              "name": "box_note3",
-              "x": 554,
-              "y": 316,
-              "width": 402,
-              "height": 70,
-              "mouseThrough": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_note3_no",
-                  "_$type": "GTextField",
-                  "name": "txt_note3_no",
-                  "x": 18,
-                  "y": 7,
-                  "width": 24,
-                  "height": 16,
-                  "mouseEnabled": false,
-                  "text": "03",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 11,
-                  "color": "#ecc08a",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_note3_title",
-                  "_$type": "GTextField",
-                  "name": "txt_note3_title",
-                  "x": 46,
-                  "y": 2,
-                  "width": 340,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#f4ecdf",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": true,
-                  "letterSpacing": 1
-                },
-                {
-                  "_$id": "RealmMapSelectView_note3_desc",
-                  "_$type": "GTextField",
-                  "name": "txt_note3_desc",
-                  "x": 46,
-                  "y": 26,
-                  "width": 340,
-                  "height": 40,
-                  "mouseEnabled": false,
-                  "text": "",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 13,
-                  "color": "#d0c4b4",
-                  "align": "left",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "leading": 3
-                }
-              ]
+              "_$id": "RealmMapSelectView_detail_notes",
+              "_$type": "GTextField",
+              "name": "txt_detail_notes",
+              "x": 44,
+              "y": 484,
+              "width": 912,
+              "height": 16,
+              "mouseEnabled": false,
+              "text": "",
+              "font": "Microsoft YaHei",
+              "fontSize": 12,
+              "color": "#a3978a",
+              "align": "left",
+              "valign": "top",
+              "overflow": "shrink"
             },
             {
               "_$id": "RealmMapSelectView_error",
               "_$type": "GTextField",
               "name": "txt_error",
               "x": 44,
-              "y": 494,
+              "y": 502,
               "width": 912,
-              "height": 22,
+              "height": 18,
               "mouseEnabled": false,
               "text": "",
               "font": "Microsoft YaHei",
@@ -1430,9 +730,9 @@
               "alpha": 0.6
             },
             {
-              "_$id": "RealmMapSelectView_back",
+              "_$id": "RealmMapSelectView_secondary",
               "_$type": "GWidget",
-              "name": "btn_back",
+              "name": "btn_secondary",
               "x": 44,
               "y": 544,
               "width": 128,
@@ -1441,63 +741,10 @@
               "mouseEnabled": true,
               "_$child": [
                 {
-                  "_$id": "RealmMapSelectView_back_skin",
-                  "_$type": "GImage",
-                  "name": "btn_back_skin",
-                  "width": 128,
-                  "height": 44,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_back_icon",
-                  "_$type": "GImage",
-                  "name": "img_btn_back_icon",
-                  "x": 15,
-                  "y": 15,
-                  "width": 13,
-                  "height": 13,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/arrow-left.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_back_text",
-                  "_$type": "GTextField",
-                  "name": "txt_back",
-                  "x": 32,
-                  "y": 11,
-                  "width": 82,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "返回大厅",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#e7ddce",
-                  "align": "center",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": false
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_secondary",
-              "_$type": "GWidget",
-              "name": "btn_secondary",
-              "x": 180,
-              "y": 544,
-              "width": 132,
-              "height": 44,
-              "mouseThrough": false,
-              "mouseEnabled": true,
-              "_$child": [
-                {
                   "_$id": "RealmMapSelectView_secondary_skin",
                   "_$type": "GImage",
                   "name": "btn_secondary_skin",
-                  "width": 132,
+                  "width": 128,
                   "height": 44,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
@@ -1509,51 +756,10 @@
                   "name": "txt_secondary",
                   "x": 8,
                   "y": 11,
-                  "width": 116,
+                  "width": 112,
                   "height": 22,
                   "mouseEnabled": false,
-                  "text": "整理行囊",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 14,
-                  "color": "#e7ddce",
-                  "align": "center",
-                  "valign": "top",
-                  "overflow": "shrink",
-                  "bold": false
-                }
-              ]
-            },
-            {
-              "_$id": "RealmMapSelectView_craft",
-              "_$type": "GWidget",
-              "name": "btn_craft",
-              "x": 320,
-              "y": 544,
-              "width": 104,
-              "height": 44,
-              "mouseThrough": false,
-              "mouseEnabled": true,
-              "_$child": [
-                {
-                  "_$id": "RealmMapSelectView_craft_skin",
-                  "_$type": "GImage",
-                  "name": "btn_craft_skin",
-                  "width": 104,
-                  "height": 44,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "RealmMapSelectView_craft_text",
-                  "_$type": "GTextField",
-                  "name": "txt_craft",
-                  "x": 8,
-                  "y": 11,
-                  "width": 88,
-                  "height": 22,
-                  "mouseEnabled": false,
-                  "text": "制符",
+                  "text": "返回",
                   "font": "Microsoft YaHei",
                   "fontSize": 14,
                   "color": "#e7ddce",
@@ -1594,7 +800,7 @@
                   "width": 150,
                   "height": 22,
                   "mouseEnabled": false,
-                  "text": "选择地图",
+                  "text": "进入此地",
                   "font": "Microsoft YaHei",
                   "fontSize": 14,
                   "color": "#f4ecdf",

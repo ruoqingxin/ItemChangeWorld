@@ -191,8 +191,12 @@ export class MarketView extends UIBaseView {
                     throw new Error("符箓商品请拖入符箓匣或符箓区域，购买后存入符箓区域");
                 return {type:"buyMarketGoods",offer,to:{space:"talismanStore"}};
             }
-            if(to.space!=="bag")throw new Error("商品只能拖入当前背包购买");
-            return {type:"buyMarketGoods",offer,to:{space:"bag",x:to.x,y:to.y,rotated:to.rotated}};
+            // 商品可直接拖入背包格、对应空装备栏、空容器栏或归真匣空位购买。
+            if(to.space==="bag"||to.space==="safe")
+                return {type:"buyMarketGoods",offer,to:{space:to.space,x:to.x,y:to.y,rotated:to.rotated}};
+            if(to.space==="weapon"||to.space==="armor"||to.space==="accessory"||to.space==="container")
+                return {type:"buyMarketGoods",offer,to:{space:to.space}};
+            throw new Error("商品只能拖入空背包格、对应空装备栏、归真匣空位或空容器栏购买");
         }
         if(to.space!=="warehouse")throw new Error("物品须拖入坊市格子出售");
         return {type:"sellMarketItem",uid:item.uid,from:item.location};
@@ -216,7 +220,9 @@ export class MarketView extends UIBaseView {
                 current.limitCount!==shown.limitCount||current.enabled!==shown.enabled)
                 throw new Error("商品信息已更新，请重新查看后购买");
             session.buyMarketGoods(shown.id,catalog,command.to,token);
-            return command.to.space==="talismanStore"?"购买成功，符箓已存入符箓区域":"购买成功，商品已放入背包";
+            if(command.to.space==="talismanStore")return "购买成功，符箓已存入符箓区域";
+            const placed: {[key:string]:string}={bag:"背包",safe:"归真匣",weapon:"武器栏",armor:"护甲栏",accessory:"饰品栏",container:"容器栏"};
+            return `购买成功，商品已放入${placed[command.to.space]||"背包"}`;
         }
         const price=InventoryRules.template(session.archive.config,item).recyclePrice;
         session.sellMarketItem(item.uid,command.from,token);

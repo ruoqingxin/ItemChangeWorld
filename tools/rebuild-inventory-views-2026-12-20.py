@@ -382,6 +382,14 @@ def source_card_inventory(b):
         b.w("sourcePagesArea", "sourcePagesArea", 11, 44, 446, 36, tabs, mouseThrough=True),
         b.w("sourceItemsArea", "sourceItemsArea", 11, 92, 446, 390, [
             b.glist("list_source", "list_source_cells", 0, 0, 446, 390, 8),
+            # 逐件搜索表现层：未揭示物品按自身占格显示尺寸轮廓（节点由控制器按运行时件数生成），活跃轮廓上叠旋转搜索圈。
+            b.w("search_outline_layer", "expUnknownLayer", 0, 0, 446, 390, [], mouseThrough=True),
+            b.w("search_spinner", "expSearchSpinner", 5, 5, 44, 44, [
+                b.img("search_spinner_art", "expSearchSpinnerArt", 22, 22, 44, 44,
+                      "ui/atlas/module/expedition/handpainted/inventory-search-spinner.png",
+                      anchorX=0.5, anchorY=0.5, color="#f2f1ec"),
+            ], visible=False, mouseThrough=True),
+            b.w("search_reveal", "expRevealFx", 0, 0, 54, 54, [], visible=False, mouseThrough=True),
         ], mouseThrough=True),
         b.txt("feedback", "txt_inventory_feedback", 12, 496, 444, 22, "", 12, MUTED, valign="middle"),
         b.img("source_rule", "img_source_rule", 12, 532, 444, 2, REALM + "title-line-r.png", alpha=0.55),

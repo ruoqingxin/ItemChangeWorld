@@ -28,6 +28,8 @@ export class InventoryRules {
     static repairCost(state:InventoryState):number {
         return this.equipped(state).reduce((n,i)=>n+(i.equipment.maxDurability-i.durability)*RULES.repairPrice[i.equipment.quality-1],0);
     }
+    /** 新档初始愿力。 */
+    static readonly INITIAL_WISH = 100000;
     static readonly WAREHOUSE_COLUMNS = 8;
     static readonly WAREHOUSE_ROWS = 7;
     static readonly BAG_COLUMNS = 8;
@@ -251,7 +253,7 @@ export class InventoryRules {
         }
         const state: InventoryState = { runId, revision: 0, phase: "preparation", enteredAt: null, deadlineAt: null,
             flow: null, items, hp: config.build.setup.player.maxHp, mp: config.build.setup.player.maxMp,
-            node: 0, revealed: [], result: null, returned: [], lost: [], consumed: [], wish:0,
+            node: 0, revealed: [], result: null, returned: [], lost: [], consumed: [], wish:this.INITIAL_WISH,
             progress: this.emptyProgress() };
         this.validate(config, state);
         return state;

@@ -10,6 +10,7 @@ import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { UIColors } from "../../common/ui/UIStyleTokens";
 import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
+import { selectedRealmRegion } from "../utils/RealmRegions";
 
 type MapPoint = { x: number; y: number };
 type MapBatch = { index: number; startX: number; endX: number; nodeIds: number[] };
@@ -121,8 +122,16 @@ export class ExpeditionScreenController extends InventoryScreenController {
         this.elements.mapGroundTexture.on(Laya.Event.LOADED, this, this.updateMapBackground);
         this.expeditionNodes.mapRouteTexture.on(Laya.Event.LOADED, this, this.mapArtLoaded);
         this.elements.screenBackground.filters = null;
+        this.applyRegionBackground();
+    }
+    /** 按地图选择页所选区域切换地图底图；仅资源变化时重设 src 触发加载。 */
+    private applyRegionBackground(): void {
+        const ground = this.elements.mapGroundTexture as Laya.GImage;
+        const src = selectedRealmRegion().bg;
+        if (ground && ground.src !== src) ground.src = src;
     }
     openHubScreen(): void {
+        this.applyRegionBackground();
         // 首次进入、战斗结算返回或读档回到地图时默认选中当前节点，直接显示搜索 / 参悟 / 开战 / 撤离操作区。
         const current = this.expedition.inventory;
         if (this.pageRole === "map" && current?.phase === "active" && this.selectedNode === null)
@@ -667,12 +676,11 @@ export class ExpeditionScreenController extends InventoryScreenController {
         ground.visible = true; ground.graphics.clear();
         ground.graphics.drawRect(start.x, start.y, page.width, page.height, "#2c2825");
         if (texture) {
-
-            const anchor = page.globalToLocal(this.root.localToGlobal(new Laya.Point()));
-            const x = anchor.x - (this.scroller?.scrollingPosX || 0);
-            const offset = (value: number, size: number) => -((-value % size + size) % size);
-            ground.graphics.fillTexture(texture, start.x, start.y, page.width, page.height, "repeat",
-                new Laya.Point(offset(x, texture.width), offset(anchor.y, texture.height)));
+            // 区域背景为完整 16:9 场景插画，按 cover 等比铺满整屏，不再平铺旧地面纹理。
+            const scale = Math.max(page.width / texture.width, page.height / texture.height);
+            const width = texture.width * scale, height = texture.height * scale;
+            ground.graphics.drawTexture(texture, start.x + (page.width - width) / 2,
+                start.y + (page.height - height) / 2, width, height);
         }
         const at = shade.globalToLocal(origin, true);
         shade.visible = true; shade.graphics.clear();

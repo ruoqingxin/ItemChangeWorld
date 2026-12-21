@@ -9,12 +9,19 @@ import { InventoryTransferUtils } from "../utils/InventoryTransferUtils";
 import { InventoryDragController } from "../ctrl/InventoryDragController";
 import { InventoryGridItemCtrl } from "../ctrl/InventoryGridItemCtrl";
 import { InventoryItemCtrl } from "../ctrl/InventoryItemCtrl";
-import type { InventoryAction, InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState } from "../types/InventoryTypes";
+import type { InventoryAction, InventoryCommand, InventoryConfig, InventoryItem, InventoryLocation, InventorySpace, InventoryState, InventoryWarehousePlacement } from "../types/InventoryTypes";
 import { openSkillBattleScreen, openTalismanAreaScreen } from "../../gameplay/utils/GameplayNavigation";
 import { UIManager } from "../../../games/ui/UIManager";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { ItemDetailView } from "../view/ItemDetailView";
 import { UIAssets, UIColors, UIGrid, UIInventoryStyle } from "../../common/ui/UIStyleTokens";
+
+/** 未揭示物品轮廓使用中性灰白，避开六档品质色；当前搜索目标用纯白呼吸高亮，暂停时压暗停住。 */
+const SEARCH_OUTLINE_TEXTURE = "ui/atlas/module/inventory/search-outline.png";
+const SEARCH_OUTLINE_IDLE_COLOR = "#b5b1a8";
+const SEARCH_OUTLINE_IDLE_ALPHA = 0.82;
+const SEARCH_OUTLINE_ACTIVE_COLOR = "#ffffff";
+const SEARCH_OUTLINE_PAUSED_ALPHA = 0.5;
 
 type GridName = "safe" | "battle" | "bag" | "source";
 type DropTarget = InventoryLocation & {page?: number; talismanSlot?: number};
@@ -77,12 +84,40 @@ export class WarehouseController {
     ];
     private safeIndex = 0;
     private safeDrawerOpen = false;
+    /** 逐件搜索表现：未揭示物品的尺寸轮廓层、旋转搜索圈、揭示薄闪；仅行囊预制体注册，其他仓储入口为空时跳过。 */
+    private searchOutlineLayer: Laya.GWidget | null = null;
+    private searchSpinner: Laya.GWidget | null = null;
+    private searchSpinnerArt: Laya.GImage | null = null;
+    private searchRevealFx: Laya.GWidget | null = null;
+    /** 轮廓节点按物品 UID 复用；searchOutlineFilled 记录已淡入过的 UID，避免普通刷新重播。 */
+    private readonly searchOutlines = new Map<string, Laya.GImage>();
+    private readonly searchOutlineFilled = new Set<string>();
+    private searchOutlineSerial = 0;
+    /** 当前正在搜索的物品 UID 与激活时间：先高亮尺寸轮廓，约 140ms 后搜索圈才淡入开始转。 */
+    private searchActiveUid = "";
+    private searchActiveAt = 0;
+    private searchSpinnerOnPage = false;
+    private searchSpinAngle = 0;
+    private searchFrameAt = 0;
+    private searchMotionStarted = false;
+    /** 当前来源节点的已见物品集合：只对本次新揭示的物品播放动画，首次展示和旧物品不重播。 */
+    private sourceTrackerKey = "";
+    private sourceSeenUids = new Set<string>();
+    private readonly revealNodes = new Set<Laya.GWidget>();
+    /** 揭示动画把轴心临时移到中心，记录最终落点用于动画结束/中断时还原。 */
+    private readonly revealOrigins = new Map<Laya.GWidget, { x: number; y: number }>();
+    /** 最近一次渲染时来源已揭示件数，用于区分搜索进度检查点与新物品揭示。 */
+    private renderedRevealed = -1;
     constructor(view: UIBaseView, readonly inventorySession: ExpeditionRunManager,
         private readonly lists: {safe: List<InventoryGridItemCtrl>; bag: List<InventoryGridItemCtrl>; source: List<InventoryGridItemCtrl>; battle?: List<InventoryGridItemCtrl>},
         private readonly externalSource?: IWarehouseExternalSource) {
         this.root = view.getElement("box_inventory_popup");
         for(const n of view.uiElement.elementMapper.elements)if(n)this.nodes[n.name]=n as Laya.GWidget;
         this.nodes.box_drag_feedback.mouseEnabled=false;
+        this.searchOutlineLayer=this.nodes.expUnknownLayer||null;
+        this.searchSpinner=this.nodes.expSearchSpinner||null;
+        this.searchSpinnerArt=(this.nodes.expSearchSpinnerArt as Laya.GImage)||null;
+        this.searchRevealFx=this.nodes.expRevealFx||null;
         for(const list of Object.values(this.lists))if(list)list.setClickListener(this,this.onClickGridCell);
         this.drag = new InventoryDragController(this.root,{
             begin:(key,point)=>this.beginDrag(key,point),move:point=>this.moveDrag(point),
@@ -149,10 +184,16 @@ export class WarehouseController {
         const runId=this.inventorySession.inventory?.runId || "";
         if(runId!==this.presentedRunId){
             this.presentedRunId=runId;this.inventoryPage=0;this.selected="";this.safeIndex=0;this.safeDrawerOpen=false;
+            this.sourceTrackerKey="";this.sourceSeenUids.clear();
             for(const ctrl of this.itemCtrls.values())ctrl.rootNode.destroy();
             this.itemCtrls.clear();
         }
         this.opened=true;this.resumeSourceSearch();this.refresh();Laya.timer.loop(50,this,this.tick);
+        if(!this.searchMotionStarted){
+            this.searchMotionStarted=true;
+            // 搜索圈逐帧推进，避免 50ms 轮询导致的跳格旋转。
+            Laya.timer.frameLoop(1,this,this.updateSearchMotion);
+        }
     }
     /** 局内重新打开来源仓库（含读档恢复、看完地图/符箓区域回来）时续上未完成的来源搜索，避免剩余物品无法再搜出。 */
     private resumeSourceSearch(): void {
@@ -167,6 +208,8 @@ export class WarehouseController {
     suspend(): void {
         this.closeDetail();
         this.releaseControl();this.drag.cancel();this.opened=false;Laya.timer.clearAll(this);
+        this.searchMotionStarted=false;
+        this.clearSearchMotion();
         try { this.inventorySession.pauseSearch(); } catch { /* 写失败由现有存档入口继续提示。 */ }
     }
     private onResize(): void {
@@ -177,9 +220,98 @@ export class WarehouseController {
         if(!this.opened||this.held)return;
         try {
             if(this.inventorySession.expire()){openSkillBattleScreen("settlement");return;}
-            if(this.inventorySession.searching)this.inventorySession.advanceSearch();
-            if(this.renderedRevision!==this.inventorySession.token.revision||this.inventorySession.searching)this.refresh();
+            const wasSearching=this.inventorySession.searching;
+            if(wasSearching)this.inventorySession.advanceSearch();
+            const searching=this.inventorySession.searching;
+            const state=this.inventorySession.inventory;
+            const box=state?.phase==="active"?ExpeditionRules.source(state as ExpeditionState):undefined;
+            const revealed=box?.revealed??0;
+            const revision=this.inventorySession.token.revision;
+            const revisionChanged=this.renderedRevision!==revision;
+            const searchChanged=wasSearching!==searching||this.renderedRevealed!==revealed;
+            if(!revisionChanged&&!searchChanged)return;
+            if(revisionChanged&&wasSearching&&!searchChanged){
+                // 搜索检查点只推进当前件进度、尚未揭示新物品时，不整页刷新，保持转圈与揭示动效连续。
+                this.renderedRevision=revision;
+                return;
+            }
+            this.refresh();
         } catch(e){this.publishNotice((e as Error).message);}
+    }
+    /** 切换当前搜索目标：先让新目标轮廓亮起，过一小段时间再淡入搜索圈，避免轮廓与转圈同时跳出。 */
+    private setSearchTarget(uid: string): void {
+        if(uid===this.searchActiveUid)return;
+        this.searchActiveUid=uid;
+        this.searchActiveAt=performance.now();
+        this.searchSpinAngle=0;
+        this.searchFrameAt=this.searchActiveAt;
+        this.searchSpinnerOnPage=false;
+        // 切到已存在的下一件时先暗一下再亮起，避免轮廓瞬间闪白。
+        const outline=this.searchOutlines.get(uid);
+        if(uid&&outline)outline.alpha=0.35;
+        const spinner=this.searchSpinner;
+        if(spinner){
+            Laya.Tween.clearAll(spinner);
+            spinner.alpha=0;spinner.visible=false;
+        }
+    }
+    private hideSearchSpinner(): void {
+        this.searchSpinnerOnPage=false;
+        const spinner=this.searchSpinner;
+        if(!spinner)return;
+        Laya.Tween.clearAll(spinner);
+        spinner.alpha=0;spinner.visible=false;
+    }
+    /** 逐帧驱动搜索动效：当前轮廓纯白呼吸、搜索圈按活跃时间连续旋转（暂停即停住），约 140ms 后再淡入搜索圈，先露出尺寸轮廓。 */
+    private updateSearchMotion(): void {
+        if(!this.opened){this.searchFrameAt=0;return;}
+        const now=performance.now();
+        const delta=this.searchFrameAt>0?Math.min(100,Math.max(0,now-this.searchFrameAt)):0;
+        this.searchFrameAt=now;
+        const searching=this.inventorySession.searching;
+        const outline=this.searchActiveUid?this.searchOutlines.get(this.searchActiveUid):null;
+        if(outline&&outline.visible){
+            // 搜索时纯白呼吸；暂停时压暗停住。alpha 从当前值向目标缓动，新出现的轮廓自然淡入。
+            const wave=0.5+0.5*Math.cos((now-this.searchActiveAt)*(Math.PI*2/1150));
+            const target=searching?0.72+0.28*wave:SEARCH_OUTLINE_PAUSED_ALPHA;
+            outline.alpha+=(target-outline.alpha)*Math.min(1,delta/80);
+        }
+        const spinner=this.searchSpinner;
+        if(!spinner)return;
+        if(!this.searchActiveUid||!this.searchSpinnerOnPage||!outline||!outline.visible){
+            spinner.alpha=0;spinner.visible=false;return;
+        }
+        if(searching)this.searchSpinAngle=(this.searchSpinAngle+delta*0.22)%360;
+        if(this.searchSpinnerArt)this.searchSpinnerArt.rotation=this.searchSpinAngle;
+        const fade=Math.max(0,Math.min(1,(now-this.searchActiveAt-140)/150));
+        const target=fade<=0?0:fade*fade*(3-2*fade)*(searching?1:0.42);
+        if(target<=0&&spinner.alpha<=0.015){
+            spinner.alpha=0;spinner.visible=false;return;
+        }
+        spinner.visible=true;
+        spinner.alpha+=(target-spinner.alpha)*Math.min(1,delta/70);
+    }
+    /** 离开界面或切换来源时收起轮廓、转圈、揭示薄闪和未完成的物品缩放，避免残留补间落到新界面。 */
+    private clearSearchMotion(): void {
+        this.setSearchTarget("");
+        this.hideSearchSpinner();
+        this.searchSpinAngle=0;this.searchFrameAt=0;
+        for(const node of this.searchOutlines.values()){
+            Laya.Tween.clearAll(node);node.removeSelf();
+        }
+        this.searchOutlines.clear();this.searchOutlineFilled.clear();
+        for(const node of this.revealNodes){
+            Laya.Tween.clearAll(node);
+            const origin=this.revealOrigins.get(node);
+            if(origin)node.pos(origin.x,origin.y);
+            node.alpha=1;node.scale(1,1);node.pivotX=0;node.pivotY=0;
+        }
+        this.revealNodes.clear();this.revealOrigins.clear();
+        const fx=this.searchRevealFx;
+        if(fx){
+            Laya.Tween.clearAll(fx);
+            fx.visible=false;fx.alpha=1;fx.graphics.clear();
+        }
     }
     private label(name: string,value: string): void {
         const n=this.nodes[name] as Laya.GTextField;
@@ -300,6 +432,8 @@ export class WarehouseController {
     refresh(): void {
         const save=this.inventorySession.archive;
         this.state=save?.state||null;this.config=save?.config||this.config;
+        const currentBox=this.state?.phase==="active"?ExpeditionRules.source(this.state as ExpeditionState):undefined;
+        this.renderedRevealed=currentBox?.revealed??0;
         const projection=this.state&&Rules.bagProjection(this.config,this.state);
         this.displayState=projection?.state||null;this.overflow=projection?.overflow||[];
         const safeSpec=this.safeSpecs[this.safeIndex],capacity=this.state?Rules.bagCapacity(this.config,this.state):0;
@@ -349,6 +483,9 @@ export class WarehouseController {
         this.renderTalismans();
         if(this.externalSource){
             this.visibleItems=[];
+            this.setSearchTarget("");
+            this.hideSearchSpinner();
+            for(const node of this.searchOutlines.values()){Laya.Tween.clearAll(node);node.visible=false;}
             this.externalSource.refresh();
         }else this.renderSource();
         this.updateNotice();
@@ -426,6 +563,9 @@ export class WarehouseController {
         let ctrl=this.itemCtrls.get(item.uid);
         if(!ctrl){ctrl=this.createItem();this.itemCtrls.set(item.uid,ctrl);this.bindItem(ctrl.rootNode);}
         const node=ctrl.rootNode;
+        // 收干净上一位动画状态，揭示动效只由本次 renderSource 按需重新播放。
+        Laya.Tween.clearAll(node);this.revealNodes.delete(node);this.revealOrigins.delete(node);
+        node.alpha=1;node.scale(1,1);node.pivotX=0;node.pivotY=0;
         node.name=name;this.nodes[name]=node;this.buttons[name]=node;
         if(node.parent!==parent)parent.addChild(node);
         const t=Rules.template(this.config,item),[w,h]=Rules.dimensions(t,{space:"bag",rotated});
@@ -456,8 +596,27 @@ export class WarehouseController {
         const visible=slots.filter(s=>s.page===this.inventoryPage&&byUid.has(s.uid)&&(!active||state.interactionSource===state.node));
         this.visibleItems=visible.map(s=>byUid.get(s.uid)!);
         this.label("txt_source_tag",`共 ${pages} 批`);
-        visible.forEach((slot,index)=>this.renderItem(byUid.get(slot.uid)!,"invList"+index,this.nodes.sourceItemsArea,
-            slot.x*UIGrid.cell,slot.y*UIGrid.cell,slot.rotated));
+        const box=active?ExpeditionRules.source(state as ExpeditionState):undefined;
+        const interacting=!!active&&!!box&&box.opened&&state!.interactionSource===state!.node&&state!.flow?.phase==="ready";
+        const searchingPending=interacting&&box!.revealed<box!.entries.length;
+        const pageSlots=slots.filter(s=>s.page===this.inventoryPage);
+        const entriesByUid=new Map<string,InventoryItem>();
+        if(active&&box)for(const entry of box.entries)entriesByUid.set(entry.uid,entry);
+        const activeEntry=searchingPending?entriesByUid.get(box!.entries[box!.revealed].uid):undefined;
+        const activeSlot=activeEntry?pageSlots.find(s=>s.uid===activeEntry.uid):undefined;
+        this.setSearchTarget(activeEntry?activeEntry.uid:"");
+        // 先铺未揭示物品的尺寸轮廓，再叠已揭示物品与搜索圈；物品格子始终盖在轮廓层之上。
+        const unknownEntries=searchingPending?pageSlots.filter(s=>!byUid.has(s.uid))
+            .map(slot=>({item:entriesByUid.get(slot.uid),slot})).filter((entry):entry is {item:InventoryItem;slot:InventoryWarehousePlacement}=>!!entry.item):[];
+        this.renderSearchOutlines(unknownEntries,activeEntry?.uid||"");
+        const newlyRevealed=this.collectNewReveals(active?state as ExpeditionState:null,items);
+        visible.forEach((slot,index)=>{
+            const item=byUid.get(slot.uid)!;
+            this.renderItem(item,"invList"+index,this.nodes.sourceItemsArea,
+                slot.x*UIGrid.cell,slot.y*UIGrid.cell,slot.rotated);
+            if(newlyRevealed.has(item.uid))this.playReveal(this.nodes["invList"+index],slot);
+        });
+        this.layoutSearchSpinner(activeEntry&&activeSlot?{item:activeEntry,slot:activeSlot}:null);
         for(let i=1;i<=7;i++){
             const button=this.nodes["expLootPage"+i],locked=i>pages;button.visible=true;
             this.caption(button,String(i));
@@ -476,6 +635,123 @@ export class WarehouseController {
                 skin.color="#ffffff";
             }
         }
+    }
+    /**
+     * 把当前页所有未揭示物品按其实际占格画成尺寸轮廓：只露格数与横竖，不露名称、品质、图标。
+     * 轮廓节点复用；首次出现按扫描顺序轻微错峰淡入，当前目标或空间不足时只做高亮切换。
+     */
+    /** 尺寸轮廓使用专用中性线框贴图：九宫格缩放保持圆角与描边，只由节点颜色着色，不露品质信息。 */
+    private createSearchOutline(): Laya.GImage {
+        const src=SEARCH_OUTLINE_TEXTURE,node=new Laya.GImage();
+        node.autoSize=false;node.mouseEnabled=false;
+        node.on(Laya.Event.LOADED,this,()=>{
+            if(node.destroyed)return;
+            this.applyOutlineGrid(node,src);
+        });
+        node.src=src;
+        this.applyOutlineGrid(node,src);
+        return node;
+    }
+    private applyOutlineGrid(node: Laya.GImage,src: string): void {
+        const texture=Laya.loader.getRes(src) as Laya.Texture;
+        if(!texture)return;
+        if(texture._sizeGrid?.join(",")!=="8,8,8,8,0")texture._sizeGrid=[8,8,8,8,0];
+        if(node.graphics.cmds.some(cmd=>cmd.cmdID===Laya.Draw9GridTextureCmd.ID))return;
+        const current=node.src;node.src="";node.src=current;
+    }
+    private renderSearchOutlines(entries: Array<{item:InventoryItem;slot:InventoryWarehousePlacement}>, activeUid: string): void {
+        const layer=this.searchOutlineLayer,keep=new Set<string>();
+        if(layer){
+            for(const [order,{item,slot}] of entries.entries()){
+                keep.add(item.uid);
+                let node=this.searchOutlines.get(item.uid);
+                if(!node){
+                    node=this.createSearchOutline();
+                    node.name=`img_searchOutline${this.searchOutlineSerial++}`;
+                    node.visible=true;node.mouseEnabled=false;
+                    layer.addChild(node);
+                    this.searchOutlines.set(item.uid,node);
+                }
+                const [w,h]=Rules.dimensions(Rules.template(this.config,item),{space:"source",rotated:slot.rotated});
+                const active=item.uid===activeUid;
+                Laya.Tween.clearAll(node);
+                node.pos(slot.x*UIGrid.cell,slot.y*UIGrid.cell);
+                node.size(w*UIGrid.cell-UIGrid.gap,h*UIGrid.cell-UIGrid.gap);
+                node.visible=true;
+                node.color=active?SEARCH_OUTLINE_ACTIVE_COLOR:SEARCH_OUTLINE_IDLE_COLOR;
+                if(!this.searchOutlineFilled.has(item.uid)){
+                    this.searchOutlineFilled.add(item.uid);
+                    node.alpha=0;
+                    if(!active)Laya.Tween.to(node,{alpha:SEARCH_OUTLINE_IDLE_ALPHA},160,Laya.Ease.quadOut,null,Math.min(order,10)*18);
+                }else if(!active)node.alpha=SEARCH_OUTLINE_IDLE_ALPHA;
+            }
+        }
+        for(const [uid,node] of this.searchOutlines){
+            if(keep.has(uid))continue;
+            Laya.Tween.clearAll(node);node.visible=false;
+        }
+    }
+    /** 搜索圈居中在当前搜索目标的尺寸轮廓内；目标不在当前页时收起，并把圈与揭示薄闪提到物品节点之上。 */
+    private layoutSearchSpinner(entry: {item:InventoryItem;slot:InventoryWarehousePlacement}|null): void {
+        const spinner=this.searchSpinner;
+        if(!spinner)return;
+        if(!entry){this.hideSearchSpinner();return;}
+        const [w,h]=Rules.dimensions(Rules.template(this.config,entry.item),{space:"source",rotated:entry.slot.rotated});
+        const width=w*UIGrid.cell-UIGrid.gap,height=h*UIGrid.cell-UIGrid.gap;
+        spinner.pos(entry.slot.x*UIGrid.cell+(width-spinner.width)/2,
+            entry.slot.y*UIGrid.cell+(height-spinner.height)/2);
+        const parent=spinner.parent;
+        if(parent){
+            parent.setChildIndex(spinner,parent.numChildren-1);
+            const fx=this.searchRevealFx;
+            if(fx&&fx.parent===parent)parent.setChildIndex(fx,parent.numChildren-1);
+        }
+        this.searchSpinnerOnPage=true;
+        if(performance.now()-this.searchActiveAt<140){spinner.alpha=0;spinner.visible=false;}
+    }
+    /** 记录当前来源节点已展示过的物品 UID，只返回本次新揭示的集合；首次进入该节点不重播旧物动画。 */
+    private collectNewReveals(state: ExpeditionState|null, items: InventoryItem[]): Set<string> {
+        const result=new Set<string>();
+        if(!state||state.phase!=="active")return result;
+        const key=`${state.runId}:${state.node}`;
+        if(this.sourceTrackerKey!==key){
+            this.sourceTrackerKey=key;
+            this.sourceSeenUids=new Set(items.map(item=>item.uid));
+            return result;
+        }
+        for(const item of items){
+            if(this.sourceSeenUids.has(item.uid))continue;
+            this.sourceSeenUids.add(item.uid);
+            result.add(item.uid);
+        }
+        return result;
+    }
+    /** 新揭示物品的入场动效：轻放大淡入，同时叠一圈中性白薄闪并淡出，不遮住网格与后续转圈，也不借用品质色。 */
+    private playReveal(node: Laya.GWidget, slot: InventoryWarehousePlacement): void {
+        if(!node)return;
+        const x=slot.x*UIGrid.cell,y=slot.y*UIGrid.cell,width=node.width,height=node.height;
+        Laya.Tween.clearAll(node);
+        node.alpha=0;node.pivotX=width/2;node.pivotY=height/2;
+        // 轴心移到中心后，落点要同步移到中心保持视觉原位，结束时再还原到格子左上角。
+        node.pos(x+width/2,y+height/2);
+        node.scale(0.88,0.88);
+        this.revealNodes.add(node);this.revealOrigins.set(node,{x,y});
+        Laya.Tween.to(node,{alpha:1,scaleX:1,scaleY:1},260,Laya.Ease.quadOut,Laya.Handler.create(this,()=>{
+            this.revealNodes.delete(node);this.revealOrigins.delete(node);
+            if(node.destroyed)return;
+            node.alpha=1;node.pivotX=0;node.pivotY=0;node.scale(1,1);node.pos(x,y);
+        }));
+        const fx=this.searchRevealFx;
+        if(!fx)return;
+        Laya.Tween.clearAll(fx);
+        if(fx.parent)fx.parent.setChildIndex(fx,fx.parent.numChildren-1);
+        fx.pivotX=0;fx.pivotY=0;fx.scale(1,1);
+        fx.pos(x,y);fx.size(width,height);fx.alpha=1;fx.visible=true;
+        fx.graphics.clear();
+        fx.graphics.drawRoundRect(1,1,width-2,height-2,6,6,6,6,"rgba(244,243,238,0.10)","#f2f0e8",1.5);
+        Laya.Tween.to(fx,{alpha:0},360,Laya.Ease.quadOut,Laya.Handler.create(this,()=>{
+            fx.visible=false;fx.alpha=1;fx.graphics.clear();
+        }));
     }
     private closeDetail(): void {
         this.detailView?.close();
@@ -745,6 +1021,15 @@ export class WarehouseController {
             if(area){
                 const p=this.position(area),origin=this.position(this.nodes.box_drag_feedback);
                 feedback.drawRoundRect(p.x-origin.x+1,p.y-origin.y+1,area.width-2,area.height-2,
+                    8,8,8,8,null,h.valid?UIColors.valid:UIColors.invalid,3);
+            }
+        }else if(to&&["weapon","armor","accessory","container"].includes(to.space)){
+            // 装备栏与容器栏落点同样给出绿/红描边反馈，坊市商品可直接拖入空格购买。
+            const name=(to.space==="container"?"invContainer":"inv"+to.space[0].toUpperCase()+to.space.slice(1));
+            const node=this.nodes[name];
+            if(node){
+                const p=this.position(node),origin=this.position(this.nodes.box_drag_feedback);
+                feedback.drawRoundRect(p.x-origin.x+1,p.y-origin.y+1,node.width-2,node.height-2,
                     8,8,8,8,null,h.valid?UIColors.valid:UIColors.invalid,3);
             }
         }

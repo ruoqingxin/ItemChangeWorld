@@ -82,7 +82,7 @@ test("三装备实例生成固定、换装及修理不重抽",()=>{
     assert.equal(I.item(s,tool.uid).location.space,"consumed");
 });
 test("愿力修理不足整笔回滚，出售所得进入同档账本",()=>{
-    let s=state(),weapon=s.items.find(i=>i.location.space==="weapon");weapon.durability=1;weapon.equipment.durability=1;
+    let s=state();s.wish=0;const weapon=s.items.find(i=>i.location.space==="weapon");weapon.durability=1;weapon.equipment.durability=1;
     const before=JSON.stringify(s);assert.throws(()=>I.apply(c,s,{type:"repairAll"},1000),/愿力不足/);assert.equal(JSON.stringify(s),before);
     const sold=s.items.find(i=>i.templateId===311),price=I.template(c,sold).recyclePrice;
     s=I.apply(c,s,{type:"sell",uid:sold.uid,from:sold.location},1000).state;assert.equal(s.wish,price);

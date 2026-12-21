@@ -1,4 +1,4 @@
-import type { InventoryConfig, InventoryItem, InventoryLocation, InventoryState, InventoryWarehousePlacement } from "../../inventory/types/InventoryTypes";
+import type { InventoryConfig, InventoryItem, InventoryLocation, InventoryState, InventoryTemplate, InventoryWarehousePlacement } from "../../inventory/types/InventoryTypes";
 import { InventoryRules } from "../../inventory/utils/InventoryRules";
 import type { MarketCategory, MarketGoods } from "../types/MarketTypes";
 
@@ -47,9 +47,12 @@ export class MarketRules {
                 if (InventoryRules.talismanStoreSlots(state)[to.storeSlot] != null)
                     throw new Error("该格已有符箓，请拖到空格或与区域内符箓换位");
             }
+        } else if (to?.space === "bag") {
+            if (Object.keys(to).some(key => !["space", "x", "y", "rotated"].includes(key)))
+                throw new Error("背包落点无效");
         } else {
-            if (!to || to.space !== "bag" || Object.keys(to).some(key => !["space", "x", "y", "rotated"].includes(key)))
-                throw new Error("商品只能拖入当前背包购买");
+            // 除符箓外，商品还可直接拖入空装备栏、空容器栏或归真匣空位购买。
+            this.validatePurchaseSlot(config, state, template, to);
         }
         const projection = talisman ? null : InventoryRules.bagProjection(config, state);
         if (projection?.overflow.length) throw new Error("背包空间不足，请先取出待整理物品");
@@ -69,6 +72,42 @@ export class MarketRules {
         state.marketPurchases ||= [];
         if (record) record.count++;
         else state.marketPurchases.push({ goodsId: offer.id, itemId: offer.itemId, count: 1 });
+    }
+
+    /** 校验非符箓商品直接落入装备栏、容器栏或归真匣的落点合法性。 */
+    private static validatePurchaseSlot(config: InventoryConfig, state: InventoryState,
+        template: InventoryTemplate, to: InventoryLocation): void {
+        if (!to) throw new Error("商品只能拖入空背包格、对应空装备栏、归真匣空位或空容器栏购买");
+        const slotLabels: { [key: string]: string } = { weapon: "武器栏", armor: "护甲栏", accessory: "饰品栏", container: "容器栏" };
+        const kindLabels: { [key: string]: string } = { weapon: "武器", armor: "护甲", accessory: "饰品", container: "纳虚器" };
+        if (slotLabels[to.space]) {
+            if (Object.keys(to).some(key => key !== "space"))
+                throw new Error("装备栏与容器栏购买不能指定格坐标");
+            if (template.kind !== to.space)
+                throw new Error(`${kindLabels[template.kind] || "该物品"}只能拖入空${slotLabels[template.kind] || "装备栏"}购买`);
+            if (state.items.some(item => item.location.space === to.space))
+                throw new Error(`${slotLabels[to.space]}不是空的，请先卸下后再购买`);
+            return;
+        }
+        if (to.space !== "safe")
+            throw new Error("商品只能拖入空背包格、对应空装备栏、归真匣空位或空容器栏购买");
+        if (Object.keys(to).some(key => !["space", "x", "y", "rotated"].includes(key)))
+            throw new Error("归真匣落点无效");
+        if (!template.safe) throw new Error("归真匣禁止装备与纳虚器");
+        if (typeof to.rotated !== "boolean" || (to.rotated && !template.rotate) ||
+            !Number.isInteger(to.x) || !Number.isInteger(to.y) || to.x! < 0 || to.y! < 0)
+            throw new Error("归真匣落点或旋转无效");
+        const [w, h] = InventoryRules.dimensions(template, to);
+        const [width, height] = InventoryRules.size(config, state, "safe");
+        if (to.x! + w > width || to.y! + h > height) throw new Error("归真匣空间不足，请拖到空位购买");
+        const occupied = new Set<string>();
+        for (const existing of state.items.filter(item => item.location.space === "safe")) {
+            const [ew, eh] = InventoryRules.dimensions(InventoryRules.template(config, existing), existing.location);
+            for (let y = existing.location.y!; y < existing.location.y! + eh; y++)
+                for (let x = existing.location.x!; x < existing.location.x! + ew; x++) occupied.add(`${x}:${y}`);
+        }
+        for (let y = to.y!; y < to.y! + h; y++) for (let x = to.x!; x < to.x! + w; x++)
+            if (occupied.has(`${x}:${y}`)) throw new Error("归真匣该位置已有物品，请拖到空位购买");
     }
 
     static sell(config: InventoryConfig, state: InventoryState, uid: string, from: InventoryLocation): void {

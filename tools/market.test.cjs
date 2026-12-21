@@ -146,6 +146,77 @@ test("松手时碰撞、越界、末行空格、非法目标和旋转均拒绝�
         assert.deepEqual(manager.archive, before);
     }
 });
+test("商品可拖入空护甲栏、空饰品栏、空武器栏与空容器栏直接购入，非空或错位拒绝", () => {
+    const { manager, create } = session();
+    const offerOf = kind => goods.find(row => config.templates.find(t => t.id === row.itemId).kind === kind);
+    const armor = offerOf("armor"), accessory = offerOf("accessory");
+    manager.buyMarketGoods(armor.id, goods, { space: "armor" });
+    let state = manager.inventory;
+    assert.deepEqual(state.items.find(row => row.location.space === "armor").location, { space: "armor" });
+    assert.equal(state.items.find(row => row.location.space === "armor").durability,
+        config.templates.find(t => t.id === armor.itemId).weaponDurability);
+    manager.buyMarketGoods(accessory.id, goods, { space: "accessory" });
+    state = manager.inventory;
+    assert.deepEqual(state.items.find(row => row.location.space === "accessory").location, { space: "accessory" });
+    assert.deepEqual(create().archive, manager.archive);
+    let before = manager.archive;
+    assert.throws(() => manager.buyMarketGoods(offerOf("weapon").id, goods, { space: "armor" }), /武器只能拖入空武器栏/);
+    assert.throws(() => manager.buyMarketGoods(offerOf("weapon").id, goods, { space: "weapon" }), /武器栏不是空的/);
+    assert.throws(() => manager.buyMarketGoods(offerOf("armor").id + 1, goods, { space: "armor" }), /护甲栏不是空的/);
+    assert.throws(() => manager.buyMarketGoods(offerOf("container").id, goods, { space: "container" }), /容器栏不是空的/);
+    assert.throws(() => manager.buyMarketGoods(offerOf("weapon").id, goods, { space: "container" }), /武器只能拖入空武器栏/);
+    assert.throws(() => manager.buyMarketGoods(offerOf("container").id, goods, { space: "weapon" }), /纳虚器只能拖入空容器栏/);
+    assert.throws(() => manager.buyMarketGoods(offerOf("accessory").id + 1, goods, { space: "accessory", x: 0 }), /不能指定格坐标/);
+    assert.deepEqual(manager.archive, before);
+    // 空武器栏与空容器栏：先把原有装备与背包物品卸回仓库，再直接拖入购买。
+    const start = ExpeditionRules.start(config, 733, "expedition_1000_733"), empty = clone(start);
+    for (const space of ["weapon", "container", "bag"]) {
+        const item = empty.items.find(row => row.location.space === space);
+        item.location = { space: "warehouse" };
+    }
+    const afterWeapon = ExpeditionRules.apply(config, empty,
+        { type: "buyMarketGoods", offer: offerOf("weapon"), to: { space: "weapon" } }, 1000, 733).state;
+    const weapon = afterWeapon.items.find(row => row.location.space === "weapon");
+    assert.equal(weapon.templateId, offerOf("weapon").itemId);
+    assert.deepEqual(weapon.location, { space: "weapon" });
+    assert.equal(weapon.durability, config.templates.find(t => t.id === offerOf("weapon").itemId).weaponDurability);
+    const afterContainer = ExpeditionRules.apply(config, empty,
+        { type: "buyMarketGoods", offer: offerOf("container"), to: { space: "container" } }, 1000, 733).state;
+    const container = afterContainer.items.find(row => row.location.space === "container");
+    assert.equal(container.templateId, offerOf("container").itemId);
+    assert.deepEqual(container.location, { space: "container" });
+    assert.equal(afterContainer.items.filter(row => row.location.space === "container").length, 1);
+    assert.throws(() => ExpeditionRules.apply(config, empty,
+        { type: "buyMarketGoods", offer: offerOf("weapon"), to: { space: "armor" } }, 1000, 733), /武器只能拖入空武器栏/);
+});
+test("商品可拖入归真匣空位直接购入，占用、越界、禁用与非法旋转拒绝", () => {
+    const { manager, create } = session();
+    const safeOffers = goods.filter(row => {
+        const t = config.templates.find(t => t.id === row.itemId);
+        return t.safe && t.width <= 1 && t.height <= 1 && t.kind !== "talisman";
+    });
+    assert.ok(safeOffers.length >= 2);
+    manager.buyMarketGoods(safeOffers[0].id, goods, { space: "safe", x: 1, y: 0, rotated: false });
+    let state = manager.inventory;
+    assert.deepEqual(state.items.find(row => row.uid.endsWith(`:market:${safeOffers[0].id}:1`)).location,
+        { space: "safe", x: 1, y: 0, rotated: false });
+    assert.deepEqual(create().archive, manager.archive);
+    let before = manager.archive;
+    assert.throws(() => manager.buyMarketGoods(safeOffers[1].id, goods, { space: "safe", x: 1, y: 0, rotated: false }), /已有物品/);
+    assert.throws(() => manager.buyMarketGoods(safeOffers[1].id, goods, { space: "safe", x: 2, y: 0, rotated: false }), /空间不足/);
+    assert.throws(() => manager.buyMarketGoods(safeOffers[1].id, goods, { space: "safe", x: 0, y: 0, rotated: true }), /旋转无效/);
+    assert.throws(() => manager.buyMarketGoods(safeOffers[1].id, goods, { space: "safe", x: 0, y: 0 }), /旋转无效/);
+    assert.throws(() => manager.buyMarketGoods(safeOffers[1].id, goods, { space: "safe", x: 0, y: 0, rotated: false, extra: 1 }), /落点无效/);
+    assert.throws(() => manager.buyMarketGoods(goods[0].id, goods, { space: "safe", x: 0, y: 0, rotated: false }), /归真匣禁止装备/);
+    assert.throws(() => manager.buyMarketGoods(safeOffers[1].id, goods, { space: "warehouse" }), /商品只能拖入/);
+    assert.deepEqual(manager.archive, before);
+    manager.buyMarketGoods(safeOffers[1].id, goods, { space: "safe", x: 0, y: 0, rotated: false });
+    state = manager.inventory;
+    assert.deepEqual(state.items.find(row => row.uid.endsWith(`:market:${safeOffers[1].id}:1`)).location,
+        { space: "safe", x: 0, y: 0, rotated: false });
+    assert.equal(state.items.filter(row => row.location.space === "safe").length, 2);
+    assert.deepEqual(create().archive, manager.archive);
+});
 test("无背包与负重超限拒绝购买，装备、斗法匣和仓库物品不能直接出售", () => {
     const { manager } = session(), before = manager.archive;
     const heavy = goods.find(row => config.templates.find(t => t.id === row.itemId).weight === 7);
@@ -164,7 +235,8 @@ test("无背包与负重超限拒绝购买，装备、斗法匣和仓库物品�
 test("愿力不足、下架、缺少引用和非法售价数量均拒绝", () => {
     const { manager } = session(), before = manager.archive;
     for (const invalid of [
-        { price: 1 }, { enabled: false }, { itemId: 101 }, { price: -1 },
+        // 新档初始愿力 10 万，用超过余额的售价覆盖「愿力不足」拒绝。
+        { price: 100001 }, { enabled: false }, { itemId: 101 }, { price: -1 },
         { price: 0.5 }, { limitCount: 0 }, { limitCount: -1 }, { id: 0 },
     ]) {
         const offer = { ...goods[0], ...invalid };

@@ -242,6 +242,70 @@ async function purchase(page,name) {
     await click(page,"btn_close");
 }
 
+async function visibleOfferKeys(page) {
+    return page.evaluate(() => {
+        const view = window.__skillBattlePreview.view, archive = window.__skillBattlePreview.trial.archive, keys = [];
+        for (const [id, ctrl] of view.items) {
+            if (!ctrl.rootNode.visible || ctrl.rootNode.alpha < 1) continue;
+            const offer = view.goods.find(row => row.id === id);
+            const template = archive.config.templates.find(row => row.id === offer.itemId);
+            const bought = archive.state.marketPurchases?.find(row => row.goodsId === id)?.count || 0;
+            if (bought < offer.limitCount) keys.push({ key: ctrl.rootNode.name, width: template.width, height: template.height, safe: template.safe });
+        }
+        return keys;
+    });
+}
+async function slotPurchase(page, name) {
+    const feedback = () => page.evaluate(() => window.__skillBattlePreview.panel.nodes.txt_inventory_feedback.text);
+    await click(page, "btn_market"); await waitView(page, "MarketView");
+    await page.waitForFunction(() => window.__skillBattlePreview.panel?.opened);
+    // 空护甲栏：防具分类商品拖到 invArmor 直接购买并装备，重复拖入非空栏拒绝。
+    await click(page, "btn_category_armor");
+    const armors = await visibleOfferKeys(page);
+    assert.ok(armors.length >= 2);
+    await drag(page, armors[0].key, "invArmor", { valid: true });
+    assert.match(await feedback(), /购买成功，商品已放入护甲栏/);
+    let state = await page.evaluate(() => window.__skillBattlePreview.trial.inventory);
+    let equipped = state.items.find(row => row.location.space === "armor");
+    assert.ok(equipped && equipped.location.space === "armor");
+    assert.equal(equipped.durability, equipped.equipment.maxDurability);
+    await drag(page, armors[1].key, "invArmor", { valid: false });
+    assert.match(await feedback(), /护甲栏不是空的/);
+    // 空饰品栏：饰品分类商品拖到 invAccessory 直接购买并装备。
+    await click(page, "btn_category_accessory");
+    const accessories = await visibleOfferKeys(page);
+    await drag(page, accessories[0].key, "invAccessory", { valid: true });
+    assert.match(await feedback(), /购买成功，商品已放入饰品栏/);
+    state = await page.evaluate(() => window.__skillBattlePreview.trial.inventory);
+    assert.ok(state.items.some(row => row.location.space === "accessory"));
+    // 归真匣空位：材料分类药品拖入安全抽屉空格直接购买，占位格拒绝。
+    await click(page, "btn_category_material");
+    await click(page, "btn_safe_open");
+    assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.nodes.box_safe_drawer.visible), true);
+    const materials = (await visibleOfferKeys(page)).filter(row => row.safe && row.width <= 1 && row.height <= 1);
+    assert.ok(materials.length >= 2);
+    const safePoint = await page.evaluate(() => {
+        const panel = window.__skillBattlePreview.panel, grid = panel.gridGeometry("safe");
+        const p = panel.root.localToGlobal(new Laya.Point(grid.x + 1.5 * 56, grid.y + 0.5 * 56));
+        const r = document.querySelector("canvas").getBoundingClientRect();
+        return { x: r.left + p.x * r.width / Laya.stage.width, y: r.top + p.y * r.height / Laya.stage.height };
+    });
+    await drag(page, materials[0].key, safePoint, { valid: true });
+    assert.match(await feedback(), /购买成功，商品已放入归真匣/);
+    state = await page.evaluate(() => window.__skillBattlePreview.trial.inventory);
+    assert.deepEqual(state.items.find(row => row.location.space === "safe").location, { space: "safe", x: 1, y: 0, rotated: false });
+    await drag(page, materials[1].key, safePoint, { valid: false });
+    assert.match(await feedback(), /归真匣该位置已有物品/);
+    await click(page, "btn_safe_close");
+    await page.screenshot({ path: path.join(out, name + "-slot-purchase.png") });
+    await click(page, "btn_close"); await waitView(page, "LobbyView");
+    await page.reload(); await confirmStartup(page);
+    const restored = await page.evaluate(() => window.__skillBattlePreview.trial.inventory);
+    assert.ok(restored.items.some(row => row.location.space === "armor"));
+    assert.ok(restored.items.some(row => row.location.space === "accessory"));
+    assert.ok(restored.items.some(row => row.location.space === "safe"));
+}
+
 (async () => {
     await fs.mkdir(out, { recursive: true });
     const browser = await chromium.launch({ headless: true, executablePath: process.env.SKILL_BATTLE_BROWSER,
@@ -329,6 +393,7 @@ async function purchase(page,name) {
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.panel.nodes.btn_sort.visible), true);
             await click(page,"btn_close");await click(page,"btn_market");await waitView(page,"MarketView");
             await purchase(page,name);
+            await slotPurchase(page,name);
             assert.deepEqual(errors, []);
             await context.close();
             console.log(`通过 ${name}：九页武器、背包拖入购买/拖出出售、红绿反馈截图像素、自动旋转、取消还原、双向写失败回滚和限购读档保持。`);

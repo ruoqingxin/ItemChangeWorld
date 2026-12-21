@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFAB_DIR = ROOT / "assets/ui/prefab/module/expedition"
-VIEWS = ["RealmEntryView", "RealmMapSelectView", "RealmBattleResultView", "RealmRunResultView"]
+# 选择地图已改为三档古宗区域卡片布局，由 tools/rebuild-map-select-view-2026-12-21.py 单独重建。
+VIEWS = ["RealmEntryView", "RealmBattleResultView", "RealmRunResultView"]
 
 GRAPHITE = "ui/atlas/module/warehouse/graphite/"
 REALM = "ui/texture/skillBattle/realm/"

@@ -85,9 +85,14 @@ for (const file of files.filter(file => file.endsWith(".lh")).sort()) {
             relative(candidate).startsWith("ui/texture/inventory/") ||
             relative(candidate).startsWith("ui/image/naxu/") ||
             relative(candidate).startsWith("ui/image/expeditionNodes/")) && candidate.endsWith(".png"))) deps.add(relative(image));
-    if (relative(file) === "ui/prefab/module/expedition/SkillBattleMapView.lh")
+    if (relative(file) === "ui/prefab/module/expedition/SkillBattleMapView.lh") {
         for (const image of files.filter(candidate =>
             relative(candidate).startsWith("ui/image/expeditionNodes/") && candidate.endsWith(".png"))) deps.add(relative(image));
+        // 地图页底图运行时按选图页所选区域（外围 / 内部 / 核心）切换，三张都需要预载。
+        for (const image of files.filter(candidate =>
+            /^ui\/texture\/expedition\/ancient-sect-(outer|inner|core)-bg\.png$/.test(relative(candidate))))
+            deps.add(relative(image));
+    }
     if (["ui/prefab/module/inventory/SkillBattleInventoryView.lh", "ui/prefab/module/inventory/TalismanAreaView.lh",
         "ui/prefab/module/market/MarketView.lh"].includes(relative(file)))
         for (const image of files.filter(candidate =>

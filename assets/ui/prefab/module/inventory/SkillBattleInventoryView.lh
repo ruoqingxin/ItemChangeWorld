@@ -573,6 +573,18 @@
           "_$ref": "SkillBattleInventoryView_list_source"
         },
         {
+          "_$ref": "SkillBattleInventoryView_search_outline_layer"
+        },
+        {
+          "_$ref": "SkillBattleInventoryView_search_spinner_art"
+        },
+        {
+          "_$ref": "SkillBattleInventoryView_search_spinner"
+        },
+        {
+          "_$ref": "SkillBattleInventoryView_search_reveal"
+        },
+        {
           "_$ref": "SkillBattleInventoryView_sourceItemsArea"
         },
         {
@@ -4180,6 +4192,51 @@
                           "visible": true
                         }
                       ]
+                    },
+                    {
+                      "_$id": "SkillBattleInventoryView_search_outline_layer",
+                      "_$type": "GWidget",
+                      "name": "expUnknownLayer",
+                      "width": 446,
+                      "height": 390,
+                      "mouseThrough": true
+                    },
+                    {
+                      "_$id": "SkillBattleInventoryView_search_spinner",
+                      "_$type": "GWidget",
+                      "name": "expSearchSpinner",
+                      "x": 5,
+                      "y": 5,
+                      "width": 44,
+                      "height": 44,
+                      "visible": false,
+                      "mouseThrough": true,
+                      "_$child": [
+                        {
+                          "_$id": "SkillBattleInventoryView_search_spinner_art",
+                          "_$type": "GImage",
+                          "name": "expSearchSpinnerArt",
+                          "x": 22,
+                          "y": 22,
+                          "width": 44,
+                          "height": 44,
+                          "mouseEnabled": false,
+                          "src": "ui/atlas/module/expedition/handpainted/inventory-search-spinner.png",
+                          "autoSize": false,
+                          "anchorX": 0.5,
+                          "anchorY": 0.5,
+                          "color": "#f2f1ec"
+                        }
+                      ]
+                    },
+                    {
+                      "_$id": "SkillBattleInventoryView_search_reveal",
+                      "_$type": "GWidget",
+                      "name": "expRevealFx",
+                      "width": 54,
+                      "height": 54,
+                      "visible": false,
+                      "mouseThrough": true
                     }
                   ]
                 },
