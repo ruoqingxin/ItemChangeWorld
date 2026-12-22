@@ -1,0 +1,101 @@
+{
+  "source": "C:\\Users\\Administrator\\.trae-cn\\attachments\\69408b19-7fae-47da-b106-e464209eb9c2_4fcdf5b2-7fad-4ba4-91db-66fc2344a1ce_1797855724742_a3bb6322c21a4b16b11d28e0d4c856b2.png",
+  "sheet_size": [
+    2752,
+    1536
+  ],
+  "background": "transparent",
+  "items": [
+    {
+      "id": 127,
+      "name": "破山斧",
+      "runtime_size": [
+        196,
+        308
+      ],
+      "alpha_bbox": [
+        62,
+        8,
+        174,
+        300
+      ],
+      "rotation_angle": 32.13
+    },
+    {
+      "id": 128,
+      "name": "精锻破山斧",
+      "runtime_size": [
+        196,
+        308
+      ],
+      "alpha_bbox": [
+        46,
+        8,
+        177,
+        300
+      ],
+      "rotation_angle": 31.41
+    },
+    {
+      "id": 129,
+      "name": "重锻破山斧",
+      "runtime_size": [
+        196,
+        308
+      ],
+      "alpha_bbox": [
+        30,
+        9,
+        187,
+        300
+      ],
+      "rotation_angle": 33.25
+    },
+    {
+      "id": 130,
+      "name": "断岩斧",
+      "runtime_size": [
+        196,
+        308
+      ],
+      "alpha_bbox": [
+        54,
+        8,
+        191,
+        300
+      ],
+      "rotation_angle": 31.75
+    },
+    {
+      "id": 131,
+      "name": "开岳斧",
+      "runtime_size": [
+        196,
+        308
+      ],
+      "alpha_bbox": [
+        33,
+        8,
+        183,
+        300
+      ],
+      "rotation_angle": 27.97
+    },
+    {
+      "id": 132,
+      "name": "辟天斧",
+      "runtime_size": [
+        196,
+        308
+      ],
+      "alpha_bbox": [
+        28,
+        10,
+        192,
+        299
+      ],
+      "rotation_angle": 27.9
+    }
+  ],
+  "config_icon_column": "icon"
+}
