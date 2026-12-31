@@ -169,7 +169,7 @@
           "height": 60,
           "autoSize": false,
           "mouseEnabled": false,
-          "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
+          "src": "ui/atlas/module/warehouse/graphite/page-normal.png",
           "x": 0,
           "y": 0
         },
@@ -183,7 +183,7 @@
           "height": 52,
           "text": "取消",
           "fontSize": 20,
-          "color": "#e4cfba",
+          "color": "#fff4dd",
           "align": "center",
           "valign": "middle",
           "mouseEnabled": false,

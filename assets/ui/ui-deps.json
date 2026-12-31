@@ -1,7 +1,7 @@
 {
   "ui/prefab/common/choice/ChoiceSlots.lh": [],
   "ui/prefab/common/dialog/MessageBoxPanel.lh": [
-    "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-normal.png",
     "ui/atlas/module/warehouse/graphite/page-selected.png",
     "ui/texture/lobby/settings-panel.png",
     "ui/texture/skillBattle/realm/title-line-r.png"
