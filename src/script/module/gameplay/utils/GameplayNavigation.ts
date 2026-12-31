@@ -4,7 +4,7 @@ import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import { SkillBattleMapView } from "../../expedition/view/SkillBattleMapView";
 import { GameplayManager } from "../manager/GameplayManager";
 import { SkillBattleInventoryView } from "../../inventory/view/SkillBattleInventoryView";
-import { SkillBattleConfirmView } from "../view/SkillBattleConfirmView";
+import { UIMessageBoxView } from "../../tips/view/UIMessageBoxView";
 import type { SkillBattlePage } from "./GameplayLayout";
 import { LobbyView } from "../../lobby/view/LobbyView";
 import { LobbySettingsView } from "../../lobby/view/LobbySettingsView";
@@ -29,7 +29,7 @@ export function closeSkillBattleScreens(): void {
     inventoryReturnView = null;
     const ui = UIManager.ins();
     for (const view of [SkillBattleCombatView, SkillBattleMapView, SkillBattleInventoryView,
-        SkillBattleConfirmView, LobbyView, LobbySettingsView, LobbySaveView, MarketView,
+        UIMessageBoxView, LobbyView, LobbySettingsView, LobbySaveView, MarketView,
         TalismanAreaView, TalismanCraftView, RealmCombatTestView,
         RealmEntryView, RealmMapSelectView, RealmBattleResultView, RealmRunResultView]) ui.closeForm<UIBaseView>(view);
 }

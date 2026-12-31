@@ -40,14 +40,13 @@
       ],
       "_$child": [
         {
-          "_$id": "save_panel",
-          "_$type": "GWidget",
-          "name": "box_save_dialog",
+          "_$id": "message_body",
+          "_$prefab": "7e761d2c-416b-466c-8544-7e6eed325066",
+          "name": "box_message",
           "x": 360,
           "y": 180,
           "width": 560,
           "height": 360,
-          "mouseEnabled": true,
           "relations": [
             {
               "_$type": "Relation",
@@ -60,192 +59,6 @@
                 13,
                 0
               ]
-            }
-          ],
-          "_$child": [
-            {
-              "_$id": "save_panel_skin",
-              "_$type": "GImage",
-              "name": "img_save_panel",
-              "width": 560,
-              "height": 360,
-              "autoSize": false,
-              "mouseEnabled": false,
-              "src": "ui/texture/lobby/settings-panel.png",
-              "alpha": 0.94
-            },
-            {
-              "_$id": "save_brand",
-              "_$type": "GTextField",
-              "name": "txt_save_brand",
-              "x": 0,
-              "y": 24,
-              "width": 560,
-              "height": 32,
-              "text": "末 法 寻 仙",
-              "fontSize": 22,
-              "color": "#e6be83",
-              "align": "center",
-              "valign": "middle",
-              "mouseEnabled": false
-            },
-            {
-              "_$id": "save_rule",
-              "_$type": "GImage",
-              "name": "img_save_rule",
-              "x": 70,
-              "y": 118,
-              "width": 420,
-              "height": 2,
-              "src": "ui/texture/skillBattle/realm/title-line-r.png",
-              "autoSize": false,
-              "mouseEnabled": false,
-              "alpha": 0.7
-            },
-            {
-              "_$id": "save_title",
-              "_$type": "GTextField",
-              "name": "txt_save_title",
-              "x": 0,
-              "y": 60,
-              "width": 560,
-              "height": 48,
-              "text": "创建存档",
-              "fontSize": 34,
-              "color": "#f4ecdf",
-              "align": "center",
-              "valign": "middle",
-              "mouseEnabled": false
-            },
-            {
-              "_$id": "save_detail",
-              "_$type": "GTextField",
-              "name": "txt_save_detail",
-              "x": 30,
-              "y": 136,
-              "width": 500,
-              "height": 34,
-              "text": "",
-              "fontSize": 21,
-              "color": "#f3e9d7",
-              "align": "center",
-              "valign": "middle",
-              "wordWrap": true,
-              "mouseEnabled": false
-            },
-            {
-              "_$id": "save_status",
-              "_$type": "GTextField",
-              "name": "txt_save_status",
-              "x": 30,
-              "y": 176,
-              "width": 500,
-              "height": 30,
-              "text": "",
-              "fontSize": 18,
-              "color": "#c5d7d2",
-              "align": "center",
-              "valign": "middle",
-              "wordWrap": true,
-              "mouseEnabled": false
-            },
-            {
-              "_$id": "save_error",
-              "_$type": "GTextField",
-              "name": "txt_save_error",
-              "x": 30,
-              "y": 208,
-              "width": 500,
-              "height": 46,
-              "text": "",
-              "fontSize": 17,
-              "color": "#ffc1a6",
-              "align": "center",
-              "valign": "middle",
-              "wordWrap": true,
-              "overflow": "shrink",
-              "mouseEnabled": false
-            },
-            {
-              "_$id": "save_confirm",
-              "_$type": "GWidget",
-              "name": "btn_save_confirm",
-              "x": 170,
-              "y": 264,
-              "width": 220,
-              "height": 60,
-              "mouseEnabled": true,
-              "_$child": [
-                {
-                  "_$id": "save_confirm_skin",
-                  "_$type": "GImage",
-                  "name": "img_save_confirm",
-                  "width": 220,
-                  "height": 60,
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
-                  "x": 0,
-                  "y": 0
-                },
-                {
-                  "_$id": "save_confirm_label",
-                  "_$type": "GTextField",
-                  "name": "txt_save_confirm",
-                  "x": 8,
-                  "y": 4,
-                  "width": 204,
-                  "height": 52,
-                  "text": "创建存档并进入",
-                  "fontSize": 20,
-                  "color": "#fff4dd",
-                  "align": "center",
-                  "valign": "middle",
-                  "mouseEnabled": false,
-                  "bold": false
-                }
-              ]
-            },
-            {
-              "_$id": "save_reset",
-              "_$type": "GWidget",
-              "name": "btn_save_reset",
-              "x": 68,
-              "y": 264,
-              "width": 200,
-              "height": 60,
-              "mouseEnabled": true,
-              "_$child": [
-                {
-                  "_$id": "save_reset_skin",
-                  "_$type": "GImage",
-                  "name": "img_save_reset",
-                  "width": 200,
-                  "height": 60,
-                  "autoSize": false,
-                  "mouseEnabled": false,
-                  "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
-                  "x": 0,
-                  "y": 0
-                },
-                {
-                  "_$id": "save_reset_label",
-                  "_$type": "GTextField",
-                  "name": "txt_save_reset",
-                  "x": 8,
-                  "y": 4,
-                  "width": 184,
-                  "height": 52,
-                  "text": "重置存档",
-                  "fontSize": 20,
-                  "color": "#e4cfba",
-                  "align": "center",
-                  "valign": "middle",
-                  "mouseEnabled": false,
-                  "bold": false
-                }
-              ],
-              "visible": false
             }
           ]
         }
@@ -268,46 +81,85 @@
           "_$ref": "save_adapter"
         },
         {
-          "_$ref": "save_panel"
+          "_$ref": "message_body"
         },
         {
-          "_$ref": "save_title"
+          "_$ref": [
+            "message_body",
+            "message_img_panel"
+          ]
         },
         {
-          "_$ref": "save_detail"
+          "_$ref": [
+            "message_body",
+            "message_txt_brand"
+          ]
         },
         {
-          "_$ref": "save_status"
+          "_$ref": [
+            "message_body",
+            "message_img_rule"
+          ]
         },
         {
-          "_$ref": "save_error"
+          "_$ref": [
+            "message_body",
+            "message_txt_title"
+          ]
         },
         {
-          "_$ref": "save_confirm"
+          "_$ref": [
+            "message_body",
+            "message_txt_content"
+          ]
         },
         {
-          "_$ref": "save_confirm_label"
+          "_$ref": [
+            "message_body",
+            "message_txt_status"
+          ]
         },
         {
-          "_$ref": "save_reset"
+          "_$ref": [
+            "message_body",
+            "message_txt_error"
+          ]
         },
         {
-          "_$ref": "save_rule"
+          "_$ref": [
+            "message_body",
+            "message_btn_ok"
+          ]
         },
         {
-          "_$ref": "save_panel_skin"
+          "_$ref": [
+            "message_body",
+            "message_btn_cancel"
+          ]
         },
         {
-          "_$ref": "save_brand"
+          "_$ref": [
+            "message_body",
+            "message_img_ok"
+          ]
         },
         {
-          "_$ref": "save_confirm_skin"
+          "_$ref": [
+            "message_body",
+            "message_txt_ok"
+          ]
         },
         {
-          "_$ref": "save_reset_skin"
+          "_$ref": [
+            "message_body",
+            "message_img_cancel"
+          ]
         },
         {
-          "_$ref": "save_reset_label"
+          "_$ref": [
+            "message_body",
+            "message_txt_cancel"
+          ]
         }
       ]
     }

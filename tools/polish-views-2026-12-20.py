@@ -1,11 +1,7 @@
 # -*- coding: utf-8 -*-
 """2026-12-20 全局观感精修（幂等）：
 1. UIMessageTipView：默认白底 29px 大字 → 温铜提示胶囊（map-notice-panel 九宫格 + 15px），顶栏下方居中；
-2. LobbySaveView：去掉开发用「Spine 皮肤组合测试」入口；弹窗回到 settings-panel 原生 520×352（不再拉伸）；
-   主按钮改余烬亮面、次要改 ghost，并为标题加发丝线；
 3. LobbySettingsView：标题发丝线、两行等高居中、图标/勾选收敛一档；
-4. SkillBattleConfirmView：弃用拉伸的 warehouse-body 与 tooltip 按钮，改为 560×340 面板 + 压暗层 + 楷体标题 +
-   ghost/primary 页脚；层级与文案延续（对话框节点名保持兼容）；
 5. TalismanCraftView：页头加发丝线、筛选页签 32 高（选中 page-selected）、右侧详情收进面板、页脚 ghost/primary 与箭头；
 6. LobbyView：移除未使用的底部公告条（box_notice）并修正角色副标题占位。
 """
@@ -135,51 +131,6 @@ def polish_tip():
 
 
 # ---------------------------------------------------------------- 2. 创建/发现存档
-def polish_save():
-    rel = "lobby/LobbySaveView.lh"
-    data = load(rel)
-    dialog = find(data, "box_save_dialog")
-    set_geom(dialog, y=184, width=520, height=352)
-    find(data, "img_save_panel").update({"width": 520, "height": 352})
-
-    # 去掉开发用皮肤组合测试入口。
-    removed = {"save_skin_preview"}
-    prefix = dialog.get("_$child", [])
-    dialog["_$child"] = [c for c in prefix if c.get("name") != "btn_skin_preview"]
-    drop_mapper(data, removed)
-
-    set_geom(find(data, "txt_save_title"), 0, 20, 520, 42)
-    ensure_child(dialog, img("save_rule", "img_save_rule", 44, 76, 432, 2, RULE, alpha=0.45), before="txt_save_title")
-    find(data, "txt_save_detail").update({"x": 44, "y": 88, "width": 432, "height": 56, "fontSize": 15})
-    find(data, "txt_save_status").update({"x": 44, "y": 146, "width": 432, "height": 46, "fontSize": 13})
-    find(data, "txt_save_error").update({"x": 44, "y": 194, "width": 432, "height": 44, "fontSize": 13})
-
-    confirm = find(data, "btn_save_confirm")
-    set_geom(confirm, 266, 268, 152, 46)
-    find(data, "img_save_confirm").update({"width": 152, "height": 46, "src": GRAPHITE + "page-selected.png"})
-    label = find(data, "txt_save_confirm")
-    set_geom(label, 8, 4, 136, 38)
-    label.update({"fontSize": 15, "color": "#f4ecdf", "bold": True})
-    reset = find(data, "btn_save_reset")
-    set_geom(reset, 102, 268, 152, 46)
-    find(data, "img_save_reset").update({"width": 152, "height": 46, "src": GRAPHITE + "button-normal.png"})
-    label = find(data, "txt_save_reset")
-    set_geom(label, 8, 4, 136, 38)
-    label.update({"fontSize": 15, "color": "#d0907f"})
-    ensure_mapper(data, ["save_rule"])
-    # 确保按钮文字在皮肤之后渲染，且皮肤在按钮内原点对齐。
-    for button, skin_name, text_name in (("btn_save_confirm", "img_save_confirm", "txt_save_confirm"),
-                                         ("btn_save_reset", "img_save_reset", "txt_save_reset")):
-        node = find(data, button)
-        skin, label = find(data, skin_name), find(data, text_name)
-        others = [c for c in node.get("_$child", []) if c.get("name") not in (skin_name, text_name)]
-        node["_$child"] = [skin, label] + others
-        skin.setdefault("x", 0)
-        skin.setdefault("y", 0)
-    save(rel, data)
-
-
-# ---------------------------------------------------------------- 3. 设置
 def polish_settings():
     rel = "lobby/LobbySettingsView.lh"
     data = load(rel)
@@ -208,85 +159,6 @@ def polish_settings():
 
 
 # ---------------------------------------------------------------- 4. 通用确认弹窗
-def polish_confirm():
-    rel = "gameplay/SkillBattleConfirmView.lh"
-    old = load(rel)
-    adapter_id = "region_94"
-    data = {
-        "_$ver": 1,
-        "_$id": "page_SkillBattleConfirmView",
-        "_$type": "GWidget",
-        "name": "SkillBattleConfirmView",
-        "width": 1280,
-        "height": 720,
-        "_$comp": [{
-            "_$type": old["_$comp"][0]["_$type"],
-            "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
-            "adapter": {"_$ref": adapter_id},
-            "elements": [
-                {"_$ref": adapter_id},
-                {"_$ref": "dialog_dim"},
-                {"_$ref": "region_93"},
-                {"_$ref": "dialog_82"},
-                {"_$ref": "dialog_rule"},
-                {"_$ref": "dialog_83"},
-                {"_$ref": "dialog_84"},
-                {"_$ref": "dialog_85"},
-                {"_$ref": "dialog_87"},
-                {"_$ref": "dialog_88"},
-                {"_$ref": "dialog_86"},
-                {"_$ref": "dialog_90"},
-                {"_$ref": "dialog_91"},
-                {"_$ref": "dialog_89"},
-            ],
-            "mapperType": 2,
-        }],
-        "_$child": [{
-            "_$id": adapter_id, "_$type": "GWidget", "name": "adapter",
-            "x": 0, "y": 0, "width": 1280, "height": 720, "mouseThrough": True,
-            "relations": [{"_$type": "Relation", "target": {"_$ref": "page_SkillBattleConfirmView"}, "data": [1, 0, 2, 0]}],
-            "_$child": [
-                dict(img("dialog_dim", "dialogDim", 0, 0, 1280, 720, GRAPHITE + "dim.png", mouse=True), relations=[
-                    {"_$type": "Relation", "target": {"_$ref": adapter_id}, "data": [1, 0, 2, 0]}]),
-                {
-                    "_$id": "region_93", "_$type": "GWidget", "name": "dialogArea",
-                    "x": 360, "y": 212, "width": 560, "height": 296, "mouseThrough": False,
-                    "relations": [{"_$type": "Relation", "target": {"_$ref": adapter_id}, "data": [6, 0, 13, 0]}],
-                    "_$child": [
-                        img("dialog_82", "dialogBackground", 0, 0, 560, 296, GRAPHITE + "panel.png"),
-                        img("dialog_rule", "dialogRule", 36, 68, 488, 2, RULE, alpha=0.55),
-                        text("dialog_83", "dialogTitle", 36, 22, 488, 40, "确认", 29, "#f4ecdf", font="KaiTi",
-                             wrap=False),
-                        text("dialog_84", "dialogDetail", 36, 86, 488, 88, "", 15, "#d0c4b4",
-                             valign="top", wrap=True, leading=7),
-                        text("dialog_85", "dialogError", 36, 178, 488, 38, "", 13, "#d0907f", wrap=True),
-                        {
-                            "_$id": "dialog_87", "_$type": "GWidget", "name": "dialogCancel",
-                            "x": 212, "y": 230, "width": 140, "height": 44, "mouseEnabled": True,
-                            "_$child": [
-                                img("dialog_88", "dialogCancelSkin", 0, 0, 140, 44, GRAPHITE + "button-normal.png"),
-                                text("dialog_86", "dialogCancelText", 12, 11, 116, 22, "取消", 14, "#d0c4b4",
-                                     align="center"),
-                            ],
-                        },
-                        {
-                            "_$id": "dialog_90", "_$type": "GWidget", "name": "dialogConfirm",
-                            "x": 368, "y": 230, "width": 156, "height": 44, "mouseEnabled": True,
-                            "_$child": [
-                                img("dialog_91", "dialogConfirmSkin", 0, 0, 156, 44, GRAPHITE + "page-selected.png"),
-                                text("dialog_89", "dialogConfirmText", 10, 11, 136, 22, "确认", 14, "#f4ecdf",
-                                     align="center", bold=True),
-                            ],
-                        },
-                    ],
-                },
-            ],
-        }],
-    }
-    save(rel, data)
-
-
-# ---------------------------------------------------------------- 5. 制符
 def polish_craft():
     rel = "inventory/TalismanCraftView.lh"
     data = load(rel)
@@ -373,9 +245,7 @@ def polish_lobby():
 
 if __name__ == "__main__":
     polish_tip()
-    polish_save()
     polish_settings()
-    polish_confirm()
     polish_craft()
     polish_lobby()
-    print("polished: tip, save, settings, confirm, craft, lobby")
+    print("polished: tip, settings, craft, lobby")

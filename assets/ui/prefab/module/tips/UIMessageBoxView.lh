@@ -1,0 +1,185 @@
+{
+  "_$ver": 1,
+  "_$id": "page_message",
+  "_$type": "GWidget",
+  "name": "UIMessageBoxView",
+  "width": 1280,
+  "height": 720,
+  "_$comp": [
+    {
+      "_$type": "3593fc26-337e-42e3-92dc-1b9c2bb8f988",
+      "scriptPath": "../src/script/games/ui/components/ElementMapper.ts",
+      "adapter": {
+        "_$ref": "region_94"
+      },
+      "elements": [
+        {
+          "_$ref": "region_94"
+        },
+        {
+          "_$ref": "dialog_dim"
+        },
+        {
+          "_$ref": "message_body"
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_img_panel"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_txt_brand"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_img_rule"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_txt_title"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_txt_content"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_txt_status"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_txt_error"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_btn_ok"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_btn_cancel"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_img_ok"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_txt_ok"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_img_cancel"
+          ]
+        },
+        {
+          "_$ref": [
+            "message_body",
+            "message_txt_cancel"
+          ]
+        }
+      ],
+      "mapperType": 2
+    }
+  ],
+  "_$child": [
+    {
+      "_$id": "region_94",
+      "_$type": "GWidget",
+      "name": "adapter",
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720,
+      "mouseThrough": true,
+      "relations": [
+        {
+          "_$type": "Relation",
+          "target": {
+            "_$ref": "page_message"
+          },
+          "data": [
+            1,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "_$child": [
+        {
+          "_$id": "dialog_dim",
+          "_$type": "GImage",
+          "name": "img_dim",
+          "alpha": 0.64,
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "src": "ui/atlas/module/warehouse/graphite/dim.png",
+          "autoSize": false,
+          "mouseEnabled": true,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "region_94"
+              },
+              "data": [
+                1,
+                0,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "_$id": "message_body",
+          "_$prefab": "7e761d2c-416b-466c-8544-7e6eed325066",
+          "name": "box_message",
+          "x": 360,
+          "y": 180,
+          "width": 560,
+          "height": 360,
+          "relations": [
+            {
+              "_$type": "Relation",
+              "target": {
+                "_$ref": "region_94"
+              },
+              "data": [
+                6,
+                0,
+                13,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

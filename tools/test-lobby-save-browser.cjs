@@ -26,14 +26,23 @@ async function click(page, name) {
     await page.waitForTimeout(100);
 }
 async function resetDialog(page) {
-    await click(page,"btn_save_reset");
+    await click(page,"btn_cancel");
     await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.isOpened &&
-        window.__skillBattlePreview.ui.topView.path.endsWith("/SkillBattleConfirmView.lh"));
+        window.__skillBattlePreview.ui.topView.path.endsWith("/UIMessageBoxView.lh"));
 }
-async function shot(page, name, confirmation=false) {
-    const issues = await page.evaluate(confirmation => {
+async function shot(page, name) {
+    const issues = await page.evaluate(() => {
         const v = window.__skillBattlePreview.ui.topView, issues = [];
-        const panel = v.getElement(confirmation?"dialogArea":"box_save_dialog");
+        const panel = v.getElement("box_message");
+        const ok = v.getElement("btn_ok"), cancel = v.getElement("btn_cancel");
+        if (ok.visible && cancel.visible) {
+            if (ok.width !== cancel.width || ok.height !== cancel.height || ok.y !== cancel.y ||
+                cancel.x + cancel.width >= ok.x) issues.push("双按钮尺寸或间距异常");
+        } else {
+            const single = ok.visible ? ok : cancel;
+            if (!single.visible || Math.abs(single.x + single.width / 2 - panel.width / 2) > 0.5)
+                issues.push("单按钮未居中");
+        }
         const center = panel.localToGlobal(new Laya.Point(panel.width / 2, panel.height / 2));
         if (Math.abs(center.x - Laya.stage.width / 2) > 0.5 ||
             Math.abs(center.y - Laya.stage.height / 2) > 0.5) issues.push("弹窗未居中");
@@ -50,7 +59,7 @@ async function shot(page, name, confirmation=false) {
             }
         }
         return issues;
-    },confirmation);
+    });
     assert.deepEqual(issues, []);
     const image = await page.screenshot({ path: path.join(out, name + ".png") });
     const stats = await sharp(image).stats();
@@ -77,7 +86,7 @@ async function shot(page, name, confirmation=false) {
             assert.deepEqual(await page.evaluate(key => [
                 localStorage.getItem(key), window.__skillBattlePreview.trial.inventory,
             ], key), [null,null]);
-            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("btn_save_reset").visible),false);
+            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("btn_cancel").visible),false);
             await page.mouse.click(8,8);
             await page.keyboard.press("Escape");
             await page.keyboard.press("Enter");
@@ -91,7 +100,7 @@ async function shot(page, name, confirmation=false) {
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh")),true);
             await page.reload();
             await ready(page);
-            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_save_title").text),"发现存档");
+            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_title").text),"发现存档");
             assert.equal(await page.evaluate(key => localStorage.getItem(key),key),first);
             await shot(page,name+"-existing");
             if (name === "desktop") {
@@ -118,12 +127,32 @@ async function shot(page, name, confirmation=false) {
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),changed,"打开确认不重置");
             await page.keyboard.press("Enter");
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),changed,"回车不确认重置");
-            await shot(page,name+"-reset-confirm",true);
-            await click(page,"dialogCancel");
+            await shot(page,name+"-reset-confirm");
+            if (name === "desktop") await page.evaluate(() => {
+                window.messageBoxClass = window.__skillBattlePreview.ui.topView.constructor;
+            });
+            await click(page,"btn_cancel");
+            if (name === "desktop") {
+                // 同一弹窗复用为单按钮提示，再次打开重置时应恢复双按钮与原回调。
+                await page.evaluate(() => {
+                    window.messageActions = [];
+                    window.__skillBattlePreview.ui.openForm(window.messageBoxClass, {
+                        content: "物品已入库", confirmText: "知道了", cancelText: null,
+                        confirm: () => window.messageActions.push("确认"),
+                        closed: () => window.messageActions.push("关闭"),
+                    });
+                });
+                await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.isOpened &&
+                    window.__skillBattlePreview.ui.topView.path.endsWith("/UIMessageBoxView.lh"));
+                assert.equal(await page.evaluate(()=>window.__skillBattlePreview.ui.topView.getElement("btn_cancel").visible),false);
+                await shot(page,"desktop-single-message");
+                await click(page,"btn_ok");
+                assert.deepEqual(await page.evaluate(()=>window.messageActions),["确认","关闭"]);
+            }
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),changed,"取消保留原档");
             assert.equal(await page.evaluate(()=>window.__skillBattlePreview.view.isOpened),true);
             await resetDialog(page);
-            await click(page,"dialogConfirm");
+            await click(page,"btn_ok");
             await page.waitForFunction(()=>window.__skillBattlePreview.view.isOpened&&
                 window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh"));
             const reset=await page.evaluate(key=>localStorage.getItem(key),key),fresh=JSON.parse(reset);
@@ -156,7 +185,7 @@ async function shot(page, name, confirmation=false) {
                 return write.call(this,k,v);
             };
         },key);
-        await click(page,"btn_save_confirm");
+        await click(page,"btn_ok");
         assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.path.endsWith("/LobbySaveView.lh")),true);
         assert.deepEqual(await page.evaluate(key => [
             localStorage.getItem(key),window.__skillBattlePreview.trial.inventory,
@@ -176,41 +205,41 @@ async function shot(page, name, confirmation=false) {
                 return write.call(this,k,v);
             };
         },key);
-        await click(page,"dialogConfirm");
+        await click(page,"btn_ok");
         assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),original);
-        assert.equal(await page.evaluate(()=>window.__skillBattlePreview.ui.topView.getElement("dialogError").text),
+        assert.equal(await page.evaluate(()=>window.__skillBattlePreview.ui.topView.getElement("txt_error").text),
             "测试：重置写入失败");
         assert.deepEqual(await page.evaluate(()=>window.__skillBattlePreview.trial.archive),JSON.parse(original));
-        await shot(page,"reset-write-failed",true);
+        await shot(page,"reset-write-failed");
         await page.evaluate(()=>window.__restoreSaveWrite());
-        await click(page,"dialogConfirm");
+        await click(page,"btn_ok");
         await page.waitForFunction(()=>window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh"));
         original=await page.evaluate(key=>localStorage.getItem(key),key);
         assert.notEqual(original,earlier);
         await page.reload();await ready(page);await resetDialog(page);
         await page.evaluate(({key,earlier})=>localStorage.setItem(key,earlier),{key,earlier});
-        await click(page,"dialogConfirm");
+        await click(page,"btn_ok");
         assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),earlier);
-        assert.match(await page.evaluate(()=>window.__skillBattlePreview.ui.topView.getElement("dialogError").text),/其他页面/);
-        await click(page,"dialogCancel");
+        assert.match(await page.evaluate(()=>window.__skillBattlePreview.ui.topView.getElement("txt_error").text),/其他页面/);
+        await click(page,"btn_cancel");
         // 构造与当前配置不一致的隔离存档，不能以新档覆盖。
         const mismatch = JSON.parse(original);
         mismatch.config.spaces.safeWidth++;
         for (const [name,text] of [["corrupt","{broken-save"],["mismatch",JSON.stringify(mismatch)]]) {
             await page.evaluate(({key,text}) => localStorage.setItem(key,text),{key,text});
             await page.reload(); await ready(page);
-            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_save_title").text),"存档需要清除");
+            assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_title").text),"存档需要清除");
             await shot(page,name);
             // 损坏/不匹配档不提供直接继续，只能经清除确认后重建；取消时原档文本保持不变。
-            await click(page,"btn_save_reset");
+            await click(page,"btn_cancel");
             await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView?.isOpened &&
-                window.__skillBattlePreview.ui.topView.path.endsWith("/SkillBattleConfirmView.lh"));
-            await click(page,"dialogCancel");
+                window.__skillBattlePreview.ui.topView.path.endsWith("/UIMessageBoxView.lh"));
+            await click(page,"btn_cancel");
             await page.waitForFunction(()=>window.__skillBattlePreview.ui.topView?.isOpened &&
                 window.__skillBattlePreview.ui.topView.path.endsWith("/LobbySaveView.lh"));
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),text);
             await resetDialog(page);
-            await click(page,"dialogConfirm");
+            await click(page,"btn_ok");
             await page.waitForFunction(()=>window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh"));
             assert.equal(await page.evaluate(()=>window.__skillBattlePreview.trial.error),"");
             assert.equal(JSON.parse(await page.evaluate(key=>localStorage.getItem(key),key)).state.phase,"preparation");
@@ -219,7 +248,7 @@ async function shot(page, name, confirmation=false) {
         await page.evaluate(key => localStorage.removeItem(key),key);
         await page.reload(); await ready(page);
         await page.evaluate(({key,original}) => localStorage.setItem(key,original),{key,original});
-        await click(page,"btn_save_confirm");
+        await click(page,"btn_ok");
         assert.equal(await page.evaluate(key => localStorage.getItem(key),key),original);
         assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.path.endsWith("/LobbySaveView.lh")),true);
         assert.deepEqual(errors,[]);

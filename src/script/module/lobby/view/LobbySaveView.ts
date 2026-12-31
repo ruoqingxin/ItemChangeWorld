@@ -5,71 +5,50 @@ import { UIManager } from "../../../games/ui/UIManager";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 import { openLobbyScreen } from "../../gameplay/utils/GameplayNavigation";
-import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
-import { WarehouseSkinUtils } from "../../inventory/utils/WarehouseSkinUtils";
+import { UIMessageBoxView } from "../../tips/view/UIMessageBoxView";
+import { MessageBoxPanel } from "../../common/ui/MessageBoxPanel";
 
 export class LobbySaveView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/lobby/LobbySaveView.lh"; }
-    private title: Laya.GTextField;
-    private detail: Laya.GTextField;
-    private status: Laya.GTextField;
-    private errorText: Laya.GTextField;
-    private confirmText: Laya.GTextField;
-    private confirmSkin: Laya.GImage;
-    private confirmButton: Laya.GWidget;
-    private resetButton: Laya.GWidget;
-    private resetConfirmation: SkillBattleConfirmView;
+    private panel: MessageBoxPanel;
+    private resetConfirmation: UIMessageBoxView;
     private submitting = false;
 
     protected onConstruct(): void {
-        WarehouseSkinUtils.configure(this.view);
-        this.title = this.getElement("txt_save_title");
-        this.detail = this.getElement("txt_save_detail");
-        this.status = this.getElement("txt_save_status");
-        this.errorText = this.getElement("txt_save_error");
-        this.confirmText = this.getElement("txt_save_confirm");
-        this.confirmSkin = this.getElement("img_save_confirm");
-        this.confirmButton = this.getElement("btn_save_confirm");
-        this.resetButton = this.getElement("btn_save_reset");
+        this.panel = new MessageBoxPanel(this);
         UIViewportLayout.coverBackground(this.getElement("img_save_background"), this.view);
-        this.addClickListener(this.confirmButton, this.onClickConfirm);
-        this.addClickListener(this.resetButton, this.onClickReset);
+        this.addClickListener(this.panel.ok, this.onClickConfirm);
+        this.addClickListener(this.panel.cancel, this.onClickReset);
     }
 
     onOpen(): void {
         this.submitting = false;
-        this.errorText.text = "";
         this.refreshSave();
         Laya.stage.on(Laya.Event.KEY_DOWN, this, this.onKeyDown);
     }
 
     private refreshSave(): void {
         const trial = GameplayManager.getActive(), state = trial.inventory;
-        this.resetButton.visible = !!state || !!trial.error;
-        this.confirmButton.visible = !trial.error;
-        // 双按钮等宽，只有创建入口时加宽并居中。
-        this.confirmButton.width = this.confirmSkin.width = state ? this.resetButton.width : 220;
-        this.confirmText.width = this.confirmButton.width - 16;
-        this.confirmButton.x = state ? 292 : 170;
-        this.resetButton.x = trial.error ? 180 : 68;
+        const brand = "末 法 寻 仙";
         if (trial.error) {
-            this.title.text = "存档需要清除";
-            this.detail.text = "无法继续当前进度";
-            this.status.text = "重置后将从头开始，原进度无法恢复";
-            this.errorText.text = trial.error;
+            this.panel.refresh({
+                brand, title: "存档需要清除", content: "无法继续当前进度",
+                status: "重置后将从头开始，原进度无法恢复", error: trial.error, cancelText: "重置存档",
+            });
         } else if (state) {
-            this.title.text = "发现存档";
-            this.detail.text = state.phase === "preparation" ? "大厅整备" :
-                state.phase === "ended" ? "探索结束，等待结算" : "秘境探索中";
-            this.status.text = `愿力 ${state.wish}　·　生命 ${Math.max(0, Math.round(state.hp))}　·　体力 ${state.stamina ?? 0}`;
-            this.confirmText.text = state.phase === "preparation" ? "进入大厅" :
-                state.phase === "ended" ? "查看结算" : "继续探索";
+            this.panel.refresh({
+                brand, title: "发现存档",
+                content: state.phase === "preparation" ? "大厅整备" : state.phase === "ended" ? "探索结束，等待结算" : "秘境探索中",
+                status: `愿力 ${state.wish}　·　生命 ${Math.max(0, Math.round(state.hp))}　·　体力 ${state.stamina ?? 0}`,
+                okText: state.phase === "preparation" ? "进入大厅" : state.phase === "ended" ? "查看结算" : "继续探索",
+                cancelText: "重置存档",
+            });
         } else {
-            this.title.text = "创建存档";
-            this.detail.text = "游戏进度将保存在本设备";
-            this.status.text = "初始仓库开放 1 页，共 56 格";
-            this.confirmText.text = "创建存档并进入";
+            this.panel.refresh({
+                brand, title: "创建存档", content: "游戏进度将保存在本设备",
+                status: "初始仓库开放 1 页，共 56 格", okText: "创建存档并进入",
+            });
         }
     }
 
@@ -77,7 +56,7 @@ export class LobbySaveView extends UIBaseView {
     private onKeyDown(event: Laya.Event): void {
         const key = event.nativeEvent as KeyboardEvent;
         if (key?.key !== "Enter" || key.repeat || key.isComposing || UIManager.ins().topView !== this) return;
-        if (this.confirmButton.visible && GameplayManager.getActive().inventory) this.onClickConfirm();
+        if (this.panel.ok.visible && GameplayManager.getActive().inventory) this.onClickConfirm();
     }
 
     private onClickConfirm(): void {
@@ -86,24 +65,24 @@ export class LobbySaveView extends UIBaseView {
         try {
             const trial = GameplayManager.getActive();
             if (trial.error) {
-                this.errorText.text = "必须清除存档后才能进入游戏";
-                showMessageTip(this.errorText.text);
+                this.panel.error.text = "必须清除存档后才能进入游戏";
+                showMessageTip(this.panel.error.text);
                 return;
             }
             // 只有玩家确认后才建立真实整备档，读档不会重复发放初始物品。
             GameplayManager.createInitialSave();
             openLobbyScreen();
         } catch (error) {
-            this.errorText.text = `未能进入游戏：${(error as Error).message}`;
-            showMessageTip(this.errorText.text);
+            this.panel.error.text = `未能进入游戏：${(error as Error).message}`;
+            showMessageTip(this.panel.error.text);
         } finally { this.submitting = false; }
     }
 
     private onClickReset(): void {
-        if (this.submitting || this.resetConfirmation || !this.resetButton.visible) return;
-        this.resetConfirmation = UIManager.ins().openForm(SkillBattleConfirmView, {
+        if (this.submitting || this.resetConfirmation || !this.panel.cancel.visible) return;
+        this.resetConfirmation = UIManager.ins().openForm(UIMessageBoxView, {
             title: "重置存档",
-            detail: "将清除当前进度、物品、愿力及购买记录，\n重新建立初始存档。此操作无法撤销。",
+            content: "将清除当前进度、物品、愿力及购买记录，\n重新建立初始存档。此操作无法撤销。",
             confirmText: "重置并重新开始",
             confirm: () => {
                 GameplayManager.resetSaveConfirmed();

@@ -2,7 +2,7 @@ import { UITheme } from "../../common/ui/UIStyleTokens";
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import type { ExpeditionRunManager } from "../../expedition/manager/ExpeditionRunManager";
 import { UIManager } from "../../../games/ui/UIManager";
-import { SkillBattleConfirmView } from "../../gameplay/view/SkillBattleConfirmView";
+import { UIMessageBoxView } from "../../tips/view/UIMessageBoxView";
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import type { CombatRendererFactory } from "../../gameplay/utils/CombatRendererFactory";
@@ -236,8 +236,8 @@ export class BattleScreenController {
     protected requestConfirmation(title: string, detail: string, confirm: () => void, confirmText = "确认"): void {
         if (this.modalOpen || !this.opened) return;
         this.modalOpen = true;
-        this.popup = UIManager.ins().openForm(SkillBattleConfirmView, {
-            title, detail, confirmText, confirm,
+        this.popup = UIManager.ins().openForm(UIMessageBoxView, {
+            title, content: detail, confirmText, confirm,
             closed: () => {
                 this.modalOpen = false; this.popup = null; this.resetConfirm = false;
                 if (this.opened) this.refresh();

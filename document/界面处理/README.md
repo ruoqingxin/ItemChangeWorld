@@ -1,14 +1,14 @@
 # 界面处理进度
 
-更新：2026-12-31 · 18 个独立界面，15 个组件。
+更新：2026-12-31 · 18 个独立界面，16 个组件。
 
-**当前：01 存档页已优化，待用户确认。下一项：02 游戏大厅。**
+**当前：01 存档页与 15 通用消息框已共用面板，待用户确认。下一项：02 游戏大厅。**
 
-已定稿 0 ｜ 待确认 1 ｜ 待专项处理 15 ｜ 待核实用途 2
+已定稿 0 ｜ 待确认 2 ｜ 待专项处理 14 ｜ 待核实用途 2
 
 本表记录逐页处理进度。已接入背景或统一风格的页面仍需单独验收。每次处理后更新对应行和验收记录，用户确认后标为「已定稿」。开发规则见[整合开发入口](../09_整合开发/README.md)。
 
-[01 标准弹窗样板（待确认）](../09_整合开发/08_界面交互与资源要求.md#标准弹窗样板01-存档页待确认) · 03 设置和 15 通用确认框尚未按样板调整。
+[01 标准弹窗样板（待确认）](../09_整合开发/08_界面交互与资源要求.md#标准弹窗样板01-存档页待确认) · 01 和 15 共用 C16，03 设置待专项处理。
 
 ## 独立界面
 
@@ -28,7 +28,7 @@
 | 12 | 秘境实时战斗 | [RealmCombatTestView](../../assets/ui/prefab/module/skillBattle/RealmCombatTestView.lh) | 待专项处理 | 实际秘境战斗入口；已接入演武场背景 |
 | 13 | 单场战斗结算 | [RealmBattleResultView](../../assets/ui/prefab/module/expedition/RealmBattleResultView.lh) | 待专项处理 | 已收紧面板并跟随选区；复核掉落与返回 |
 | 14 | 探索总结算 | [RealmRunResultView](../../assets/ui/prefab/module/expedition/RealmRunResultView.lh) | 待专项处理 | 已跟随选区；复核结算信息与返回大厅 |
-| 15 | 通用确认弹窗 | [SkillBattleConfirmView](../../assets/ui/prefab/module/gameplay/SkillBattleConfirmView.lh) | 待专项处理 | 随 01 精简预载，已验证重置场景；其他场景待检查 |
+| 15 | 通用消息与确认弹窗 | [UIMessageBoxView](../../assets/ui/prefab/module/tips/UIMessageBoxView.lh) | 待确认 | 共用 C16，支持单按钮提示、双按钮确认和失败重试 |
 | 16 | 消息飘字提示 | [UIMessageTipView](../../assets/ui/prefab/module/tips/UIMessageTipView.lh) | 待专项处理 | 检查连续提示、停留时间与遮挡 |
 | 17 | 另一套战斗界面 | [SkillBattleCombatView](../../assets/ui/prefab/module/skillBattle/SkillBattleCombatView.lh) | 待核实用途 | 导航中有战斗分支，先确认与 12 的使用范围 |
 | 18 | 大厅皮肤预览 | [LobbySkinPreviewView](../../assets/ui/prefab/module/lobby/LobbySkinPreviewView.lh) | 待核实用途 | 尚未发现常规玩家入口 |
@@ -42,6 +42,11 @@
 - 交互：显示阶段、愿力、生命、体力。回车仅继续有效存档，创建与重置需点击，重置保留二次确认。
 - 加载：1920×1080 背景由 3.26 MB 降至 300 KB；确认框依赖从 190 项减至 5 项。接入字体前本地浏览器各测 3 次，首次打开中位数由 377 ms 降至 318 ms。
 - 验证：桌面、手机、小屏、平板、超宽屏浏览器测试通过，覆盖创建、继续、取消重置、写入失败、异常档及跨页更新。未验证 IDE 内嵌窗口与真机。
+
+### 15 通用消息与确认弹窗 · 待确认
+
+- 与 01 共用 C16，独立管理遮罩、确认、取消与关闭回调。存档重置、秘境放弃与撤离、试炼确认通过同一入口打开。
+- 浏览器验证：五种视口的重置确认、取消及失败重试；桌面单按钮提示与双按钮重用；秘境放弃取消保留进度，确认进入结算。
 
 ## 组件清单
 
@@ -64,3 +69,4 @@
 | C13 | 丹药槽 | [PotionSlotItem](../../assets/ui/prefab/common/skillBattle/PotionSlotItem.lh) | 待随页面检查 |
 | C14 | 主技能按钮 | [SkillMainButtonItem](../../assets/ui/prefab/common/skillBattle/SkillMainButtonItem.lh) | 待随页面检查 |
 | C15 | 小技能按钮 | [SkillMiniButtonItem](../../assets/ui/prefab/common/skillBattle/SkillMiniButtonItem.lh) | 待随页面检查 |
+| C16 | 标准弹窗面板 | [MessageBoxPanel](../../assets/ui/prefab/common/dialog/MessageBoxPanel.lh) | 01、15 已接入，待确认 |

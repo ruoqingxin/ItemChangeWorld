@@ -1,5 +1,11 @@
 {
   "ui/prefab/common/choice/ChoiceSlots.lh": [],
+  "ui/prefab/common/dialog/MessageBoxPanel.lh": [
+    "ui/atlas/module/warehouse/graphite/button-normal.png",
+    "ui/atlas/module/warehouse/graphite/page-selected.png",
+    "ui/texture/lobby/settings-panel.png",
+    "ui/texture/skillBattle/realm/title-line-r.png"
+  ],
   "ui/prefab/common/dialog/PagedReportPanel.lh": [
     "ui/texture/inventory/tooltip.png",
     "ui/texture/inventory/warehouse-body.png"
@@ -421,13 +427,6 @@
     "ui/texture/expedition/ancient-sect-core-bg.png",
     "ui/texture/expedition/ancient-sect-inner-bg.png",
     "ui/texture/expedition/ancient-sect-outer-bg.png"
-  ],
-  "ui/prefab/module/gameplay/SkillBattleConfirmView.lh": [
-    "ui/atlas/module/warehouse/graphite/button-normal.png",
-    "ui/atlas/module/warehouse/graphite/dim.png",
-    "ui/atlas/module/warehouse/graphite/page-selected.png",
-    "ui/atlas/module/warehouse/graphite/panel.png",
-    "ui/texture/skillBattle/realm/title-line-r.png"
   ],
   "ui/prefab/module/inventory/ItemDetailView.lh": [
     "ui/atlas/module/equipment/axe.png",
@@ -1605,11 +1604,8 @@
     "ui/texture/inventory/warehouse-body.png"
   ],
   "ui/prefab/module/lobby/LobbySaveView.lh": [
-    "ui/atlas/module/warehouse/graphite/button-normal.png",
-    "ui/atlas/module/warehouse/graphite/page-selected.png",
-    "ui/texture/common/hub_background.webp",
-    "ui/texture/lobby/settings-panel.png",
-    "ui/texture/skillBattle/realm/title-line-r.png"
+    "ui/prefab/common/dialog/MessageBoxPanel.lh",
+    "ui/texture/common/hub_background.webp"
   ],
   "ui/prefab/module/lobby/LobbySettingsView.lh": [
     "ui/atlas/module/lobby/check.png",
@@ -2483,6 +2479,10 @@
     "ui/texture/skillBattle/cards/ui/ring-mp.png",
     "ui/texture/skillBattle/cards/ui/slash.png",
     "ui/texture/skillBattle/cards/ui/veil.png"
+  ],
+  "ui/prefab/module/tips/UIMessageBoxView.lh": [
+    "ui/atlas/module/warehouse/graphite/dim.png",
+    "ui/prefab/common/dialog/MessageBoxPanel.lh"
   ],
   "ui/prefab/module/tips/UIMessageTipView.lh": [
     "ui/atlas/module/expedition/handpainted/map-notice-panel.png"
