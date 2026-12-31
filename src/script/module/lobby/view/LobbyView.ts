@@ -1,14 +1,17 @@
+import { UIColors } from "../../common/ui/UIStyleTokens";
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { UIManager } from "../../../games/ui/UIManager";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
-import { openMarketScreen, openRealmGate, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
+import { openMarketScreen, openRealmGate, openSkillBattleScreen, openTalismanCraftScreen } from "../../gameplay/utils/GameplayNavigation";
 import { LobbySettingsView } from "./LobbySettingsView";
 import { GameplayManager } from "../../gameplay/manager/GameplayManager";
 
 type Facility = {
-    node: Laya.GWidget; artwork: Laya.GWidget; plate: Laya.GImage; label: Laya.GTextField;
-    scale: number; centerOffset: number; bottomRatio: number;
+    node: Laya.GWidget; artwork: Laya.GImage; plate: Laya.GImage; label: Laya.GTextField;
+    designX: number; designY: number; designWidth: number; designHeight: number;
+    artX: number; artY: number; artWidth: number; artHeight: number;
+    plateCenterX: number; plateCenterY: number;
 };
 
 export class LobbyView extends UIBaseView {
@@ -18,7 +21,6 @@ export class LobbyView extends UIBaseView {
     private background: Laya.GImage;
     private wishText: Laya.GTextField;
     private opening = false;
-    private layoutScale = 1;
     private settingsIcon: Laya.GImage;
     private settingsIconX = 0;
     private settingsIconY = 0;
@@ -30,23 +32,29 @@ export class LobbyView extends UIBaseView {
         this.wishText = this.getElement("txt_wish_amount");
         const alchemy = this.getElement<Laya.GWidget>("btn_alchemy");
         const forge = this.getElement<Laya.GWidget>("btn_forge");
+        const talisman = this.getElement<Laya.GWidget>("btn_talisman");
         const warehouse = this.getElement<Laya.GWidget>("btn_warehouse");
-        const library = this.getElement<Laya.GWidget>("btn_library");
-        const realm = this.getElement<Laya.GWidget>("btn_realm");
         const market = this.getElement<Laya.GWidget>("btn_market");
-        this.addClickListener(alchemy, () => this.showNotice("炼丹炉尚未开放"));
-        this.addClickListener(forge, () => {
-            try{
-                const session=GameplayManager.getMapTrial();
-                session.inventoryCommand({type:"repairAll"});
-                this.refreshWish();
-                this.showNotice(`修理完成，剩余愿力 ${session.inventory.wish}`);
-            }catch(e){this.showNotice((e as Error).message);}
-        });
-        this.addClickListener(warehouse, this.onClickWarehouse);
-        this.addClickListener(library, () => this.showNotice("功法查阅与升级尚未开放"));
-        this.addClickListener(realm, this.onClickRealm);
-        this.addClickListener(market, this.onClickMarket);
+        const realm = this.getElement<Laya.GWidget>("btn_realm");
+        const compendium = this.getElement<Laya.GWidget>("btn_compendium");
+        // 7 个功能入口共用同一份点击与悬停；建筑精灵是独立层，热区与名称牌都能触发。
+        const actions = new Map<Laya.GWidget, () => void>([
+            [alchemy, () => this.showNotice("炼丹炉尚未开放")],
+            [forge, () => {
+                try{
+                    const session=GameplayManager.getMapTrial();
+                    session.inventoryCommand({type:"repairAll"});
+                    this.refreshWish();
+                    this.showNotice(`修理完成，剩余愿力 ${session.inventory.wish}`);
+                }catch(e){this.showNotice((e as Error).message);}
+            }],
+            [talisman, this.onClickTalisman],
+            [warehouse, this.onClickWarehouse],
+            [market, this.onClickMarket],
+            [realm, this.onClickRealm],
+            [compendium, () => this.showNotice("图鉴尚未开放")],
+        ]);
+        actions.forEach((action, button) => this.addClickListener(button, action));
         // 设置钮：齿轮轻微放大，给出可点的悬停反馈。
         const settingsButton = this.getElement<Laya.GWidget>("btn_settings");
         this.addClickListener(settingsButton, this.onClickSettings);
@@ -56,42 +64,58 @@ export class LobbyView extends UIBaseView {
         settingsButton.on(Laya.Event.MOUSE_OVER, this, () => this.setSettingsHover(true));
         settingsButton.on(Laya.Event.MOUSE_OUT, this, () => this.setSettingsHover(false));
         const facilities = [
-            { node: alchemy, artwork: this.getElement<Laya.GWidget>("box_alchemy_art"),
-                plate: this.getElement<Laya.GImage>("img_alchemy_plate"), label: this.getElement<Laya.GTextField>("txt_alchemy") },
-            { node: forge, artwork: this.getElement<Laya.GWidget>("box_forge_art"),
-                plate: this.getElement<Laya.GImage>("img_forge_plate"), label: this.getElement<Laya.GTextField>("txt_forge") },
-            { node: warehouse, artwork: this.getElement<Laya.GWidget>("box_warehouse_art"),
-                plate: this.getElement<Laya.GImage>("img_warehouse_plate"), label: this.getElement<Laya.GTextField>("txt_warehouse") },
-            { node: library, artwork: this.getElement<Laya.GWidget>("box_library_art"),
-                plate: this.getElement<Laya.GImage>("img_library_plate"), label: this.getElement<Laya.GTextField>("txt_library") },
-            { node: realm, artwork: this.getElement<Laya.GWidget>("box_realm_art"),
-                plate: this.getElement<Laya.GImage>("img_realm_plate"), label: this.getElement<Laya.GTextField>("txt_realm") },
-            { node: market, artwork: this.getElement<Laya.GWidget>("box_market_art"),
-                plate: this.getElement<Laya.GImage>("img_market_plate"), label: this.getElement<Laya.GTextField>("txt_market") },
+            { node: alchemy, artwork: this.getElement<Laya.GImage>("img_alchemy_building"),
+                plate: this.getElement<Laya.GImage>("img_alchemy_plate"),
+                label: this.getElement<Laya.GTextField>("txt_alchemy") },
+            { node: forge, artwork: this.getElement<Laya.GImage>("img_forge_building"),
+                plate: this.getElement<Laya.GImage>("img_forge_plate"),
+                label: this.getElement<Laya.GTextField>("txt_forge") },
+            { node: talisman, artwork: this.getElement<Laya.GImage>("img_talisman_building"),
+                plate: this.getElement<Laya.GImage>("img_talisman_plate"),
+                label: this.getElement<Laya.GTextField>("txt_talisman") },
+            { node: warehouse, artwork: this.getElement<Laya.GImage>("img_warehouse_building"),
+                plate: this.getElement<Laya.GImage>("img_warehouse_plate"),
+                label: this.getElement<Laya.GTextField>("txt_warehouse") },
+            { node: market, artwork: this.getElement<Laya.GImage>("img_market_building"),
+                plate: this.getElement<Laya.GImage>("img_market_plate"),
+                label: this.getElement<Laya.GTextField>("txt_market") },
+            { node: realm, artwork: this.getElement<Laya.GImage>("img_realm_building"),
+                plate: this.getElement<Laya.GImage>("img_realm_plate"),
+                label: this.getElement<Laya.GTextField>("txt_realm") },
+            { node: compendium, artwork: this.getElement<Laya.GImage>("img_compendium_building"),
+                plate: this.getElement<Laya.GImage>("img_compendium_plate"),
+                label: this.getElement<Laya.GTextField>("txt_compendium") },
         ];
-        // 预制体保存建筑比例和落脚位置，名称牌与文字独立于建筑缩放。
+        // 预制体保存 1280x720 设计坐标：独立建筑精灵、透明热区与名称牌各按自己的框定位。
         facilities.forEach(item => {
-            const { node: button } = item;
+            const { node: button, artwork, plate, label } = item;
             const entry: Facility = {
-                ...item, scale: item.artwork.scaleX,
-                centerOffset: button.x + button.width / 2 - 640,
-                bottomRatio: (button.y + button.height) / 720,
+                ...item,
+                designX: button.x, designY: button.y,
+                designWidth: button.width, designHeight: button.height,
+                artX: artwork.x, artY: artwork.y,
+                artWidth: artwork.width, artHeight: artwork.height,
+                plateCenterX: plate.x + plate.width / 2,
+                plateCenterY: plate.y + plate.height / 2,
             };
             this.facilities.push(entry);
-            button.on(Laya.Event.MOUSE_OVER, this, () => this.setFacilityHover(entry, true));
-            button.on(Laya.Event.MOUSE_OUT, this, () => this.setFacilityHover(entry, false));
+            // 名称牌是独立可点控件，必须开启鼠标命中，否则点牌面不会触发入口。
+            plate.mouseEnabled = true;
+            this.addClickListener(plate, actions.get(button)!);
+            [button, plate].forEach(target => {
+                target.on(Laya.Event.MOUSE_OVER, this, () => this.setFacilityHover(entry, true));
+                target.on(Laya.Event.MOUSE_OUT, this, () => this.setFacilityHover(entry, false));
+            });
+            // 文字是牌面子节点，点到文字也回落到牌面的点击。
+            label.mouseEnabled = false;
         });
         this.view.on(Laya.Event.RESIZE, this, this.updateLayout);
     }
 
-    /** 悬停反馈：建筑绕中心放大 3.5%，名称牌转暖金、文字提亮，热区不变。 */
+    /** 悬停反馈：提亮名称牌与文字；建筑精灵保持原画色彩，避免切图边缘泛色。 */
     private setFacilityHover(item: Facility, hover: boolean): void {
-        const base = item.scale * this.layoutScale;
-        const scale = hover ? base * 1.035 : base;
-        item.artwork.scale(scale, scale);
-        item.artwork.pos(item.artwork.width * (base - scale) / 2, item.artwork.height * (base - scale) / 2);
-        item.plate.color = hover ? "#ffe2b5" : "#ffffff";
-        item.label.color = hover ? "#fff8ea" : "#f4ecdf";
+        item.plate.color = hover ? UIColors.text : "#ffffff";
+        item.label.color = hover ? UIColors.goldStrong : UIColors.textStrong;
     }
 
     /** 设置钮悬停：齿轮绕中心放大 8%，返回界面或重排时由 updateLayout 复位。 */
@@ -122,29 +146,28 @@ export class LobbyView extends UIBaseView {
     private updateLayout(): void {
         const width = this.view.width, height = this.view.height;
         this.scene.size(width, height);
-        // 背景独立覆盖，裁切不会带动建筑、名称牌和命中区域。
+        // 背景与热区共用同一套等比覆盖变换，任何视口下命中区都与画面中的建筑对齐。
         const cover = Math.max(width / 1280, height / 720);
+        const offsetX = (width - 1280 * cover) / 2;
+        const offsetY = (height - 720 * cover) / 2;
         this.background.size(1280 * cover, 720 * cover);
-        this.background.pos((width - this.background.width) / 2, (height - this.background.height) / 2);
-        // 宽屏适度拉开庭院间距，保留近大远小的比例和建筑之间的通路。
-        const scale = Math.min(1.08, (width - 96) / 1184, (height - 112) / 608);
-        const spread = Math.min((width - 96) / 1184, height / 720 * 1.15);
-        this.layoutScale = scale;
+        this.background.pos(offsetX, offsetY);
         this.setSettingsHover(false);
         for (const item of this.facilities) {
-            const center = width / 2 + item.centerOffset * spread;
-            const bottom = height * item.bottomRatio;
-            const buildingScale = item.scale * scale;
-            // 回到未悬停基准（缩放、位移与高亮），再按当前视口重排。
-            item.artwork.pos(0, 0);
-            item.artwork.scale(buildingScale, buildingScale);
-            item.plate.color = "#ffffff";
-            item.label.color = "#f4ecdf";
-            item.node.size(item.artwork.width * buildingScale, item.artwork.height * buildingScale + item.plate.height + 2);
-            item.node.pos(center - item.node.width / 2, bottom - item.node.height);
-            item.plate.pos((item.node.width - item.plate.width) / 2, item.node.height - item.plate.height);
-            item.label.pos((item.node.width - item.label.width) / 2,
-                item.plate.y + (item.plate.height - item.label.height) / 2);
+            // 独立建筑精灵与热区共用同一套覆盖变换，任何视口下建筑与点击区都严格对齐。
+            item.artwork.pos(offsetX + item.artX * cover, offsetY + item.artY * cover);
+            item.artwork.size(item.artWidth * cover, item.artHeight * cover);
+            item.node.pos(offsetX + item.designX * cover, offsetY + item.designY * cover);
+            item.node.size(item.designWidth * cover, item.designHeight * cover);
+            // 名称牌保持 152x40 与 21px 字号，不随视口缩放，并保证不越出屏幕。
+            const plateX = Math.min(Math.max(offsetX + item.plateCenterX * cover - item.plate.width / 2, 16),
+                width - item.plate.width - 16);
+            const plateY = Math.min(Math.max(offsetY + item.plateCenterY * cover - item.plate.height / 2, 4),
+                height - item.plate.height - 18);
+            this.setFacilityHover(item, false);
+            item.plate.pos(plateX, plateY);
+            // 名称文字挂在牌面下，按牌内左上内缩定位，避免叠加牌面的全局坐标。
+            item.label.pos(12, 2);
         }
     }
 
@@ -155,6 +178,10 @@ export class LobbyView extends UIBaseView {
     }
     private onClickWarehouse(): void {
         try { openSkillBattleScreen("inventory"); }
+        catch (error) { this.showNotice((error as Error).message); }
+    }
+    private onClickTalisman(): void {
+        try { openTalismanCraftScreen(); }
         catch (error) { this.showNotice((error as Error).message); }
     }
 

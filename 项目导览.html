@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>末法寻仙 · 项目导览</title>
+<style>
+    :root {
+        --bg: #14120e;
+        --bg-soft: #191611;
+        --panel: #1e1a14;
+        --panel-2: #241f18;
+        --line: #3a3227;
+        --line-soft: #2b251d;
+        --bronze: #c9a46a;
+        --bronze-dim: #8d7550;
+        --ink: #ece4d6;
+        --ink-soft: #c9bfae;
+        --muted: #948a79;
+        --ember: #b4644b;
+        --jade: #7f9b83;
+        --sidebar: 272px;
+        --radius: 14px;
+        --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+        --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+        --serif: "Songti SC", SimSun, "Noto Serif SC", "Source Han Serif SC", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.75;
+        background:
+            radial-gradient(1100px 620px at 82% -10%, rgba(201, 164, 106, .10), transparent 60%),
+            radial-gradient(900px 540px at -8% 30%, rgba(180, 100, 75, .07), transparent 62%),
+            linear-gradient(180deg, #17140f 0%, var(--bg) 42%, #12100c 100%);
+        background-attachment: fixed;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: .5;
+        background-image:
+            repeating-linear-gradient(0deg, rgba(255, 255, 255, .012) 0 1px, transparent 1px 3px),
+            repeating-linear-gradient(90deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 4px);
+        mix-blend-mode: overlay;
+    }
+
+    a { color: var(--bronze); text-decoration: none; }
+    a:hover { color: #e2c48f; }
+
+    code, pre, kbd { font-family: var(--mono); }
+
+    ::selection { background: rgba(201, 164, 106, .28); color: #fff8ea; }
+
+    /* ---------- 顶部进度与品牌 ---------- */
+    .progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 2px;
+        width: 0;
+        background: linear-gradient(90deg, var(--bronze-dim), var(--bronze), #efd7a7);
+        z-index: 60;
+        transition: width .12s linear;
+    }
+
+    .topbar {
+        position: fixed;
+        top: 0; right: 0;
+        left: var(--sidebar);
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 34px;
+        border-bottom: 1px solid var(--line-soft);
+        background: rgba(20, 18, 14, .84);
+        backdrop-filter: blur(10px);
+        z-index: 40;
+    }
+
+    .topbar .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-family: var(--serif);
+        letter-spacing: .12em;
+    }
+
+    .topbar .brand strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .topbar .brand span { font-size: 12px; color: var(--muted); letter-spacing: .18em; }
+
+    .topbar .meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: .05em;
+    }
+
+    .topbar .dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--jade);
+        box-shadow: 0 0 10px rgba(127, 155, 131, .9);
+    }
+
+    /* ---------- 侧栏 ---------- */
+    .sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        width: var(--sidebar);
+        padding: 26px 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        border-right: 1px solid var(--line-soft);
+        background:
+            linear-gradient(180deg, rgba(30, 26, 20, .92), rgba(18, 16, 12, .94));
+        backdrop-filter: blur(8px);
+        z-index: 45;
+        overflow-y: auto;
+    }
+
+    .side-brand { padding: 0 8px 16px; border-bottom: 1px solid var(--line-soft); }
+
+    .side-brand .seal {
+        width: 46px; height: 46px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        place-items: center;
+        border: 1px solid var(--bronze-dim);
+        border-radius: 4px;
+        color: var(--bronze);
+        font-family: var(--serif);
+        font-size: 15px;
+        line-height: 1;
+        margin-bottom: 12px;
+        background: rgba(201, 164, 106, .05);
+        box-shadow: inset 0 0 0 3px rgba(20, 18, 14, .9), inset 0 0 0 4px rgba(201, 164, 106, .18);
+    }
+
+    .side-brand h2 {
+        margin: 0 0 4px;
+        font-family: var(--serif);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        color: var(--ink);
+    }
+
+    .side-brand p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: .16em;
+    }
+
+    .nav { display: flex; flex-direction: column; gap: 2px; }
+
+    .nav a {
+        position: relative;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 9px 10px 9px 12px;
+        border-radius: 8px;
+        color: var(--ink-soft);
+        font-size: 13.5px;
+        letter-spacing: .06em;
+        transition: background .18s, color .18s;
+    }
+
+    .nav a i {
+        font-style: normal;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--bronze-dim);
+        letter-spacing: 0;
+    }
+
+    .nav a:hover { background: rgba(201, 164, 106, .06); color: var(--ink); }
+
+    .nav a.active {
+        background: linear-gradient(90deg, rgba(201, 164, 106, .14), rgba(201, 164, 106, .02));
+        color: #f4ead8;
+    }
+
+    .nav a.active::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 8px; bottom: 8px;
+        width: 2px;
+        background: var(--bronze);
+        box-shadow: 0 0 8px rgba(201, 164, 106, .8);
+    }
+
+    .side-facts {
+        margin-top: auto;
+        padding: 14px 12px;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .015);
+    }
+
+    .side-facts h3 {
+        margin: 0 0 10px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: .22em;
+    }
+
+    .side-facts dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 7px 10px;
+        font-size: 12px;
+    }
+
+    .side-facts dt { color: var(--muted); }
+    .side-facts dd { margin: 0; color: var(--ink-soft); font-family: var(--mono); font-size: 11.5px; }
+
+    /* ---------- 主内容 ---------- */
+    main {
+        position: relative;
+        z-index: 1;
+        margin-left: var(--sidebar);
+        padding: 58px 0 0;
+    }
+
+    .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 42px;
+    }
+
+    section { padding: 64px 0 8px; scroll-margin-top: 74px; }
+
+    .section-head { margin-bottom: 28px; }
+
+    .section-head .label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .24em;
+        color: var(--bronze-dim);
+        text-transform: uppercase;
+    }
+
+    .section-head .label::after {
+        content: "";
+        width: 54px; height: 1px;
+        background: linear-gradient(90deg, var(--line), transparent);
+    }
+
+    .section-head h2 {
+        margin: 8px 0 6px;
+        font-family: var(--serif);
+        font-size: 31px;
+        font-weight: 600;
+        letter-spacing: .06em;
+    }
+
+    .section-head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 720px; }
+
+    /* ---------- 首屏 ---------- */
+    .hero { padding-top: 78px; }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+        gap: 34px;
+        align-items: start;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11.5px;
+        letter-spacing: .2em;
+        color: var(--bronze);
+        text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+        content: "";
+        width: 7px; height: 7px;
+        transform: rotate(45deg);
+        border: 1px solid var(--bronze);
+    }
+
+    .hero h1 {
+        margin: 18px 0 12px;
+        font-family: var(--serif);
+        font-size: clamp(44px, 6vw, 70px);
+        line-height: 1.06;
+        font-weight: 600;
+        letter-spacing: .1em;
+        background: linear-gradient(100deg, #f7eeda 0%, #d8bd8e 46%, #a8895f 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero .sub {
+        margin: 0 0 22px;
+        max-width: 560px;
+        color: var(--ink-soft);
+        font-size: 15.5px;
+        line-height: 1.9;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+
+    .badge {
+        padding: 5px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .02);
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        letter-spacing: .05em;
+    }
+
+    .badge b { color: var(--bronze); font-weight: 500; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, .02);
+        color: var(--ink-soft);
+        font-size: 13px;
+        cursor: pointer;
+        transition: border-color .18s, color .18s, background .18s;
+    }
+
+    .btn:hover { border-color: var(--bronze-dim); color: var(--ink); background: rgba(201, 164, 106, .07); }
+
+    .btn.primary {
+        border-color: rgba(201, 164, 106, .55);
+        background: linear-gradient(180deg, rgba(201, 164, 106, .18), rgba(201, 164, 106, .07));
+        color: #f5e8cf;
+    }
+
+    .hero-note {
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    .quick-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background:
+            linear-gradient(160deg, rgba(201, 164, 106, .10), rgba(201, 164, 106, 0) 42%),
+            var(--panel);
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, .32);
+    }
+
+    .quick-card h3 {
+        margin: 0 0 4px;
+        font-family: var(--serif);
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: .08em;
+    }
+
+    .quick-card > p { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+
+    .quick-step {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 10px;
+        padding: 10px 0;
+        border-top: 1px dashed var(--line-soft);
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+    }
+
+    .quick-step:first-of-type { border-top: 0; }
+
+    .quick-step b {
+        display: grid;
+        place-items: center;
+        width: 22px; height: 22px;
+        border: 1px solid var(--bronze-dim);
+        border-radius: 50%;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 400;
+        color: var(--bronze);
+    }
+
+    .quick-step code {
+        display: block;
+        margin-top: 3px;
+        font-size: 11.5px;
+        color: #e4cfa6;
+        word-break: break-all;
+    }
+
+    .stat-strip {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: rgba(255, 255, 255, .015);
+    }
+
+    .stat {
+        padding: 16px 18px;
+        border-left: 1px solid var(--line-soft);
+    }
+
+    .stat:first-child { border-left: 0; }
+
+    .stat strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--bronze);
+        letter-spacing: .04em;
+    }
+
+    .stat span { font-size: 11.5px; color: var(--muted); letter-spacing: .06em; }
+
+    /* ---------- 通用卡片 / 标签页 ---------- */
+    .tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, .22);
+        margin-bottom: 20px;
+    }
+
+    .tab {
+        padding: 7px 15px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 13px;
+        cursor: pointer;
+        transition: background .18s, color .18s;
+    }
+
+    .tab:hover { color: var(--ink-soft); }
+
+    .tab.active {
+        background: linear-gradient(180deg, rgba(201, 164, 106, .2), rgba(201, 164, 106, .08));
+        color: #f4e7ce;
+        box-shadow: inset 0 0 0 1px rgba(201, 164, 106, .35);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fade .22s ease both; }
+
+    @keyframes fade {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+        padding: 24px 26px;
+    }
+
+    .card + .card { margin-top: 14px; }
+
+    .card h3 {
+        margin: 0 0 6px;
+        font-family: var(--serif);
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: .05em;
+    }
+
+    .card p { margin: 0 0 10px; color: var(--ink-soft); font-size: 13.5px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; }
+
+    .steps li {
+        position: relative;
+        padding: 0 0 16px 40px;
+        counter-increment: step;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+    }
+
+    .steps li::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0; top: 1px;
+        width: 25px; height: 25px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--bronze-dim);
+        border-radius: 50%;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--bronze);
+    }
+
+    .steps li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 13px; top: 30px; bottom: 2px;
+        width: 1px;
+        background: linear-gradient(180deg, var(--line), transparent);
+    }
+
+    .steps li:last-child { padding-bottom: 0; }
+
+    .steps b { color: var(--ink); font-weight: 500; }
+
+    .steps .path {
+        display: inline-block;
+        margin-top: 4px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: #dec79d;
+        word-break: break-all;
+    }
+
+    /* ---------- 命令块 ---------- */
+    .cmd {
+        margin: 12px 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #100e0a;
+    }
+
+    .cmd-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, .02);
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: .08em;
+    }
+
+    .cmd-head .lights { display: inline-flex; gap: 5px; margin-right: 9px; vertical-align: middle; }
+    .cmd-head .lights i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); display: inline-block; }
+    .cmd-head .lights i:first-child { background: #6b4a3d; }
+    .cmd-head .lights i:nth-child(2) { background: #6b5f3d; }
+    .cmd-head .lights i:last-child { background: #45604b; }
+
+    .copy {
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 11px;
+        padding: 2px 9px;
+        cursor: pointer;
+        transition: color .16s, border-color .16s;
+        white-space: nowrap;
+    }
+
+    .copy:hover { color: var(--bronze); border-color: var(--bronze-dim); }
+    .copy.done { color: var(--jade); border-color: rgba(127, 155, 131, .6); }
+
+    .cmd pre {
+        margin: 0;
+        padding: 13px 15px;
+        overflow-x: auto;
+        font-size: 12.5px;
+        line-height: 1.8;
+        color: #e8dcc4;
+        tab-size: 4;
+    }
+
+    .cmd pre .c { color: #7e776a; }
+    .cmd pre .k { color: #d9ae74; }
+    .cmd pre .s { color: #a9b99a; }
+
+    .hint {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-left: 2px solid var(--bronze-dim);
+        border-radius: 0 8px 8px 0;
+        background: rgba(201, 164, 106, .055);
+        font-size: 12.5px;
+        color: var(--ink-soft);
+    }
+
+    .hint.warn { border-left-color: var(--ember); background: rgba(180, 100, 75, .07); }
+    .hint b { color: var(--bronze); font-weight: 500; }
+    .hint.warn b { color: #d08b72; }
+
+    /* ---------- 表格 ---------- */
+    .table-wrap {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--panel);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+    th, td {
+        padding: 11px 16px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line-soft);
+    }
+
+    th {
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: .12em;
+        color: var(--muted);
+        background: rgba(255, 255, 255, .022);
+        white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(201, 164, 106, .035); }
+
+    td code, .inline-code {
+        padding: 1px 6px;
+        border: 1px solid var(--line-soft);
+        border-radius: 4px;
+        background: rgba(0, 0, 0, .25);
+        font-size: 11.8px;
+        color: #e2cda7;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    td .desc { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+
+    /* ---------- 目录树 ---------- */
+    .tree {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+        overflow: hidden;
+    }
+
+    .tree details { border-bottom: 1px solid var(--line-soft); }
+    .tree details:last-child { border-bottom: 0; }
+
+    .tree summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 18px;
+        cursor: pointer;
+        list-style: none;
+        font-size: 13.5px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, .018);
+        transition: background .16s;
+    }
+
+    .tree summary::-webkit-details-marker { display: none; }
+
+    .tree summary:hover { background: rgba(201, 164, 106, .05); }
+
+    .tree summary::before {
+        content: "+";
+        width: 17px; height: 17px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--bronze-dim);
+        transition: transform .18s;
+    }
+
+    .tree details[open] > summary::before { content: "−"; }
+
+    .tree summary .cnt {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--muted);
+        letter-spacing: .06em;
+    }
+
+    .tree-body { padding: 6px 0 12px; }
+
+    .row {
+        display: grid;
+        grid-template-columns: minmax(210px, 320px) 1fr;
+        gap: 18px;
+        padding: 6px 20px 6px 46px;
+        font-size: 12.8px;
+        line-height: 1.65;
+    }
+
+    .row:hover { background: rgba(201, 164, 106, .035); }
+
+    .row .p {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: #e0cba4;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .row .d { color: var(--muted); }
+
+    .row.l2 { padding-left: 70px; }
+    .row.l2 .p { color: #cfbf9f; }
+
+    .row .tag {
+        display: inline-block;
+        margin-left: 7px;
+        padding: 0 6px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        font-family: var(--sans);
+        font-size: 9.5px;
+        color: var(--muted);
+        vertical-align: 1px;
+        white-space: nowrap;
+    }
+
+    /* ---------- 启动链路 ---------- */
+    .boot {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .boot::before {
+        content: "";
+        position: absolute;
+        left: 9px; top: 12px; bottom: 12px;
+        width: 1px;
+        background: linear-gradient(180deg, var(--bronze-dim), var(--line), transparent);
+    }
+
+    .boot-step { position: relative; padding: 0 0 20px; }
+
+    .boot-step::before {
+        content: "";
+        position: absolute;
+        left: -26px; top: 7px;
+        width: 9px; height: 9px;
+        transform: rotate(45deg);
+        border: 1px solid var(--bronze);
+        background: var(--bg);
+    }
+
+    .boot-step:last-child { padding-bottom: 0; }
+
+    .boot-step h4 {
+        margin: 0 0 3px;
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 500;
+        color: #ecd9b4;
+        letter-spacing: .02em;
+        word-break: break-all;
+    }
+
+    .boot-step p { margin: 0; font-size: 12.8px; color: var(--muted); }
+    .boot-step p b { color: var(--ink-soft); font-weight: 500; }
+
+    /* ---------- 模块卡 ---------- */
+    .modules {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .module {
+        position: relative;
+        padding: 20px 22px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: linear-gradient(160deg, rgba(255, 255, 255, .022), rgba(255, 255, 255, 0) 55%), var(--panel);
+        transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+
+    .module:hover {
+        border-color: rgba(201, 164, 106, .38);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+    }
+
+    .module .no {
+        position: absolute;
+        top: 16px; right: 18px;
+        font-family: var(--serif);
+        font-size: 22px;
+        color: rgba(201, 164, 106, .28);
+    }
+
+    .module h4 {
+        margin: 0 0 2px;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: .06em;
+    }
+
+    .module .dir {
+        display: block;
+        margin-bottom: 10px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--bronze-dim);
+        letter-spacing: .04em;
+    }
+
+    .module p { margin: 0 0 12px; font-size: 12.8px; color: var(--ink-soft); line-height: 1.75; }
+
+    .module ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .module li {
+        padding: 1px 7px;
+        border: 1px solid var(--line-soft);
+        border-radius: 4px;
+        background: rgba(0, 0, 0, .18);
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--muted);
+    }
+
+    .module.wide { grid-column: 1 / -1; }
+
+    .sub-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .sub-card {
+        padding: 15px 17px;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .015);
+    }
+
+    .sub-card h5 { margin: 0 0 4px; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .sub-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .sub-card code { font-size: 10.8px; color: #d8c39a; }
+
+    /* ---------- 配置链路 ---------- */
+    .chain {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        margin: 18px 0 20px;
+    }
+
+    .chain-node {
+        position: relative;
+        padding: 13px 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, .018);
+        font-size: 11.5px;
+        line-height: 1.6;
+    }
+
+    .chain-node b { display: block; margin-bottom: 3px; color: var(--ink); font-size: 12.5px; font-weight: 500; }
+    .chain-node span { color: var(--muted); font-family: var(--mono); font-size: 10.5px; word-break: normal; overflow-wrap: anywhere; }
+
+    .chain-node:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        right: -9px; top: 50%;
+        transform: translateY(-50%);
+        color: var(--bronze-dim);
+        font-size: 11px;
+        z-index: 1;
+    }
+
+    .facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+    }
+
+    .fact {
+        padding: 15px 17px;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .012);
+    }
+
+    .fact h5 { margin: 0 0 5px; font-size: 12.5px; color: var(--bronze); font-weight: 500; letter-spacing: .05em; }
+    .fact p { margin: 0; font-size: 12.3px; color: var(--ink-soft); line-height: 1.75; }
+    .fact code { font-size: 11px; color: #e0cba4; word-break: normal; overflow-wrap: anywhere; }
+
+    /* ---------- 约定 ---------- */
+    .rules { counter-reset: rule; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    .rule {
+        position: relative;
+        padding: 17px 19px 16px 50px;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .012);
+        counter-increment: rule;
+    }
+
+    .rule::before {
+        content: counter(rule, decimal-leading-zero);
+        position: absolute;
+        left: 16px; top: 17px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--bronze-dim);
+    }
+
+    .rule h5 { margin: 0 0 5px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .rule p { margin: 0; font-size: 12.4px; color: var(--muted); line-height: 1.75; }
+    .rule code { font-size: 11px; color: #dcc69f; word-break: normal; overflow-wrap: anywhere; }
+
+    /* ---------- 页脚 ---------- */
+    footer {
+        margin-top: 66px;
+        padding: 26px 0 40px;
+        border-top: 1px solid var(--line-soft);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 11.5px;
+        color: var(--muted);
+        letter-spacing: .05em;
+    }
+
+    .to-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        font-family: var(--sans);
+        font-size: 11.5px;
+        cursor: pointer;
+    }
+
+    .to-top:hover { color: var(--bronze); }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 1080px) {
+        :root { --sidebar: 236px; }
+        .wrap { padding: 0 28px; }
+        .hero-grid { grid-template-columns: 1fr; }
+        .quick-card { max-width: 560px; }
+        .modules { grid-template-columns: 1fr; }
+        .sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .chain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .chain-node:nth-child(3)::after { display: none; }
+    }
+
+    @media (max-width: 820px) {
+        .sidebar { display: none; }
+        .topbar { left: 0; padding: 0 18px; }
+        .topbar .meta span:first-child { display: none; }
+        main { margin-left: 0; }
+        .wrap { padding: 0 18px; }
+        section { padding-top: 48px; }
+        .hero { padding-top: 52px; }
+        .stat-strip { grid-template-columns: repeat(2, 1fr); }
+        .stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--line-soft); }
+        .stat:nth-child(4) { border-top: 1px solid var(--line-soft); }
+        .row { grid-template-columns: 1fr; gap: 1px; padding-left: 40px; }
+        .row.l2 { padding-left: 56px; }
+        .chain { grid-template-columns: 1fr; }
+        .chain-node:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -12px; transform: translateX(-50%); }
+        .chain-node:nth-child(3)::after { display: block; }
+        .facts, .rules { grid-template-columns: 1fr; }
+        .sub-grid { grid-template-columns: 1fr; }
+        .topbar .brand span { display: none; }
+    }
+
+    @media (max-width: 520px) {
+        .stat-strip { grid-template-columns: 1fr; }
+        .stat { border-left: 0; border-top: 1px solid var(--line-soft); }
+        .stat:first-child { border-top: 0; }
+        .card { padding: 19px 17px; }
+        .module { padding: 18px 16px; }
+        .section-head h2 { font-size: 25px; }
+        .hero h1 { letter-spacing: .06em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    @media print {
+        .sidebar, .topbar, .progress, .hero-actions, .copy, .to-top { display: none !important; }
+        main { margin: 0; padding: 0; }
+        body { background: #fff; color: #222; }
+        .panel { display: block !important; }
+        .tree details { display: block; }
+    }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+    <div class="brand"><strong>末法寻仙</strong><span>PROJECT GUIDE</span></div>
+    <div class="meta">
+        <span>ItemChangeWorld</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>LayaAir 3.4</span>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <div class="side-brand">
+        <div class="seal" aria-hidden="true"><span>末</span><span>法</span><span>寻</span><span>仙</span></div>
+        <h2>项目导览</h2>
+        <p>ITEMCHANGEWORLD</p>
+    </div>
+
+    <nav class="nav" aria-label="页面目录">
+        <a href="#overview"><i>00</i>概览</a>
+        <a href="#run"><i>01</i>运行起来</a>
+        <a href="#build"><i>02</i>构建与校验</a>
+        <a href="#structure"><i>03</i>目录结构</a>
+        <a href="#boot"><i>04</i>启动链路</a>
+        <a href="#modules"><i>05</i>主要模块</a>
+        <a href="#data"><i>06</i>配置与存档</a>
+        <a href="#conventions"><i>07</i>开发约定</a>
+    </nav>
+
+    <div class="side-facts">
+        <h3>仓库现状</h3>
+        <dl>
+            <dt>src/script TS</dt><dd>125</dd>
+            <dt>模块预制体</dt><dd>20</dd>
+            <dt>公共预制体</dt><dd>13</dd>
+            <dt>运行配置表</dt><dd>40</dd>
+            <dt>设计分辨率</dt><dd>1280×720</dd>
+        </dl>
+    </div>
+</aside>
+
+<main>
+<div class="wrap">
+
+    <!-- ================= 00 概览 ================= -->
+    <section id="overview" class="hero">
+        <div class="hero-grid">
+            <div>
+                <span class="eyebrow">ItemChangeWorld · 项目导览</span>
+                <h1>末法寻仙</h1>
+                <p class="sub">
+                    一款以「搜打撤」秘境探索为核心的横屏 H5 修仙游戏。玩家在限定时间内选择路线、搜索资源、
+                    装配符箓与装备，用实时战斗闯过敌人，最后带着战利品撤离。工程基于 LayaAir 3.4 + TypeScript，
+                    当前主流程由大厅、秘境探索、凡阶实时战斗、储物与坊市构成。
+                </p>
+                <div class="badges">
+                    <span class="badge">引擎 <b>LayaAir 3.4.0-beta.1</b></span>
+                    <span class="badge">语言 <b>TypeScript</b></span>
+                    <span class="badge">屏幕 <b>1280×720 横屏</b></span>
+                    <span class="badge">形态 <b>Web / H5</b></span>
+                    <span class="badge">UI <b>Laya UI2 + Spine 3.8</b></span>
+                </div>
+                <div class="hero-actions">
+                    <a class="btn primary" href="#run">先看怎么跑</a>
+                    <a class="btn" href="#structure">浏览目录</a>
+                    <a class="btn" href="#modules">模块地图</a>
+                </div>
+                <p class="hero-note">本页是静态导览页，可直接双击打开，不依赖本地服务器。</p>
+            </div>
+
+            <div class="quick-card">
+                <h3>30 秒上手</h3>
+                <p>已安装 LayaAirIDE 与 Node.js 时</p>
+                <div class="quick-step">
+                    <b>1</b>
+                    <div>用 LayaAirIDE 打开项目根目录<code>E:\NowChange\ItemChangeWorld</code></div>
+                </div>
+                <div class="quick-step">
+                    <b>2</b>
+                    <div>打开启动场景并运行<code>assets/resources/StartScene.ls</code></div>
+                </div>
+                <div class="quick-step">
+                    <b>3</b>
+                    <div>或不开 IDE，直接浏览器预览<code>npm run preview → 127.0.0.1:18095</code></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-strip">
+            <div class="stat"><strong>125</strong><span>src/script 下的 TypeScript 文件</span></div>
+            <div class="stat"><strong>33</strong><span>界面预制体（20 模块 + 13 公共）</span></div>
+            <div class="stat"><strong>40</strong><span>Luban 运行配置表</span></div>
+            <div class="stat"><strong>8</strong><span>业务模块</span></div>
+        </div>
+    </section>
+
+    <!-- ================= 01 运行 ================= -->
+    <section id="run">
+        <div class="section-head">
+            <span class="label">01 / Run</span>
+            <h2>运行起来</h2>
+            <p>项目根目录没有可直接双击的游戏入口页。正式运行有两条路：LayaAirIDE 运行（走完整资源导入管线），或仓库自带的浏览器预览服务（不打开 IDE 编辑器）。</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="运行方式">
+            <button class="tab active" role="tab" aria-selected="true" data-tab="run-ide">LayaAirIDE 运行（推荐）</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="run-preview">浏览器快速预览</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="run-config">改了配置表后</button>
+        </div>
+
+        <div class="panel active" id="run-ide" role="tabpanel">
+            <div class="card">
+                <h3>用 IDE 跑正式工程</h3>
+                <p>这是验收界面、检查图片导入效果的标准方式。IDE 会把 TS 与资源编译到 <span class="inline-code">bin/</span>，再通过本地端口提供预览。</p>
+                <ol class="steps">
+                    <li>
+                        <b>启动 LayaAirIDE 3.4。</b>本机安装在
+                        <span class="path">%LOCALAPPDATA%\Programs\LayaAirIDE\LayaAirIDE.exe</span>
+                    </li>
+                    <li>
+                        <b>打开项目。</b>选择「打开项目」，指向项目根目录
+                        <span class="path">E:\NowChange\ItemChangeWorld</span>
+                        （根目录的 <span class="inline-code">ItemChangeWorld.laya</span> 是工程标识）。
+                    </li>
+                    <li>
+                        <b>打开启动场景。</b>
+                        <span class="path">assets/resources/StartScene.ls</span>
+                        <br>它的 uuid 已写入 <span class="inline-code">settings/BuildSettings.json</span> 的 <span class="inline-code">startupScene</span>。
+                    </li>
+                    <li>
+                        <b>点运行 / 预览。</b>IDE 内嵌窗口会启动游戏。工程里的 <span class="inline-code">.vscode/launch.json</span> 调试配置使用
+                        <span class="inline-code">http://localhost:18090</span>、<span class="inline-code">webRoot</span> 指向 <span class="inline-code">bin/</span>；实际端口以 IDE 运行面板为准。
+                    </li>
+                    <li>
+                        <b>换图或改预制体后重开 IDE。</b>新增 PNG 需要 IDE 重新走导入管线，浏览器预览不能代替 IDE 内嵌窗口实显。
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="panel" id="run-preview" role="tabpanel">
+            <div class="card">
+                <h3>不打开 IDE，直接在浏览器里跑</h3>
+                <p>仓库自带 <span class="inline-code">tools/preview-skill-battle.cjs</span>：借用本机 LayaAirIDE 自带的 esbuild 在内存中打包 <span class="inline-code">src/</span>，直接提供真实预制体、配置和 Laya 引擎库。</p>
+                <div class="cmd">
+                    <div class="cmd-head"><span><span class="lights"><i></i><i></i><i></i></span>PowerShell · 项目根目录</span><button class="copy" data-copy="npm install">复制</button></div>
+                    <pre><span class="c"># 首次需要安装开发依赖（typescript / playwright / sharp）</span>
+npm install
+
+<span class="c"># 启动预览，默认地址 http://127.0.0.1:18095</span>
+npm run preview</pre>
+                </div>
+                <div class="cmd">
+                    <div class="cmd-head"><span><span class="lights"><i></i><i></i><i></i></span>PowerShell · 换端口 / 指定 IDE 引擎</span><button class="copy" data-copy="$env:PORT=18195; npm run preview">复制</button></div>
+                    <pre><span class="c"># 18095 被占用时换端口</span>
+$env:PORT=18195; npm run preview
+
+<span class="c"># 自动找不到 LayaAirIDE 引擎时，手动指定 resources 目录</span>
+$env:LAYA_IDE_RESOURCES="C:\Users\Administrator\AppData\Local\Programs\LayaAirIDE\resources"
+npm run preview</pre>
+                </div>
+                <div class="hint">
+                    <b>原理与边界：</b>预览服务只读返回 <span class="inline-code">assets/</span> 文件，并在请求 <span class="inline-code">/preview.js</span> 时即时编译 TS，不落盘、不改工程。它不经过 IDE 的 <span class="inline-code">.meta</span> 导入管线，所以浏览器通过不等于 IDE 内嵌窗口或真机验收通过。
+                </div>
+            </div>
+        </div>
+
+        <div class="panel" id="run-config">
+            <div class="card">
+                <h3>先导表，再运行</h3>
+                <p>配置源不在客户端仓库，而在 <span class="inline-code">E:\NowChange\config</span>。改动 Excel 后必须用统一脚本导出，不能手改生成文件。</p>
+                <div class="cmd">
+                    <div class="cmd-head"><span><span class="lights"><i></i><i></i><i></i></span>导出客户端配置</span><button class="copy" data-copy="E:\NowChange\config\gen_client.bat">复制</button></div>
+                    <pre><span class="c"># 清理旧导出 → Luban → 打包 → 同步客户端</span>
+E:\NowChange\config\gen_client.bat</pre>
+                </div>
+                <ul class="steps">
+                    <li>源表按<b>战斗、技能、敌人、物品、装备、储物、地图、坊市</b>八类维护，另有 <span class="inline-code">__tables__</span>、<span class="inline-code">__enums__</span> 负责注册与枚举。</li>
+                    <li>导出结果同步到 <span class="inline-code">assets/config/configbin.bin</span>（40 张运行表打包）与 <span class="inline-code">src/script/config/schema.ts</span>（生成代码）。</li>
+                    <li>配置签名变化后，旧探索档会提示「配置已改变，请明确重建探索存档」，不自动迁移、不静默清档。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 02 构建与校验 ================= -->
+    <section id="build">
+        <div class="section-head">
+            <span class="label">02 / Build &amp; Check</span>
+            <h2>构建与校验</h2>
+            <p>游戏产物由 LayaAirIDE 的「构建发布」生成；<span class="inline-code">npm</span> 脚本负责类型检查、UI 结构校验、规则测试与浏览器回归，不负责出游戏包。</p>
+        </div>
+
+        <div class="fact-grid facts">
+            <div class="fact">
+                <h5>构建发布</h5>
+                <p>在 LayaAirIDE 中打开「构建发布」，选择 Web / H5 目标生成发布产物。本仓库不保存构建产物（<span class="inline-code">.gitignore</span> 已排除 <span class="inline-code">/release</span>），输出目录以 IDE 发布面板为准。</p>
+            </div>
+            <div class="fact">
+                <h5>为什么没有 npm build</h5>
+                <p>Laya 的 TS 编译、图集与资源引用由 IDE 管理；<span class="inline-code">tsconfig.json</span> 设置了 <span class="inline-code">noEmit</span>，<span class="inline-code">npm run check</span> 只做全量类型检查。</p>
+            </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px">
+            <table>
+                <thead>
+                    <tr><th>命令</th><th>实际执行</th><th>用途</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>npm run check</code></td>
+                        <td><code>tsc --noEmit --pretty false</code></td>
+                        <td>全项目类型检查，改完 TS 先跑这个。</td>
+                    </tr>
+                    <tr>
+                        <td><code>npm run check:ui</code></td>
+                        <td><code>node tools/check-ui-structure.cjs</code></td>
+                        <td>校验预制体 ↔ View 脚本同名、<span class="inline-code">path</span> 指向、生命周期、ElementMapper 绑定与节点命名。</td>
+                    </tr>
+                    <tr>
+                        <td><code>npm test</code></td>
+                        <td><code>tools/test-skill-battle.ps1</code></td>
+                        <td>把规则核编译到 <span class="inline-code">bin/gameplay-tests</span>，依次跑 <span class="inline-code">realm-combat</span>、<span class="inline-code">combat-release</span>、<span class="inline-code">inventory-map</span>、<span class="inline-code">market</span>、<span class="inline-code">project-structure</span>，最后校验 UI 资源引用。</td>
+                    </tr>
+                    <tr>
+                        <td><code>npm run test:browser</code></td>
+                        <td><code>tools/run-browser-test.ps1</code></td>
+                        <td>Playwright 浏览器回归。脚本会按需自动启动预览服务；同系列还有 <span class="inline-code">:lobby</span>、<span class="inline-code">:save</span>、<span class="inline-code">:warehouse</span>、<span class="inline-code">:market</span>、<span class="inline-code">:talisman</span>、<span class="inline-code">:map</span>。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hint warn" style="margin-top:14px">
+            <b>注意：</b><span class="inline-code">npm test</span> 会删除并重建 <span class="inline-code">bin/gameplay-tests</span>，只影响测试产物；它不会改动 <span class="inline-code">assets/</span>、配置源表或浏览器存档。
+        </div>
+    </section>
+
+    <!-- ================= 03 目录结构 ================= -->
+    <section id="structure">
+        <div class="section-head">
+            <span class="label">03 / Structure</span>
+            <h2>目录结构</h2>
+            <p>客户端根目录同时是 LayaAir 工程目录。源码、资源、配置产物、工具与文档分开维护；<span class="inline-code">bin</span>、<span class="inline-code">library</span>、<span class="inline-code">local</span>、<span class="inline-code">tmp</span> 属于运行/缓存产物。</p>
+        </div>
+
+        <div class="tree">
+            <details open>
+                <summary>工程入口与源码<span class="cnt">src / settings</span></summary>
+                <div class="tree-body">
+                    <div class="row"><span class="p">ItemChangeWorld.laya</span><span class="d">LayaAir 工程标识，记录引擎版本 3.4.0-beta.1。</span></div>
+                    <div class="row"><span class="p">package.json</span><span class="d">npm 脚本：类型检查、UI 校验、预览、规则测试、浏览器回归。</span></div>
+                    <div class="row"><span class="p">tsconfig.json</span><span class="d">TypeScript 配置：System 模块、ES6 目标、<span class="inline-code">noEmit</span>，包含 assets / src / engine。</span></div>
+                    <div class="row"><span class="p">src/Main.ts</span><span class="d">启动场景挂载的入口脚本，负责把控制权交给 <span class="inline-code">GameStart</span>。</span></div>
+                    <div class="row"><span class="p">src/SubpackageLoader.ts</span><span class="d">发布环境下的子包加载与进度等待。</span></div>
+                    <div class="row"><span class="p">src/script/GameStart.ts</span><span class="d">引擎入口：设置横屏、1280×720、FIXED_AUTO，进入 LoadingStage。</span></div>
+                    <div class="row l2"><span class="p">src/script/stage/</span><span class="d">场景阶段：LoadingStage → LobbyStage，及 StageFactory / StageEnum。</span></div>
+                    <div class="row l2"><span class="p">src/script/start/</span><span class="d">GameMain：帧循环、StageManager 驱动、红点更新。</span></div>
+                    <div class="row l2"><span class="p">src/script/manager/</span><span class="d">GameManager：启动后进入大厅流程。</span></div>
+                    <div class="row l2"><span class="p">src/script/config/</span><span class="d"><span class="inline-code">schema.ts</span>（导表生成）、ConfigUtil、枚举映射。</span></div>
+                    <div class="row l2"><span class="p">src/script/games/</span><span class="d">通用框架：UI 管理、资源加载、事件、音效、红点、报错。</span></div>
+                    <div class="row l2"><span class="p">src/script/module/</span><span class="d">业务模块：大厅、探索、战斗、储物、坊市、构筑、流程编排。</span></div>
+                    <div class="row"><span class="p">engine/types/</span><span class="d">LayaAir、Spine、编辑器等 TypeScript 声明文件。</span></div>
+                    <div class="row"><span class="p">settings/</span><span class="d">LayaAir 工程设置：启动场景、分辨率、纹理导入类型。</span></div>
+                </div>
+            </details>
+
+            <details>
+                <summary>资源与配置产物<span class="cnt">assets</span></summary>
+                <div class="tree-body">
+                    <div class="row"><span class="p">assets/resources/StartScene.ls</span><span class="d">启动场景，BuildSettings 的 <span class="inline-code">startupScene</span> 指向它。</span></div>
+                    <div class="row"><span class="p">assets/config/configbin.bin</span><span class="d">40 张运行配置表打包产物，运行时由 ConfigLoader 读取，禁止手改。</span></div>
+                    <div class="row"><span class="p">assets/ui/prefab/module/</span><span class="d">20 个业务界面预制体（.lh），按模块分目录，与 View 脚本一一对应。</span></div>
+                    <div class="row"><span class="p">assets/ui/prefab/common/</span><span class="d">13 个公共片段与列表项：储物面板、战斗卡片、分页报告等。</span></div>
+                    <div class="row"><span class="p">assets/ui/texture/</span><span class="d">界面切图与运行贴图，按 common / lobby / expedition / inventory / skillBattle 分类。</span></div>
+                    <div class="row"><span class="p">assets/ui/atlas/</span><span class="d">图集配置与图集文件。</span></div>
+                    <div class="row"><span class="p">assets/ui/image/</span><span class="d">物品原画、节点图标、纳虚器、品质框等图像资源。</span></div>
+                    <div class="row"><span class="p">assets/ui/resource/</span><span class="d">角色立绘、Spine 与转换后的预览资源。</span></div>
+                    <div class="row"><span class="p">assets/jslib/asgard.js</span><span class="d">项目使用的场景/事件/UI 基础框架。</span></div>
+                    <div class="row"><span class="p">assets/sound/</span><span class="d">系统点击、关闭等公共音效。</span></div>
+                </div>
+            </details>
+
+            <details>
+                <summary>工具、文档与产物<span class="cnt">tools / document / bin</span></summary>
+                <div class="tree-body">
+                    <div class="row"><span class="p">tools/preview-skill-battle.cjs</span><span class="d">浏览器预览服务（<span class="inline-code">npm run preview</span>），按需编译 TS 并提供资源。</span></div>
+                    <div class="row"><span class="p">tools/check-ui-structure.cjs</span><span class="d">预制体与界面脚本的结构校验。</span></div>
+                    <div class="row"><span class="p">tools/test-skill-battle.ps1</span><span class="d"><span class="inline-code">npm test</span> 入口：编译规则核并跑全部规则与结构测试。</span></div>
+                    <div class="row"><span class="p">tools/run-browser-test.ps1</span><span class="d">启动预览服务并运行 Playwright 浏览器脚本。</span></div>
+                    <div class="row"><span class="p">tools/*.cjs / *.py</span><span class="d">UI 资源生成、切图导入、预制体布局重建、平衡模拟等工程脚本。</span></div>
+                    <div class="row"><span class="p">document/09_整合开发/</span><span class="d">现行开发文档唯一入口；其余 document 子目录为历史资料。</span></div>
+                    <div class="row"><span class="p">bin/</span><span class="d">IDE 编译输出、测试编译目录、预览日志（多数已被 git 忽略）。</span></div>
+                    <div class="row"><span class="p">library/ · local/ · tmp/</span><span class="d">Laya 资源库、本地运行数据、临时测试产物，不作为源码维护。</span></div>
+                    <div class="row"><span class="p">output/ · outputs/ · art/</span><span class="d">美术生成、切图、效果图与设计参考素材。</span></div>
+                    <div class="row"><span class="p">node_modules/</span><span class="d">开发依赖：typescript、playwright、sharp。</span></div>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- ================= 04 启动链路 ================= -->
+    <section id="boot">
+        <div class="section-head">
+            <span class="label">04 / Boot</span>
+            <h2>启动链路</h2>
+            <p>从启动场景到大厅存档界面，实际的调用顺序如下。排查「黑屏 / 停在加载」时按这条链路逐段定位。</p>
+        </div>
+
+        <div class="card">
+            <div class="boot">
+                <div class="boot-step">
+                    <h4>assets/resources/StartScene.ls</h4>
+                    <p>LayaAir 启动场景。其 uuid <span class="inline-code">9b931ecf-fde9-44dd-acf3-15f8dc807965</span> 记录在 <b>settings/BuildSettings.json</b> 的 <span class="inline-code">startupScene</span>。</p>
+                </div>
+                <div class="boot-step">
+                    <h4>src/Main.ts</h4>
+                    <p>场景上的 <span class="inline-code">Main</span> 脚本。<b>编辑器环境</b>直接实例化 <span class="inline-code">GameStart</span>；<b>发布环境</b>先通过 <span class="inline-code">SubpackageLoader</span> 装载子包，再启动。</p>
+                </div>
+                <div class="boot-step">
+                    <h4>src/script/GameStart.ts</h4>
+                    <p>设置横屏、<span class="inline-code">SCALE_FIXED_AUTO</span> 与设计分辨率，关闭物理更新与多点触控，注册公共点击音效，然后进入 <b>LoadingStage</b>。</p>
+                </div>
+                <div class="boot-step">
+                    <h4>LoadingStage</h4>
+                    <p>并行加载 UI 资源依赖与 3D 资源依赖，再调用 <span class="inline-code">ConfigLoader.loadAllConfig()</span> 读取 <span class="inline-code">config/configbin.bin</span>。成功后把 <span class="inline-code">UIManager.isReady</span> 置真，并执行 <span class="inline-code">GameMain.Init()</span>。</p>
+                </div>
+                <div class="boot-step">
+                    <h4>GameMain → GameManager</h4>
+                    <p>GameMain 启动逐帧循环（StageManager、红点），然后 <span class="inline-code">GameManager.enterGameplay()</span> 把当前阶段切到 <b>LobbyStage</b>。</p>
+                </div>
+                <div class="boot-step">
+                    <h4>LobbyStage → LobbySaveView</h4>
+                    <p>LobbyStage 初始化 UIManager、清理旧场景、恢复音效设置，调用 <span class="inline-code">openGameEntry()</span> 打开启动存档界面；继续后进入大厅 <span class="inline-code">LobbyView</span>。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hint">
+            <b>排查提示：</b>卡在加载阶段时，先确认 <span class="inline-code">assets/config/configbin.bin</span> 是否存在且与 <span class="inline-code">schema.ts</span> 同批导出；再检查浏览器控制台是否有资源 404。改完配置表但没导表，最常见的表现就是启动即失败。
+        </div>
+    </section>
+
+    <!-- ================= 05 模块 ================= -->
+    <section id="modules">
+        <div class="section-head">
+            <span class="label">05 / Modules</span>
+            <h2>主要模块</h2>
+            <p>业务代码统一放在 <span class="inline-code">src/script/module/</span>，每个模块自带 <span class="inline-code">manager</span>、<span class="inline-code">utils</span>、<span class="inline-code">types</span>、<span class="inline-code">view</span> 等分层；界面预制体放在 <span class="inline-code">assets/ui/prefab/module/&lt;模块&gt;/</span>。</p>
+        </div>
+
+        <div class="modules">
+            <article class="module">
+                <span class="no">01</span>
+                <h4>gameplay · 流程编排</h4>
+                <span class="dir">src/script/module/gameplay</span>
+                <p>决定「当前该打开哪个界面」，把大厅、秘境门厅、地图、战斗与结算串起来。它只懒创建入口管理器，不持有具体页面。</p>
+                <ul>
+                    <li>GameplayManager</li>
+                    <li>GameplayNavigation</li>
+                    <li>GameplayLifecycleHelper</li>
+                    <li>GameplayLayout</li>
+                </ul>
+            </article>
+
+            <article class="module">
+                <span class="no">02</span>
+                <h4>lobby · 大厅与局外</h4>
+                <span class="dir">src/script/module/lobby</span>
+                <p>局外主界面：愿力顶栏、仓库、坊市、秘境入口、设置与皮肤预览。炼丹炉与功法查阅目前入口提示「尚未开放」。</p>
+                <ul>
+                    <li>LobbyView</li>
+                    <li>LobbySaveView</li>
+                    <li>LobbySettingsView</li>
+                    <li>LobbySkinPreviewView</li>
+                </ul>
+            </article>
+
+            <article class="module">
+                <span class="no">03</span>
+                <h4>expedition · 探索与秘境</h4>
+                <span class="dir">src/script/module/expedition</span>
+                <p>探索档的唯一管理者：单档事务、完整命令重放、地图移动/搜索/撤离/计时、单场与整局结算。存档键为 <span class="inline-code">nowchange.expedition.v1</span>。</p>
+                <ul>
+                    <li>ExpeditionRunManager</li>
+                    <li>ExpeditionRules</li>
+                    <li>RealmEntryView</li>
+                    <li>RealmMapSelectView</li>
+                    <li>SkillBattleMapView</li>
+                    <li>RealmBattleResultView</li>
+                    <li>RealmRunResultView</li>
+                </ul>
+            </article>
+
+            <article class="module">
+                <span class="no">04</span>
+                <h4>skillBattle · 战斗</h4>
+                <span class="dir">src/script/module/skillBattle</span>
+                <p>正式探索使用凡阶实时战斗内核：0.01 秒逻辑步、十步同刻结算，覆盖六阶符箓、装备、特性与敌人模板。旧回合制界面保留在工程中，但不再是主流程。</p>
+                <ul>
+                    <li>realm/RealmEngine</li>
+                    <li>realm/RealmRun</li>
+                    <li>realm/RealmCatalog</li>
+                    <li>RealmCombatTestView</li>
+                    <li>render/RealmCombatRenderer</li>
+                    <li>utils/BattleRules</li>
+                </ul>
+            </article>
+
+            <article class="module">
+                <span class="no">05</span>
+                <h4>inventory · 储物与符箓</h4>
+                <span class="dir">src/script/module/inventory</span>
+                <p>拼图占格、拖拽/旋转/自动横竖、容量与承重校验；背包、装备位、纳虚器、来源仓库共用一套落格规则。符箓区域为 12×6 格，制符从这里进入。</p>
+                <ul>
+                    <li>InventoryRules</li>
+                    <li>WarehouseController</li>
+                    <li>InventoryDragController</li>
+                    <li>SkillBattleInventoryView</li>
+                    <li>TalismanAreaView</li>
+                    <li>TalismanCraftView</li>
+                </ul>
+            </article>
+
+            <article class="module">
+                <span class="no">06</span>
+                <h4>market · 坊市</h4>
+                <span class="dir">src/script/module/market</span>
+                <p>六类页签（武器 / 防具 / 饰品 / 纳虚 / 材料 / 符箓）分页浏览。拖入背包购买、拖入坊市出售，限购记录写进当前整备档，失败整笔还原。</p>
+                <ul>
+                    <li>MarketRules</li>
+                    <li>MarketCatalogService</li>
+                    <li>MarketView</li>
+                </ul>
+            </article>
+
+            <article class="module">
+                <span class="no">07</span>
+                <h4>build · 构筑</h4>
+                <span class="dir">src/script/module/build</span>
+                <p>负责技能/构筑槽位与规则校验。当前正式玩法以符箓为核心，构筑相关界面与规则仍保留在工程内，供后续内容接入。</p>
+                <ul>
+                    <li>BuildRules</li>
+                    <li>BuildScreenController</li>
+                </ul>
+            </article>
+
+            <article class="module">
+                <span class="no">08</span>
+                <h4>common / tips · 公共层</h4>
+                <span class="dir">src/script/module/common · tips</span>
+                <p>跨模块共用的存档接口、界面色板与轻提示。保存实现走 <span class="inline-code">GameStorage</span>，运行时注入 <span class="inline-code">window.localStorage</span>。</p>
+                <ul>
+                    <li>GameStorage</li>
+                    <li>UIStyleTokens</li>
+                    <li>UIMessageTipView</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="sub-grid">
+            <div class="sub-card">
+                <h5>UI 框架</h5>
+                <p><code>games/ui</code>：UIManager、UIBaseView、UIElements、ElementMapper、UILayer、UIViewportLayout。</p>
+            </div>
+            <div class="sub-card">
+                <h5>列表封装</h5>
+                <p><code>games/uilib</code>：List 与 ListItemCtrl，配合预制体里的 GList / 列表项模板使用。</p>
+            </div>
+            <div class="sub-card">
+                <h5>资源与基础服务</h5>
+                <p><code>games/asset</code> 负责加载与依赖，<code>eventSystem</code>、<code>sound</code>、<code>reddot</code> 提供事件、音效与红点。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 06 配置与存档 ================= -->
+    <section id="data">
+        <div class="section-head">
+            <span class="label">06 / Data</span>
+            <h2>配置与存档</h2>
+            <p>数值不写在客户端源码里。Excel 源表经 Luban 导出为二进制配置包和生成的 TS 表结构，再由规则层转成运行时配置；存档以命令流形式写入 localStorage。</p>
+        </div>
+
+        <div class="chain">
+            <div class="chain-node"><b>Excel 源表</b><span>E:\NowChange\config\Datas</span></div>
+            <div class="chain-node"><b>gen_client.bat</b><span>清理 · Luban · 打包</span></div>
+            <div class="chain-node"><b>configbin.bin</b><span>assets/config/</span></div>
+            <div class="chain-node"><b>ConfigUtil / schema</b><span>src/script/config/</span></div>
+            <div class="chain-node"><b>规则核</b><span>ExpeditionConfig<br>→ RealmEngine</span></div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>工作簿分类</th><th>主要运行表（以 schema.ts 为准）</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>战斗</td><td><code>potion</code>、<code>potion_item</code>、<code>realm_rule</code>、<code>realm_boss_spell</code>、<code>realm_cultivator*</code></td></tr>
+                    <tr><td>技能</td><td><code>realm_talisman</code>、<code>realm_talisman_hit</code>、<code>realm_talisman_recipe</code>、<code>realm_talisman_material</code>、<code>realm_talisman_unlock</code>、<code>realm_talisman_drop</code></td></tr>
+                    <tr><td>敌人</td><td><code>realm_enemy</code>、<code>realm_enemy_skill</code></td></tr>
+                    <tr><td>物品</td><td><code>item</code>（所有物品的公有字段主表）</td></tr>
+                    <tr><td>装备</td><td><code>equipment*</code>、<code>repair</code>、<code>realm_gear</code>、<code>realm_gear_trait</code>、<code>realm_trait</code></td></tr>
+                    <tr><td>储物</td><td><code>inventory_rule</code>、<code>inventory_start</code>、<code>container</code></td></tr>
+                    <tr><td>地图</td><td><code>map_node</code>、<code>map_search</code>、<code>map_variant</code>、<code>map_rule</code>、<code>map_pool*</code>、<code>stamina</code></td></tr>
+                    <tr><td>坊市</td><td><code>market_goods</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="facts">
+            <div class="fact">
+                <h5>存档键与版本</h5>
+                <p><code>nowchange.expedition.v1</code>，正文 <code>version: 5</code>，保存在浏览器 <code>localStorage</code>。读取时按完整命令流重放，写入成功后才发布新状态。</p>
+            </div>
+            <div class="fact">
+                <h5>配置签名</h5>
+                <p>存档内保存配置快照。技能、装备池、敌人、药品、符箓掉落等变化会改变签名；旧档不自动迁移，界面提示「配置已改变，请明确重建探索存档」。</p>
+            </div>
+            <div class="fact">
+                <h5>重置入口</h5>
+                <p>启动存档弹窗提供用户主动确认的重置。重置会清除当前进度、物品、愿力与商品限购记录，音效等独立设置保留。</p>
+            </div>
+            <div class="fact">
+                <h5>配置读取边界</h5>
+                <p>界面控制器不得自行读表，统一由 <code>GameplayManager.getConfig()</code> 返回同一份 <code>ExpeditionConfig</code>，避免各页面重复解析。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 07 约定 ================= -->
+    <section id="conventions">
+        <div class="section-head">
+            <span class="label">07 / Conventions</span>
+            <h2>开发约定</h2>
+            <p>动代码或界面之前必须遵守的项目规则。完整说明见 <span class="inline-code">AGENTS.md</span> 与 <span class="inline-code">document/09_整合开发/09_工程配置与存档约定.md</span>。</p>
+        </div>
+
+        <div class="rules">
+            <div class="rule">
+                <h5>能改预制体就不写代码搭 UI</h5>
+                <p>静态框架、面板、卡片、按钮、文字、图标、底板在 <code>.lh</code> 中搭建；代码只做节点绑定、数据刷新、交互与状态动画。只有数量由运行数据决定的列表项可实例化已有预制体。</p>
+            </div>
+            <div class="rule">
+                <h5>预制体与脚本同名配对</h5>
+                <p><code>assets/ui/prefab/module/&lt;模块&gt;/&lt;Name&gt;.lh</code> 对应 <code>src/script/module/&lt;模块&gt;/view/&lt;Name&gt;.ts</code>，类名同名，<code>path</code> 返回 <code>ui/prefab/module/...</code>。</p>
+            </div>
+            <div class="rule">
+                <h5>节点必须显式绑定</h5>
+                <p>根节点用 <code>GWidget</code> 并挂 <code>ElementMapper</code>；<code>getElement</code> 只传已绑定名称，禁止 <code>a/b/c</code> 路径。节点按 <code>btn_</code>、<code>txt_</code>、<code>img_</code>、<code>list_</code>、<code>box_</code> 命名。</p>
+            </div>
+            <div class="rule">
+                <h5>列表走项目封装</h5>
+                <p>用 <code>this.elems.getList("list_name")</code> 获取；<code>itemCtrl</code>、<code>isVirtual</code>、点击回调必须在首次 <code>array</code> 赋值前完成。列表项控制器负责一次性初始化，<code>update</code> 只做渲染。</p>
+            </div>
+            <div class="rule">
+                <h5>图片与 .meta</h5>
+                <p>运行时新增图片只落 PNG。新 <code>.meta</code> 按 IDE 等价格式首次写入（<code>textureType: 2</code>、sRGB、预乘透明），已存在的 <code>.meta</code> 不覆盖，保住 IDE 分配的 uuid。</p>
+            </div>
+            <div class="rule">
+                <h5>配置编号只增不改</h5>
+                <p>固定正整数主键，数字 ID 按类别分段；排序、插行、改名都不改编号，停用编号不复用。跨表引用目标表的 <code>id</code>，有限取值用数值枚举。</p>
+            </div>
+            <div class="rule">
+                <h5>文档只有一个现行入口</h5>
+                <p><code>document/09_整合开发/README.md</code> 是现行开发依据；其他目录保留历史资料，不作为新需求来源。用户最新明确决定优先。</p>
+            </div>
+            <div class="rule">
+                <h5>不做旧档兼容</h5>
+                <p>不为历史存档恢复旧逻辑。配置或结构变化时按现有约定提示用户明确重建，保留原文，不静默迁移、不误删其他应用数据。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>末法寻仙 · ItemChangeWorld 项目导览 · 整理自仓库现状（2026-12-28）</span>
+        <button class="to-top" id="toTop">回到顶部 ↑</button>
+    </footer>
+</div>
+</main>
+
+<script>
+(function () {
+    "use strict";
+
+    // 顶部阅读进度
+    var progress = document.getElementById("progress");
+    function updateProgress() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progress.style.width = (ratio * 100).toFixed(2) + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    // 运行方式标签页
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            tabs.forEach(function (item) {
+                item.classList.remove("active");
+                item.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+            var panels = document.querySelectorAll(".panel");
+            Array.prototype.forEach.call(panels, function (panel) {
+                panel.classList.remove("active");
+            });
+            var target = document.getElementById(tab.getAttribute("data-tab"));
+            if (target) target.classList.add("active");
+        });
+    });
+
+    // 复制命令
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+            var area = document.createElement("textarea");
+            area.value = text;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            try {
+                var ok = document.execCommand("copy");
+                document.body.removeChild(area);
+                ok ? resolve() : reject(new Error("copy failed"));
+            } catch (error) {
+                document.body.removeChild(area);
+                reject(error);
+            }
+        });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".copy"), function (button) {
+        button.addEventListener("click", function () {
+            var text = button.getAttribute("data-copy") || "";
+            copyText(text).then(function () {
+                var original = button.textContent;
+                button.textContent = "已复制";
+                button.classList.add("done");
+                setTimeout(function () {
+                    button.textContent = original;
+                    button.classList.remove("done");
+                }, 1400);
+            }).catch(function () {
+                button.textContent = "请手动复制";
+                setTimeout(function () { button.textContent = "复制"; }, 1400);
+            });
+        });
+    });
+
+    // 侧栏滚动高亮
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+    var sections = navLinks.map(function (link) {
+        return document.querySelector(link.getAttribute("href"));
+    }).filter(Boolean);
+
+    if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(function (link) {
+                    link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+                });
+            });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+        sections.forEach(function (section) { observer.observe(section); });
+    }
+
+    // 回到顶部
+    document.getElementById("toTop").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 目录树：默认展开第一组，其余按需展开
+    var details = document.querySelectorAll(".tree details");
+    Array.prototype.forEach.call(details, function (item, index) {
+        if (index === 0) item.open = true;
+    });
+})();
+</script>
+</body>
+</html>

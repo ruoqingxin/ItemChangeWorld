@@ -26,6 +26,9 @@
           "_$ref": "lobby_alchemy"
         },
         {
+          "_$ref": "alchemy_building"
+        },
+        {
           "_$ref": "alchemy_plate"
         },
         {
@@ -35,13 +38,43 @@
           "_$ref": "lobby_forge"
         },
         {
+          "_$ref": "forge_building"
+        },
+        {
           "_$ref": "forge_plate"
         },
         {
           "_$ref": "forge_text"
         },
         {
+          "_$ref": "lobby_compendium"
+        },
+        {
+          "_$ref": "compendium_building"
+        },
+        {
+          "_$ref": "compendium_plate"
+        },
+        {
+          "_$ref": "compendium_text"
+        },
+        {
+          "_$ref": "lobby_talisman"
+        },
+        {
+          "_$ref": "talisman_building"
+        },
+        {
+          "_$ref": "talisman_plate"
+        },
+        {
+          "_$ref": "talisman_text"
+        },
+        {
           "_$ref": "lobby_warehouse"
+        },
+        {
+          "_$ref": "warehouse_building"
         },
         {
           "_$ref": "warehouse_plate"
@@ -50,16 +83,10 @@
           "_$ref": "warehouse_text"
         },
         {
-          "_$ref": "lobby_library"
-        },
-        {
-          "_$ref": "library_plate"
-        },
-        {
-          "_$ref": "library_text"
-        },
-        {
           "_$ref": "lobby_realm"
+        },
+        {
+          "_$ref": "realm_building"
         },
         {
           "_$ref": "realm_plate"
@@ -71,46 +98,13 @@
           "_$ref": "lobby_market"
         },
         {
+          "_$ref": "market_building"
+        },
+        {
           "_$ref": "market_plate"
         },
         {
           "_$ref": "market_text"
-        },
-        {
-          "_$ref": "alchemy_building"
-        },
-        {
-          "_$ref": "forge_building"
-        },
-        {
-          "_$ref": "warehouse_building"
-        },
-        {
-          "_$ref": "library_building"
-        },
-        {
-          "_$ref": "realm_building"
-        },
-        {
-          "_$ref": "market_building"
-        },
-        {
-          "_$ref": "alchemy_art"
-        },
-        {
-          "_$ref": "forge_art"
-        },
-        {
-          "_$ref": "warehouse_art"
-        },
-        {
-          "_$ref": "library_art"
-        },
-        {
-          "_$ref": "realm_art"
-        },
-        {
-          "_$ref": "market_art"
         },
         {
           "_$ref": "lobby_player"
@@ -143,6 +137,9 @@
           "_$ref": "wish_amount"
         },
         {
+          "_$ref": "wish_label"
+        },
+        {
           "_$ref": "lobby_settings"
         },
         {
@@ -150,9 +147,6 @@
         },
         {
           "_$ref": "settings_icon"
-        },
-        {
-          "_$ref": "wish_label"
         }
       ],
       "prefabs": null,
@@ -201,454 +195,382 @@
               "autoSize": false
             },
             {
+              "_$id": "alchemy_building",
+              "_$type": "GImage",
+              "name": "img_alchemy_building",
+              "x": 78.67,
+              "y": 280,
+              "width": 384.67,
+              "height": 193.33,
+              "_mouseState": 1,
+              "src": "ui/texture/lobby/building-alchemy.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "forge_building",
+              "_$type": "GImage",
+              "name": "img_forge_building",
+              "x": 0,
+              "y": 432,
+              "width": 346.67,
+              "height": 241.33,
+              "_mouseState": 1,
+              "src": "ui/texture/lobby/building-forge.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "compendium_building",
+              "_$type": "GImage",
+              "name": "img_compendium_building",
+              "x": 753.33,
+              "y": 93.33,
+              "width": 180,
+              "height": 190,
+              "_mouseState": 1,
+              "src": "ui/texture/lobby/building-compendium.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "talisman_building",
+              "_$type": "GImage",
+              "name": "img_talisman_building",
+              "x": 970,
+              "y": 230,
+              "width": 296.67,
+              "height": 176.67,
+              "_mouseState": 1,
+              "src": "ui/texture/lobby/building-talisman.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "warehouse_building",
+              "_$type": "GImage",
+              "name": "img_warehouse_building",
+              "x": 520,
+              "y": 520,
+              "width": 230,
+              "height": 176.67,
+              "_mouseState": 1,
+              "src": "ui/texture/lobby/building-warehouse.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "realm_building",
+              "_$type": "GImage",
+              "name": "img_realm_building",
+              "x": 730,
+              "y": 345.33,
+              "width": 216.67,
+              "height": 214.67,
+              "_mouseState": 1,
+              "src": "ui/texture/lobby/building-realm.png",
+              "autoSize": false
+            },
+            {
+              "_$id": "market_building",
+              "_$type": "GImage",
+              "name": "img_market_building",
+              "x": 926.67,
+              "y": 413.33,
+              "width": 353.33,
+              "height": 306.67,
+              "_mouseState": 1,
+              "src": "ui/texture/lobby/building-market.png",
+              "autoSize": false
+            },
+            {
               "_$id": "lobby_alchemy",
               "_$type": "GWidget",
               "name": "btn_alchemy",
-              "x": 124,
-              "y": 109,
-              "width": 269,
-              "height": 257,
+              "x": 112,
+              "y": 292,
+              "width": 318,
+              "height": 132,
               "_mouseState": 2,
-              "_$child": [
-                {
-                  "_$id": "alchemy_art",
-                  "_$type": "GWidget",
-                  "name": "box_alchemy_art",
-                  "width": 320,
-                  "height": 256,
-                  "scaleX": 0.84,
-                  "scaleY": 0.84,
-                  "_mouseState": 1,
-                  "_$child": [
-                    {
-                      "_$id": "alchemy_shadow",
-                      "_$type": "GImage",
-                      "name": "img_alchemy_shadow",
-                      "x": 12,
-                      "y": 236,
-                      "width": 296,
-                      "height": 32,
-                      "_mouseState": 1,
-                      "src": "ui/atlas/module/lobby/building-shadow.png",
-                      "autoSize": false
-                    },
-                    {
-                      "_$id": "alchemy_building",
-                      "_$type": "GImage",
-                      "name": "img_alchemy_building",
-                      "width": 320,
-                      "height": 256,
-                      "_mouseState": 1,
-                      "src": "ui/texture/lobby/building-alchemy.png",
-                      "autoSize": false
-                    }
-                  ]
-                },
-                {
-                  "_$id": "alchemy_plate",
-                  "_$type": "GImage",
-                  "name": "img_alchemy_plate",
-                  "x": 58,
-                  "y": 217,
-                  "width": 152,
-                  "height": 40,
-                  "_mouseState": 1,
-                  "src": "ui/atlas/module/lobby/facility-nameplate.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "alchemy_text",
-                  "_$type": "GTextField",
-                  "name": "txt_alchemy",
-                  "x": 70,
-                  "y": 219,
-                  "width": 128,
-                  "height": 36,
-                  "_mouseState": 1,
-                  "text": "炼丹炉",
-                  "font": "KaiTi",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "center",
-                  "valign": "middle",
-                  "overflow": "shrink"
-                }
-              ]
+              "_$child": []
             },
             {
               "_$id": "lobby_forge",
               "_$type": "GWidget",
               "name": "btn_forge",
-              "x": 78,
-              "y": 378,
-              "width": 324,
-              "height": 254,
+              "x": 12,
+              "y": 440,
+              "width": 326,
+              "height": 210,
               "_mouseState": 2,
-              "_$child": [
-                {
-                  "_$id": "forge_art",
-                  "_$type": "GWidget",
-                  "name": "box_forge_art",
-                  "width": 360,
-                  "height": 236,
-                  "scaleX": 0.9,
-                  "scaleY": 0.9,
-                  "_mouseState": 1,
-                  "_$child": [
-                    {
-                      "_$id": "forge_shadow",
-                      "_$type": "GImage",
-                      "name": "img_forge_shadow",
-                      "x": 12,
-                      "y": 216,
-                      "width": 336,
-                      "height": 32,
-                      "_mouseState": 1,
-                      "src": "ui/atlas/module/lobby/building-shadow.png",
-                      "autoSize": false
-                    },
-                    {
-                      "_$id": "forge_building",
-                      "_$type": "GImage",
-                      "name": "img_forge_building",
-                      "width": 360,
-                      "height": 236,
-                      "_mouseState": 1,
-                      "src": "ui/texture/lobby/building-forge.png",
-                      "autoSize": false
-                    }
-                  ]
-                },
-                {
-                  "_$id": "forge_plate",
-                  "_$type": "GImage",
-                  "name": "img_forge_plate",
-                  "x": 86,
-                  "y": 214,
-                  "width": 152,
-                  "height": 40,
-                  "_mouseState": 1,
-                  "src": "ui/atlas/module/lobby/facility-nameplate.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "forge_text",
-                  "_$type": "GTextField",
-                  "name": "txt_forge",
-                  "x": 98,
-                  "y": 216,
-                  "width": 128,
-                  "height": 36,
-                  "_mouseState": 1,
-                  "text": "炼器室",
-                  "font": "KaiTi",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "center",
-                  "valign": "middle",
-                  "overflow": "shrink"
-                }
-              ]
+              "_$child": []
+            },
+            {
+              "_$id": "lobby_compendium",
+              "_$type": "GWidget",
+              "name": "btn_compendium",
+              "x": 766,
+              "y": 98,
+              "width": 158,
+              "height": 174,
+              "_mouseState": 2,
+              "_$child": []
+            },
+            {
+              "_$id": "lobby_talisman",
+              "_$type": "GWidget",
+              "name": "btn_talisman",
+              "x": 980,
+              "y": 240,
+              "width": 274,
+              "height": 158,
+              "_mouseState": 2,
+              "_$child": []
             },
             {
               "_$id": "lobby_warehouse",
               "_$type": "GWidget",
               "name": "btn_warehouse",
-              "x": 507,
-              "y": 434,
-              "width": 285,
-              "height": 234,
+              "x": 519,
+              "y": 522,
+              "width": 224,
+              "height": 166,
               "_mouseState": 2,
-              "_$child": [
-                {
-                  "_$id": "warehouse_art",
-                  "_$type": "GWidget",
-                  "name": "box_warehouse_art",
-                  "width": 324,
-                  "height": 218,
-                  "scaleX": 0.88,
-                  "scaleY": 0.88,
-                  "_mouseState": 1,
-                  "_$child": [
-                    {
-                      "_$id": "warehouse_shadow",
-                      "_$type": "GImage",
-                      "name": "img_warehouse_shadow",
-                      "x": 12,
-                      "y": 198,
-                      "width": 300,
-                      "height": 32,
-                      "_mouseState": 1,
-                      "src": "ui/atlas/module/lobby/building-shadow.png",
-                      "autoSize": false
-                    },
-                    {
-                      "_$id": "warehouse_building",
-                      "_$type": "GImage",
-                      "name": "img_warehouse_building",
-                      "width": 324,
-                      "height": 218,
-                      "_mouseState": 1,
-                      "src": "ui/texture/lobby/building-warehouse.png",
-                      "autoSize": false
-                    }
-                  ]
-                },
-                {
-                  "_$id": "warehouse_plate",
-                  "_$type": "GImage",
-                  "name": "img_warehouse_plate",
-                  "x": 67,
-                  "y": 194,
-                  "width": 152,
-                  "height": 40,
-                  "_mouseState": 1,
-                  "src": "ui/atlas/module/lobby/facility-nameplate.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "warehouse_text",
-                  "_$type": "GTextField",
-                  "name": "txt_warehouse",
-                  "x": 79,
-                  "y": 196,
-                  "width": 128,
-                  "height": 36,
-                  "_mouseState": 1,
-                  "text": "仓库",
-                  "font": "KaiTi",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "center",
-                  "valign": "middle",
-                  "overflow": "shrink"
-                }
-              ]
-            },
-            {
-              "_$id": "lobby_library",
-              "_$type": "GWidget",
-              "name": "btn_library",
-              "x": 884,
-              "y": 114,
-              "width": 276,
-              "height": 266,
-              "_mouseState": 2,
-              "_$child": [
-                {
-                  "_$id": "library_art",
-                  "_$type": "GWidget",
-                  "name": "box_library_art",
-                  "width": 328,
-                  "height": 267,
-                  "scaleX": 0.84,
-                  "scaleY": 0.84,
-                  "_mouseState": 1,
-                  "_$child": [
-                    {
-                      "_$id": "library_shadow",
-                      "_$type": "GImage",
-                      "name": "img_library_shadow",
-                      "x": 12,
-                      "y": 247,
-                      "width": 304,
-                      "height": 32,
-                      "_mouseState": 1,
-                      "src": "ui/atlas/module/lobby/building-shadow.png",
-                      "autoSize": false
-                    },
-                    {
-                      "_$id": "library_building",
-                      "_$type": "GImage",
-                      "name": "img_library_building",
-                      "width": 328,
-                      "height": 267,
-                      "_mouseState": 1,
-                      "src": "ui/texture/lobby/building-library.png",
-                      "autoSize": false
-                    }
-                  ]
-                },
-                {
-                  "_$id": "library_plate",
-                  "_$type": "GImage",
-                  "name": "img_library_plate",
-                  "x": 62,
-                  "y": 226,
-                  "width": 152,
-                  "height": 40,
-                  "_mouseState": 1,
-                  "src": "ui/atlas/module/lobby/facility-nameplate.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "library_text",
-                  "_$type": "GTextField",
-                  "name": "txt_library",
-                  "x": 74,
-                  "y": 228,
-                  "width": 128,
-                  "height": 36,
-                  "_mouseState": 1,
-                  "text": "功法阁",
-                  "font": "KaiTi",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "center",
-                  "valign": "middle",
-                  "overflow": "shrink"
-                }
-              ]
+              "_$child": []
             },
             {
               "_$id": "lobby_realm",
               "_$type": "GWidget",
               "name": "btn_realm",
-              "x": 457,
-              "y": 99,
-              "width": 366,
-              "height": 311,
+              "x": 746,
+              "y": 354,
+              "width": 188,
+              "height": 200,
               "_mouseState": 2,
-              "_$child": [
-                {
-                  "_$id": "realm_art",
-                  "_$type": "GWidget",
-                  "name": "box_realm_art",
-                  "width": 352,
-                  "height": 259,
-                  "scaleX": 1.04,
-                  "scaleY": 1.04,
-                  "_mouseState": 1,
-                  "_$child": [
-                    {
-                      "_$id": "realm_shadow",
-                      "_$type": "GImage",
-                      "name": "img_realm_shadow",
-                      "x": 12,
-                      "y": 238,
-                      "width": 328,
-                      "height": 32,
-                      "_mouseState": 1,
-                      "src": "ui/atlas/module/lobby/building-shadow.png",
-                      "autoSize": false
-                    },
-                    {
-                      "_$id": "realm_building",
-                      "_$type": "GImage",
-                      "name": "img_realm_building",
-                      "width": 352,
-                      "height": 259,
-                      "_mouseState": 1,
-                      "src": "ui/texture/lobby/building-realm.png",
-                      "autoSize": false
-                    }
-                  ]
-                },
-                {
-                  "_$id": "realm_plate",
-                  "_$type": "GImage",
-                  "name": "img_realm_plate",
-                  "x": 107,
-                  "y": 271,
-                  "width": 152,
-                  "height": 40,
-                  "_mouseState": 1,
-                  "src": "ui/atlas/module/lobby/facility-nameplate.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "realm_text",
-                  "_$type": "GTextField",
-                  "name": "txt_realm",
-                  "x": 119,
-                  "y": 273,
-                  "width": 128,
-                  "height": 36,
-                  "_mouseState": 1,
-                  "text": "忆境入口",
-                  "font": "KaiTi",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "center",
-                  "valign": "middle",
-                  "overflow": "shrink"
-                }
-              ]
+              "_$child": []
             },
             {
               "_$id": "lobby_market",
               "_$type": "GWidget",
               "name": "btn_market",
-              "x": 864,
-              "y": 404,
-              "width": 331,
-              "height": 244,
+              "x": 940,
+              "y": 426,
+              "width": 338,
+              "height": 292,
               "_mouseState": 2,
-              "_$child": [
-                {
-                  "_$id": "market_art",
-                  "_$type": "GWidget",
-                  "name": "box_market_art",
-                  "width": 360,
-                  "height": 220,
-                  "scaleX": 0.92,
-                  "scaleY": 0.92,
-                  "_mouseState": 1,
-                  "_$child": [
-                    {
-                      "_$id": "market_shadow",
-                      "_$type": "GImage",
-                      "name": "img_market_shadow",
-                      "x": 12,
-                      "y": 200,
-                      "width": 336,
-                      "height": 32,
-                      "_mouseState": 1,
-                      "src": "ui/atlas/module/lobby/building-shadow.png",
-                      "autoSize": false
-                    },
-                    {
-                      "_$id": "market_building",
-                      "_$type": "GImage",
-                      "name": "img_market_building",
-                      "width": 360,
-                      "height": 220,
-                      "_mouseState": 1,
-                      "src": "ui/texture/lobby/building-market.png",
-                      "autoSize": false
-                    }
-                  ]
-                },
-                {
-                  "_$id": "market_plate",
-                  "_$type": "GImage",
-                  "name": "img_market_plate",
-                  "x": 90,
-                  "y": 204,
-                  "width": 152,
-                  "height": 40,
-                  "_mouseState": 1,
-                  "src": "ui/atlas/module/lobby/facility-nameplate.png",
-                  "autoSize": false
-                },
-                {
-                  "_$id": "market_text",
-                  "_$type": "GTextField",
-                  "name": "txt_market",
-                  "x": 102,
-                  "y": 206,
-                  "width": 128,
-                  "height": 36,
-                  "_mouseState": 1,
-                  "text": "坊市",
-                  "font": "KaiTi",
-                  "fontSize": 21,
-                  "color": "#f4ecdf",
-                  "align": "center",
-                  "valign": "middle",
-                  "overflow": "shrink"
-                }
-              ]
+              "_$child": []
+            }
+          ]
+        },
+        {
+          "_$id": "alchemy_plate",
+          "_$type": "GImage",
+          "name": "img_alchemy_plate",
+          "x": 192,
+          "y": 428,
+          "width": 152,
+          "height": 40,
+          "_mouseState": 2,
+          "src": "ui/atlas/module/lobby/facility-nameplate.png",
+          "autoSize": false,
+          "_$child": [
+            {
+              "_$id": "alchemy_text",
+              "_$type": "GTextField",
+              "name": "txt_alchemy",
+              "x": 12,
+              "y": 2,
+              "width": 128,
+              "height": 36,
+              "_mouseState": 1,
+              "text": "炼丹",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink"
+            }
+          ]
+        },
+        {
+          "_$id": "forge_plate",
+          "_$type": "GImage",
+          "name": "img_forge_plate",
+          "x": 90,
+          "y": 635,
+          "width": 152,
+          "height": 40,
+          "_mouseState": 2,
+          "src": "ui/atlas/module/lobby/facility-nameplate.png",
+          "autoSize": false,
+          "_$child": [
+            {
+              "_$id": "forge_text",
+              "_$type": "GTextField",
+              "name": "txt_forge",
+              "x": 12,
+              "y": 2,
+              "width": 128,
+              "height": 36,
+              "_mouseState": 1,
+              "text": "炼器",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink"
+            }
+          ]
+        },
+        {
+          "_$id": "compendium_plate",
+          "_$type": "GImage",
+          "name": "img_compendium_plate",
+          "x": 766,
+          "y": 272,
+          "width": 152,
+          "height": 40,
+          "_mouseState": 2,
+          "src": "ui/atlas/module/lobby/facility-nameplate.png",
+          "autoSize": false,
+          "_$child": [
+            {
+              "_$id": "compendium_text",
+              "_$type": "GTextField",
+              "name": "txt_compendium",
+              "x": 12,
+              "y": 2,
+              "width": 128,
+              "height": 36,
+              "_mouseState": 1,
+              "text": "图鉴",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink"
+            }
+          ]
+        },
+        {
+          "_$id": "talisman_plate",
+          "_$type": "GImage",
+          "name": "img_talisman_plate",
+          "x": 1036,
+          "y": 388,
+          "width": 152,
+          "height": 40,
+          "_mouseState": 2,
+          "src": "ui/atlas/module/lobby/facility-nameplate.png",
+          "autoSize": false,
+          "_$child": [
+            {
+              "_$id": "talisman_text",
+              "_$type": "GTextField",
+              "name": "txt_talisman",
+              "x": 12,
+              "y": 2,
+              "width": 128,
+              "height": 36,
+              "_mouseState": 1,
+              "text": "制符",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink"
+            }
+          ]
+        },
+        {
+          "_$id": "warehouse_plate",
+          "_$type": "GImage",
+          "name": "img_warehouse_plate",
+          "x": 556,
+          "y": 675,
+          "width": 152,
+          "height": 40,
+          "_mouseState": 2,
+          "src": "ui/atlas/module/lobby/facility-nameplate.png",
+          "autoSize": false,
+          "_$child": [
+            {
+              "_$id": "warehouse_text",
+              "_$type": "GTextField",
+              "name": "txt_warehouse",
+              "x": 12,
+              "y": 2,
+              "width": 128,
+              "height": 36,
+              "_mouseState": 1,
+              "text": "仓库",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink"
+            }
+          ]
+        },
+        {
+          "_$id": "realm_plate",
+          "_$type": "GImage",
+          "name": "img_realm_plate",
+          "x": 748,
+          "y": 552,
+          "width": 152,
+          "height": 40,
+          "_mouseState": 2,
+          "src": "ui/atlas/module/lobby/realm-nameplate.png",
+          "autoSize": false,
+          "_$child": [
+            {
+              "_$id": "realm_text",
+              "_$type": "GTextField",
+              "name": "txt_realm",
+              "x": 12,
+              "y": 2,
+              "width": 128,
+              "height": 36,
+              "_mouseState": 1,
+              "text": "秘境入口",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink"
+            }
+          ]
+        },
+        {
+          "_$id": "market_plate",
+          "_$type": "GImage",
+          "name": "img_market_plate",
+          "x": 1036,
+          "y": 648,
+          "width": 152,
+          "height": 40,
+          "_mouseState": 2,
+          "src": "ui/atlas/module/lobby/facility-nameplate.png",
+          "autoSize": false,
+          "_$child": [
+            {
+              "_$id": "market_text",
+              "_$type": "GTextField",
+              "name": "txt_market",
+              "x": 12,
+              "y": 2,
+              "width": 128,
+              "height": 36,
+              "_mouseState": 1,
+              "text": "坊市",
+              "font": "KaiTi",
+              "fontSize": 21,
+              "color": "#f4ecdf",
+              "align": "center",
+              "valign": "middle",
+              "overflow": "shrink"
             }
           ]
         },
@@ -713,7 +635,7 @@
               "_$type": "GTextField",
               "name": "txt_player_name",
               "x": 88,
-              "y": 6,
+              "y": 9,
               "width": 130,
               "height": 32,
               "_mouseState": 1,
@@ -729,14 +651,14 @@
               "_$type": "GTextField",
               "name": "txt_player_realm",
               "x": 88,
-              "y": 36,
+              "y": 37,
               "width": 130,
               "height": 24,
               "_mouseState": 1,
               "text": "散修 · 未入境",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#c8b8a3",
+              "color": "#d0c4b4",
               "valign": "middle",
               "overflow": "shrink"
             }
@@ -781,7 +703,7 @@
               "_$id": "wish_icon",
               "_$type": "GImage",
               "name": "img_wish",
-              "x": 20,
+              "x": 13,
               "y": 8,
               "width": 32,
               "height": 32,
@@ -793,15 +715,15 @@
               "_$id": "wish_label",
               "_$type": "GTextField",
               "name": "txt_wish_label",
-              "x": 76,
-              "y": 16,
-              "width": 28,
-              "height": 18,
+              "x": 49,
+              "y": 10,
+              "width": 36,
+              "height": 28,
               "_mouseState": 1,
               "text": "愿力",
               "font": "Microsoft YaHei",
-              "fontSize": 12,
-              "color": "#c2b19b",
+              "fontSize": 15,
+              "color": "#d0c4b4",
               "valign": "middle",
               "overflow": "shrink"
             },
@@ -809,15 +731,15 @@
               "_$id": "wish_amount",
               "_$type": "GTextField",
               "name": "txt_wish_amount",
-              "x": 104,
+              "x": 92,
               "y": 6,
-              "width": 58,
+              "width": 96,
               "height": 36,
               "_mouseState": 1,
               "text": "0",
               "font": "Microsoft YaHei",
-              "fontSize": 22,
-              "color": "#f2ce97",
+              "fontSize": 21,
+              "color": "#ecc08a",
               "align": "center",
               "valign": "middle",
               "overflow": "shrink"
