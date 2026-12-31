@@ -43,8 +43,7 @@
           "color": "#f4ecdf",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink",
-          "font": "Microsoft YaHei"
+          "overflow": "shrink"
         },
         {
           "_$id": "dialog_97",
@@ -59,8 +58,7 @@
           "color": "#d0c4b4",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink",
-          "font": "Microsoft YaHei"
+          "overflow": "shrink"
         }
       ]
     },
@@ -87,8 +85,7 @@
           "color": "#d0c4b4",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink",
-          "font": "Microsoft YaHei"
+          "overflow": "shrink"
         }
       ]
     },
@@ -115,8 +112,7 @@
           "color": "#d0c4b4",
           "wordWrap": true,
           "mouseEnabled": false,
-          "overflow": "shrink",
-          "font": "Microsoft YaHei"
+          "overflow": "shrink"
         },
         {
           "_$id": "dialog_103",
@@ -153,8 +149,7 @@
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -193,8 +188,7 @@
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -233,8 +227,7 @@
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -273,8 +266,7 @@
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -313,8 +305,7 @@
               "mouseEnabled": false,
               "align": "center",
               "valign": "middle",
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         }

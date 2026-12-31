@@ -56,8 +56,7 @@
       "align": "center",
       "valign": "middle",
       "overflow": "shrink",
-      "wordWrap": true,
-      "font": "Microsoft YaHei"
+      "wordWrap": true
     },
     {
       "_$id": "mini_name",
@@ -69,7 +68,6 @@
       "height": 20,
       "_mouseState": 1,
       "text": "普攻",
-      "font": "KaiTi",
       "fontSize": 13,
       "color": "#d0c4b4",
       "align": "center",
@@ -104,8 +102,7 @@
       "align": "center",
       "valign": "middle",
       "overflow": "shrink",
-      "wordWrap": true,
-      "font": "Microsoft YaHei"
+      "wordWrap": true
     }
   ]
 }

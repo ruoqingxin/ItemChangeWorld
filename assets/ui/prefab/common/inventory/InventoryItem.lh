@@ -32,8 +32,7 @@
       "fontSize": 15,
       "color": "#d0c4b4",
       "mouseEnabled": false,
-      "overflow": "shrink",
-      "font": "Microsoft YaHei"
+      "overflow": "shrink"
     },
     {
       "_$id": "item_icon",
@@ -59,8 +58,7 @@
       "fontSize": 12,
       "color": "#d0c4b4",
       "mouseEnabled": false,
-      "overflow": "shrink",
-      "font": "Microsoft YaHei"
+      "overflow": "shrink"
     },
     {
       "_$id": "item_selection",

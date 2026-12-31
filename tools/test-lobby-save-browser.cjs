@@ -80,6 +80,8 @@ async function shot(page, name, confirmation=false) {
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("btn_save_reset").visible),false);
             await page.mouse.click(8,8);
             await page.keyboard.press("Escape");
+            await page.keyboard.press("Enter");
+            assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),null,"回车不创建新档");
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.isOpened),true);
             await shot(page,name+"-new");
             await confirmStartup(page);
@@ -92,7 +94,11 @@ async function shot(page, name, confirmation=false) {
             assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_save_title").text),"发现存档");
             assert.equal(await page.evaluate(key => localStorage.getItem(key),key),first);
             await shot(page,name+"-existing");
-            await confirmStartup(page);
+            if (name === "desktop") {
+                await page.keyboard.press("Enter");
+                await page.waitForFunction(()=>window.__skillBattlePreview.view.isOpened &&
+                    window.__skillBattlePreview.view.path.endsWith("/LobbyView.lh"));
+            } else await confirmStartup(page);
             assert.equal(await page.evaluate(key => localStorage.getItem(key),key),first,"继续不会重复初始化");
             // 在隔离档内制造物品出售与限购记录，确认重置确实恢复初始状态。
             await page.evaluate(() => {
@@ -110,6 +116,8 @@ async function shot(page, name, confirmation=false) {
             await page.reload();await ready(page);
             await resetDialog(page);
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),changed,"打开确认不重置");
+            await page.keyboard.press("Enter");
+            assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),changed,"回车不确认重置");
             await shot(page,name+"-reset-confirm",true);
             await click(page,"dialogCancel");
             assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),changed,"取消保留原档");

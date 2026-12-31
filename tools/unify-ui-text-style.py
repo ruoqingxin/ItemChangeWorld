@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """按《UI 风格定版 · 温铜克制》统一全部 .lh 预制体的文字样式。
-- 字体：KaiTi 只用于标题/名号/符名/符匣类标签；按钮、数值、说明统一 Microsoft YaHei。
+- 字体：由项目默认字体统一提供，预制体不单独指定。
 - 字号：归并到定版字号阶（29/21/17/15/13/11–12）。
 - 颜色：归并到 paper-100/300、muted、copper-300、ember-300、jade、crimson、bone、ink 令牌。
 脚本幂等：已是令牌的色值保持不变。"""
@@ -28,14 +28,6 @@ COLOR_MAP = {
     "#d0907f": DANGER, "#8fa591": JADE,
 }
 
-# 需要从楷体改为黑体的按钮、页签、数值与说明标签
-KAI_BACK_TO_YAHEI = {
-    "txt_sort", "txt_bagWeightLimit", "txt_btn_lobby_back", "txt_sell",
-    "txt_category_weapon", "txt_category_armor", "txt_category_accessory",
-    "txt_category_container", "txt_category_material", "txt_category_talisman",
-    "txt_market_empty", "txt_wish_amount", "txt_player_realm", "txt_roundCard",
-    "txt_pouchLabel", "txt_groupTag", "txt_talisman_help",
-}
 TITLE29 = {"txt_title", "invTitle", "txt_save_title", "txt_settings_title", "dialogTitle", "reportTitle"}
 SIZE29_SPECIAL = {"txt_damage"}
 
@@ -138,7 +130,6 @@ def walk(node, stats, path):
     if node.get("_$type") == "GTextField":
         name = node.get("name", "")
         old_font = node.get("font", "")
-        font = "KaiTi" if old_font == "KaiTi" and name not in KAI_BACK_TO_YAHEI else "Microsoft YaHei"
         old_size = node.get("fontSize")
         old_color = node.get("color")
         if old_size is not None:
@@ -150,9 +141,9 @@ def walk(node, stats, path):
         if old_color and color.lower() != old_color.lower():
             stats["color"] += 1
             node["color"] = color
-        if node.get("font", "") != font:
+        if "font" in node:
             stats["font"] += 1
-            node["font"] = font
+            del node["font"]
     for child in node.get("_$child", []) or []:
         walk(child, stats, path)
 

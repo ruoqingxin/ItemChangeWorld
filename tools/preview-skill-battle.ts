@@ -4,6 +4,8 @@ import { closeSkillBattleScreens, currentSkillBattleView, openLobbyScreen, openR
 import { SkillBattleManager } from "../src/script/module/skillBattle/manager/SkillBattleManager";
 import { GameStart } from "../src/script/GameStart";
 
+declare const PROJECT_DEFAULT_FONT: string;
+
 async function main(): Promise<void> {
     Laya.PlayerConfig.UI = { alwaysIncludeDefaultSkin: false } as any;
 
@@ -16,6 +18,7 @@ async function main(): Promise<void> {
     const resolveUUID = Laya.AssetDb.inst.UUID_to_URL_async.bind(Laya.AssetDb.inst);
     Laya.AssetDb.inst.UUID_to_URL_async = uuid => uuidMap[uuid] ?
         Promise.resolve(uuidMap[uuid]) : resolveUUID(uuid);
+    Laya.Config.defaultFont = PROJECT_DEFAULT_FONT;
     await Laya.init(1280, 720);
     Laya.stage.scaleMode = Laya.Stage.SCALE_FIXED_AUTO;
     Laya.stage.screenMode = Laya.Stage.SCREEN_HORIZONTAL;

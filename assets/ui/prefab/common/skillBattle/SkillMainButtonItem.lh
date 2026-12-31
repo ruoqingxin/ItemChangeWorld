@@ -57,8 +57,7 @@
       "align": "center",
       "valign": "middle",
       "overflow": "shrink",
-      "wordWrap": true,
-      "font": "Microsoft YaHei"
+      "wordWrap": true
     },
     {
       "_$id": "main_name",
@@ -70,7 +69,6 @@
       "height": 26,
       "_mouseState": 1,
       "text": "断甲刺",
-      "font": "KaiTi",
       "fontSize": 21,
       "color": "#d0c4b4",
       "align": "center",
@@ -105,8 +103,7 @@
       "align": "center",
       "valign": "middle",
       "overflow": "shrink",
-      "wordWrap": true,
-      "font": "Microsoft YaHei"
+      "wordWrap": true
     }
   ]
 }

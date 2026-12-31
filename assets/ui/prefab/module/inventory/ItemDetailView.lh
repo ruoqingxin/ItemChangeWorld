@@ -92,7 +92,6 @@
               "y": 22,
               "width": 276,
               "height": 30,
-              "font": "KaiTi",
               "fontSize": 21,
               "color": "#f4ecdf",
               "valign": "middle",
@@ -107,7 +106,6 @@
               "y": 64,
               "width": 320,
               "height": 284,
-              "font": "Microsoft YaHei",
               "fontSize": 15,
               "color": "#f4ecdf",
               "wordWrap": true,
@@ -174,8 +172,7 @@
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false,
-                  "text": "使用",
-                  "font": "Microsoft YaHei"
+                  "text": "使用"
                 }
               ]
             }

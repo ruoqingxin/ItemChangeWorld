@@ -2,6 +2,8 @@
   "uuid": "e29be3de-0dfd-469b-ab59-315a745f5c29",
   "importer": {
     "sRGB": true,
-    "generateMipmap": true
+    "generateMipmap": false,
+    "textureType": 2,
+    "premultiplyAlpha": true
   }
 }

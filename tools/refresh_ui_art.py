@@ -85,10 +85,6 @@ SCENES = [
     ("courtyard_dawn.jpg", "assets/ui/texture/lobby/lobby-courtyard.png", (1920, 1080),
      dict(sat=0.72, bright=0.86, contrast=1.04, tint=(1.04, 1.0, 0.92), mist=0.08,
           mist_color=(196, 172, 138), shade=dict(bottom=0.16, bottom_start=0.62, side=0.10, top=0.06, top_end=0.14))),
-    # 通用弹窗背景（门厅、选图、结算、制符、市场等）：黄昏暖金压暗，中央偏亮但不抢面板
-    ("hub_dusk.jpg", "assets/ui/texture/common/hub_background.png", (2752, 1536),
-     dict(sat=0.80, bright=0.82, contrast=1.05, tint=(1.05, 1.0, 0.93), mist=0.06,
-          mist_color=(170, 148, 122), shade=dict(bottom=0.20, bottom_start=0.58, side=0.12, top=0.08, top_end=0.18))),
     # 秘境地面：高饱和草绿压成橄榄赭石秋色并压暗，保证节点卡片与路线可读
     ("map_autumn.jpg", "assets/ui/texture/expedition/ancient-sect-ground-final.png", (1376, 768),
      dict(sat=0.56, bright=0.70, contrast=1.03, tint=(1.10, 1.0, 0.82), mist=0.09,
@@ -102,7 +98,7 @@ SCENES = [
 
 def refresh_scenes():
     for master, dst, size, grade in SCENES:
-        write_scene(master, dst, size, dict(grade), alpha=(dst.endswith("hub_background.png") or dst.endswith("ground-final.png")))
+        write_scene(master, dst, size, dict(grade), alpha=(dst.endswith("ground-final.png")))
 
 
 # ---------------- 主面板（母图内部石纹 + 细铜框重绘） ----------------

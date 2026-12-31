@@ -30,8 +30,7 @@
       "fontSize": 17,
       "color": "#f4ecdf",
       "overflow": "shrink",
-      "letterSpacing": 0,
-      "font": "Microsoft YaHei"
+      "letterSpacing": 0
     },
     {
       "_$id": "invstart_881",
@@ -66,8 +65,7 @@
           "fontSize": 15,
           "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0,
-          "font": "Microsoft YaHei"
+          "letterSpacing": 0
         }
       ]
     },
@@ -112,8 +110,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -149,8 +146,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -186,8 +182,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -223,8 +218,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         }
@@ -2695,8 +2689,7 @@
           "fontSize": 17,
           "color": "#d0c4b4",
           "overflow": "shrink",
-          "letterSpacing": 0,
-          "font": "Microsoft YaHei"
+          "letterSpacing": 0
         },
         {
           "_$id": "invstart_854",
@@ -2730,8 +2723,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -2767,8 +2759,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -2803,8 +2794,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -2840,8 +2830,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -2877,8 +2866,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -2914,8 +2902,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -2951,8 +2938,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -2988,8 +2974,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         },
@@ -3025,8 +3010,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "overflow": "shrink",
-              "letterSpacing": 0,
-              "font": "Microsoft YaHei"
+              "letterSpacing": 0
             }
           ]
         }

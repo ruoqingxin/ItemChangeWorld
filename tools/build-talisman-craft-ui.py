@@ -149,7 +149,7 @@ def build_view(template_uuid: str) -> None:
             {
                 "_$id": bg_id, "_$type": "GImage", "name": "screenBackground",
                 "width": 1280, "height": 720,
-                "src": "ui/texture/common/hub_background.png", "autoSize": False, "mouseEnabled": False,
+                "src": "ui/texture/inventory/study.png", "autoSize": False, "mouseEnabled": False,
             },
             {"_$id": adapter_id, "_$type": "GWidget", "name": "adapter", "width": 1280, "height": 720,
              "mouseThrough": True, "_$child": [panel]},

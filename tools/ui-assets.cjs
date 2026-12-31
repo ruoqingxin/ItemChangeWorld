@@ -79,7 +79,7 @@ for (const file of files.filter(file => file.endsWith(".lh")).sort()) {
             deps.add(relative(image));
         }
     }
-    if (/module[\\/](skillBattle|gameplay|inventory|build|market)[\\/]/.test(file)) for (const image of files.filter(candidate =>
+    if (/module[\\/](skillBattle|inventory|build|market)[\\/]/.test(file)) for (const image of files.filter(candidate =>
         (relative(candidate).startsWith("ui/atlas/module/inventory/") ||
             relative(candidate).startsWith("ui/atlas/module/equipment/") ||
             /^ui\/texture\/inventory\/(?!(storehouse|bazaar|study)\.png$)/.test(relative(candidate)) ||
@@ -108,11 +108,11 @@ function checkCycles(file, stack = []) {
     }
 }
 for (const file of Object.keys(depMap)) checkCycles(file);
-for (const file of files.filter(file => /\.(png|lh)$/.test(file))) {
+for (const file of files.filter(file => /\.(png|webp|ttf|lh)$/.test(file))) {
     assert.ok(fs.existsSync(file + ".meta"), `Missing asset metadata: ${relative(file)}`);
 }
 const output = path.join(ui, "ui-deps.json");
 if (write) fs.writeFileSync(output, JSON.stringify(depMap, null, 2) + "\n");
 else assert.deepEqual(JSON.parse(fs.readFileSync(output, "utf8")), depMap,
     "UI dependency map is stale; run node tools/ui-assets.cjs --write");
-console.log(`UI assets: ${Object.keys(depMap).length} prefabs, ${files.filter(file => file.endsWith(".png")).length} images; UUIDs, bindings, paths and dependency map verified.`);
+console.log(`UI assets: ${Object.keys(depMap).length} prefabs, ${files.filter(file => /\.(png|webp)$/.test(file)).length} images; UUIDs, bindings, paths and dependency map verified.`);

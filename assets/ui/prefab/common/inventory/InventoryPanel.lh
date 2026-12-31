@@ -45,8 +45,7 @@
           "fontSize": 29,
           "color": "#f4ecdf",
           "mouseEnabled": false,
-          "overflow": "shrink",
-          "font": "Microsoft YaHei"
+          "overflow": "shrink"
         },
         {
           "_$id": "invstart_7",
@@ -72,8 +71,7 @@
           "fontSize": 15,
           "color": "#d0c4b4",
           "mouseEnabled": false,
-          "overflow": "shrink",
-          "font": "Microsoft YaHei"
+          "overflow": "shrink"
         },
         {
           "_$id": "invstart_884",
@@ -121,8 +119,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -172,8 +169,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -223,8 +219,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         }
@@ -338,8 +333,7 @@
           "fontSize": 15,
           "color": "#d0c4b4",
           "mouseEnabled": false,
-          "overflow": "shrink",
-          "font": "Microsoft YaHei"
+          "overflow": "shrink"
         }
       ]
     },
@@ -401,8 +395,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             },
             {
               "_$id": "invstart_891",
@@ -453,8 +446,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -492,8 +484,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -531,8 +522,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -570,8 +560,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -621,8 +610,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         },
@@ -672,8 +660,7 @@
               "fontSize": 15,
               "color": "#d0c4b4",
               "mouseEnabled": false,
-              "overflow": "shrink",
-              "font": "Microsoft YaHei"
+              "overflow": "shrink"
             }
           ]
         }

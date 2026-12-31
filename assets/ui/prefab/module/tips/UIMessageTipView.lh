@@ -77,7 +77,6 @@
           "align": "center",
           "valign": "middle",
           "overflow": "shrink",
-          "font": "Microsoft YaHei",
           "wordWrap": false
         }
       ],

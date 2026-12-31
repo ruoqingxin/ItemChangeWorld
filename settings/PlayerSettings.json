@@ -6,6 +6,7 @@
     "backgroundColor": "#303030"
   },
   "2D": {
+    "defaultFont": "res://f5af6c20-0cd4-4f2c-87f3-c06b9033435b",
     "defaultFontSize": 26
   },
   "UI": {

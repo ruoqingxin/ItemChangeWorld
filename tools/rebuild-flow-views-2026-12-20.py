@@ -166,7 +166,7 @@ def build(view):
         "_$comp": [mapper],
         "_$child": [
             {"_$id": pre + "bg", "_$type": "GImage", "name": "screenBackground", "width": 1280, "height": 720,
-             "src": "ui/texture/common/hub_background.png", "autoSize": False, "mouseEnabled": False},
+             "src": "ui/texture/expedition/ancient-sect-outer-bg.png", "autoSize": False, "mouseEnabled": False},
             widget(pre + "adapter", "adapter", 0, 0, 1280, 720, [panel], mouseThrough=True),
         ],
     }

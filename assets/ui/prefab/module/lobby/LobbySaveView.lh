@@ -15,7 +15,7 @@
       "height": 720,
       "autoSize": false,
       "mouseEnabled": false,
-      "src": "ui/texture/common/hub_background.png"
+      "src": "ui/texture/common/hub_background.webp"
     },
     {
       "_$id": "save_adapter",
@@ -43,10 +43,10 @@
           "_$id": "save_panel",
           "_$type": "GWidget",
           "name": "box_save_dialog",
-          "x": 380,
-          "y": 184,
-          "width": 520,
-          "height": 352,
+          "x": 360,
+          "y": 180,
+          "width": 560,
+          "height": 360,
           "mouseEnabled": true,
           "relations": [
             {
@@ -67,37 +67,51 @@
               "_$id": "save_panel_skin",
               "_$type": "GImage",
               "name": "img_save_panel",
-              "width": 520,
-              "height": 352,
+              "width": 560,
+              "height": 360,
               "autoSize": false,
               "mouseEnabled": false,
               "src": "ui/texture/lobby/settings-panel.png",
-              "alpha": 0.91
+              "alpha": 0.94
+            },
+            {
+              "_$id": "save_brand",
+              "_$type": "GTextField",
+              "name": "txt_save_brand",
+              "x": 0,
+              "y": 24,
+              "width": 560,
+              "height": 32,
+              "text": "末 法 寻 仙",
+              "fontSize": 22,
+              "color": "#e6be83",
+              "align": "center",
+              "valign": "middle",
+              "mouseEnabled": false
             },
             {
               "_$id": "save_rule",
               "_$type": "GImage",
               "name": "img_save_rule",
-              "x": 44,
-              "y": 76,
-              "width": 432,
+              "x": 70,
+              "y": 118,
+              "width": 420,
               "height": 2,
               "src": "ui/texture/skillBattle/realm/title-line-r.png",
               "autoSize": false,
               "mouseEnabled": false,
-              "alpha": 0.45
+              "alpha": 0.7
             },
             {
               "_$id": "save_title",
               "_$type": "GTextField",
               "name": "txt_save_title",
               "x": 0,
-              "y": 20,
-              "width": 520,
-              "height": 42,
+              "y": 60,
+              "width": 560,
+              "height": 48,
               "text": "创建存档",
-              "font": "KaiTi",
-              "fontSize": 29,
+              "fontSize": 34,
               "color": "#f4ecdf",
               "align": "center",
               "valign": "middle",
@@ -107,14 +121,13 @@
               "_$id": "save_detail",
               "_$type": "GTextField",
               "name": "txt_save_detail",
-              "x": 44,
-              "y": 88,
-              "width": 432,
-              "height": 56,
+              "x": 30,
+              "y": 136,
+              "width": 500,
+              "height": 34,
               "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 15,
-              "color": "#d0c4b4",
+              "fontSize": 21,
+              "color": "#f3e9d7",
               "align": "center",
               "valign": "middle",
               "wordWrap": true,
@@ -124,14 +137,13 @@
               "_$id": "save_status",
               "_$type": "GTextField",
               "name": "txt_save_status",
-              "x": 44,
-              "y": 146,
-              "width": 432,
-              "height": 46,
+              "x": 30,
+              "y": 176,
+              "width": 500,
+              "height": 30,
               "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 13,
-              "color": "#afc0bf",
+              "fontSize": 18,
+              "color": "#c5d7d2",
               "align": "center",
               "valign": "middle",
               "wordWrap": true,
@@ -141,14 +153,13 @@
               "_$id": "save_error",
               "_$type": "GTextField",
               "name": "txt_save_error",
-              "x": 44,
-              "y": 194,
-              "width": 432,
-              "height": 44,
+              "x": 30,
+              "y": 208,
+              "width": 500,
+              "height": 46,
               "text": "",
-              "font": "Microsoft YaHei",
-              "fontSize": 13,
-              "color": "#d0907f",
+              "fontSize": 17,
+              "color": "#ffc1a6",
               "align": "center",
               "valign": "middle",
               "wordWrap": true,
@@ -159,18 +170,18 @@
               "_$id": "save_confirm",
               "_$type": "GWidget",
               "name": "btn_save_confirm",
-              "x": 266,
-              "y": 268,
-              "width": 152,
-              "height": 46,
+              "x": 170,
+              "y": 264,
+              "width": 220,
+              "height": 60,
               "mouseEnabled": true,
               "_$child": [
                 {
                   "_$id": "save_confirm_skin",
                   "_$type": "GImage",
                   "name": "img_save_confirm",
-                  "width": 152,
-                  "height": 46,
+                  "width": 220,
+                  "height": 60,
                   "autoSize": false,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
@@ -183,16 +194,15 @@
                   "name": "txt_save_confirm",
                   "x": 8,
                   "y": 4,
-                  "width": 136,
-                  "height": 38,
+                  "width": 204,
+                  "height": 52,
                   "text": "创建存档并进入",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#f4ecdf",
+                  "fontSize": 20,
+                  "color": "#fff4dd",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false,
-                  "bold": true
+                  "bold": false
                 }
               ]
             },
@@ -200,18 +210,18 @@
               "_$id": "save_reset",
               "_$type": "GWidget",
               "name": "btn_save_reset",
-              "x": 102,
-              "y": 268,
-              "width": 152,
-              "height": 46,
+              "x": 68,
+              "y": 264,
+              "width": 200,
+              "height": 60,
               "mouseEnabled": true,
               "_$child": [
                 {
                   "_$id": "save_reset_skin",
                   "_$type": "GImage",
                   "name": "img_save_reset",
-                  "width": 152,
-                  "height": 46,
+                  "width": 200,
+                  "height": 60,
                   "autoSize": false,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/button-normal.png",
@@ -224,17 +234,18 @@
                   "name": "txt_save_reset",
                   "x": 8,
                   "y": 4,
-                  "width": 136,
-                  "height": 38,
+                  "width": 184,
+                  "height": 52,
                   "text": "重置存档",
-                  "font": "Microsoft YaHei",
-                  "fontSize": 15,
-                  "color": "#d0907f",
+                  "fontSize": 20,
+                  "color": "#e4cfba",
                   "align": "center",
                   "valign": "middle",
-                  "mouseEnabled": false
+                  "mouseEnabled": false,
+                  "bold": false
                 }
-              ]
+              ],
+              "visible": false
             }
           ]
         }
@@ -282,6 +293,21 @@
         },
         {
           "_$ref": "save_rule"
+        },
+        {
+          "_$ref": "save_panel_skin"
+        },
+        {
+          "_$ref": "save_brand"
+        },
+        {
+          "_$ref": "save_confirm_skin"
+        },
+        {
+          "_$ref": "save_reset_skin"
+        },
+        {
+          "_$ref": "save_reset_label"
         }
       ]
     }

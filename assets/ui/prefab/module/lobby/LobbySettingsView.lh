@@ -71,7 +71,6 @@
               "width": 520,
               "height": 40,
               "text": "设置",
-              "font": "KaiTi",
               "fontSize": 29,
               "color": "#f4ecdf",
               "align": "center",
@@ -146,7 +145,6 @@
                   "width": 256,
                   "height": 24,
                   "text": "背景音乐",
-                  "font": "Microsoft YaHei",
                   "fontSize": 15,
                   "valign": "middle",
                   "color": "#f4ecdf",
@@ -222,7 +220,6 @@
                   "width": 256,
                   "height": 24,
                   "text": "游戏音效",
-                  "font": "Microsoft YaHei",
                   "fontSize": 15,
                   "valign": "middle",
                   "color": "#f4ecdf",
@@ -268,8 +265,7 @@
               "align": "center",
               "valign": "middle",
               "overflow": "shrink",
-              "mouseEnabled": false,
-              "font": "Microsoft YaHei"
+              "mouseEnabled": false
             }
           ]
         }

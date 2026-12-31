@@ -88,7 +88,6 @@ export class ExpeditionScreenController extends InventoryScreenController {
         visitRegion(view, root, n => {
             this.expeditionNodes[n.name] = n;
             if (n instanceof Laya.GTextField) {
-                if (!n.font) n.font = "Microsoft YaHei";
                 this.labels[n.name] = n; return false;
             }
             else if (/^(?:exp(?:Node\d+|Storage|Build|Use|Abandon)|btn_map_(?:prev|next))$/.test(n.name)) {
