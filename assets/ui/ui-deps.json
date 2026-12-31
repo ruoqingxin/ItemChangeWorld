@@ -1635,14 +1635,15 @@
     "ui/atlas/module/lobby/realm-nameplate.png",
     "ui/atlas/module/lobby/settings.png",
     "ui/atlas/module/lobby/wish.png",
-    "ui/texture/lobby/building-alchemy.png",
-    "ui/texture/lobby/building-compendium.png",
-    "ui/texture/lobby/building-forge.png",
-    "ui/texture/lobby/building-market.png",
-    "ui/texture/lobby/building-realm.png",
-    "ui/texture/lobby/building-talisman.png",
-    "ui/texture/lobby/building-warehouse.png",
-    "ui/texture/lobby/lobby-courtyard.png"
+    "ui/texture/lobby/building-alchemy.webp",
+    "ui/texture/lobby/building-compendium.webp",
+    "ui/texture/lobby/building-forge.webp",
+    "ui/texture/lobby/building-market.webp",
+    "ui/texture/lobby/building-realm.webp",
+    "ui/texture/lobby/building-talisman.webp",
+    "ui/texture/lobby/building-warehouse.webp",
+    "ui/texture/lobby/lobby-courtyard.webp",
+    "ui/texture/skillBattle/realm/lock-icon.png"
   ],
   "ui/prefab/module/market/MarketView.lh": [
     "ui/atlas/module/equipment/axe.png",

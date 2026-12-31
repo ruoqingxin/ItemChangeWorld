@@ -13,7 +13,7 @@ const labels = {
 };
 const skins = [
     "img_player_strip", "img_player_portrait", "img_player_frame",
-    "img_wish_strip", "img_wish", "img_settings_skin", "img_settings",
+    "img_alchemy_lock", "img_compendium_lock", "img_wish_strip", "img_wish", "img_settings_skin", "img_settings",
     ...facilities.flatMap(name => [`img_${name}_building`, `img_${name}_plate`]),
 ];
 
@@ -21,12 +21,15 @@ async function checkEditorSnapshot() {
     const prefab = path.resolve(__dirname, "../assets/ui/prefab/module/lobby/LobbyView.lh");
     const meta = JSON.parse(await fs.readFile(prefab + ".meta", "utf8"));
     const snapshot = path.resolve(__dirname, "../library/cache", meta.uuid + ".lh");
-    let data;
-    try { data = JSON.parse(await fs.readFile(snapshot, "utf8")); }
+    checkBuildings(JSON.parse(await fs.readFile(prefab, "utf8")), "源文件");
+    try { checkBuildings(JSON.parse(await fs.readFile(snapshot, "utf8")), "IDE 快照"); }
     catch (error) {
         if (error.code === "ENOENT") return;
         throw error;
     }
+}
+
+function checkBuildings(data, source) {
     const images = new Set(), buttons = new Set();
     const visit = node => {
         if (node._$type === "GImage" && node.src) images.add(node.src);
@@ -36,9 +39,9 @@ async function checkEditorSnapshot() {
     visit(data);
     for (const facility of facilities) {
         assert.ok(buttons.has(`btn_${facility}`),
-            `IDE 大厅快照缺少 ${facility} 热区；编辑器仍保留旧预制体，需重新加载后再运行。`);
-        assert.ok(images.has(`ui/texture/lobby/building-${facility}.png`),
-            `IDE 大厅快照缺少 ${facility} 独立建筑图；编辑器仍保留旧预制体，需重新加载后再运行。`);
+            `大厅${source}缺少 ${facility} 热区；编辑器仍保留旧预制体，需重新加载后再运行。`);
+        assert.ok(images.has(`ui/texture/lobby/building-${facility}.webp`),
+            `大厅${source}缺少 ${facility} 独立建筑图；编辑器仍保留旧预制体，需重新加载后再运行。`);
     }
     assert.ok(!buttons.has("btn_library") && !images.has("ui/texture/lobby/building-library.png"),
         "IDE 大厅快照仍保留旧功法阁节点；编辑器仍保留旧预制体，需重新加载后再运行。");
@@ -72,6 +75,43 @@ async function waitMessageTip(page, message) {
         const tip = views.find(view => view.isOpened && String(view.path || "").endsWith("/UIMessageTipView.lh"));
         return tip?.getElement("txt_content")?.text === expected;
     }, message, { timeout: 10000 });
+}
+
+async function checkRepair(page) {
+    // 只修改隔离浏览器内的测试档，让初始武器需要修理。
+    await page.evaluate(() => {
+        const trial = window.__skillBattlePreview.trial, config = trial.config;
+        const weapon = trial.inventory.items.find(item => item.location.space === "weapon");
+        config.fixtures.find(row => row.templateId === weapon.templateId).durability = 1;
+        trial.currentConfig = config;
+        trial.restartConfirmed(config, 733);
+    });
+    const read = () => page.evaluate(() => {
+        const state = window.__skillBattlePreview.trial.inventory;
+        const weapon = state.items.find(item => item.location.space === "weapon");
+        return { wish: state.wish, durability: weapon.durability, max: weapon.equipment.maxDurability };
+    });
+    const open = async () => {
+        await click(page, "btn_forge");
+        await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.isOpened &&
+            window.__skillBattlePreview.ui.topView.path.endsWith("/UIMessageBoxView.lh"));
+    };
+    const before = await read();
+    await open();
+    await click(page, "btn_cancel");
+    assert.deepEqual(await read(), before, "取消修理应保留愿力和耐久");
+    await open();
+    const text = await page.evaluate(() => window.__skillBattlePreview.ui.topView.getElement("txt_content").text);
+    const cost = Number(text.match(/(\d+) 愿力/)[1]);
+    assert.ok(cost > 0);
+    await click(page, "btn_ok");
+    const after = await read();
+    assert.equal(after.wish, before.wish - cost);
+    assert.equal(after.durability, before.max);
+    assert.equal(await page.evaluate(() => window.__skillBattlePreview.view.getElement("txt_wish_amount").text), String(after.wish));
+    await click(page, "btn_forge");
+    await waitMessageTip(page, "当前装备无需修理");
+    assert.deepEqual(await read(), after, "满耐久时不重复收费");
 }
 
 async function waitLobby(page) {
@@ -168,6 +208,13 @@ async function assertLayout(page) {
         executablePath: process.env.SKILL_BATTLE_BROWSER,
         channel: process.env.SKILL_BATTLE_BROWSER ? undefined : "chromium" });
     try {
+        const repairPage = await browser.newPage();
+        await repairPage.goto(url);
+        await confirmStartup(repairPage);
+        await waitLobby(repairPage);
+        await checkRepair(repairPage);
+        await repairPage.close();
+        console.log("通过修理费用确认、取消、余额刷新和满耐久保护");
         for (const [name, width, height, touch] of [
             ["desktop", 1280, 720, false], ["wide", 1560, 720, false], ["mobile", 844, 390, true],
             ["tablet", 1024, 768, true], ["laptop", 1440, 900, false], ["ultrawide", 2560, 1080, false],

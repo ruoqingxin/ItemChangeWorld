@@ -51,7 +51,7 @@ const main = () => {
             width: round((x1 - x0) * SCALE_X),
             height: round((y1 - y0) * SCALE_Y),
             _mouseState: 1,
-            src: `ui/texture/lobby/building-${id}.png`,
+            src: `ui/texture/lobby/building-${id}.webp`,
             autoSize: false,
         });
         buttons.push({
@@ -65,6 +65,7 @@ const main = () => {
             _mouseState: 2,
             _$child: [],
         });
+        const locked = id === "alchemy" || id === "compendium";
         plates.push({
             _$id: `${id}_plate`,
             _$type: "GImage",
@@ -74,31 +75,35 @@ const main = () => {
             width: 152,
             height: 40,
             _mouseState: 2,
-            src: "ui/atlas/module/lobby/facility-nameplate.png",
+            src: id === "realm" ? "ui/atlas/module/lobby/realm-nameplate.png" : "ui/atlas/module/lobby/facility-nameplate.png",
+            alpha: locked ? 0.86 : 1,
             autoSize: false,
             _$child: [{
                 _$id: `${id}_text`,
                 _$type: "GTextField",
                 name: `txt_${id}`,
-                x: 12,
+                x: locked ? 24 : 12,
                 y: 2,
                 width: 128,
                 height: 36,
                 _mouseState: 1,
                 text: label,
-                font: "KaiTi",
                 fontSize: 21,
-                color: "#f3eadb",
+                color: locked ? "#d2d8d4" : "#f4ecdf",
                 align: "center",
                 valign: "middle",
                 overflow: "shrink",
-            }],
+            }, ...(locked ? [{
+                _$id: `${id}_lock`, _$type: "GImage", name: `img_${id}_lock`,
+                x: 39, y: 10, width: 19, height: 19, mouseEnabled: false, autoSize: false,
+                src: "ui/texture/skillBattle/realm/lock-icon.png",
+            }] : [])],
         });
     }
 
     background.width = DESIGN_W;
     background.height = DESIGN_H;
-    background.src = "ui/texture/lobby/lobby-courtyard.png";
+    background.src = "ui/texture/lobby/lobby-courtyard.webp";
     background.autoSize = false;
     scene._$child = [background, ...buildings, ...buttons];
     adapter._$child = [scene, ...plates, ...hud];
@@ -114,6 +119,7 @@ const main = () => {
             { _$ref: `lobby_${id}` }, { _$ref: `${id}_building` },
             { _$ref: `${id}_plate` }, { _$ref: `${id}_text` },
         ]),
+        ...plates.flatMap(plate => plate._$child.slice(1).map(child => ({ _$ref: child._$id }))),
         ...hudRefs.map(ref => ({ _$ref: ref })),
     ];
 

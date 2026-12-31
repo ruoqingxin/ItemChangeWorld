@@ -198,18 +198,18 @@ const patchPrefab = () => {
     const data = JSON.parse(fs.readFileSync(prefabPath, "utf8"));
     const styles = {
         txt_player_name: { color: color.ivory, fontSize: 21, y: 9 },
-        txt_player_realm: { color: color.muted, fontSize: 13, y: 37 },
-        txt_wish_label: { color: color.muted, fontSize: 15, x: 49, y: 10, width: 36, height: 28 },
+        txt_player_realm: { color: color.muted, fontSize: 16, y: 36 },
+        txt_wish_label: { color: color.muted, fontSize: 17, x: 48, y: 10, width: 36, height: 28 },
         txt_wish_amount: { color: color.amberText, fontSize: 21, x: 92, width: 96 },
         img_wish: { x: 13 },
         img_realm_plate: { src: "ui/atlas/module/lobby/realm-nameplate.png" },
-        txt_alchemy: { color: color.ivory },
+        txt_alchemy: { color: "#d2d8d4" },
         txt_forge: { color: color.ivory },
         txt_talisman: { color: color.ivory },
         txt_warehouse: { color: color.ivory },
         txt_market: { color: color.ivory },
         txt_realm: { color: color.ivory },
-        txt_compendium: { color: color.ivory },
+        txt_compendium: { color: "#d2d8d4" },
     };
     const seen = new Set();
     const visit = node => {

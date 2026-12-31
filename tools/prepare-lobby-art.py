@@ -1,4 +1,4 @@
-"""将用户确认的大厅原画整理为游戏资源，不改动原图。"""
+"""旧六建筑原画仅供临时预览，当前大厅使用 prepare-lobby-layers.py。"""
 
 import argparse
 import json
@@ -48,8 +48,8 @@ def main():
                         default=root / "art/reference/lobby/courtyard-background.png")
     parser.add_argument("--buildings", type=Path, default=root / "art/reference/lobby/building-sheet.png")
     args = parser.parse_args()
-    texture = root / "assets/ui/texture/lobby"
-    atlas = root / "assets/ui/atlas/module/lobby"
+    texture = root / "tmp/lobby-art-preview/texture"
+    atlas = root / "tmp/lobby-art-preview/atlas"
     # 背景只取原始颜色，去掉源文件误带的半透明，避免天空和地面发灰。
     source = Image.open(args.background).convert("RGB")
     save_texture(ImageOps.fit(source, (1920, 1080), method=Image.Resampling.LANCZOS),

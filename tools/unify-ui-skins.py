@@ -3,7 +3,6 @@
 - 重绘：弹窗主面板 warehouse-body、设置面板 settings-panel、地图进度条/槽位。
 - 重着色：大厅青绿描金 HUD（名签、愿力条、公告条、玩家条、图标按钮、头像环、愿力图标）、
   通用背包蓝灰底（tooltip / topbar / cell / item-frame / lock）、地图手绘面板按钮与图标、地图徽记与路线点。
-- 场景收敛：大厅庭院、秘境地面、弹窗背景降饱和 + 暖灰薄雾 + 明度分层（大厅 1.0 / 地图 0.82 档 / 弹窗更暗）。
 原图可由 git 找回；首次运行前会备份到 tmp/backup-style/。脚本可重复运行。"""
 import os, shutil
 import numpy as np
@@ -212,32 +211,6 @@ def rebuild_map_meters():
         img.save(resolve(rel))
 
 
-# ---------- 场景收敛 ----------
-def grade_scene(rel, sat, bright, mist, mist_color=(154, 128, 102), tint=(1.05, 1.0, 0.88)):
-    p = resolve(rel)
-    if not os.path.exists(p):
-        print("跳过不存在的底图", rel)
-        return
-    backup(rel)
-    raw = Image.open(source_image(rel))
-    has_alpha = raw.mode in ("RGBA", "LA") or (raw.mode == "P" and "transparency" in raw.info)
-    arr = np.array(raw.convert("RGBA")).astype(np.float32)
-    a, alpha = arr[..., :3], arr[..., 3]
-    L = a.mean(-1, keepdims=True)
-    a = L + (a - L) * sat
-    a *= bright
-    a *= np.array(tint, dtype=np.float32)
-    wc = np.array(mist_color, dtype=np.float32)
-    a = a * (1 - mist) + wc * mist
-    # 透明像素保留原样（透明底的立绘不能丢 alpha，也不能给全透明区染色免得缩放时出现描边）
-    mask = alpha > 0
-    out = arr.copy()
-    out[..., :3] = np.where(mask[..., None], np.clip(a, 0, 255), arr[..., :3])
-    res = Image.fromarray(out.astype(np.uint8), "RGBA")
-    res = res if has_alpha else res.convert("RGB")
-    res.save(p)
-
-
 RECOLOR_SKINS = [
     # 大厅 HUD 青绿描金 → 炭灰哑铜
     "assets/ui/atlas/module/lobby/facility-nameplate.png",
@@ -279,10 +252,6 @@ def main():
     for rel in RECOLOR_SKINS:
         recolor(rel)
     rebuild_map_meters()
-    # 主弹窗/设置面板、大厅/弹窗/地图/战斗场景由 tools/refresh_ui_art.py 用重绘母图重新出图，这里不再覆盖。
-    # 大厅六座建筑立绘属于内容层，保留原画造型，只做轻度降饱和 + 暖灰薄雾，压住青蓝屋瓦与过亮高光
-    for _b in ("alchemy", "forge", "library", "market", "realm", "warehouse"):
-        grade_scene("assets/ui/texture/lobby/building-%s.png" % _b, 0.78, 0.96, 0.07)
     print("unify-ui-skins done")
 
 

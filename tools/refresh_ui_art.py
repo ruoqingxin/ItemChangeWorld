@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """界面美术刷新（2026-12-20）：用重绘母图替换场景底图与主面板，并重绘炭铜按钮/页签/单元格。
 - 母图：art/reference/ui_refresh_2026-12-19/（ImageGen 生成后人工选定，1920x1080 JPG / 原尺寸 PNG）。
-- 场景：大厅庭院、通用弹窗背景、秘境地面、战斗背景，按各界面明度分层调色（暖铜、低饱和、薄雾与边缘压暗）。
+- 场景：通用弹窗背景、秘境地面、战斗背景，按各界面明度分层调色（暖铜、低饱和、薄雾与边缘压暗）。
 - 面板：warehouse-body.png、settings-panel.png 取母图切出圆角面板并转暖炭灰；保留回纹角饰与铜线。
 - 控件：graphite 的 button / square / page / cell / panel / detail-frame 以矢量化方式重绘，保证九宫格拉伸不糊。
 原图可从 git 或 tmp/backup-style/ 找回；脚本幂等，可重复运行。
@@ -81,10 +81,6 @@ def write_scene(master_name, dst_rel, size, grade, alpha=False):
 
 
 SCENES = [
-    # 大厅庭院：清晨暖阳改为较克制的金色，两侧与底部略压暗，让建筑立绘和名签更突出
-    ("courtyard_dawn.jpg", "assets/ui/texture/lobby/lobby-courtyard.png", (1920, 1080),
-     dict(sat=0.72, bright=0.86, contrast=1.04, tint=(1.04, 1.0, 0.92), mist=0.08,
-          mist_color=(196, 172, 138), shade=dict(bottom=0.16, bottom_start=0.62, side=0.10, top=0.06, top_end=0.14))),
     # 秘境地面：高饱和草绿压成橄榄赭石秋色并压暗，保证节点卡片与路线可读
     ("map_autumn.jpg", "assets/ui/texture/expedition/ancient-sect-ground-final.png", (1376, 768),
      dict(sat=0.56, bright=0.70, contrast=1.03, tint=(1.10, 1.0, 0.82), mist=0.09,

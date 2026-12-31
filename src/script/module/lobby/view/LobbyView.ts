@@ -1,3 +1,5 @@
+import { InventoryRules } from "../../inventory/utils/InventoryRules";
+import { UIMessageBoxView } from "../../tips/view/UIMessageBoxView";
 import { UIColors } from "../../common/ui/UIStyleTokens";
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
@@ -11,7 +13,7 @@ type Facility = {
     node: Laya.GWidget; artwork: Laya.GImage; plate: Laya.GImage; label: Laya.GTextField;
     designX: number; designY: number; designWidth: number; designHeight: number;
     artX: number; artY: number; artWidth: number; artHeight: number;
-    plateCenterX: number; plateCenterY: number;
+    plateCenterX: number; plateCenterY: number; labelColor: string; plateAlpha: number;
 };
 
 export class LobbyView extends UIBaseView {
@@ -21,6 +23,7 @@ export class LobbyView extends UIBaseView {
     private background: Laya.GImage;
     private wishText: Laya.GTextField;
     private opening = false;
+    private repairDialog: UIMessageBoxView | null = null;
     private settingsIcon: Laya.GImage;
     private settingsIconX = 0;
     private settingsIconY = 0;
@@ -40,14 +43,7 @@ export class LobbyView extends UIBaseView {
         // 7 个功能入口共用同一份点击与悬停；建筑精灵是独立层，热区与名称牌都能触发。
         const actions = new Map<Laya.GWidget, () => void>([
             [alchemy, () => this.showNotice("炼丹炉尚未开放")],
-            [forge, () => {
-                try{
-                    const session=GameplayManager.getMapTrial();
-                    session.inventoryCommand({type:"repairAll"});
-                    this.refreshWish();
-                    this.showNotice(`修理完成，剩余愿力 ${session.inventory.wish}`);
-                }catch(e){this.showNotice((e as Error).message);}
-            }],
+            [forge, this.onClickForge],
             [talisman, this.onClickTalisman],
             [warehouse, this.onClickWarehouse],
             [market, this.onClickMarket],
@@ -90,7 +86,7 @@ export class LobbyView extends UIBaseView {
         facilities.forEach(item => {
             const { node: button, artwork, plate, label } = item;
             const entry: Facility = {
-                ...item,
+                ...item, labelColor: label.color, plateAlpha: plate.alpha,
                 designX: button.x, designY: button.y,
                 designWidth: button.width, designHeight: button.height,
                 artX: artwork.x, artY: artwork.y,
@@ -104,6 +100,8 @@ export class LobbyView extends UIBaseView {
             this.addClickListener(plate, actions.get(button)!);
             [button, plate].forEach(target => {
                 target.on(Laya.Event.MOUSE_OVER, this, () => this.setFacilityHover(entry, true));
+                target.on(Laya.Event.MOUSE_DOWN, this, () => { plate.alpha = 0.65; });
+                target.on(Laya.Event.MOUSE_UP, this, () => { plate.alpha = entry.plateAlpha; });
                 target.on(Laya.Event.MOUSE_OUT, this, () => this.setFacilityHover(entry, false));
             });
             // 文字是牌面子节点，点到文字也回落到牌面的点击。
@@ -114,8 +112,9 @@ export class LobbyView extends UIBaseView {
 
     /** 悬停反馈：提亮名称牌与文字；建筑精灵保持原画色彩，避免切图边缘泛色。 */
     private setFacilityHover(item: Facility, hover: boolean): void {
+        item.plate.alpha = item.plateAlpha;
         item.plate.color = hover ? UIColors.text : "#ffffff";
-        item.label.color = hover ? UIColors.goldStrong : UIColors.textStrong;
+        item.label.color = hover ? UIColors.goldStrong : item.labelColor;
     }
 
     /** 设置钮悬停：齿轮绕中心放大 8%，返回界面或重排时由 updateLayout 复位。 */
@@ -166,9 +165,30 @@ export class LobbyView extends UIBaseView {
                 height - item.plate.height - 18);
             this.setFacilityHover(item, false);
             item.plate.pos(plateX, plateY);
-            // 名称文字挂在牌面下，按牌内左上内缩定位，避免叠加牌面的全局坐标。
-            item.label.pos(12, 2);
         }
+    }
+
+    private onClickForge(): void {
+        if (this.repairDialog) return;
+        const session = GameplayManager.getMapTrial();
+        const state = session.inventory;
+        if (!state || session.error) return this.showNotice(session.error || "当前存档不可用");
+        const cost = InventoryRules.repairCost(state);
+        if (!cost) return this.showNotice("当前装备无需修理");
+        if (state.wish < cost) return this.showNotice(`愿力不足，需要${cost}，当前${state.wish}`);
+        // 确认时只允许提交报价对应的存档版本，避免装备变更后按新费用扣款。
+        const token = session.token;
+        this.repairDialog = UIManager.ins().openForm(UIMessageBoxView, {
+            title: "修理装备", content: `消耗 ${cost} 愿力，修复全部已穿戴装备`,
+            status: `当前愿力 ${state.wish}　·　修理后 ${state.wish - cost}`,
+            confirmText: "确认修理",
+            confirm: () => {
+                session.inventoryCommand({ type: "repairAll" }, token);
+                this.refreshWish();
+                this.showNotice(`修理完成，剩余愿力 ${session.inventory.wish}`);
+            },
+            closed: () => { this.repairDialog = null; },
+        });
     }
 
     private onClickRealm(): void { this.openRealm(); }
@@ -201,6 +221,8 @@ export class LobbyView extends UIBaseView {
 
     protected onClose(): void {
         this.opening = false;
+        this.repairDialog?.close();
+        this.repairDialog = null;
         UIManager.ins().closeForm(LobbySettingsView);
     }
 }

@@ -17,10 +17,10 @@ TEXTURES = ROOT / "assets/ui/texture/lobby"
 OUT = ROOT / "tmp/lobby-cut"
 
 
-def save_png(image, path, rgb=False):
-    """保存 PNG，并按 IDE 规格维护 .meta（已存在的 uuid 保持不变）。"""
+def save_webp(image, path, rgb=False):
+    """保存 WebP，并按 IDE 规格维护 .meta（已存在的 uuid 保持不变）。"""
     path.parent.mkdir(parents=True, exist_ok=True)
-    image.save(path, optimize=True)
+    image.save(path, quality=93, method=6)
     meta_path = path.with_suffix(path.suffix + ".meta")
     data = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"uuid": str(uuid.uuid4())}
     data["importer"] = {
@@ -110,14 +110,14 @@ def main():
         sprite.putalpha(alpha)
         if key == "realm":
             sprite = light_portal(sprite)
-        save_png(sprite, TEXTURES / f"building-{key}.png")
+        save_webp(sprite, TEXTURES / f"building-{key}.webp")
         sprites[key] = sprite
         print(f"building-{key}: {sprite.width}x{sprite.height}")
 
     # 轻微外扩蒙版，确保建筑边缘抗锯齿也进入底图修补范围。
     cover = union.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2))
     clean = row_inpaint(source.copy(), cover)
-    save_png(clean, TEXTURES / "lobby-courtyard.png", rgb=True)
+    save_webp(clean, TEXTURES / "lobby-courtyard.webp", rgb=True)
 
     # 旧版独立书阁建筑不再使用，移除残留资源，避免依赖表引用过期建筑。
     for stale in ("building-library.png", "building-library.png.meta"):
