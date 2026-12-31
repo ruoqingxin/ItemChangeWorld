@@ -489,7 +489,7 @@
       "name": "screenBackground",
       "width": 1280,
       "height": 720,
-      "src": "ui/texture/common/hub_background.png",
+      "src": "ui/texture/inventory/study.png",
       "autoSize": false,
       "mouseEnabled": false
     },
@@ -501,7 +501,22 @@
       "height": 720,
       "src": "ui/atlas/module/warehouse/graphite/dim.png",
       "autoSize": false,
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "alpha": 0.22,
+      "relations": [
+        {
+          "_$type": "Relation",
+          "target": {
+            "_$ref": "page_TalismanAreaView"
+          },
+          "data": [
+            1,
+            0,
+            2,
+            0
+          ]
+        }
+      ]
     },
     {
       "_$id": "TalismanAreaView_adapter",
@@ -547,6 +562,19 @@
             }
           ],
           "_$child": [
+            {
+              "_$id": "TalismanAreaView_img_context_strip",
+              "_$type": "GImage",
+              "name": "img_context_strip",
+              "x": 10,
+              "y": 8,
+              "width": 330,
+              "height": 52,
+              "mouseEnabled": false,
+              "autoSize": false,
+              "src": "ui/atlas/module/warehouse/graphite/panel-strip.png",
+              "alpha": 0.94
+            },
             {
               "_$id": "TalismanAreaView_title",
               "_$type": "GTextField",
@@ -742,7 +770,8 @@
                   "height": 160,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.82
                 },
                 {
                   "_$id": "TalismanAreaView_talisman_title",
@@ -1224,7 +1253,8 @@
                   "height": 466,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.82
                 },
                 {
                   "_$id": "TalismanAreaView_store_title",
@@ -2923,7 +2953,8 @@
                   "height": 636,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.89
                 },
                 {
                   "_$id": "TalismanAreaView_source_title",

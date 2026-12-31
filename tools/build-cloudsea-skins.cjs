@@ -63,7 +63,5 @@ async function main() {
             <rect width="100%" height="100%" fill="url(#glow)"/></svg>`;
         await sharp(Buffer.from(svg)).png().toFile(dest);
     }
-    const scene=path.resolve(root,'../../art/reference/lobby/cloudsea-scene.png');
-    await sharp(scene).resize(2560,1440).blur(3.5).modulate({brightness:.81,saturation:.78}).png().toFile(path.resolve(root,'texture/common/hub_background.png'));
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

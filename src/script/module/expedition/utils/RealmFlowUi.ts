@@ -1,3 +1,4 @@
+import { selectedRealmRegion } from "./RealmRegions";
 import { UITheme } from "../../common/ui/UIStyleTokens";
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 
@@ -69,6 +70,7 @@ export class RealmFlowUi {
     readonly secondary: Laya.GWidget;
     readonly craft: Laya.GWidget;
     readonly back: Laya.GWidget;
+    private readonly background: Laya.GImage;
     private readonly kicker: Laya.GTextField;
     private readonly title: Laya.GTextField;
     private readonly idName: Laya.GTextField;
@@ -89,6 +91,7 @@ export class RealmFlowUi {
 
     constructor(view: UIBaseView) {
         const el = <T extends Laya.Sprite>(name: string): T => view.getElement<T>(name, false);
+        this.background = el<Laya.GImage>("screenBackground");
         this.kicker = el<Laya.GTextField>("txt_kicker");
         this.title = el<Laya.GTextField>("txt_title");
         this.idName = el<Laya.GTextField>("txt_id_name");
@@ -129,6 +132,7 @@ export class RealmFlowUi {
 
     /** 按模型刷新整页；缺省的块整块隐藏，不留下空框。 */
     apply(model: RealmFlowModel): void {
+        this.background.src = selectedRealmRegion().bg;
         this.kicker.text = model.kicker;
         this.title.text = model.title;
         this.title.color = model.titleColor || PAPER;

@@ -82,13 +82,15 @@ for (const file of files.filter(file => file.endsWith(".lh")).sort()) {
     if (/module[\\/](skillBattle|gameplay|inventory|build|market)[\\/]/.test(file)) for (const image of files.filter(candidate =>
         (relative(candidate).startsWith("ui/atlas/module/inventory/") ||
             relative(candidate).startsWith("ui/atlas/module/equipment/") ||
-            relative(candidate).startsWith("ui/texture/inventory/") ||
+            /^ui\/texture\/inventory\/(?!(storehouse|bazaar|study)\.png$)/.test(relative(candidate)) ||
             relative(candidate).startsWith("ui/image/naxu/") ||
             relative(candidate).startsWith("ui/image/expeditionNodes/")) && candidate.endsWith(".png"))) deps.add(relative(image));
     if (relative(file) === "ui/prefab/module/expedition/SkillBattleMapView.lh") {
         for (const image of files.filter(candidate =>
             relative(candidate).startsWith("ui/image/expeditionNodes/") && candidate.endsWith(".png"))) deps.add(relative(image));
-        // 地图页底图运行时按选图页所选区域（外围 / 内部 / 核心）切换，三张都需要预载。
+    }
+    // 地图、秘境入口及结算共用当前选区的底图。
+    if (/^ui\/prefab\/module\/expedition\/(SkillBattleMapView|RealmEntryView|RealmBattleResultView|RealmRunResultView)\.lh$/.test(relative(file))) {
         for (const image of files.filter(candidate =>
             /^ui\/texture\/expedition\/ancient-sect-(outer|inner|core)-bg\.png$/.test(relative(candidate))))
             deps.add(relative(image));

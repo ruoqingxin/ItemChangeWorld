@@ -194,8 +194,10 @@ async function slotView(page) {
         const page = await context.newPage(), errors = [];
         page.on("pageerror", e => errors.push(e.message));
         await page.goto(url); await confirmStartup(page); await click(page, "btn_warehouse");
-        await page.waitForFunction(() => window.__skillBattlePreview.view.path.endsWith("/SkillBattleInventoryView.lh"));
-        await page.waitForTimeout(250);
+        await page.waitForFunction(() => {
+            const v = window.__skillBattlePreview;
+            return v.view.path.endsWith("/SkillBattleInventoryView.lh") && v.view.isOpened && v.panel?.opened;
+        });
         // 通过真实坊市命令购入符箓进入符箓区域：不可叠加，1901×2 各占一个 2×2 槽位，1902 占第三格。
         const seeded = await page.evaluate(() => {
             const v = window.__skillBattlePreview, c = v.trial.data.save.config;
@@ -326,8 +328,10 @@ async function slotView(page) {
         assert.deepEqual(bagSynced.slots, savedState.saved.slots);
         const raw = await page.evaluate(() => localStorage.getItem("nowchange.expedition.v1"));
         await page.reload(); await confirmStartup(page); await click(page, "btn_warehouse");
-        await page.waitForFunction(() => window.__skillBattlePreview.view.path.endsWith("/SkillBattleInventoryView.lh"));
-        await page.waitForTimeout(250);
+        await page.waitForFunction(() => {
+            const v = window.__skillBattlePreview;
+            return v.view.path.endsWith("/SkillBattleInventoryView.lh") && v.view.isOpened && v.panel?.opened;
+        });
         await openTalisman(page);
         const reloaded = await slotView(page);
         assert.deepEqual(reloaded.saved, savedState.saved);
@@ -339,8 +343,10 @@ async function slotView(page) {
         await click(page, "btn_close");
         await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.path.endsWith("/SkillBattleInventoryView.lh"));
         await click(page, "btn_close"); await click(page, "btn_market");
-        await page.waitForFunction(() => window.__skillBattlePreview.ui.topView?.path.endsWith("/MarketView.lh"));
-        await page.waitForTimeout(250);
+        await page.waitForFunction(() => {
+            const view = window.__skillBattlePreview.ui.topView;
+            return view?.path.endsWith("/MarketView.lh") && view.isOpened && view.panel?.opened;
+        });
         // 符箓按品阶定价后，先出售仓库补给换愿力，再在坊市购买符箓。
         await page.evaluate(() => {
             const t = window.__skillBattlePreview.trial;

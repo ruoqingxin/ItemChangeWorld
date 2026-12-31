@@ -15,8 +15,7 @@
       "height": 720,
       "autoSize": false,
       "mouseEnabled": false,
-      "src": "ui/texture/common/hub_background.png",
-      "color": "#b7c4cd"
+      "src": "ui/texture/common/hub_background.png"
     },
     {
       "_$id": "save_adapter",
@@ -72,7 +71,8 @@
               "height": 352,
               "autoSize": false,
               "mouseEnabled": false,
-              "src": "ui/texture/lobby/settings-panel.png"
+              "src": "ui/texture/lobby/settings-panel.png",
+              "alpha": 0.91
             },
             {
               "_$id": "save_rule",

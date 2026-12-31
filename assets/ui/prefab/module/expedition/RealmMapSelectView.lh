@@ -196,14 +196,43 @@
           ],
           "_$child": [
             {
+              "_$id": "RealmMapSelectView_img_regions_caption",
+              "_$type": "GImage",
+              "name": "img_regions_caption",
+              "x": 26,
+              "y": 115,
+              "width": 228,
+              "height": 34,
+              "mouseEnabled": false,
+              "autoSize": false,
+              "src": "ui/atlas/module/warehouse/graphite/panel-strip.png",
+              "alpha": 0.92
+            },
+            {
+              "_$id": "RealmMapSelectView_img_select_header",
+              "_$type": "GImage",
+              "name": "img_select_header",
+              "x": 0,
+              "y": 10,
+              "width": 1000,
+              "height": 102,
+              "mouseEnabled": false,
+              "autoSize": false,
+              "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
+              "alpha": 0.88
+            },
+            {
               "_$id": "RealmMapSelectView_panel_img",
               "_$type": "GImage",
               "name": "img_panel",
               "width": 1000,
-              "height": 624,
+              "height": 240,
               "mouseEnabled": false,
-              "src": "ui/texture/inventory/warehouse-body.png",
-              "autoSize": false
+              "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
+              "autoSize": false,
+              "x": 0,
+              "y": 368,
+              "alpha": 0.9
             },
             {
               "_$id": "RealmMapSelectView_kicker",
@@ -247,7 +276,7 @@
               "_$type": "GImage",
               "name": "img_head_rule",
               "x": 44,
-              "y": 112,
+              "y": 98,
               "width": 912,
               "height": 2,
               "mouseEnabled": false,
@@ -318,9 +347,9 @@
               "_$type": "GTextField",
               "name": "txt_left_title",
               "x": 44,
-              "y": 134,
+              "y": 121,
               "width": 470,
-              "height": 18,
+              "height": 24,
               "mouseEnabled": false,
               "text": "— 选择古宗区域",
               "font": "Microsoft YaHei",
@@ -364,6 +393,19 @@
                   "autoSize": false
                 },
                 {
+                  "_$id": "RealmMapSelectView_region1_sel",
+                  "_$type": "GImage",
+                  "name": "img_region1_sel",
+                  "y": 162,
+                  "width": 288,
+                  "height": 42,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+                  "autoSize": false,
+                  "alpha": 1,
+                  "visible": false
+                },
+                {
                   "_$id": "RealmMapSelectView_region1_name",
                   "_$type": "GTextField",
                   "name": "txt_region1_name",
@@ -391,26 +433,13 @@
                   "width": 106,
                   "height": 18,
                   "mouseEnabled": false,
-                  "text": "云雾山门",
+                  "text": "荒废山门",
                   "font": "Microsoft YaHei",
                   "fontSize": 12,
                   "color": "#afc0bf",
                   "align": "right",
                   "valign": "top",
                   "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_region1_sel",
-                  "_$type": "GImage",
-                  "name": "img_region1_sel",
-                  "y": 202,
-                  "width": 288,
-                  "height": 2,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
-                  "autoSize": false,
-                  "alpha": 0.95,
-                  "visible": false
                 }
               ]
             },
@@ -447,6 +476,19 @@
                   "autoSize": false
                 },
                 {
+                  "_$id": "RealmMapSelectView_region2_sel",
+                  "_$type": "GImage",
+                  "name": "img_region2_sel",
+                  "y": 162,
+                  "width": 288,
+                  "height": 42,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+                  "autoSize": false,
+                  "alpha": 1,
+                  "visible": false
+                },
+                {
                   "_$id": "RealmMapSelectView_region2_name",
                   "_$type": "GTextField",
                   "name": "txt_region2_name",
@@ -474,26 +516,13 @@
                   "width": 106,
                   "height": 18,
                   "mouseEnabled": false,
-                  "text": "湖畔殿群",
+                  "text": "沉寂水庭",
                   "font": "Microsoft YaHei",
                   "fontSize": 12,
                   "color": "#afc0bf",
                   "align": "right",
                   "valign": "top",
                   "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_region2_sel",
-                  "_$type": "GImage",
-                  "name": "img_region2_sel",
-                  "y": 202,
-                  "width": 288,
-                  "height": 2,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
-                  "autoSize": false,
-                  "alpha": 0.95,
-                  "visible": false
                 }
               ]
             },
@@ -530,6 +559,19 @@
                   "autoSize": false
                 },
                 {
+                  "_$id": "RealmMapSelectView_region3_sel",
+                  "_$type": "GImage",
+                  "name": "img_region3_sel",
+                  "y": 162,
+                  "width": 288,
+                  "height": 42,
+                  "mouseEnabled": false,
+                  "src": "ui/atlas/module/warehouse/graphite/page-selected.png",
+                  "autoSize": false,
+                  "alpha": 1,
+                  "visible": false
+                },
+                {
                   "_$id": "RealmMapSelectView_region3_name",
                   "_$type": "GTextField",
                   "name": "txt_region3_name",
@@ -557,26 +599,13 @@
                   "width": 106,
                   "height": 18,
                   "mouseEnabled": false,
-                  "text": "暮色主峰",
+                  "text": "封禁主殿",
                   "font": "Microsoft YaHei",
                   "fontSize": 12,
                   "color": "#afc0bf",
                   "align": "right",
                   "valign": "top",
                   "overflow": "shrink"
-                },
-                {
-                  "_$id": "RealmMapSelectView_region3_sel",
-                  "_$type": "GImage",
-                  "name": "img_region3_sel",
-                  "y": 202,
-                  "width": 288,
-                  "height": 2,
-                  "mouseEnabled": false,
-                  "src": "ui/texture/skillBattle/realm/title-line-r.png",
-                  "autoSize": false,
-                  "alpha": 0.95,
-                  "visible": false
                 }
               ]
             },
@@ -589,7 +618,7 @@
               "width": 560,
               "height": 28,
               "mouseEnabled": false,
-              "text": "外围 · 云雾山门",
+              "text": "外围 · 荒废山门",
               "font": "KaiTi",
               "fontSize": 21,
               "color": "#f4ecdf",

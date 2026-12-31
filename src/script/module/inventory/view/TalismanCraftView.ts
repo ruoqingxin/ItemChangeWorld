@@ -37,6 +37,7 @@ export class TalismanCraftView extends UIBaseView {
     get layer(): UILayer { return UILayer.Second; }
     get path(): string { return "ui/prefab/module/inventory/TalismanCraftView.lh"; }
     private wishText: Laya.GTextField;
+    private recipePreview: Laya.GImage;
     private detailName: Laya.GTextField;
     private detailMeta: Laya.GTextField;
     private detailDesc: Laya.GTextField;
@@ -65,6 +66,7 @@ export class TalismanCraftView extends UIBaseView {
     protected onConstruct(): void {
         WarehouseSkinUtils.configure(this.view);
         this.wishText = this.getElement("txt_wish");
+        this.recipePreview = this.getElement("img_recipe_preview");
         this.detailName = this.getElement("txt_detail_name");
         this.detailMeta = this.getElement("txt_detail_meta");
         this.detailDesc = this.getElement("txt_detail_desc");
@@ -105,6 +107,7 @@ export class TalismanCraftView extends UIBaseView {
         this.noticeError = false;
         this.filter = "all";
         this.refresh();
+        this.revealSelection();
     }
 
     /** 从其他界面返回时刷新愿力、材料与解锁进度。 */
@@ -206,14 +209,16 @@ export class TalismanCraftView extends UIBaseView {
     }
 
     private renderDetail(config: ExpeditionConfig, state: ExpeditionState): void {
-        const recipe = config.recipes.find(row => row.id === this.selectedId);
+        const recipe = this.rows.find(row => row.id === this.selectedId);
         if (!recipe) {
-            this.showEmptyDetail("没有可用的制符配方");
+            this.showEmptyDetail("此筛选下暂无配方，切换到「全部」查看其他符箓。");
             return;
         }
         const template = this.template(config, recipe.itemId);
         const def = template ? this.talismanDef(template) : null;
         const quality = template?.quality ?? 1;
+        this.recipePreview.visible = !!template?.icon;
+        this.recipePreview.src = template?.icon ?? "";
         this.detailName.text = template?.name ?? "未知符箓";
         this.detailName.color = qualityColor(quality);
         this.detailName.bold = true;
@@ -236,7 +241,7 @@ export class TalismanCraftView extends UIBaseView {
         this.detailUnlock.text = `配方状态：${InventoryRules.unlockStatusText(config, state, recipe.id)}`;
         this.detailUnlock.color = unlocked ? COLOR_READY : COLOR_BLOCKED;
         this.setCraftEnabled(block === null);
-        this.craftText.text = unlocked ? "制符" : "尚未解锁";
+        this.craftText.text = block ? BLOCK_TEXT[block] : "制符";
     }
 
     /** 可制符时用余烬亮面主按钮；不可制时换 disabled 底与哑字，仍保留原因可读。 */
@@ -249,6 +254,9 @@ export class TalismanCraftView extends UIBaseView {
     }
 
     private showEmptyDetail(message: string): void {
+        this.recipePreview.visible = false;
+        this.recipePreview.src = "";
+        this.detailName.color = UITheme.paper100;
         this.detailName.text = "制符";
         this.detailMeta.text = "";
         this.detailDesc.text = message;
@@ -284,6 +292,14 @@ export class TalismanCraftView extends UIBaseView {
         this.filter = filter;
         this.notice = "";
         this.refresh();
+        this.revealSelection();
+    }
+
+    /** 切换筛选后定位到当前配方，避免右侧详情对应的行被滚出视野。 */
+    private revealSelection(): void {
+        const index = this.rows.findIndex(row => row.id === this.selectedId);
+        if (index < 0) this.recipeList.scrollTop();
+        else this.recipeList.scrollTo(index, false);
     }
 
     private onClickCraft(): void {
@@ -295,6 +311,7 @@ export class TalismanCraftView extends UIBaseView {
             this.notice = `已制得 ${name} ×${recipe?.makeCount ?? 1}，存入符箓区域；可在整备的符箓匣中装配`;
             this.noticeError = false;
             this.refresh();
+            this.revealSelection();
             showMessageTip(`已制得 ${name} ×${recipe?.makeCount ?? 1}`);
         } catch (error) {
             this.notice = (error as Error).message;

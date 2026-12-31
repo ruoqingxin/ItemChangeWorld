@@ -904,7 +904,9 @@
           "wordWrap": false,
           "mouseEnabled": false,
           "font": "KaiTi",
-          "bold": true
+          "bold": true,
+          "stroke": 2,
+          "strokeColor": "#142329"
         },
         {
           "_$id": "a39887393a1446f9b8d98744a5bb39e2",
@@ -1086,8 +1088,8 @@
           "overflow": "shrink",
           "wordWrap": false,
           "mouseEnabled": false,
-          "stroke": 1,
-          "strokeColor": "#0e181d",
+          "stroke": 2,
+          "strokeColor": "#142329",
           "font": "Microsoft YaHei"
         },
         {

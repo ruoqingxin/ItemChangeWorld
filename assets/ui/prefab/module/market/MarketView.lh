@@ -594,7 +594,7 @@
       "name": "screenBackground",
       "width": 1280,
       "height": 720,
-      "src": "ui/texture/common/hub_background.png",
+      "src": "ui/texture/inventory/bazaar.png",
       "autoSize": false,
       "mouseEnabled": false
     },
@@ -606,7 +606,22 @@
       "height": 720,
       "src": "ui/atlas/module/warehouse/graphite/dim.png",
       "autoSize": false,
-      "mouseEnabled": false
+      "mouseEnabled": false,
+      "alpha": 0.22,
+      "relations": [
+        {
+          "_$type": "Relation",
+          "target": {
+            "_$ref": "page_MarketView"
+          },
+          "data": [
+            1,
+            0,
+            2,
+            0
+          ]
+        }
+      ]
     },
     {
       "_$id": "MarketView_adapter",
@@ -652,6 +667,19 @@
             }
           ],
           "_$child": [
+            {
+              "_$id": "MarketView_img_context_strip",
+              "_$type": "GImage",
+              "name": "img_context_strip",
+              "x": 10,
+              "y": 8,
+              "width": 428,
+              "height": 52,
+              "mouseEnabled": false,
+              "autoSize": false,
+              "src": "ui/atlas/module/warehouse/graphite/panel-strip.png",
+              "alpha": 0.94
+            },
             {
               "_$id": "MarketView_title",
               "_$type": "GTextField",
@@ -847,7 +875,8 @@
                   "height": 104,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.82
                 },
                 {
                   "_$id": "MarketView_role_ring",
@@ -1079,7 +1108,8 @@
                   "height": 360,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.82
                 },
                 {
                   "_$id": "MarketView_equip_title",
@@ -2062,7 +2092,8 @@
                   "height": 152,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.82
                 },
                 {
                   "_$id": "MarketView_label_container",
@@ -2348,7 +2379,8 @@
                   "height": 160,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.82
                 },
                 {
                   "_$id": "MarketView_talisman_title",
@@ -2830,7 +2862,8 @@
                   "height": 466,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.82
                 },
                 {
                   "_$id": "MarketView_bag_title",
@@ -3718,7 +3751,8 @@
                   "height": 636,
                   "mouseEnabled": false,
                   "src": "ui/atlas/module/warehouse/graphite/panel-main.png",
-                  "autoSize": false
+                  "autoSize": false,
+                  "alpha": 0.89
                 },
                 {
                   "_$id": "MarketView_source_title",

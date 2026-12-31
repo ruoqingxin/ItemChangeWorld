@@ -8,7 +8,7 @@ export interface RealmRegion {
     name: string;
     /** 区域特征短名，显示在卡片右下角与详情标题。 */
     subtitle: string;
-    /** 详情标题，如「外围 · 云雾山门」。 */
+    /** 详情标题，如「外围 · 荒废山门」。 */
     title: string;
     /** 详情右侧的难度说明。 */
     difficulty: string;
@@ -20,21 +20,21 @@ export interface RealmRegion {
 const STORAGE_KEY = "nowchange.realm.region.v1";
 export const DEFAULT_REALM_REGION: RealmRegionId = "outer";
 
-/** 外围为云雾群峰、内部为湖畔殿群、核心为暮色主峰，由外到内画面渐暗。 */
+/** 外围为荒废山门、内部为沉寂水庭、核心为封禁主殿，由外到内画面渐暗。 */
 export const REALM_REGIONS: readonly RealmRegion[] = [
     {
-        id: "outer", name: "外围", subtitle: "云雾山门", title: "外围 · 云雾山门", difficulty: "难度 · 外围",
-        desc: "云海深处的古宗外山，群峰与飞瀑之间散落着旧时楼阁与廊桥，是初入遗迹的第一重山域。",
+        id: "outer", name: "外围", subtitle: "荒废山门", title: "外围 · 荒废山门", difficulty: "难度 · 外围",
+        desc: "穿过残缺的石门，沿着长满青苔的石阶上山。远处的断墙隐入薄雾。",
         bg: "ui/texture/expedition/ancient-sect-outer-bg.png",
     },
     {
-        id: "inner", name: "内部", subtitle: "湖畔殿群", title: "内部 · 湖畔殿群", difficulty: "难度 · 内部",
-        desc: "穿过外山，殿宇沿静湖与花树层层铺展，朱柱琉璃瓦仍存旧日气象，重重院落彼此相连。",
+        id: "inner", name: "内部", subtitle: "沉寂水庭", title: "内部 · 沉寂水庭", difficulty: "难度 · 内部",
+        desc: "湖水漫过庭院，断柱沉在水底。越过石桥，便能看见回廊后残破的殿宇。",
         bg: "ui/texture/expedition/ancient-sect-inner-bg.png",
     },
     {
-        id: "core", name: "核心", subtitle: "暮色主峰", title: "核心 · 暮色主峰", difficulty: "难度 · 核心",
-        desc: "古宗最深处的群峰合拢之地，暮色压在湖面上，远处主峰金辉将熄未熄，静谧而森严。",
+        id: "core", name: "核心", subtitle: "封禁主殿", title: "核心 · 封禁主殿", difficulty: "难度 · 核心",
+        desc: "光从破损的殿顶落下。穿过两列朱柱，石阶尽头的青铜门仍然紧闭。",
         bg: "ui/texture/expedition/ancient-sect-core-bg.png",
     },
 ];
