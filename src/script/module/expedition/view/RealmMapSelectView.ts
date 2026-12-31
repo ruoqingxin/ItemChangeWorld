@@ -1,3 +1,4 @@
+import { UITheme } from "../../common/ui/UIStyleTokens";
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { openRealmEntry, openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
@@ -9,7 +10,7 @@ import { realmBatchMeta, realmTrial } from "../utils/RealmFlow";
 import { REALM_REGIONS, readRealmRegion, realmRegion, writeRealmRegion, type RealmRegionId } from "../utils/RealmRegions";
 
 const PAPER = "#f4ecdf";
-const MUTED = "#a3978a";
+const MUTED = UITheme.muted500;
 const EMBER = "#ecc08a";
 const SUB_MUTED = "#8f867c";
 const PRIMARY_SKIN = "ui/atlas/module/warehouse/graphite/page-selected.png";

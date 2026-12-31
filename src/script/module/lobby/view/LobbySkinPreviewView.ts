@@ -1,3 +1,4 @@
+import { UITheme } from "../../common/ui/UIStyleTokens";
 import { UIBaseView } from "../../../games/ui/UIBaseView";
 import { UILayer } from "../../../games/ui/UILayer";
 import { List } from "../../../games/uilib/List";
@@ -200,7 +201,7 @@ export class LobbySkinPreviewView extends UIBaseView {
 
         this.loading = true;
         this.previewStatus.visible = true;
-        this.previewStatus.color = "#a3978a";
+        this.previewStatus.color = UITheme.muted500;
         this.previewStatus.text = "正在加载完整 Spine 部件资源…";
         this.statusText.text = SPINE_SOURCE;
         Laya.loader.load(SPINE_SOURCE, Laya.Loader.SPINE).then((loaded: Laya.SpineTemplet) => {

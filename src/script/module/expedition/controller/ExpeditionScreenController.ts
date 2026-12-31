@@ -7,7 +7,7 @@ import { InventoryScreenController } from "../../inventory/controller/InventoryS
 import { InventoryRules as Inventory } from "../../inventory/utils/InventoryRules";
 import { placeInDesign, visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
-import { UIColors } from "../../common/ui/UIStyleTokens";
+import { UITheme, UIColors } from "../../common/ui/UIStyleTokens";
 import { realmLaunch } from "../../skillBattle/realm/RealmLaunch";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 import { selectedRealmRegion } from "../utils/RealmRegions";
@@ -22,6 +22,7 @@ const MAP_CARD_WIDTH = 208;
 const MAP_CARD_HEIGHT = 72;
 const MAP_CARD_IMAGE_SIZE = 56;
 const MAP_CARD_PITCH = 242;
+const MAP_PRIMARY = "ui/atlas/module/warehouse/graphite/page-selected.png";
 const MAP_CARD_PANEL = "ui/atlas/module/warehouse/graphite/panel.png";
 
 export class ExpeditionScreenController extends InventoryScreenController {
@@ -458,7 +459,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
     private mapImageLoaded(image: Laya.GImage): void {
         const inset = image.src.endsWith("/map-bar-frame.png") ? 12 : image.src.includes("/map-bar-") ? 10 :
             /\/map-(?:(?:header-|player-)?panel|(?:toolbar|button)-[^/]+)\.png$/.test(image.src) ? 18 :
-                image.src.endsWith("/map-slot.png") ? 6 : image.src.endsWith("/map-notice-panel.png") ? 10 : 0;
+                image.src.endsWith("/map-slot.png") ? 6 : (image.src === MAP_PRIMARY || image.src.endsWith("/map-notice-panel.png")) ? 10 : 0;
         const texture = image.texture, grid = [inset, inset, inset, inset, 0];
         if (!inset || !texture || texture._sizeGrid?.join(",") === grid.join(",") &&
             image.graphics.cmds.some(cmd => cmd.cmdID === Laya.Draw9GridTextureCmd.ID)) return;
@@ -474,12 +475,13 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const disabled = !button.mouseEnabled && !movementLock;
         if (!button.mouseEnabled) state = "normal";
         const stem = button.name === "expStorage" || button.name === "expBuild" ? "map-toolbar" : "map-button";
-        const src = MAP_ART + `${stem}-${disabled ? "disabled" : state}.png`;
+        // 节点主操作沿用大厅朱漆名牌，工具和翻页仍用墨青色。
+        const primary = button.name === "expUse" && !disabled && state !== "pressed";
+        const src = primary ? MAP_PRIMARY : MAP_ART + `${stem}-${disabled ? "disabled" : state}.png`;
+        image.color = primary && state === "hover" ? UITheme.ember300 : "#ffffff";
         if (image.src !== src) image.src = src;
         this.mapImageLoaded(image);
         button.graphics.clear();
-        if (button.name === "expUse" && !disabled)
-            button.graphics.drawRect(8, 8, button.width - 16, button.height - 16, "rgba(236,192,138,0.07)");
     }
     private mapLabel(key: string, value: string): void {
         const label = this.labels[key]; label.visible = true; label.text = value;
@@ -681,7 +683,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
         const origin = page.localToGlobal(new Laya.Point());
         const start = ground.globalToLocal(origin, true);
         ground.visible = true; ground.graphics.clear();
-        ground.graphics.drawRect(start.x, start.y, page.width, page.height, "#2c2825");
+        ground.graphics.drawRect(start.x, start.y, page.width, page.height, UITheme.panel800);
         if (texture) {
             // 区域背景为完整 16:9 场景插画，按 cover 等比铺满整屏，不再平铺旧地面纹理。
             const scale = Math.max(page.width / texture.width, page.height / texture.height);
@@ -808,7 +810,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             : n.kind === "elite" ? "#d58a52"
             : isBattleNode(n) ? "#b8846a"
             : ["search", "borrow", "insight", "recovery"].includes(n.kind) ? "#bca07c"
-            : "#95806b";
+            : UITheme.copper500;
         this.button(key, n.name, point.x - MAP_CARD_WIDTH / 2, point.y - MAP_CARD_HEIGHT / 2,
             MAP_CARD_WIDTH, MAP_CARD_HEIGHT, clickable, selected);
         // 节点卡统一 208×72：panel.png 底图 + 语义描边；当前/选中卡暖金描边与浅染，可前往卡悬停时由 paintMapCardFrame 提亮。
@@ -849,7 +851,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                 : status === "战斗节点" ? "#d0907f"
                 : status === "可搜索" || status === "尚未搜索" || status === "撤离点" ? "#e0c090"
                 : status === "已击败" || status === "已处理" || status === "已通过" ? "#8fa591"
-                : "#a3978a";
+                : UITheme.muted500;
             type.align = "left"; type.valign = "middle"; type.overflow = "shrink";
             type.text = status;
         }
@@ -993,7 +995,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
             const boundaryX = hiddenNode.x < batch.startX ? 0 : lines.width;
             trimAndDraw(visible, { x: boundaryX, y: visible.y }, active);
             const anchorY = Math.max(18, Math.min(lines.height - 18, visible.y));
-            lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 5, "#95806b");
+            lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 5, UITheme.copper500);
             if (visibleId === current) lines.graphics.drawCircle(boundaryX < lines.width / 2 ? 10 : lines.width - 10, anchorY, 10, "#ecc08a", null, 2);
         }
     }
@@ -1021,7 +1023,7 @@ export class ExpeditionScreenController extends InventoryScreenController {
                     const draw = (height: number, alpha: number, color: string) =>
                         graphics.drawTexture(texture, -span * 0.14, -height / 2, span * 1.28, height, matrix, alpha, color);
 
-                    draw(active ? 30 : 24, active ? 1 : 0.78, active ? "#f4ecdfff" : "#a3978a");
+                    draw(active ? 30 : 24, active ? 1 : 0.78, active ? "#f4ecdfff" : UITheme.muted500);
                     draw(active ? 20 : 14, active ? 1 : 0.78, active ? "#ecc08aff" : "#95806bff");
                 }
                 offset += step;

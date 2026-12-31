@@ -15,7 +15,7 @@ import { MarketRules } from "../../market/utils/MarketRules";
 import { openSkillBattleScreen } from "../../gameplay/utils/GameplayNavigation";
 import { UIManager } from "../../../games/ui/UIManager";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
-import { UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
+import { UITheme, UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
 
 export type TalismanAreaContext = "inventory" | "market";
 type TradeCommand = Extract<ExpeditionCommand, { type: "buyMarketGoods" | "sellMarketItem" }>;
@@ -364,7 +364,7 @@ export class TalismanAreaController {
             if (caption) {
                 caption.visible = !locked; caption.text = String(i);
                 caption.bold = i === this.inventoryPage + 1;
-                caption.color = i === this.inventoryPage + 1 ? "#f4ecdf" : "#a3978a";
+                caption.color = i === this.inventoryPage + 1 ? "#f4ecdf" : UITheme.muted500;
             }
             button.mouseEnabled = !locked && !this.held;
             button.alpha = this.held ? 0.6 : 1;

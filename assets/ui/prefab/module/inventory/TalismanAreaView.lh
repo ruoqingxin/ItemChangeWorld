@@ -489,7 +489,7 @@
       "name": "screenBackground",
       "width": 1280,
       "height": 720,
-      "src": "ui/texture/expedition/ancient-sect-ground-final.png",
+      "src": "ui/texture/common/hub_background.png",
       "autoSize": false,
       "mouseEnabled": false
     },
@@ -578,7 +578,7 @@
               "text": "|",
               "font": "Microsoft YaHei",
               "fontSize": 14,
-              "color": "#c8ad8f",
+              "color": "#e0be85",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink"
@@ -595,7 +595,7 @@
               "text": "符箓区域 0 / 18 张",
               "font": "Microsoft YaHei",
               "fontSize": 12,
-              "color": "#a3978a",
+              "color": "#afc0bf",
               "align": "left",
               "valign": "middle",
               "overflow": "shrink",
@@ -645,7 +645,7 @@
                   "text": "愿力",
                   "font": "Microsoft YaHei",
                   "fontSize": 11,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "left",
                   "valign": "middle",
                   "overflow": "shrink"
@@ -716,7 +716,7 @@
                   "text": "关闭",
                   "font": "Microsoft YaHei",
                   "fontSize": 13,
-                  "color": "#e7ddce",
+                  "color": "#f4ecdf",
                   "align": "center",
                   "valign": "middle",
                   "overflow": "shrink",
@@ -775,7 +775,7 @@
                   "text": "",
                   "font": "Microsoft YaHei",
                   "fontSize": 11,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "right",
                   "valign": "top",
                   "overflow": "shrink"
@@ -1257,7 +1257,7 @@
                   "text": "12 × 6 格 · 每张符箓占 2×2 格 · 共 18 张",
                   "font": "Microsoft YaHei",
                   "fontSize": 11,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "right",
                   "valign": "top",
                   "overflow": "shrink"
@@ -2897,7 +2897,7 @@
                   "text": "从右侧仓库 / 坊市拖入符箓存入，每张占 2×2 格、不可叠加，共 18 张。\n拖到上方符槽装配，拖回右侧放回仓库或出售；不占背包格、不计负重，探索结算不损失。",
                   "font": "Microsoft YaHei",
                   "fontSize": 11,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "left",
                   "valign": "top",
                   "overflow": "shrink",
@@ -2956,7 +2956,7 @@
                   "text": "",
                   "font": "Microsoft YaHei",
                   "fontSize": 11,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "right",
                   "valign": "top",
                   "overflow": "shrink"
@@ -3000,7 +3000,7 @@
                           "text": "1",
                           "font": "Bahnschrift",
                           "fontSize": 13,
-                          "color": "#a3978a",
+                          "color": "#afc0bf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -3050,7 +3050,7 @@
                           "text": "2",
                           "font": "Bahnschrift",
                           "fontSize": 13,
-                          "color": "#a3978a",
+                          "color": "#afc0bf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -3100,7 +3100,7 @@
                           "text": "3",
                           "font": "Bahnschrift",
                           "fontSize": 13,
-                          "color": "#a3978a",
+                          "color": "#afc0bf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -3150,7 +3150,7 @@
                           "text": "4",
                           "font": "Bahnschrift",
                           "fontSize": 13,
-                          "color": "#a3978a",
+                          "color": "#afc0bf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -3200,7 +3200,7 @@
                           "text": "5",
                           "font": "Bahnschrift",
                           "fontSize": 13,
-                          "color": "#a3978a",
+                          "color": "#afc0bf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -3250,7 +3250,7 @@
                           "text": "6",
                           "font": "Bahnschrift",
                           "fontSize": 13,
-                          "color": "#a3978a",
+                          "color": "#afc0bf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -3300,7 +3300,7 @@
                           "text": "7",
                           "font": "Bahnschrift",
                           "fontSize": 13,
-                          "color": "#a3978a",
+                          "color": "#afc0bf",
                           "align": "center",
                           "valign": "middle",
                           "overflow": "shrink"
@@ -3474,7 +3474,7 @@
                   "text": "",
                   "font": "Microsoft YaHei",
                   "fontSize": 15,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "center",
                   "valign": "middle",
                   "overflow": "shrink"
@@ -3491,7 +3491,7 @@
                   "text": "",
                   "font": "Microsoft YaHei",
                   "fontSize": 12,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "left",
                   "valign": "middle",
                   "overflow": "shrink"
@@ -3543,7 +3543,7 @@
                       "text": "整理",
                       "font": "Microsoft YaHei",
                       "fontSize": 13,
-                      "color": "#e7ddce",
+                      "color": "#f4ecdf",
                       "align": "center",
                       "valign": "middle",
                       "overflow": "shrink",

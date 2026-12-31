@@ -1,3 +1,4 @@
+import { UITheme } from "../../common/ui/UIStyleTokens";
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 import type { ExpeditionRunManager } from "../../expedition/manager/ExpeditionRunManager";
 import { UIManager } from "../../../games/ui/UIManager";
@@ -10,8 +11,8 @@ import { showMessageTip } from "../../tips/view/UIMessageTipView";
 type Screen = "start" | "battle" | "settlement";
 export type BattleScreenControllerSession = ExpeditionRunManager;
 /** 战斗与结算统一沿用「末法残景 · 温铜克制」的暖炭灰铜色。 */
-const colors = { text: "#d0c4b4", muted: "#a3978a", gold: "#c8ad8f", jade: "#8fa591",
-    red: "#d0907f", blue: "#a3978a", fill: "rgba(44,39,36,0.92)", line: "#95806b" };
+const colors = { text: "#d0c4b4", muted: UITheme.muted500, gold: UITheme.copper300, jade: "#8fa591",
+    red: "#d0907f", blue: UITheme.muted500, fill: "rgba(27,43,48,0.92)", line: UITheme.copper500 };
 
 
 export class BattleScreenController {
@@ -179,7 +180,7 @@ export class BattleScreenController {
         button.visible = true; placeInDesign(button, this.root, x, y); button.size(w, h); button.alpha = enabled ? 1 : 0.48;
         button.mouseEnabled = enabled;
         button.graphics.clear();
-        button.graphics.drawRect(0, 0, w, h, selected ? "#443e39" : colors.fill,
+        button.graphics.drawRect(0, 0, w, h, selected ? UITheme.panel600 : colors.fill,
             selected ? colors.gold : colors.line, selected ? 2 : 1);
         const label = this.buttonLabel(key);
         label.pos(6, 4); label.size(w - 12, h - 8); label.text = value; label.fontSize = 18;

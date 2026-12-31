@@ -3,7 +3,7 @@ import { UILayer } from "../../../games/ui/UILayer";
 import type { InventoryTemplate } from "../types/InventoryTypes";
 import type { EquipmentInstance } from "../../skillBattle/types/CombatTypes";
 import { QUALITY_NAMES, STAT_NAMES, traitDescription } from "../../skillBattle/utils/CombatConfig";
-import { qualityColor } from "../../common/ui/UIStyleTokens";
+import { UITheme, qualityColor } from "../../common/ui/UIStyleTokens";
 import { TALISMANS } from "../../skillBattle/realm/RealmCatalog";
 import { describeTalisman } from "../../skillBattle/realm/TalismanText";
 import { InventoryRules } from "../utils/InventoryRules";
@@ -25,7 +25,7 @@ export interface IItemDetailRequest {
 /** 详情正文的语义色，均配深色底板使用。 */
 const DETAIL_COLORS = {
     value: "#d0c4b4",
-    label: "#a3978a",
+    label: UITheme.muted500,
     jade: "#8fa591",
     gold: "#ecc08a",
     danger: "#d0907f",

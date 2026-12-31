@@ -1,5 +1,6 @@
+import { UITheme } from "../../common/ui/UIStyleTokens";
 /**
- * 凡阶实时战斗界面（最终定版「末法残景 · 温铜克制」）。
+ * 凡阶实时战斗界面（云海大厅 · 墨青铜边）。
  * 静态切角面板、状态条、符牌、符印与冷却遮罩全部来自预制体节点和 realm/ 切图；
  * 代码只负责节点绑定、文字刷新、宽度/切图切换与受击飘字等状态动效。
  */
@@ -449,13 +450,13 @@ export class RealmCombatRenderer {
             dot.alpha = unavailable ? 0.6 : 1;
             this.src(`img_cardDot${index}`, cooling ? DOT_COOL : DOT);
         }
-        const roleColor = cooling ? "#ecc08a" : "#a3978a";
+        const roleColor = cooling ? "#ecc08a" : UITheme.muted500;
         const coolingText = (skill?.stateText ?? "").includes("冷却");
-        const stateColor = cooling ? "#ecc08a" : coolingText ? "#ecc08a" : (skill && !skill.enabled ? "#d0907f" : "#a3978a");
-        this.color(`txt_cardName${index}`, empty ? "#a3978a" : "#f4ecdf");
-        this.color(`txt_cardCount${index}`, cooling ? "#ecc08a" : "#c8ad8f");
+        const stateColor = cooling ? "#ecc08a" : coolingText ? "#ecc08a" : (skill && !skill.enabled ? "#d0907f" : UITheme.muted500);
+        this.color(`txt_cardName${index}`, empty ? UITheme.muted500 : "#f4ecdf");
+        this.color(`txt_cardCount${index}`, cooling ? "#ecc08a" : UITheme.copper300);
         this.color(`txt_cardRole${index}`, roleColor);
-        this.color(`txt_cardEffect${index}`, cooling ? "#ecc08a" : "#a3978a");
+        this.color(`txt_cardEffect${index}`, cooling ? "#ecc08a" : UITheme.muted500);
         this.color(`txt_cardState${index}`, stateColor);
         const stateLabel = this.field(`txt_cardState${index}`);
         if (stateLabel) stateLabel.visible = !!stateText;
@@ -499,7 +500,7 @@ export class RealmCombatRenderer {
             if (label) {
                 label.text = option?.label ?? "";
                 const retreat = !!option && option.key === "retreat";
-                label.color = option?.selected ? "#ecc08a" : retreat ? "#f4ecdf" : "#a3978a";
+                label.color = option?.selected ? "#ecc08a" : retreat ? "#f4ecdf" : UITheme.muted500;
             }
             const face = this.image(`img_cmdFace${i}`);
             if (face && option) {

@@ -15,8 +15,8 @@
       "height": 720,
       "autoSize": false,
       "mouseEnabled": false,
-      "src": "ui/texture/lobby/lobby-courtyard.png",
-      "color": "#6c7c71"
+      "src": "ui/texture/common/hub_background.png",
+      "color": "#b7c4cd"
     },
     {
       "_$id": "save_adapter",
@@ -131,7 +131,7 @@
               "text": "",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#a3978a",
+              "color": "#afc0bf",
               "align": "center",
               "valign": "middle",
               "wordWrap": true,

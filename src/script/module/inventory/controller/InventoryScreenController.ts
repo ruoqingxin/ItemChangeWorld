@@ -12,7 +12,7 @@ import { InventoryDragController } from "../ctrl/InventoryDragController";
 import { visitRegion } from "../../gameplay/utils/GameplayLayout";
 import type { SkillBattlePage } from "../../gameplay/utils/GameplayLayout";
 import { STAT_NAMES, traitDescription } from "../../skillBattle/utils/CombatConfig";
-import { UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
+import { UITheme, UIColors, UIGrid } from "../../common/ui/UIStyleTokens";
 import { showMessageTip } from "../../tips/view/UIMessageTipView";
 
 interface InventorySelection {
@@ -410,13 +410,13 @@ export class InventoryScreenController extends BuildScreenController {
             if (this.nodes[key]) this.nodes[key].visible = !state && !session.error;
         this.label("invTitle","末法寻仙 · 储物演练",26,UIColors.gold);
         this.label("invClock",actual?.phase === "active" ? this.timeText() : actual?.phase === "preparation" ? "整备" : "演练库存",22);
-        this.label("invEquipTitle","装备",17,"#c8ad8f");
+        this.label("invEquipTitle","装备",17,UITheme.copper300);
         this.label("invBattleTitle","斗法匣 · 5 格",18,UIColors.gold);
         const safeConfig = save?.config;
         this.label("invSafeTitle",`归真匣 · ${safeConfig ?
             safeConfig.spaces.safeWidth * safeConfig.spaces.safeHeight : 2} 格`,17,"#8fa591");
-        this.label("invProtection","归真匣保护非装备。\n其余携带物失败损失。",13,"#a3978a");
-        this.label("invBagTitle","纳虚器",17,"#c8ad8f");
+        this.label("invProtection","归真匣保护非装备。\n其余携带物失败损失。",13,UITheme.muted500);
+        this.label("invBagTitle","纳虚器",17,UITheme.copper300);
         this.label("invSourceTitle",actual?.phase === "active" ? `节点 ${actual.node + 1} · 来源仓库` :
             actual?.phase === "ended" ? "结算账本" : "统一库存 · 演练物品",20,UIColors.gold);
         this.control("invPrimary",!state || state.phase === "ended" ? "建立新演练库存" :
@@ -447,7 +447,7 @@ export class InventoryScreenController extends BuildScreenController {
             if (space === "bag") {
                 const weight=Rules.weight(save.config,state);
                 this.label("invBagTitle",`纳虚器 · ${Rules.bagCapacity(save.config,state)} 格 · ${weight.current}/${weight.limit}`,20);
-                if (!cols) this.label("invEmptyBag","未装备纳虚器",17,"#a3978a");
+                if (!cols) this.label("invEmptyBag","未装备纳虚器",17,UITheme.muted500);
             }
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
                 if(space === "bag" && y*cols+x >= Rules.bagCapacity(save.config,state))continue;
@@ -526,7 +526,7 @@ export class InventoryScreenController extends BuildScreenController {
         if (state.phase === "active" && !revealed) this.control("invReveal","揭示当前来源",editable);
         else this.control("invPrev","<",this.inventoryPage > 0);
         this.control("invNext",">",this.inventoryPage + 1 < pages);
-        this.label("invPage",`${list.length} 件 · ${this.inventoryPage + 1}/${pages}`,15,"#a3978a");
+        this.label("invPage",`${list.length} 件 · ${this.inventoryPage + 1}/${pages}`,15,UITheme.muted500);
         const selected = actual!.items.find(i => i.uid === this.uid);
         const stats=Rules.stats(save.config,state);
         let detail = selected ? this.describeItem(selected) : `生命 ${this.format(state.hp)} / ${stats.hp}\n灵力 ${this.format(state.mp)} / ${stats.mp}\n物攻 ${stats.a} · 精神 ${stats.s}\n护甲 ${stats.armor} · 速度 ${stats.speed}`;

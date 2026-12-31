@@ -1,3 +1,4 @@
+import { UITheme } from "../../common/ui/UIStyleTokens";
 /**
  * 新战斗界面「残景对峙 · 主钮式」节点绑定器，配套 SkillBattleCombatView.lh。
  * 与旧 BattleCardRenderer 的区别：不依赖旧按钮热区节点，点击与按下反馈直接绑在
@@ -60,8 +61,8 @@ export const INSTANCE_NODE: Record<string, { host: string; inner: string }> = ((
 
 /** 定版操作层配色，仅用于运行时文字与飘字着色。 */
 const C = {
-    text: "#d0c4b4", muted: "#a3978a", copper: "#c8ad8f", ember: "#ecc08a",
-    bone: "#efe3cf", ink: "#171412", damage: "#f4ecdf",
+    text: "#d0c4b4", muted: UITheme.muted500, copper: UITheme.copper300, ember: "#ecc08a",
+    bone: "#efe3cf", ink: UITheme.ink900, damage: "#f4ecdf",
 } as const;
 
 const PORTRAITS = {

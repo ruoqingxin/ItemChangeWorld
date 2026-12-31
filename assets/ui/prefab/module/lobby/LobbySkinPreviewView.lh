@@ -186,7 +186,7 @@
           "text": "全部组合 · 身体 × 头部 × 武器",
           "font": "Microsoft YaHei",
           "fontSize": 13,
-          "color": "#a3978a",
+          "color": "#afc0bf",
           "valign": "middle",
           "mouseEnabled": false
         },
@@ -596,7 +596,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#a3978a",
+              "color": "#afc0bf",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -702,7 +702,7 @@
                   "text": "正在加载完整 Spine 资源…",
                   "font": "Microsoft YaHei",
                   "fontSize": 15,
-                  "color": "#a3978a",
+                  "color": "#afc0bf",
                   "align": "center",
                   "valign": "middle",
                   "mouseEnabled": false
@@ -735,7 +735,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#c8ad8f",
+              "color": "#e0be85",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -1004,7 +1004,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#a3978a",
+              "color": "#afc0bf",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -1089,7 +1089,7 @@
               "text": "0 / 0",
               "font": "Microsoft YaHei",
               "fontSize": 13,
-              "color": "#a3978a",
+              "color": "#afc0bf",
               "align": "right",
               "valign": "middle",
               "mouseEnabled": false
@@ -1163,7 +1163,7 @@
           "text": "准备加载完整部件资源",
           "font": "Microsoft YaHei",
           "fontSize": 13,
-          "color": "#a3978a",
+          "color": "#afc0bf",
           "align": "center",
           "valign": "middle",
           "mouseEnabled": false

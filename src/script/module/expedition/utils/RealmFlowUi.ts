@@ -1,3 +1,4 @@
+import { UITheme } from "../../common/ui/UIStyleTokens";
 import type { UIBaseView } from "../../../games/ui/UIBaseView";
 
 /** 流程弹窗族的统一骨架（进入秘境 / 选择地图 / 本场击杀 / 探索结算）：
@@ -46,7 +47,7 @@ export interface RealmFlowModel {
 const BAR_WIDTH = 203;
 const TILE_VALUE_X = 14;
 const PAPER = "#f4ecdf";
-const MUTED = "#a3978a";
+const MUTED = UITheme.muted500;
 const JADE_BAR = "ui/texture/skillBattle/realm/hp-fill-ally.png";
 const COPPER_BAR = "ui/texture/skillBattle/realm/prog-fill-ally.png";
 const PRIMARY_SKIN = "ui/atlas/module/warehouse/graphite/page-selected.png";
